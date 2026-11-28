@@ -285,6 +285,18 @@
       "flags": {}
     },
     {
+      "name": "dark-ages-rules",
+      "label": "Правила Тёмных веков",
+      "path": "packs/dark-ages-rules",
+      "type": "JournalEntry",
+      "system": "vtm20e-kamen-edition",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
       "name": "equipment",
       "label": "Оружие и броня",
       "path": "packs/equipment",
@@ -942,6 +954,7 @@
       "color": "#4a0d11",
       "packs": [
         "rules",
+        "dark-ages-rules",
         "equipment",
         "disciplines",
         "blood-paths",

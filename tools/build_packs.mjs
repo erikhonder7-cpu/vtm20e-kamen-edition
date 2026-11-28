@@ -716,6 +716,13 @@ BUILDERS["dhampir-rules"] = function () {
   return p;
 };
 
+/** Тёмные века (V20 Dark Ages, Tome of Secrets) — мир 1242 года, Дороги, Истинная вера, рыцарство, лексикон (data/dark-ages-rules.json — пересказ). */
+BUILDERS["dark-ages-rules"] = function () {
+  const p = new Pack("dark-ages-rules", "JournalEntry");
+  for (const b of readJson("dark-ages-rules")) p.addBook({ name: b.name, pages: b.pages, key: `dark-ages-rules:${b.key}` });
+  return p;
+};
+
 /** Оборотни (W20) — главы справочника, Дары по спискам пород/аугурий/племён, ритуалы по видам (data/werewolf*.json — пересказ). */
 BUILDERS["werewolf-rules"] = function () {
   const p = new Pack("werewolf-rules", "JournalEntry");
