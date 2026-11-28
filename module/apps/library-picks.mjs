@@ -468,6 +468,50 @@ const equip = (kind, list) => ({
  * o.mode: "" — смена Пути на листе (правка рассказчика), "shift" — переход с Человечности в игре (apps/path-shift.mjs),
  * o.onPick(key) — выбор в мастере создания (персонажа ещё нет), o.current — текущий Путь. */
 const PATH_GROUPS = ["humanity", "v20", "da", "fan"];
+
+/**
+ * Описание Пути или Дороги (data/paths.json) — по частям, чтобы карточка не была столбом текста:
+ * вступление (абзацы без подписи, «Смысл», «Суть»), аура, этика (подпись + список), разделы с подписью («Посвящение»,
+ * «Организация», «История»…) — свёрнутыми, сноски курсивом и источник — внизу.
+ */
+function layoutPath(html) {
+  const box = document.createElement("div");
+  box.innerHTML = html;
+  const out = { lead: [], aura: "", ethics: [], secs: [], notes: [], src: "" };
+  let target = out.lead;
+  const nodes = [...box.childNodes].filter(n => n.nodeType === 1 || n.textContent.trim());
+  for (let i = 0; i < nodes.length; i++) {
+    const n = nodes[i];
+    if (n.nodeType !== 1) { target.push(`<p>${esc(n.textContent.trim())}</p>`); continue; }
+    const first = n.firstElementChild, before = n.firstChild !== first ? n.firstChild?.textContent?.trim() : "";
+    // сноска или источник: абзац целиком курсивом
+    if (n.tagName === "P" && n.children.length === 1 && first?.tagName === "EM" && n.textContent.trim() === first.textContent.trim()) {
+      if (/^Источник/.test(first.textContent.trim())) out.src = first.innerHTML; else out.notes.push(first.innerHTML);
+      continue;
+    }
+    // этика Дороги у пути — свёрнута под этикой пути
+    if (n.tagName === "DETAILS") { (out.ethics.at(-1) ? out.ethics.at(-1).more ??= [] : out.notes).push(n.outerHTML); continue; }
+    const labeled = n.tagName === "P" && first?.tagName === "STRONG" && !before;
+    if (!labeled) { target.push(n.outerHTML); continue; }
+    const label = first.textContent.trim().replace(/[:.]$/, "");
+    first.remove();
+    // подпись ушла — абзац начинается с заглавной
+    const rest = n.innerHTML.replace(/^\s*:?\s*/, "").trim().replace(/^((?:<[^>]+>)*\s*)([a-zа-яё])/, (m, t, c) => t + c.toUpperCase()), restText = n.textContent.replace(/^\s*:?\s*/, "").trim();
+    if (/^Аура/.test(label)) { out.aura = rest; continue; }
+    // подпись и сразу список — этика (или иной перечень сути)
+    if (nodes[i + 1]?.tagName === "UL" && (!restText || /^\(.*\):?$/.test(restText))) {
+      out.ethics.push({ title: esc(label) + (restText ? ` <span>${esc(restText.replace(/:$/, ""))}</span>` : ""), list: nodes[++i].outerHTML });
+      target = out.lead; continue;
+    }
+    if (/^(Смысл|Суть)$/.test(label) && !out.secs.length) { out.lead.push(`<p>${rest}</p>`); target = out.lead; continue; }
+    const sec = { label: esc(label), body: [] };
+    if (restText && !/^\(.*\):?$/.test(restText)) sec.body.push(`<p>${rest}</p>`);
+    else if (restText) sec.label += ` <span>${esc(restText.replace(/:$/, ""))}</span>`;
+    out.secs.push(sec); target = sec.body;
+  }
+  return out;
+}
+
 const moralPath = {
   free: true, closeOnTake: true, noXp: true,
   // в Тёмных веках «переход» — смена Дороги или путь своей Дороги (V20 DA, гл. 3)
@@ -486,16 +530,27 @@ const moralPath = {
       // Добродетели и Столп из текста книги — в строку сверху (у Столпа в тексте бывает пояснение в скобках)
       let html = String(p.html ?? "");
       const bm = html.match(/<strong>Столп:<\/strong>\s*([^<]*?)\.?\s*(?=<|$)/);
-      const bearing = bm?.[1]?.trim() || p.bearing;
+      const bFull = bm?.[1]?.trim() ?? "", bParen = bFull.match(/^(.*?)\s*\((.+)\)$/);
+      const bearing = (bParen ? bParen[1] : bFull) || p.bearing, bearingWhy = bParen?.[2] ?? "";
       html = html.replace(/<strong>Добродетели:<\/strong>[^<]*/, "").replace(/<strong>Столп:<\/strong>[^<]*/, "")
         .replace(/<p>\s*(<br\s*\/?>\s*)+/g, "<p>").replace(/<p>\s*<\/p>/g, "");
       const meta = [
         `<span><i class="fa-solid fa-scale-balanced"></i> ${P("MoralPath.Virtues")}: <b>${esc(virt)}</b></span>`,
-        bearing && `<span><i class="fa-solid fa-landmark"></i> ${P("MoralPath.Bearing")}: <b>${esc(bearing)}</b></span>`,
+        bearing && `<span><i class="fa-solid fa-landmark"></i> ${P(p.era === "darkAges" ? "MoralPath.Aura" : "MoralPath.Bearing")}: <b>${esc(bearing)}</b></span>`,
         p.followers && `<span><i class="fa-solid fa-users"></i> ${P("MoralPath.Followers")}: <b>${esc(p.followers)}</b></span>`,
-        p.road && `<span><i class="fa-solid fa-road"></i> ${P("MoralPath.Road")}: <b>${esc(Codex.path(p.road)?.name ?? p.road)}</b></span>`].filter(Boolean).join("");
-      const text = `<div class="r-mp-meta">${meta}</div>${html}${sins.length ? `<div class="r-mp-sins-h">${P("MoralPath.Sins")}</div>
-        <ol class="r-mp-sins${sins.some(s => s.why) ? " is-why" : ""}">${sins.map(s => `<li><b>${s.rating}</b><span>${esc(s.sin)}${s.why ? `<small>${esc(s.why)}</small>` : ""}</span></li>`).join("")}</ol>` : ""}`;
+        p.road && `<span><i class="fa-solid fa-road"></i> ${P("MoralPath.Road")}: <b>${esc(Codex.pathByKey?.[p.road]?.name ?? p.road)}</b></span>`].filter(Boolean).join("");
+      // карточка частями: вступление, аура, этика и грехи рядом, разделы свёрнуты, сноски и источник внизу
+      const L = layoutPath(html);
+      const sinsBox = sins.length ? `<section class="r-mp-box r-mp-sinbox"><h5>${P("MoralPath.Sins")}</h5>
+        <ol class="r-mp-sins${sins.some(s => s.why) ? " is-why" : ""}">${sins.map(s => `<li><b>${s.rating}</b><span>${esc(s.sin.charAt(0).toUpperCase() + s.sin.slice(1))}${s.why ? `<small>${esc(s.why)}</small>` : ""}</span></li>`).join("")}</ol></section>` : "";
+      const ethics = L.ethics.map(e => `<section class="r-mp-box r-mp-eth"><h5>${e.title}</h5>${e.list}${(e.more ?? []).join("")}</section>`).join("");
+      const text = [`<div class="r-mp-meta">${meta}</div>`,
+        L.lead.length && `<div class="r-mp-lead">${L.lead.join("")}</div>`,
+        (L.aura || bearingWhy) && `<div class="r-mp-aura"><i class="fa-solid fa-eye"></i><div><b>${P(L.aura ? "MoralPath.Aura" : "MoralPath.Bearing")}</b>${L.aura || `${esc(bearing)} — ${esc(bearingWhy)}.`}</div></div>`,
+        (ethics || sinsBox) && `<div class="r-mp-grid${ethics && sinsBox ? "" : " is-one"}">${ethics ? `<div class="r-mp-col">${ethics}</div>` : ""}${sinsBox}</div>`,
+        L.secs.length && `<div class="r-mp-secs">${L.secs.map(s => `<details class="r-mp-sec"><summary>${s.label}</summary><div>${s.body.join("")}</div></details>`).join("")}</div>`,
+        (L.notes.length || L.src) && `<div class="r-mp-foot">${L.notes.map(x => `<p>${x}</p>`).join("")}${L.src ? `<p class="r-mp-src">${L.src}</p>` : ""}</div>`
+      ].filter(Boolean).join("");
       return { id: p.key, name: p.name, en: p.en, order: i, group: g, groupName: groupName[g], groupOrder: PATH_GROUPS.indexOf(g),
         // Дорога-родитель без своей иерархии (Дорога Небес V20 DA): выбирается один из её Путей
         has: p.key === cur, reasons: [...(shift && a ? (VTM20.isDarkAges() ? roadBlockers(a, Codex.path(cur), p) : pathBlockers(a, p)) : []), ...(p.roadOnly ? [P("MoralPath.RoadOnly")] : [])],
