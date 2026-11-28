@@ -96,6 +96,8 @@
   position: absolute; right: 260px; top: 50%; width: 170px; height: 170px; transform: translateY(-55%);
   opacity: .035; pointer-events: none; z-index: 0;
 }
+/* цветной герб Тёмных веков: своё увеличение (r-core) сбивало сдвиг вверх — герб уезжал вниз и обрезался шапкой */
+.vtm20 .r-sym.r-head-watermark.is-color.r-crest { transform: translateY(-52%); }
 .vtm20 .r-head-main {
   position: relative; z-index: 1; display: grid; align-items: start; gap: 8px 20px;
   grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto 1fr;
