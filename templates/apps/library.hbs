@@ -29,7 +29,7 @@
              data-entry="{{id}}" data-search="{{search}}" data-levels="{{levels}}" data-cat="{{cat}}" data-scope="{{scope}}" data-src="{{src}}" {{#if dup}}data-dup="1"{{/if}}
              data-can="{{#if canTake}}1{{else}}0{{/if}}" {{#if group}}data-group="{{group}}"{{/if}}>
       <header class="r-lib-title">
-        {{#if sym}}<span class="r-lib-sym"><span class="r-sym {{#if sym.lum}}is-lum{{/if}}" style="--sym:url('{{sym.src}}')"></span></span>{{/if}}
+        {{#if sym}}<span class="r-lib-sym"><span class="r-sym{{#if sym.lum}} is-lum{{/if}}{{#if sym.color}} is-color{{/if}}{{#if sym.cls}} {{sym.cls}}{{/if}}" style="--sym:url('{{sym.src}}')"></span></span>{{/if}}
         {{#if roman}}<span class="r-lib-lvl">{{roman}}</span>{{/if}}
         {{#if cost}}<span class="r-lib-cost">{{cost}}</span>{{/if}}
         <div class="r-lib-name"><b>{{rName this}}</b>{{#if (rAlt this)}}<em>{{rAlt this}}</em>{{/if}}</div>

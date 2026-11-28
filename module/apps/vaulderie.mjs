@@ -29,7 +29,7 @@ function candidates(exclude = []) {
 /** Знак клана кружком (как {{rSym}}), без знака — капля. */
 function clanBadge(a) {
   const s = Codex.clanSymbol(a.system?.clan);
-  return s?.src ? `<span class="r-sym${s.lum ? " is-lum" : ""}${s.color ? " is-color" : ""}" style="--sym: url('${esc(s.src)}')" aria-hidden="true"></span>`
+  return s?.src ? `<span class="r-sym${s.lum ? " is-lum" : ""}${s.color ? " is-color" : ""}${s.cls ? ` ${esc(s.cls)}` : ""}" style="--sym: url('${esc(s.src)}')" aria-hidden="true"></span>`
     : `<i class="fa-solid fa-droplet"></i>`;
 }
 

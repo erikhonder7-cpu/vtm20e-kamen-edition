@@ -364,6 +364,8 @@ body.r-theme-light .vtm20 {
 .vtm20 .r-sym.is-lum, .r-sym.is-lum { -webkit-mask-mode: luminance; mask-mode: luminance; }
 /* цветной знак (витражи подменышей, assets/changeling): картинка как есть, без маски и подкраски */
 .vtm20 .r-sym.is-color, .r-sym.is-color { background: var(--sym) center / contain no-repeat !important; -webkit-mask: none; mask: none; }
+/* герб клана Тёмных веков (assets/clans/da): цветной щит, тонкий светлый контур, чтобы чёрное поле не тонуло в тёмном медальоне */
+.vtm20 .r-sym.is-color.r-crest, .r-sym.is-color.r-crest { transform: scale(1.14); filter: drop-shadow(0 0 1px rgba(230, 221, 204, .5)); }
 .vtm20 .r-sym-inline { width: 13px; height: 13px; vertical-align: -2px; margin-right: 4px; }
 body.r-theme-light .vtm20 .r-sym { background: linear-gradient(170deg, #3a3029, #1d1813); }
 

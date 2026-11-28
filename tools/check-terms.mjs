@@ -29,7 +29,8 @@ const RULES = [
 const KNOWN = [
   ["data/wraith.json", "Ремесленники", "«Поглощение» — имя силы, не прочность"],
   ["data/disciplines.json", "Массовое Манипулирование", "имя силы Доминирования (Mass Manipulation), не Атрибут"],
-  ["data/werewolf.json", "Сила воли", "имя Дара (Strength of Will), не черта"]
+  ["data/werewolf.json", "Сила воли", "имя Дара (Strength of Will), не черта"],
+  ["lang/ru.json", "{botch}", "имя подстановки в строке броска, не текст"]
 ];
 
 const issues = [];

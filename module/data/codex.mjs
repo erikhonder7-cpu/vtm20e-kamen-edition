@@ -18,6 +18,7 @@ const CLAN_SYMBOL_PARENT = {
   nosferatuAntitribu: "nosferatu", lasombraAntitribu: "lasombra", angelisAter: "lasombra",
   gorodskieGangrely: "gangrelAntitribu", dikieGangrely: "gangrelAntitribu", moreplavateli: "gangrel", anda: "gangrel", noyady: "gangrel",
   kolduny: "tzimisce", staryyKlanTsimishov: "tzimisce", viziriAssamitov: "assamite", charodeiAssamitov: "assamite",
+  voinyGlikona: "setite", vedmyEhidny: "setite", drakul: "tzimisce", nefilimy: "toreador",
   assamityAntitribu: "assamite", tlatsik: "setite", zmeiSveta: "setite", voinySeta: "setite", daytya: "setite",
   brahmany: "ravnos", ravnosAntitribu: "ravnos", pandery: "caitiff", lamii: "kappadokiytsy",
   predvestnikiCherepov: "kappadokiytsy", nagaradzha: "kappadokiytsy", samedi: "kappadokiytsy", giovanni: "kappadokiytsy",
@@ -33,6 +34,10 @@ const TRAIT_CLAN_PARENT = {
   assamityAntitribu: "assamite", viziriAssamitov: "assamite", charodeiAssamitov: "assamite",
   zmeiSveta: "setite", voinySeta: "setite", tlatsik: "setite", daytya: "setite",
   ravnosAntitribu: "ravnos", brahmany: "ravnos", salyubriAntitribu: "salyubri", pandery: "caitiff",
+  // Тёмные века: касты Салюбри (V20 Dark Ages) — клановые черты Салюбри
+  salubriHealer: "salyubri", salubriWarrior: "salyubri", salubriWatcher: "salyubri",
+  // Тёмные века, Апокрифы кланов V20 DA: линии сеттитов и Дракул — черты своих кланов
+  voinyGlikona: "setite", vedmyEhidny: "setite", drakul: "tzimisce", nefilimy: "toreador",
   kolduny: "tzimisce", staryyKlanTsimishov: "tzimisce"
 };
 /** Линии с клановыми чертами, но без карточки в data/clans.json. */
@@ -44,6 +49,10 @@ const TRAIT_CLAN_NAMES = { synySamuila: "Сыны Самуила" };
 const ALG_DUR_AN_KI = ["Covenant of Nergal", "The Path of the Evil Eye", "Movement of the Mind", "Weather Control", "Elemental Mastery",
   "Alchemy", "Neptune's Might", "Path of the Focused Mind", "Hands of Destruction", "Path of Conjuring", "Path of the Father's Vengeance",
   "Path of the Blood's Curse"];
+// Кланы Тёмных веков, у которых своих клановых черт в книгах эпохи нет: им — черты V20 Lore of the Clans / Bloodlines (правило системы)
+const DA_LORE_CLANS = new Set(["ventrue", "giovanni", "kiasidy", "nagaradzha", "istinnyeBruha", "gorguli", "caitiff"]);
+// …кроме черт, которым в XIII веке не место: благословение антитрибу Шабаша, современная техника
+const DA_LORE_MODERN = new Set(["Blessed by St. Gustav", "Advanced Tech"]);
 const DISCIPLINE_SYMBOL_PARENT = { assamiteSorcery: "thaumaturgy", koldunism: "thaumaturgy", setiteSorcery: "serpentis", darkThaumaturgy: "daimoinon" };
 const LUMINANCE = /\/markers\/|\/disciplines\/|clans\/(assamite|setite|ravnos|istinnyeBruha)\./;
 const SECT_KEYS = [
@@ -324,7 +333,13 @@ export const Codex = {
       for (const p of d.paths ?? []) if (!this._lent?.[d.key]?.has(p)) tag(p, "paths", d.key, p.proc === "kraina" ? ["v20da"] : ALG_DUR_AN_KI.includes(p.en) && d.key === "assamiteSorcery" ? ["alg"] : []);
     }
     for (const [k, g] of Object.entries(this.rituals ?? {})) for (const r of g.rituals ?? []) tag(r, "rituals", k);
-    for (const m of this.merits) if (!m.line) tag(m, "merits", `${m.kind}|${m.clan ?? ""}`, m.ghoul ? ["v20", "v20da"] : []);
+    // клановые черты книг Тёмных веков (Libellus Sanguinis, Player’s Guide to High/Low Clans, клановые книги) — основа эпохи:
+    // в V20 Dark Ages своих клановых черт нет (Appendix A — только общие), правило системы
+    // У кланов эпохи без черт в книгах Тёмных веков (Вентру, Джованни, Киасиды, Нагараджа, Истинные Бруха, Горгульи, Каитиффы)
+    // основа — черты V20 Lore of the Clans / Lore of the Bloodlines и кланбуков Revised, кроме явно современных (правило системы).
+    // У Ламий, Лианнан, Анда, Бонсам, Детей Осириса, Данава, Импундулу, Никтуку, Раманга и Ахриманов клановых черт нет ни в одной книге.
+    const daLore = m => DA_LORE_CLANS.has(m.clan) && ["v20", "revised"].includes(editionOf(m)) && !DA_LORE_MODERN.has(m.en);
+    for (const m of this.merits) if (!m.line) tag(m, "merits", `${m.kind}|${m.clan ?? ""}`, m.ghoul ? ["v20", "v20da"] : m.clan && (editionOf(m) === "da" || daLore(m)) ? ["v20da"] : []);
     for (const b of this.backgrounds) if (!b.line) tag(b, "backgrounds", "", b.ghoul ? ["v20", "v20da"] : daBg.has(b.en) && editionOf(b) === "v20" ? ["v20da"] : []);
     for (const p of this.paths) tag(p, "morality", "");
     for (const x of this.derangements ?? []) tag(x, "derangements", "");
@@ -350,7 +365,8 @@ export const Codex = {
       let best = null, bestR = Infinity;
       for (const x of list) {
         const r = Math.min(...x._eds.map(e => rank(x._cat, e)));
-        if (r < bestR) { best = x; bestR = r; }
+        // равные — своя редакция записи (первая в _eds) старше: черта V20 DA важнее клановой черты старых Тёмных веков
+        if (r < bestR || (r === bestR && best && rank(x._cat, x._eds[0]) < rank(best._cat, best._eds[0]))) { best = x; bestR = r; }
       }
       if (best) set.add(best);
     }
@@ -385,9 +401,14 @@ export const Codex = {
   _sym(rel) { return rel ? { src: foundry.utils.getRoute(`${SYSTEM_PATH}/${rel}`), lum: LUMINANCE.test(rel) } : null; },
   /** Герб Дома падших (assets/demon/house-<ключ>.png, tools/wiki_glyphs.mjs) — маска, цвет задаёт CSS. */
   houseSymbol(key) { return key && this.houses?.some(h => h.key === key) ? this._sym(`assets/demon/house-${key}.png`) : null; },
+  /** Знак клана. В Тёмных веках — цветной герб эпохи (assets/clans/da, tools/da_clan_symbols.mjs), если он есть у клана или родителя. */
   clanSymbol(key) {
-    const c = this.assets?.clans ?? {};
-    return this._sym(c[key] ?? c[CLAN_SYMBOL_PARENT[key]]);
+    const c = this.assets?.clans ?? {}, da = VTM20.isDarkAges() ? this.assets?.clansDA ?? {} : {}, parent = CLAN_SYMBOL_PARENT[key];
+    const color = rel => ({ ...this._sym(rel), color: true, cls: "r-crest" });
+    if (da[key]) return color(da[key]);
+    if (c[key]) return this._sym(c[key]);
+    if (da[parent]) return color(da[parent]);
+    return this._sym(c[parent]);
   },
   /** Жетон Дисциплины для предмета (tools/make_discipline_icons.py); без знака — общий. */
   disciplineIcon(key) {

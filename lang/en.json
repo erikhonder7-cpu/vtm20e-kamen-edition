@@ -8415,7 +8415,7 @@
       "Clan": "Clan",
       "Generation": "Generation",
       "Night": "Night of the Embrace",
-      "NoInert": "Angra Mainyu cannot Embrace: their blood is inert.",
+      "NoInert": "This bloodline's blood is inert: it cannot Embrace.",
       "NoDies": "Blood Brothers cannot Embrace: the mortal dies.",
       "Ok": "Embrace",
       "Done": "{name} rises as Kindred: {clan}, {gen}th generation, sire — {sire}.",

@@ -28,7 +28,7 @@ async function buildIndex() {
   const lines = await atlasEntries();
   const clans = (Codex.clans ?? []).map(c => ({ book: "clans", title: "VTM20.Clans.Title", group: loc(`ClanGroup.${c.group}`), key: c.key, name: c.name,
     sub: [c.en, c.nickname && `«${c.nickname}»`].filter(Boolean).join(" · "), sym: Codex.clanSymbol(c.key),
-    text: [Codex["clan-lore"]?.[c.key], c.sect, c.disciplinesText, c.weakness].filter(Boolean).join(" \n ") }));
+    text: [c.lore ?? Codex["clan-lore"]?.[c.key], c.sect, c.disciplinesText, c.weakness].filter(Boolean).join(" \n ") }));
   const houses = [
     ...(Codex.houses ?? []).map(h => ({ book: "houses", title: "VTM20.Demon.Atlas", group: loc("Demon.AtlasHouses"), key: h.key, name: h.name,
       sub: [h.akkadian, h.en].filter(Boolean).join(" · "), icon: "fa-fire-flame-curved", text: h.text ?? "" })),

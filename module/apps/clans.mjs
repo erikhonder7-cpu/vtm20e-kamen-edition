@@ -68,8 +68,8 @@ class ClanAtlas extends HandlebarsApplicationMixin(ApplicationV2) {
     return {
       ...c, name: apos(c.name), sym: Codex.clanSymbol(c.key), groupLabel: t(`ClanGroup.${c.group}`), parent: parent && { ...parent, name: apos(parent.name) },
       kin, kinLabel: t(parent ? "Clans.KinOther" : "Clans.Kin"),
-      // о клане: кто они и чем живут (data/clan-lore.json, пересказ по книгам)
-      lore: Codex["clan-lore"]?.[c.key] ?? "",
+      // о клане: кто они и чем живут (data/clan-lore.json, пересказ по книгам); в Тёмных веках — текст эпохи (lore в data/dark-ages.json)
+      lore: c.lore ?? Codex["clan-lore"]?.[c.key] ?? "",
       discs: (c.disciplines ?? []).map(k => ({ label: Codex.disciplineLabel(k), sym: Codex.disciplineSymbol(k) })),
       choice: (c.choice ?? []).map(k => ({ label: Codex.disciplineLabel(k), sym: Codex.disciplineSymbol(k) })),
       merits: ClanAtlas.#merge(traits.filter(m => m.kind === "merit")),

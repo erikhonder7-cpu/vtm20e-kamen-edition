@@ -68,6 +68,7 @@ export function editionOn(cat, ed, base = baseEdition(), cfg = editionSettings()
 
 /** Ключ повтора: английское имя без скобок, артиклей и знаков (при пустом — русское). */
 export const dupName = x => {
+  if (x?.dup) return x.dup;   // явная пара: та же Дорога в другой редакции под другим именем (Road of Blood — Via Sanguinius)
   const en = String(x?.en ?? "").toLowerCase().replace(/[’`]/g, "'").replace(/\(.*?\)/g, "").replace(/\b13th\b/g, "thirteenth")
     .replace(/\b(the|of|path|a|an)\b/g, "").replace(/[^a-z]/g, "");
   return en || String(x?.name ?? "").toLowerCase().replace(/ё/g, "е").replace(/\(.*?\)/g, "").replace(/[^а-яa-z]/g, "");

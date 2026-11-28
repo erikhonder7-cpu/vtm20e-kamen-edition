@@ -7932,7 +7932,7 @@
  {
   "kind": "merit",
   "category": "supernatural",
-  "name": "Богохульный договор — сверхъестественное достоинство",
+  "name": "Богохульный договор",
   "en": "Blasphemous Pact",
   "cost": "6",
   "min": 6,
@@ -7946,7 +7946,7 @@
  {
   "kind": "merit",
   "category": "supernatural",
-  "name": "Демонический покровитель — сверхъестественное достоинство",
+  "name": "Демонический покровитель",
   "en": "Demonic Patron",
   "cost": "5",
   "min": 5,
@@ -7960,7 +7960,7 @@
  {
   "kind": "merit",
   "category": "supernatural",
-  "name": "Нечестивые принадлежности — сверхъестественное достоинство",
+  "name": "Нечестивые принадлежности",
   "en": "Profane Trappings",
   "cost": "4",
   "min": 4,
@@ -7974,7 +7974,7 @@
  {
   "kind": "flaw",
   "category": "supernatural",
-  "name": "Нечестивое пятно — сверхъестественный недостаток",
+  "name": "Нечестивое пятно",
   "en": "Unholy Stain",
   "cost": "3",
   "min": 3,

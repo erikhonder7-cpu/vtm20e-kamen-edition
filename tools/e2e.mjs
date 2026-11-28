@@ -878,6 +878,18 @@ try {
         await set("editions", {});
         await set("era", "modern"); const v20 = look("v20"); out.v20 = { ...v20, keys: undefined };
         await set("era", "darkAges"); const da = look("v20da"); out.da = { ...da, keys: undefined };
+        // клановые черты книг Тёмных веков — основа эпохи (в V20 DA своих нет); касты Салюбри — черты Салюбри
+        const clanN = k => Codex.merits.filter(m => m.clan === Codex.traitClan(k) && Codex.visible(m)).length;
+        out.daClan = `${clanN("toreador") >= 5},${clanN("salubriHealer") >= 5},${clanN("baali") >= 5}`;
+        // кланам без черт в книгах эпохи — черты V20 Lore (без современных); нефилимы — черты Тореадоров; Дороги Апокрифов
+        const seen = en => Codex.merits.some(m => m.en === en && Codex.visible(m));
+        out.daLore = `${clanN("ventrue") >= 3},${clanN("kiasidy") >= 9},${clanN("nefilimy") >= 5},${seen("Blessed by St. Gustav")},${seen("Advanced Tech")}`;
+        out.daRoads = ["dorogaSeta", "putApepa", "dorogaKroviV20DA"].map(k => Codex.paths.some(x => x.key === k && Codex.visible(x))).join(",");
+        // гербы и описания эпохи; Libellus Sanguinis I: силы, комбинации, Способности
+        const sy = Codex.clanSymbol("lasombra"), syN = Codex.clanSymbol("nefilimy");
+        out.daLook = `${!!sy?.color && sy.src.includes("clans/da/")},${!!syN?.color},${Codex.clansDA.every(c => !!c.lore)},${!/Шабаш/.test(Codex.clan("lasombra").lore ?? "")}`;
+        const pw = en => Object.values(Codex.disciplines).some(d => d.powers?.some(x => x.en === en));
+        out.ls1 = `${pw("Tchernabog")},${pw("Impaler's Fence")},${(Codex.combos ?? []).some(c => c.en === "Dark Steel")},${(Codex.abilities ?? []).some(x => x.en === "Heraldry")}`;
         // старые редакции черт в V20: добавляются только черты, которых нет в основе (новые ключи), без повторов
         await set("era", "modern"); await set("editions", { merits: { revised: true, classic: true } });
         const more = look("v20");
@@ -903,6 +915,11 @@ try {
       if (x.nForeign) bad.push(`${era}: видно не из основы — ${x.nForeign} (${x.foreign.join(", ")})`);
     }
     if (r.da.per.merits >= r.v20.per.merits || r.da.per.merits < 100) bad.push(`черт: V20 ${r.v20.per.merits}, Тёмные века ${r.da.per.merits}`);
+    if (r.daClan !== "true,true,true") bad.push(`клановые черты Тёмных веков (Тореадор, Салюбри-целители, Баали): ${r.daClan}`);
+    if (r.daLore !== "true,true,true,false,false") bad.push(`черты Lore в Тёмных веках (Вентру, Киасиды, нефилимы, без св. Густава и техники): ${r.daLore}`);
+    if (r.daRoads !== "true,true,true") bad.push(`Дороги Апокрифов в Тёмных веках: ${r.daRoads}`);
+    if (r.daLook !== "true,true,true,true") bad.push(`гербы и описания Тёмных веков (цветной герб, у ветви — родителя, тексты у всех, без Шабаша): ${r.daLook}`);
+    if (r.ls1 !== "true,true,true,true") bad.push(`Libellus Sanguinis I (Чернобог, Ограда Колосажателя, Тёмная сталь, Геральдика): ${r.ls1}`);
     if (r.more.dups || r.more.added <= 0 || r.more.added !== r.more.newOnly || !r.more.paths) bad.push(`старые редакции черт: ${JSON.stringify(r.more)}`);
     if (r.window !== "true,true") bad.push(`окно настройки: ${r.window}`);
     if (r.saved !== '{"rituals":{"revised":true}}') bad.push(`сохранено: ${r.saved}`);

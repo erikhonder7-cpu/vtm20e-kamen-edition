@@ -16,6 +16,9 @@ const t = (k, d) => d ? game.i18n.format(`VTM20.Embrace.${k}`, d) : game.i18n.lo
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 /** Кланы, которые не могут дать Становление (V20, гл. 2): Ангра-Майнью — инертная кровь, у Кровных Братьев смертный гибнет. */
 const NO_EMBRACE = { angraMaynyu: "Inert", krovnyeBratya: "Dies" };
+// В Тёмных веках под ключом angraMaynyu — Ахриманы V20 DA: Обращать могут (их слабость — ни уз крови, ни гулей);
+// у Детей Осириса после посвящения кровь инертна (V20 Dark Ages, «Дети Осириса»).
+const noEmbrace = clan => game.settings.get(SYSTEM_ID, "era") === "darkAges" ? { detiOsirisa: "Inert", krovnyeBratya: "Dies" }[clan] : NO_EMBRACE[clan];
 /** Поля смертного и гуля, которых у Сородича нет. */
 const DROP = ["vessel", "trueFaith", "thrall", "kinfolk", "exorcist", "ebServant", "domitor", "domitorClan", "domitorGeneration", "ghoulType", "family", "dhampir"];
 
@@ -42,7 +45,7 @@ export async function embrace(actor) {
     render: (ev, dlg) => {
       const f = dlg.element.querySelector("form") ?? dlg.element, el = n => f.querySelector(`[name=${n}]`), warn = f.querySelector("[data-warn]");
       // сир с листом — клан и поколение от него; запрещённые кланы — предупреждение прямо в окне
-      const check = () => { const no = NO_EMBRACE[el("clan").value]; warn.hidden = !no; warn.textContent = no ? t(`No${no}`) : ""; };
+      const check = () => { const no = noEmbrace(el("clan").value); warn.hidden = !no; warn.textContent = no ? t(`No${no}`) : ""; };
       const fromSire = () => {
         const o = el("sire").selectedOptions[0];
         if (o?.value) { el("clan").value = o.dataset.clan; el("gen").value = Math.min(15, Number(o.dataset.gen) + 1); }
@@ -57,7 +60,7 @@ export async function embrace(actor) {
     rejectClose: false
   }).catch(() => null);
   if (!res) return null;
-  if (NO_EMBRACE[res.clan]) return ui.notifications.warn(t(`No${NO_EMBRACE[res.clan]}`));
+  if (noEmbrace(res.clan)) return ui.notifications.warn(t(`No${noEmbrace(res.clan)}`));
   const sire = res.sire ? game.actors.get(res.sire) : null, sireName = sire?.name ?? res.name;
 
   // слуга падшего — договор рвётся, как и при Становлении гуля

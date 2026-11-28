@@ -526,5 +526,40 @@
    "group": "map",
    "src": "assets/markers/chto-to.png"
   }
- ]
+ ],
+ "clansDA": {
+  "assamite": "assets/clans/da/assamite.webp",
+  "viziriAssamitov": "assets/clans/da/viziriAssamitov.webp",
+  "brujah": "assets/clans/da/brujah.webp",
+  "kappadokiytsy": "assets/clans/da/kappadokiytsy.webp",
+  "setite": "assets/clans/da/setite.webp",
+  "gangrel": "assets/clans/da/gangrel.webp",
+  "lasombra": "assets/clans/da/lasombra.webp",
+  "malkavian": "assets/clans/da/malkavian.webp",
+  "nosferatu": "assets/clans/da/nosferatu.webp",
+  "ravnos": "assets/clans/da/ravnos.webp",
+  "salyubri": "assets/clans/da/salyubri.webp",
+  "toreador": "assets/clans/da/toreador.webp",
+  "tremere": "assets/clans/da/tremere.webp",
+  "tzimisce": "assets/clans/da/tzimisce.webp",
+  "ventrue": "assets/clans/da/ventrue.webp",
+  "anda": "assets/clans/da/anda.webp",
+  "baali": "assets/clans/da/baali.webp",
+  "detiOsirisa": "assets/clans/da/detiOsirisa.webp",
+  "gorguli": "assets/clans/da/gorguli.webp",
+  "kiasidy": "assets/clans/da/kiasidy.webp",
+  "lamii": "assets/clans/da/lamii.webp",
+  "liannan": "assets/clans/da/liannan.webp",
+  "nagaradzha": "assets/clans/da/nagaradzha.webp",
+  "istinnyeBruha": "assets/clans/da/istinnyeBruha.webp",
+  "salubriHealer": "assets/clans/da/salubriHealer.webp",
+  "salubriWarrior": "assets/clans/da/salubriWarrior.webp",
+  "salubriWatcher": "assets/clans/da/salubriWatcher.webp",
+  "danava": "assets/clans/da/danava.webp",
+  "nictuku": "assets/clans/da/nictuku.webp",
+  "angraMaynyu": "assets/clans/da/angraMaynyu.webp",
+  "bonsam": "assets/clans/da/bonsam.webp",
+  "impundulu": "assets/clans/da/impundulu.webp",
+  "ramanga": "assets/clans/da/ramanga.webp"
+ }
 }

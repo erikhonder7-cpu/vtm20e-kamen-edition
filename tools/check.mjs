@@ -3,7 +3,7 @@
 //    не открывались, а песочница её не показала); 2) тесты подсчёта броска (evaluate) и шансов (odds)
 //    по правилам V20; 3) все data/*.json и lang/ru.json читаются; 4) свои значки предметов на месте;
 // 5) компендии в индексе git целы и не пусты (tools/packs-check.mjs); 6) сложность и цена в строках Даров и Арканоев
-//    совпадают с их текстом и с книгой призраков (tools/check-numbers.mjs).
+//    совпадают с их текстом и с книгой призраков (tools/check-numbers.mjs); 7) старые термины в данных и интерфейсе (tools/check-terms.mjs).
 
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -165,6 +165,12 @@ try {
   const out = execFileSync(process.execPath, [path.join(ROOT, "tools/check-numbers.mjs")], { encoding: "utf8", stdio: "pipe" });
   console.log(`Цифры: ${out.split("\n")[0].replace(/\.$/, "")} — расхождений нет`);
 } catch (e) { ok(false, `цифры в строках справочников:\n${String(e.stdout ?? e.message).trim()}`); }
+
+// ── 3г. Термины: слова листа системы, а не старых переводов (tools/check-terms.mjs) ──
+try {
+  const out = execFileSync(process.execPath, [path.join(ROOT, "tools/check-terms.mjs")], { encoding: "utf8", stdio: "pipe" });
+  console.log(out.trim());
+} catch (e) { ok(false, `старые термины (node tools/check-terms.mjs --verbose):\n${String(e.stdout ?? e.message).trim()}`); }
 
 // ── 4. Свои значки предметов ──────────────────────────────────────────────
 {
