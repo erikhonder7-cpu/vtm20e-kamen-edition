@@ -1896,6 +1896,8 @@ body.r-theme-light .vtm20 .r-sp-state img { filter: none; }
 /* грехи с обоснованием (почему это грех — колонка книги): одной колонкой, обоснование мелко под грехом */
 .vtm20 .r-mp-sins.is-why { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; gap: 0; }
 .vtm20 .r-mp-sins small { display: block; margin-top: 1px; font-size: 11.5px; font-style: italic; color: var(--r-muted); }
+.vtm20 .r-mp-sins small.is-sys { opacity: .75; }
+.vtm20 .r-lib .r-mp-legend { margin: 6px 0 0; font-size: 11.5px; font-style: italic; color: var(--r-muted); }
 /* карточка Пути частями (layoutPath): вступление, аура плашкой, этика и грехи рядом, разделы свёрнуты, источник внизу */
 .vtm20 .r-lib .r-mp-lead p { margin: 0 0 6px; }
 .vtm20 .r-lib .r-mp-lead > p:first-child { font-size: 16.5px; color: var(--r-ink); }

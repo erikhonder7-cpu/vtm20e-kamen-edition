@@ -542,7 +542,7 @@ const moralPath = {
       // карточка частями: вступление, аура, этика и грехи рядом, разделы свёрнуты, сноски и источник внизу
       const L = layoutPath(html);
       const sinsBox = sins.length ? `<section class="r-mp-box r-mp-sinbox"><h5>${P("MoralPath.Sins")}</h5>
-        <ol class="r-mp-sins${sins.some(s => s.why) ? " is-why" : ""}">${sins.map(s => `<li><b>${s.rating}</b><span>${esc(s.sin.charAt(0).toUpperCase() + s.sin.slice(1))}${s.why ? `<small>${esc(s.why)}</small>` : ""}</span></li>`).join("")}</ol></section>` : "";
+        <ol class="r-mp-sins${sins.some(s => s.why) ? " is-why" : ""}">${sins.map(s => `<li><b>${s.rating}</b><span>${esc(s.sin.charAt(0).toUpperCase() + s.sin.slice(1))}${s.why ? `<small${s.whySys ? ` class="is-sys" data-tooltip="${P("MoralPath.WhySys")}"` : ""}>${s.whySys ? "◇ " : ""}${esc(s.why)}</small>` : ""}</span></li>`).join("")}</ol>${sins.some(s => s.whySys) ? `<p class="r-mp-legend">◇ ${P("MoralPath.WhySys")}</p>` : ""}</section>` : "";
       const ethics = L.ethics.map(e => `<section class="r-mp-box r-mp-eth"><h5>${e.title}</h5>${e.list}${(e.more ?? []).join("")}</section>`).join("");
       const text = [`<div class="r-mp-meta">${meta}</div>`,
         L.lead.length && `<div class="r-mp-lead">${L.lead.join("")}</div>`,
