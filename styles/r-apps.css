@@ -1893,6 +1893,9 @@ body.r-theme-light .vtm20 .r-sp-state img { filter: none; }
 .vtm20 .r-mp-sins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 2px 14px; }
 .vtm20 .r-mp-sins li { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; border-bottom: 1px dotted var(--r-line-2); font-size: 12.5px; line-height: 1.3; }
 .vtm20 .r-mp-sins b { flex: 0 0 20px; text-align: right; font-family: var(--r-display); font-weight: 400; font-size: 15px; color: var(--r-accent); }
+/* грехи с обоснованием (почему это грех — колонка книги): одной колонкой, обоснование мелко под грехом */
+.vtm20 .r-mp-sins.is-why { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; gap: 0; }
+.vtm20 .r-mp-sins small { display: block; margin-top: 1px; font-size: 11.5px; font-style: italic; color: var(--r-muted); }
 @media (max-width: 640px) { .vtm20 .r-mp-sins { grid-template-columns: 1fr; grid-auto-flow: row; } }
 /* мастер: Путь — карточка-кнопка вместо поля */
 .vtm20 .r-cr-pathpick { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; cursor: pointer;

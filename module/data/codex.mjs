@@ -179,15 +179,8 @@ export const Codex = {
       if (isAlg(d)) d.alg = true;
       for (const p of d.powers ?? []) if (isAlg(p) || d.alg) p.alg = true;
     }
-    // Дороги и Пути V20 Dark Ages: подробности (смысл, этика, посвящение, аура — справочник V20_Dark_Ages/13, пересказ гл. 3)
-    // дописываются к описанию; только записям V20 DA — у Дорог других редакций своя философия, их не смешиваем
-    const roadInfo = this["dark-ages"]?.roads ?? {}, rn = s => String(s ?? "").toLowerCase().replace(/\bthe\b/g, "").replace(/[^a-z]+/g, " ").trim();
-    const infoByEn = Object.fromEntries(Object.entries(roadInfo).map(([en, html]) => [rn(en), html]));
-    const infoHead = game.i18n?.localize?.("VTM20.Path.DaDetails") ?? "V20 Dark Ages";
-    for (const p of this.paths) {
-      const info = p.source === "V20 Dark Ages" && !p.daDetails ? infoByEn[rn(p.en)] : null;
-      if (info) { p.daDetails = true; p.html = `${p.html ?? ""}<h4>${infoHead}</h4>${info}`; }
-    }
+    // Дороги и Пути V20 Dark Ages — цельные описания в data/paths.json (пересказ гл. 3, этика списком); раньше подробности
+    // подклеивались отсюда из dark-ages.json → roads
     this.pathByKey = Object.fromEntries(this.paths.map(p => [p.key, p]));
     this._tagEditions();
     // демоны (data/demon.json) — свой справочник: Знания не смешиваются с Дисциплинами вампиров

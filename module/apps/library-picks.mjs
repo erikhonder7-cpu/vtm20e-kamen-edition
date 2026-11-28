@@ -495,7 +495,7 @@ const moralPath = {
         p.followers && `<span><i class="fa-solid fa-users"></i> ${P("MoralPath.Followers")}: <b>${esc(p.followers)}</b></span>`,
         p.road && `<span><i class="fa-solid fa-road"></i> ${P("MoralPath.Road")}: <b>${esc(Codex.path(p.road)?.name ?? p.road)}</b></span>`].filter(Boolean).join("");
       const text = `<div class="r-mp-meta">${meta}</div>${html}${sins.length ? `<div class="r-mp-sins-h">${P("MoralPath.Sins")}</div>
-        <ol class="r-mp-sins">${sins.map(s => `<li><b>${s.rating}</b><span>${esc(s.sin)}</span></li>`).join("")}</ol>` : ""}`;
+        <ol class="r-mp-sins${sins.some(s => s.why) ? " is-why" : ""}">${sins.map(s => `<li><b>${s.rating}</b><span>${esc(s.sin)}${s.why ? `<small>${esc(s.why)}</small>` : ""}</span></li>`).join("")}</ol>` : ""}`;
       return { id: p.key, name: p.name, en: p.en, order: i, group: g, groupName: groupName[g], groupOrder: PATH_GROUPS.indexOf(g),
         // Дорога-родитель без своей иерархии (Дорога Небес V20 DA): выбирается один из её Путей
         has: p.key === cur, reasons: [...(shift && a ? (VTM20.isDarkAges() ? roadBlockers(a, Codex.path(cur), p) : pathBlockers(a, p)) : []), ...(p.roadOnly ? [P("MoralPath.RoadOnly")] : [])],
