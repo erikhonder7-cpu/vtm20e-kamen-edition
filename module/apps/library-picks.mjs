@@ -34,7 +34,7 @@ import { dhampirView, addBloodright } from "./dhampir.mjs";
 import { S as SORC, addNumen, numenXpExtra } from "./sorcerer.mjs";
 import { M as MAGE, isFallen } from "./mage.mjs";
 import { VTM20, SYSTEM_ID } from "../config.mjs";
-import { pathBlockers } from "./path-shift.mjs";
+import { pathBlockers, roadBlockers } from "./path-shift.mjs";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 const loc = k => game.i18n.localize(k);
@@ -470,8 +470,9 @@ const equip = (kind, list) => ({
 const PATH_GROUPS = ["humanity", "v20", "da", "fan"];
 const moralPath = {
   free: true, closeOnTake: true, noXp: true,
-  title: o => P(o.mode === "shift" ? "MoralPath.TitleShift" : "MoralPath.Title"),
-  rule: o => P(o.mode === "shift" ? "MoralPath.RuleShift" : o.onPick ? "MoralPath.RuleCreate" : "MoralPath.Rule"),
+  // в Тёмных веках «переход» — смена Дороги или путь своей Дороги (V20 DA, гл. 3)
+  title: o => P(o.mode === "shift" ? (VTM20.isDarkAges() ? "MoralPath.TitleShiftRoad" : "MoralPath.TitleShift") : "MoralPath.Title"),
+  rule: o => P(o.mode === "shift" ? (VTM20.isDarkAges() ? "MoralPath.RuleShiftRoad" : "MoralPath.RuleShift") : o.onPick ? "MoralPath.RuleCreate" : "MoralPath.Rule"),
   takeLabel: o => P(o.mode === "shift" ? "MoralPath.Shift" : "MoralPath.Choose"),
   ownedLabel: () => P("MoralPath.Current"),
   entries(a, o) {
@@ -492,12 +493,12 @@ const moralPath = {
         `<span><i class="fa-solid fa-scale-balanced"></i> ${P("MoralPath.Virtues")}: <b>${esc(virt)}</b></span>`,
         bearing && `<span><i class="fa-solid fa-landmark"></i> ${P("MoralPath.Bearing")}: <b>${esc(bearing)}</b></span>`,
         p.followers && `<span><i class="fa-solid fa-users"></i> ${P("MoralPath.Followers")}: <b>${esc(p.followers)}</b></span>`,
-        p.road && `<span><i class="fa-solid fa-road"></i> ${P("MoralPath.Road")}: <b>${esc(p.road)}</b></span>`].filter(Boolean).join("");
+        p.road && `<span><i class="fa-solid fa-road"></i> ${P("MoralPath.Road")}: <b>${esc(Codex.path(p.road)?.name ?? p.road)}</b></span>`].filter(Boolean).join("");
       const text = `<div class="r-mp-meta">${meta}</div>${html}${sins.length ? `<div class="r-mp-sins-h">${P("MoralPath.Sins")}</div>
         <ol class="r-mp-sins">${sins.map(s => `<li><b>${s.rating}</b><span>${esc(s.sin)}</span></li>`).join("")}</ol>` : ""}`;
       return { id: p.key, name: p.name, en: p.en, order: i, group: g, groupName: groupName[g], groupOrder: PATH_GROUPS.indexOf(g),
         // Дорога-родитель без своей иерархии (Дорога Небес V20 DA): выбирается один из её Путей
-        has: p.key === cur, reasons: [...(shift && a ? pathBlockers(a, p) : []), ...(p.roadOnly ? [P("MoralPath.RoadOnly")] : [])],
+        has: p.key === cur, reasons: [...(shift && a ? (VTM20.isDarkAges() ? roadBlockers(a, Codex.path(cur), p) : pathBlockers(a, p)) : []), ...(p.roadOnly ? [P("MoralPath.RoadOnly")] : [])],
         tags: [p.source && p.source !== "V20" && { label: p.source }].filter(Boolean), text };
     });
   },

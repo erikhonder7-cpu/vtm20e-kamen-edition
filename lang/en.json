@@ -5572,6 +5572,8 @@
         "MoralPath": {
           "Title": "Paths",
           "TitleShift": "Change to a Path of Enlightenment",
+          "TitleShiftRoad": "Change Roads",
+          "RuleShiftRoad": "Changing Roads (V20 Dark Ages, ch. 3): old Road at 1, Virtues the new Road lacks at 1, a mentor and a Moment of Truth, then an extended Willpower roll. A Path of your own Road — at any Moment of Truth, no conditions.",
           "Rule": "Changing the Path on the sheet is a Storyteller edit; in play a vampire leaves Humanity through a trial (button by the Path).",
           "RuleShift": "Leaving Humanity: Humanity 3 or less, the replaced Virtues at 1, a mentor, a year of study and a trial. Pick a Path, then the Willpower roll.",
           "RuleCreate": "Starting on a Path of Enlightenment needs the Storyteller's leave: Willpower 5+, Path up to 5, the Path's Virtues.",
@@ -8401,7 +8403,35 @@
       "Done": "{name} renounces Humanity: {path} {n}, new Virtues at 1.",
       "Fail": "{name} commits a senseless atrocity, but the Path doesn't open: Humanity {n}. May try again in a month.",
       "Botch": "{name}: botch — the Path is closed, may try again only in a year.",
-      "Other": "Another Path"
+      "Other": "Another Path",
+      "Road": {
+        "Btn": "Change Road or take up a Path of your Road (Dark Ages)",
+        "OnlyVampire": "Only a Cainite can change Roads.",
+        "Title": "Changing Roads: {name}",
+        "Lead": "Now: {from} {n}. To change Roads: old Road at 1, Virtues the new Road lacks at 1, a mentor on the new Road and a Moment of Truth. Then an extended Willpower roll: each roll costs a Willpower point, difficulty {d} (10 minus total Virtues), {need} successes needed. Run out of Willpower and the Road falls to 0 — the Beast takes the character.",
+        "PathLead": "A Path of your own Road ({from}) can be taken at any Moment of Truth. Extended Willpower roll: each roll costs a Willpower point, difficulty {d}, {need} successes needed; a failed roll costs a Road dot, a botch two.",
+        "NeedRating": "Road {n} — first wander astray down to 1 (sins against the Road).",
+        "Cond": {
+          "mentor": "Has a mentor on the new Road",
+          "truth": "The character undergoes a Moment of Truth"
+        },
+        "Start": "Begin: difficulty {d}, need {need}",
+        "RollTitle": "Moment of Truth: {path}",
+        "RollSub": "Roll {n} · {got} of {need}",
+        "Progress": "Successes: <b>{got}</b> of {need}. Difficulty {d}, dice — permanent Willpower ({pool}). Temporary Willpower: <b>{w}</b> — each roll costs a point.",
+        "RoadNote": "A failed roll does not stop the change. A botch costs another Willpower point. Run out of Willpower and the Beast takes the character.",
+        "PathNote": "A failed roll costs a Road dot, a botch two. Run out of Willpower and the Path is not taken.",
+        "RollBtn": "Roll (−1 Willpower)",
+        "Stop": "Give up",
+        "Stopped": "{name} gives up: {got} of {need}, the Road stays.",
+        "Beast": "{name}: Willpower ran out while changing Roads — Road 0, the Beast wins.",
+        "Botch": "{name}: botch — another Willpower point lost.",
+        "PathOut": "{name}: Willpower ran out — the Path is not taken, the Road stays.",
+        "PathFail": "{name}: the roll failed — Road {n}.",
+        "PathBotch": "{name}: botch — Road {n}.",
+        "Done": "{name} leaves {from} for {path} — Road 1. Now an Apostate.",
+        "PathDone": "{name} takes up {path} — Road {n}."
+      }
     },
     "Embrace": {
       "Btn": "Embrace: a mortal or ghoul becomes Kindred — clan and generation from the sire, first step of the bond",

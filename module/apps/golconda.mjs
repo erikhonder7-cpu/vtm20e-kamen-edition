@@ -9,6 +9,7 @@
 //   · Человечность ниже 7 или Совесть ниже 4 — все эффекты теряются, параметры выше предела поколения — тоже.
 
 import { SYSTEM_ID, VTM20 } from "../config.mjs";
+import { Codex } from "../data/codex.mjs";
 
 const t = (k, d) => d ? game.i18n.format(`VTM20.Golconda.${k}`, d) : game.i18n.localize(`VTM20.Golconda.${k}`);
 const esc = x => foundry.utils.escapeHTML(String(x ?? ""));
@@ -16,10 +17,14 @@ const say = (actor, icon, html, gm = false) => ChatMessage.create({ speaker: Cha
   content: `<div class="r-notice r-golconda"><i class="fa-solid ${icon}"></i> ${html}</div>` });
 const SEEK_WEEKS = 12, SEEK_NEED = 4, SEEK_DIFF = 9;
 
+/** Человечность: Путь Человечности V20 или Дорога Человечности Тёмных веков с её путями на Совести (V20 Dark Ages, с. 358). */
+const onHumanity = key => key === "humanity" || key === "dorogaChelovechnosti"
+  || (Codex.pathByKey?.[key]?.road === "Дорога Человечности" && Codex.pathByKey[key].virtues?.[0] === "conscience");
+
 /** Условия Голконды: Путь Человечности 7+ и Совесть 4+. */
 export function golcondaEligible(actor) {
   const s = actor?.system;
-  if (actor?.type !== "vampire" || s.morality?.path !== "humanity") return false;
+  if (actor?.type !== "vampire" || !onHumanity(s.morality?.path)) return false;
   return (s.morality.value ?? 0) >= 7 && (s.virtues?.conscience?.value ?? 0) >= 4;
 }
 /** Достиг и держит условия — эффекты действуют. */
@@ -34,7 +39,7 @@ async function chronicleWeek() {
 /** Вид для карточки Человечности. */
 export function golcondaView(actor) {
   const g = actor.system.golconda, eligible = golcondaEligible(actor);
-  if (actor.type !== "vampire" || actor.system.morality?.path !== "humanity") return null;
+  if (actor.type !== "vampire" || !onHumanity(actor.system.morality?.path)) return null;
   const s = actor.system, hum = s.morality?.value ?? 0, con = s.virtues?.conscience?.value ?? 0;
   const failed = g.stage === "failed", open = !failed && g.stage !== "attained";
   return { stage: g.stage, eligible, active: golcondaActive(actor), lost: g.stage === "attained" && !eligible, failed, found: g.found, weeks: g.weeks,

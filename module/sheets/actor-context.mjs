@@ -171,7 +171,9 @@ export function prepareHeader(sheet, ctx) {
   ctx.paths = Codex.paths.filter(p => (da ? Codex.visible(p) && !p.roadOnly : Codex.visible(p)) || p.key === s.morality.path)
     .map(p => ({ key: p.key, name: p.era && !da ? `${p.name} · ${t("Library.Filter.DarkAges")}` : p.name, selected: p.key === s.morality.path }));
   // переход с Человечности на Путь в игре (apps/path-shift.mjs) — кнопкой у вампира на Человечности
-  ctx.pathShift = a.isVampire && sheet.isEditable && (s.morality.path ?? "humanity") === "humanity";
+  // Тёмные века — смена Дороги или переход на путь своей Дороги (V20 DA, гл. 3) — с любой Дороги
+  ctx.pathShift = a.isVampire && sheet.isEditable && (VTM20.isDarkAges() || (s.morality.path ?? "humanity") === "humanity");
+  ctx.pathShiftTip = t(VTM20.isDarkAges() ? "PathShift.Road.Btn" : "PathShift.Btn");
   // Становление (apps/embrace.mjs): смертный или гуль становится Сородичем
   ctx.canEmbrace = ["mortal", "ghoul"].includes(a.type) && sheet.isEditable;
   ctx.sects = ["camarilla", "sabbat", "anarchs", "independent", "autarkis"].map(k => ({ value: t(`Sect.${k}`), label: t(`Sect.${k}`) }));
