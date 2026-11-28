@@ -49,7 +49,8 @@ class ClanAtlas extends HandlebarsApplicationMixin(ApplicationV2) {
     const v = this.v, c = Codex.clan(v.key);
     return {
       v,
-      groups: Codex.clanGroups().map(g => ({ key: g.key, label: g.label, n: g.clans.length, active: g.key === v.group })),
+      // пустую группу не показываем (в Тёмных веках нет Шабаша — нет и антитрибу)
+      groups: Codex.clanGroups().filter(g => g.clans.length).map(g => ({ key: g.key, label: g.label, n: g.clans.length, active: g.key === v.group })),
       list: Codex.clans.map(x => ({
         key: x.key, name: apos(x.name), nickname: x.nickname, group: x.group, sym: Codex.clanSymbol(x.key), active: x.key === v.key,
         text: [x.name, x.nickname, x.en, x.sect, x.disciplinesText].join(" ").toLowerCase()
