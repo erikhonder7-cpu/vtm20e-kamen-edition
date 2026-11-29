@@ -21,7 +21,7 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*
   /* «Рукопись»: линейки и нити — потёртое золото, рубрики — киноварь (как в манускриптах XIII века) */
   --da-gold: #c9a45c; --da-gold-l: #ecd49c; --da-gold-d: #7d5e27;
   --da-gilt: linear-gradient(180deg, #f3dfa8 0%, #d2ad62 42%, #a07a35 70%, #c9a45c 100%);
-  --da-cinnabar: #d4452f; --da-cinnabar-d: #8f2716;
+  --da-cinnabar: #d23447; --da-cinnabar-d: #8a1222;   /* буквица — тем же красным, что кровь: второй, оранжевый красный спорил с точками */
   --da-rim: rgba(201, 164, 92, .3);
   --da-hair: linear-gradient(90deg, transparent, rgba(214, 178, 106, .5) 20%, rgba(214, 178, 106, .5) 80%, transparent);
 
@@ -43,9 +43,9 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*
   /* фон — камень под тёмной вуалью: блик полировки наискось, глубокое затемнение к краям; жилы проступают, но не спорят
      с текстом, который лежит прямо на камне (родословная, подсказки «пока пусто») */
   --r-bg:
-    linear-gradient(118deg, rgba(255, 255, 255, .045) 0%, rgba(255, 255, 255, .012) 30%, transparent 48%, transparent 72%, rgba(255, 255, 255, .02) 100%),
+    linear-gradient(168deg, rgba(255, 255, 255, .04) 0%, rgba(255, 255, 255, .01) 30%, transparent 48%),
     radial-gradient(ellipse at 50% 42%, transparent 42%, rgba(0, 0, 0, .55) 100%),
-    linear-gradient(rgba(6, 6, 8, .24), rgba(6, 6, 8, .24)),
+    linear-gradient(rgba(6, 6, 8, .4), rgba(6, 6, 8, .4)),
     var(--da-marble) 0 0 / 1400px auto,
     #0b0b0c;
   --r-head-bg: var(--da-glass);
@@ -77,7 +77,7 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*
 body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-act:hover { background: rgba(255, 255, 255, .06); }
 
 /* ── Заголовки разделов — рубрики рукописи: надпись потёртым золотом, буквица киноварью с золотой кромкой,
-   капля крови в золотом ободке, золотая филигрань. Тень — фильтром: при золоте через background-clip text-shadow мутит ── */
+   золотая филигрань. Тень — фильтром: при золоте через background-clip text-shadow мутит ── */
 body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2 { color: var(--da-gold); }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2 > span:first-child:not(.r-h2-tools) {
   display: inline-block; line-height: 1.55; padding-top: 1px;
@@ -88,10 +88,8 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*
   font-size: 1.6em; line-height: 1; margin-right: 1px; color: var(--da-cinnabar);
   text-shadow: 0 0 1px rgba(236, 212, 156, .9), 0 1px 0 #000, 0 0 5px rgba(0, 0, 0, .9);
 }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2::before {
-  width: 7px; height: 7px; border-radius: 0 50% 50% 50%; transform: rotate(45deg) translateY(1px);
-  background: radial-gradient(circle at 60% 60%, #e04556, #8a1222 60%, #2a030a); box-shadow: 0 0 0 1px #000, 0 0 0 2px rgba(201, 164, 92, .55);
-}
+/* начало заголовка отмечает буквица — капля-маркер перед ней не нужна */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2::before { display: none; }
 /* нить начинается филигранью рукописи (assets/ui/da-divider.svg, tools/make_ornaments.mjs) и тает вправо — золотом */
 body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2::after {
   height: 16px; align-self: center;
@@ -103,7 +101,7 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*
 /* ── Корешок — узкая обсидиановая колонна ── */
 body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-rail {
   background:
-    linear-gradient(100deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 40%, transparent 41%),
+    linear-gradient(168deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 18%, transparent 18.6%),
     linear-gradient(180deg, #0c0c0e, #030304);
   border-right: 1px solid rgba(255, 255, 255, .12);
   box-shadow: 1px 0 0 #000;
@@ -127,7 +125,7 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*
 
 /* ── Шапка — широкая пластина обсидиана над мрамором (текст сведений не ложится на прожилки) ── */
 body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-head {
-  background: linear-gradient(176deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 34%, transparent 34.6%), linear-gradient(180deg, #0d0d0f, #050506);
+  background: linear-gradient(168deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 34%, transparent 34.6%), linear-gradient(180deg, #0d0d0f, #050506);
   border-bottom: 1px solid rgba(255, 255, 255, .14);
   box-shadow: 0 1px 0 #000, 0 4px 0 rgba(0, 0, 0, .4);
   padding-bottom: 12px;
@@ -208,7 +206,7 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*
 /* ── Небольшие окна (броски, подтверждения): панелей в них нет, текст лежит прямо на камне — мрамор под вуалью ── */
 body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-dialog:is(.r-type-vampire, :not([class*="r-type-"])) {
   --r-bg:
-    linear-gradient(118deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, .012) 30%, transparent 48%),
+    linear-gradient(168deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, .012) 30%, transparent 48%),
     linear-gradient(rgba(6, 6, 7, .62), rgba(6, 6, 7, .62)),
     var(--da-marble) -380px -260px / 1400px auto,
     #0b0b0c;
@@ -243,18 +241,15 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*
 body.r-era-dark-ages .vtm20.r-actor .r-rail-sigil.is-era::after { background: linear-gradient(180deg, #ecd49c, #a07a35); }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-head { border-bottom-color: rgba(201, 164, 92, .3); }
 
-/* ── Золотое тиснение, как на кожаном переплёте XIII века: двойная золотая рамка внутри панели и ромбы-штампы
-   по углам (вместо кровавого штриха по кромке). Рамка — псевдоэлемент поверх панели, клики не ловит ── */
-body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-vcard, .r-tcol) { padding: 12px 16px 11px; }
+/* ── Золотое тиснение, как на кожаном переплёте XIII века: двойная золотая рамка внутри панели (вместо кровавого штриха
+   по кромке). Рамка — псевдоэлемент поверх панели, клики не ловит. Золото — только у неё: внешняя кромка таких панелей —
+   тёмная грань стекла, иначе две золотые рамки подряд делают одну работу. Ромбы-штампы по углам убраны: повторяли
+   рамку и мельчили. Поля по бокам — как в основной теме, чтобы длинные названия («Обращение с животными») не переносились ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-vcard, .r-tcol) { padding: 12px 14px 11px; border-color: rgba(255, 255, 255, .1); }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-vcard, .r-tcol)::before {
   display: block; content: ""; position: absolute; inset: 4px; width: auto; height: auto; left: 4px; top: 4px;
   pointer-events: none; border-radius: 2px; border: 3px double rgba(201, 164, 92, .3);
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%23d2ad62'/%3E%3Cpath d='M5 3L7 5L5 7L3 5Z' fill='%23140f08'/%3E%3C/svg%3E") 0 0 / 9px no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%23d2ad62'/%3E%3Cpath d='M5 3L7 5L5 7L3 5Z' fill='%23140f08'/%3E%3C/svg%3E") 100% 0 / 9px no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%23d2ad62'/%3E%3Cpath d='M5 3L7 5L5 7L3 5Z' fill='%23140f08'/%3E%3C/svg%3E") 0 100% / 9px no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%23d2ad62'/%3E%3Cpath d='M5 3L7 5L5 7L3 5Z' fill='%23140f08'/%3E%3C/svg%3E") 100% 100% / 9px no-repeat;
-  background-origin: border-box; background-clip: border-box;
+  background: none;   /* без этого псевдоэлемент наследует кровавый штрих основной темы (r-sheet.css, r-depth.css) во всю панель */
   margin: -1px;
 }
 
