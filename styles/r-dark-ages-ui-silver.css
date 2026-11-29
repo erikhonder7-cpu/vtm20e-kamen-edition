@@ -3,6 +3,7 @@
    Стиль Тёмных веков «Серебро и бордо» (основной): золото → голубоватое серебро, кровь → холодное бордо; действует, пока не выбрано
    «Золото и кровь» (body.r-da-gold). */
 
+/* ── из styles/r-dark-ages-ui.css ── */
 body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) {
   --rk-line: rgba(156, 172, 198, .13);
   --rk-line-2: rgba(156, 172, 198, .28);
@@ -291,3 +292,4 @@ body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rs-b
   --rs-blood: #822333;
   --rs-blood-b: #a13b4c;
 }
+

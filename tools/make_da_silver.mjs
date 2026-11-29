@@ -13,12 +13,19 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PAIRS = [["styles/r-dark-ages.css", "styles/r-dark-ages-silver.css"], ["styles/r-dark-ages-ui.css", "styles/r-dark-ages-ui-silver.css"]];
+// файл-переопределение ← источники; base — основные стили листа (не тема эпохи): их кровь и золото перекрашиваются только
+// в Тёмных веках, тёмной темой, под :where() — с весом исходного правила, так что правила темы эпохи их перебивают
+const PAIRS = [
+  ["styles/r-dark-ages-silver.css", [{ src: "styles/r-core.css", base: true }, { src: "styles/r-sheet.css", base: true }, { src: "styles/r-dark-ages.css" }]],
+  ["styles/r-dark-ages-ui-silver.css", [{ src: "styles/r-dark-ages-ui.css" }]]
+];
 const b = await chromium.launch({ channel: "msedge" });
 const p = await b.newPage();
-for (const [src, dst] of PAIRS) {
+for (const [dst, srcs] of PAIRS) {
+ let text = "", total = [0, 0];
+ for (const { src, base } of srcs) {
   const css = fs.readFileSync(path.join(ROOT, src), "utf8");
-  const { out, rules, decls } = await p.evaluate(css => {
+  const { out, rules, decls } = await p.evaluate(([css, base]) => {
     // ── цвета ──
     const rgb2hsl = (r, g, b) => { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m;
       if (!d) return [0, 0, l]; const s = d / (1 - Math.abs(2 * l - 1)); let h = M === r ? ((g - b) / d) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; return [h, s, l]; };
@@ -40,7 +47,13 @@ for (const [src, dst] of PAIRS) {
       .replace(/rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(\s*,\s*[\d.]+)?\s*\)/g, (m, r, g, b, a) => { const w = map(+r, +g, +b); return w ? (a ? `rgba(${w.join(", ")}${a})` : `rgb(${w.join(", ")})`) : m; });
     // ── селекторы: правило действует, пока не выбрано золото ──
     const split = sel => { const out = []; let d = 0, cur = ""; for (const ch of sel) { if (ch === "(") d++; if (ch === ")") d--; if (ch === "," && !d) { out.push(cur.trim()); cur = ""; } else cur += ch; } if (cur.trim()) out.push(cur.trim()); return out; };
-    const guard = sel => split(sel).map(s => /^body\b/.test(s) ? s.replace(/^body/, "body:not(.r-da-gold)") : `body:not(.r-da-gold) ${s}`).join(",\n");
+    // вес — как у исходного правила: условие эпохи под :where(), body остаётся элементом (как в «body.r-skin …»)
+    const W = ":where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))";
+    const guard = sel => split(sel).map(s => base
+      ? (/^:root\b/.test(s) ? s.replace(/^:root/, `body${W}`)
+        : /^body\b/.test(s) ? s.replace(/^body/, `body${W}`)
+        : `:where(body${W}) ${s}`)
+      : /^body\b/.test(s) ? s.replace(/^body/, "body:not(.r-da-gold)") : `body:not(.r-da-gold) ${s}`).join(",\n");
     let rules = 0, decls = 0;
     const walk = list => {
       let text = "";
@@ -62,9 +75,12 @@ for (const [src, dst] of PAIRS) {
     };
     const sheet = new CSSStyleSheet(); sheet.replaceSync(css.replace(/@charset[^;]*;/, ""));
     return { out: walk(sheet.cssRules), rules, decls };
-  }, css);
-  const head = `@charset "UTF-8";\n/* СОБРАНО tools/make_da_silver.mjs из ${src} — не править руками: правь основную тему и пересобери.\n   Стиль Тёмных веков «Серебро и бордо» (основной): золото → голубоватое серебро, кровь → холодное бордо; действует, пока не выбрано\n   «Золото и кровь» (body.r-da-gold). */\n\n`;
-  fs.writeFileSync(path.join(ROOT, dst), head + out);
-  console.log(dst, "правил:", rules, "свойств:", decls);
+  }, [css, !!base]);
+  text += `/* ── из ${src}${base ? " (основные стили листа — только в Тёмных веках, тёмной темой)" : ""} ── */\n${out}\n`;
+  total[0] += rules; total[1] += decls;
+ }
+  const head = `@charset "UTF-8";\n/* СОБРАНО tools/make_da_silver.mjs из ${srcs.map(x => x.src).join(", ")} — не править руками: правь основную тему и пересобери.\n   Стиль Тёмных веков «Серебро и бордо» (основной): золото → голубоватое серебро, кровь → холодное бордо; действует, пока не выбрано\n   «Золото и кровь» (body.r-da-gold). */\n\n`;
+  fs.writeFileSync(path.join(ROOT, dst), head + text);
+  console.log(dst, "правил:", total[0], "свойств:", total[1]);
 }
 await b.close();

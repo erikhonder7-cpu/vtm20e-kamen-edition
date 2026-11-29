@@ -1,8 +1,532 @@
 @charset "UTF-8";
-/* СОБРАНО tools/make_da_silver.mjs из styles/r-dark-ages.css — не править руками: правь основную тему и пересобери.
+/* СОБРАНО tools/make_da_silver.mjs из styles/r-core.css, styles/r-sheet.css, styles/r-dark-ages.css — не править руками: правь основную тему и пересобери.
    Стиль Тёмных веков «Серебро и бордо» (основной): золото → голубоватое серебро, кровь → холодное бордо; действует, пока не выбрано
    «Золото и кровь» (body.r-da-gold). */
 
+/* ── из styles/r-core.css (основные стили листа — только в Тёмных веках, тёмной темой) ── */
+body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light)) {
+  --r-blood: #702330;
+  --r-blood-l: #963f4e;
+  --r-blood-d: #3b1118;
+  --r-tricolor: linear-gradient(90deg, #2f3b55 0 33.33%, #a49d8e 33.33% 66.66%, #59212a 66.66% 100%);
+  --r-lantern: #9dadc8;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 {
+  --r-accent: #a54656;
+  --r-dot-fill: radial-gradient(circle at 38% 32%, #a54656, #702330 55%, #3b1118);
+  --r-bg: radial-gradient(ellipse at 50% -10%, rgba(112, 35, 48, .1), transparent 55%),
+    radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 0, .55) 100%),
+    url("../assets/ui/paper-dark.svg"),
+    linear-gradient(180deg, #141416, #0c0c0e);
+}
+body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light)).r-theme-light .vtm20 {
+  --r-accent: #702330;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-btn.is-accent:hover,
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 button.is-accent:hover,
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-btn.is-primary:hover,
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 button.is-primary:hover {
+  background-color: rgb(131, 44, 59);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-dot.is-filled {
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+  box-shadow: rgba(150, 63, 78, 0.35) 0px 0px 4px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-tag.is-red {
+  border-top-color: rgba(165, 70, 86, 0.45);
+  border-right-color: rgba(165, 70, 86, 0.45);
+  border-bottom-color: rgba(165, 70, 86, 0.45);
+  border-left-color: rgba(165, 70, 86, 0.45);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 ::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(61, 32, 37);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-spec-name {
+  color: rgb(167, 184, 212);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20,
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 * {
+  scrollbar-color: color-mix(in srgb, var(--r-accent, #702330) 55%, #141416) transparent;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 ::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--r-accent, #702330) 55%, #141416);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 ::-webkit-scrollbar-thumb:hover,
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 ::-webkit-scrollbar-thumb:active {
+  background-color: color-mix(in srgb, var(--r-accent, #a54656) 85%, #141416);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-ghl .r-chip.is-warn {
+  background-color: rgba(112, 35, 48, 0.18);
+}
+
+/* ── из styles/r-sheet.css (основные стили листа — только в Тёмных веках, тёмной темой) ── */
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-rail {
+  background-image: radial-gradient(120% 40% at 50% 0%, rgba(112, 35, 48, 0.14), transparent 70%), linear-gradient(rgb(15, 15, 18), rgb(9, 9, 11) 60%, rgb(11, 10, 12));
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-rail-sigil {
+  box-shadow: rgb(11, 11, 13) 0px 0px 0px 3px, rgba(112, 35, 48, 0.75) 0px 0px 0px 4px, rgba(112, 35, 48, 0.28) 0px 0px 18px, rgba(0, 0, 0, 0.6) 0px 2px 6px inset;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-rail-sigil::before {
+  background-color: rgb(150, 63, 78);
+  box-shadow: rgba(150, 63, 78, 0.6) 0px 0px 5px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-rtab.active {
+  background-image: linear-gradient(90deg, rgba(112, 35, 48, 0.2), rgba(112, 35, 48, 0.04) 70%, transparent);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-rtab.active .r-rtab-coin {
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+  background-image: radial-gradient(circle at 50% 30%, rgb(131, 46, 60), rgb(75, 22, 31) 70%);
+  box-shadow: rgb(11, 11, 13) 0px 0px 0px 2px, rgba(165, 70, 86, 0.45) 0px 0px 0px 3px, rgba(165, 70, 86, 0.35) 0px 0px 14px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-rtab.active::before {
+  background-color: rgb(150, 63, 78);
+  box-shadow: rgba(150, 63, 78, 0.6) 0px 0px 8px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-rtab.active::after {
+  background-color: rgb(112, 35, 48);
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+  box-shadow: rgba(165, 70, 86, 0.5) 0px 0px 6px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-rail-tool:hover {
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+  background-color: rgba(112, 35, 48, 0.25);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-pbadge.is-hot {
+  background-color: rgba(112, 35, 48, 0.92);
+  border-top-color: rgb(185, 74, 92);
+  border-right-color: rgb(185, 74, 92);
+  border-bottom-color: rgb(185, 74, 92);
+  border-left-color: rgb(185, 74, 92);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-seal {
+  border-top-color: rgb(112, 35, 48);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-seal-num.r-seal-icon {
+  color: rgb(165, 70, 86);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-motto {
+  color: rgba(165, 70, 86, 0.7);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-assignat {
+  border-top-color: rgb(112, 35, 48);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-drop svg {
+  stroke: rgb(73, 29, 36);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-drop.is-filled svg {
+  fill: rgb(127, 43, 57);
+  stroke: rgb(165, 70, 86);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-vein::before {
+  background-image: linear-gradient(90deg, rgba(73, 29, 36, 0.55), rgba(73, 29, 36, 0.25));
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-vein::after {
+  background-image: linear-gradient(90deg, rgb(75, 23, 32), rgb(146, 48, 64) 70%, rgb(202, 74, 95));
+  box-shadow: rgba(165, 70, 86, 0.55) 0px 0px 6px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-vein.is-full .r-drop.is-filled svg {
+  filter: drop-shadow(rgba(202, 74, 95, 0.45) 0px 0px 3px);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-vein.is-empty .r-drop svg {
+  stroke: rgba(73, 29, 36, 0.7);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-boost-chip i {
+  color: rgb(165, 70, 86);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-boost-chip:hover {
+  border-top-color: rgb(150, 63, 78);
+  border-right-color: rgb(150, 63, 78);
+  border-bottom-color: rgb(150, 63, 78);
+  border-left-color: rgb(150, 63, 78);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-boost-chip.is-on {
+  background-color: rgb(112, 35, 48);
+  border-top-color: rgb(150, 63, 78);
+  border-right-color: rgb(150, 63, 78);
+  border-bottom-color: rgb(150, 63, 78);
+  border-left-color: rgb(150, 63, 78);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-act.is-hot:hover {
+  background-color: rgba(112, 35, 48, 0.2);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-vs-item.is-hurt,
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-vs-item.is-hurt b,
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-vs-item.is-hurt i {
+  color: rgb(201, 80, 100);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-vitals-wrap.is-closed .r-vitals-strip {
+  border-top-color: rgb(112, 35, 48);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-vitals-wrap.is-closed .r-vitals-strip:hover {
+  background-color: rgba(112, 35, 48, 0.14);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-vcard::before,
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-tcol::before {
+  background-color: rgb(112, 35, 48);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-vc-btn.is-lethal:hover {
+  background-color: rgb(59, 17, 24);
+  border-top-color: rgb(112, 35, 48);
+  border-right-color: rgb(112, 35, 48);
+  border-bottom-color: rgb(112, 35, 48);
+  border-left-color: rgb(112, 35, 48);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-vc-btn.is-aggravated:hover {
+  background-color: rgb(112, 35, 48);
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-hbox.is-sev1 .r-hbox-pen {
+  color: rgb(156, 171, 198);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-hbox.is-sev2 .r-hbox-pen {
+  color: rgb(147, 162, 187);
+  border-top-color: rgba(165, 70, 86, 0.35);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-hbox.is-sev3 .r-hbox-pen {
+  color: rgb(201, 80, 100);
+  border-top-color: rgba(165, 70, 86, 0.6);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-hbox.is-current .r-hbox-mark {
+  box-shadow: rgb(10, 10, 12) 0px 0px 0px 1px, rgba(212, 136, 148, 0.65) 0px 0px 0px 2px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-hbox.is-lethal .r-hbox-mark {
+  background-image: linear-gradient(rgb(85, 26, 36), rgb(50, 15, 20));
+  border-top-color: rgb(112, 35, 48);
+  border-right-color: rgb(112, 35, 48);
+  border-bottom-color: rgb(112, 35, 48);
+  border-left-color: rgb(112, 35, 48);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-hbox.is-aggravated .r-hbox-mark {
+  background-image: linear-gradient(rgb(142, 48, 64), rgb(93, 27, 38));
+  border-top-color: rgb(185, 74, 92);
+  border-right-color: rgb(185, 74, 92);
+  border-bottom-color: rgb(185, 74, 92);
+  border-left-color: rgb(185, 74, 92);
+  box-shadow: rgba(165, 70, 86, 0.45) 0px 0px 6px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-trait:hover {
+  background-image: linear-gradient(90deg, rgba(112, 35, 48, 0.12), rgba(255, 255, 255, 0.024) 60%, transparent);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-trait-main:has(> input.r-spec:not(:placeholder-shown)) > .r-spec-mark {
+  box-shadow: rgba(165, 70, 86, 0.5) 0px 0px 4px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-boost {
+  background-color: rgb(112, 35, 48);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-tcol .r-dots .r-dot.is-over.is-filled {
+  box-shadow: rgba(165, 70, 86, 0.55) 0px 0px 5px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-disc.is-clan {
+  box-shadow: rgb(112, 35, 48) 2px 0px 0px inset;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-disc.is-clan .r-disc-sigil {
+  background-color: rgb(46, 14, 20);
+  border-top-color: rgb(112, 35, 48);
+  border-right-color: rgb(112, 35, 48);
+  border-bottom-color: rgb(112, 35, 48);
+  border-left-color: rgb(112, 35, 48);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-power.is-elder .r-power-lvl {
+  background-color: rgb(112, 35, 48);
+  border-top-color: rgb(150, 63, 78);
+  border-right-color: rgb(150, 63, 78);
+  border-bottom-color: rgb(150, 63, 78);
+  border-left-color: rgb(150, 63, 78);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-ladder::before {
+  background-image: linear-gradient(rgba(165, 70, 86, 0.7), rgba(165, 70, 86, 0.25));
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-ladder .r-power-lvl {
+  background-image: radial-gradient(circle at 40% 32%, rgb(128, 47, 60), rgb(75, 22, 31) 70%);
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-ladder > .r-power.is-elder .r-power-lvl {
+  background-image: radial-gradient(circle at 40% 32%, rgb(185, 74, 92), rgb(112, 35, 48) 70%);
+  box-shadow: 0 0 0 3px var(--r-gap-ring), 0 0 8px rgba(165, 70, 86, .55);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-path.is-primary {
+  box-shadow: rgb(112, 35, 48) 2px 0px 0px inset;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-mf .r-col:last-child .r-cost {
+  color: rgb(236, 185, 194);
+  background-image: radial-gradient(circle at 38% 32%, rgb(143, 56, 71), rgb(98, 29, 40) 60%, rgb(59, 17, 24));
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 0px 0px 2px inset, rgba(165, 70, 86, 0.35) 0px 0px 5px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-weakness-card {
+  box-shadow: rgb(112, 35, 48) 2px 0px 0px inset;
+  background-color: rgba(112, 35, 48, 0.06);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-weakness-title:hover {
+  color: rgb(204, 86, 106);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-table tbody tr:hover td:first-child {
+  box-shadow: rgb(150, 63, 78) 2px 0px 0px inset;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-attack {
+  background-image: linear-gradient(rgb(131, 46, 60), rgb(88, 26, 36));
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-attack:hover {
+  box-shadow: rgba(255, 255, 255, 0.2) 0px 1px 0px inset, rgba(165, 70, 86, 0.5) 0px 0px 10px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-bio .r-editor::before {
+  background-color: rgba(165, 70, 86, 0.35);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-file-stamp {
+  color: rgba(165, 70, 86, 0.55);
+  border-top-color: rgba(165, 70, 86, 0.4);
+  border-right-color: rgba(165, 70, 86, 0.4);
+  border-bottom-color: rgba(165, 70, 86, 0.4);
+  border-left-color: rgba(165, 70, 86, 0.4);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-timeline::before {
+  background-image: linear-gradient(rgba(165, 70, 86, 0.6), rgba(165, 70, 86, 0.15));
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-tl-row::before {
+  background-color: rgb(112, 35, 48);
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-badge.is-level {
+  background-color: rgba(112, 35, 48, 0.16);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-ipower.is-owned .r-power-lvl {
+  background-color: rgb(112, 35, 48);
+  border-top-color: rgb(150, 63, 78);
+  border-right-color: rgb(150, 63, 78);
+  border-bottom-color: rgb(150, 63, 78);
+  border-left-color: rgb(150, 63, 78);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-foot-until.is-day {
+  color: rgb(165, 70, 86);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-foot {
+  background-image: linear-gradient(90deg, transparent 0px, transparent 18px, rgba(165, 70, 86, 0.25) 18px, rgba(165, 70, 86, 0.25) 19px, transparent 19px), repeating-linear-gradient(transparent 0px, transparent 9px, rgba(216, 207, 191, 0.035) 9px, rgba(216, 207, 191, 0.035) 10px), initial;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-foot-item.is-xp {
+  border-top-color: rgba(165, 70, 86, 0.45);
+  border-right-color: rgba(165, 70, 86, 0.45);
+  border-bottom-color: rgba(165, 70, 86, 0.45);
+  border-left-color: rgba(165, 70, 86, 0.45);
+  background-color: rgba(112, 35, 48, 0.14);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-foot-item.is-xp i {
+  color: rgb(165, 70, 86);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-foot-item.is-xp.is-ready {
+  box-shadow: rgba(165, 70, 86, 0.35) 0px 0px 10px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-gate-card::before {
+  background-color: rgb(112, 35, 48);
+}
+body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light)).r-theme-light .vtm20 .r-drop svg {
+  stroke: rgb(112, 35, 48);
+}
+body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light)).r-theme-light .vtm20 .r-motto {
+  color: rgba(112, 35, 48, 0.75);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-coin.is-gold i {
+  background-image: radial-gradient(circle at 35% 30%, rgb(214, 235, 255), rgb(153, 168, 194) 55%, rgb(89, 98, 113));
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-coin.is-copper i {
+  background-image: radial-gradient(circle at 35% 30%, rgb(192, 211, 244), rgb(117, 129, 149) 55%, rgb(106, 58, 29));
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-power-fx.is-on {
+  box-shadow: rgba(150, 63, 78, 0.55) 0px 0px 6px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-boost.is-fx {
+  border-top-color: rgba(165, 70, 86, 0.5);
+  border-right-color: rgba(165, 70, 86, 0.5);
+  border-bottom-color: rgba(165, 70, 86, 0.5);
+  border-left-color: rgba(165, 70, 86, 0.5);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-fx-strip {
+  border-top-color: rgba(165, 70, 86, 0.3);
+  border-right-color: rgba(165, 70, 86, 0.3);
+  border-bottom-color: rgba(165, 70, 86, 0.3);
+  background-color: rgba(112, 35, 48, 0.08);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20.r-choice-dialog .r-choice:has(input:checked) {
+  background-color: rgba(112, 35, 48, 0.14);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-power-roll:hover,
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-trait-roll:hover,
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-icon-btn[data-action="rollTrait"]:hover {
+  text-shadow: rgba(165, 70, 86, 0.8) 0px 0px 8px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 a.r-trait-label:hover,
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-power-name:hover {
+  text-shadow: rgba(165, 70, 86, 0.35) 0px 0px 10px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-act.is-hot:hover i {
+  color: rgb(204, 86, 106);
+  text-shadow: rgba(165, 70, 86, 0.8) 0px 0px 10px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-fx-card.is-status,
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-fx-card.is-blood {
+  border-left-color: rgb(112, 35, 48);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-fx-weakness {
+  border-left-color: rgb(112, 35, 48);
+  background-color: rgba(112, 35, 48, 0.06);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .is-trait.is-flaw .r-badge.is-seal {
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+  background-image: radial-gradient(circle at 40% 30%, rgb(143, 56, 71), rgb(75, 22, 31) 70%);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-boon.is-done .r-trait-main .r-trait-input {
+  text-decoration-color: rgba(165, 70, 86, 0.7);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-seal:has(.r-seal-select):hover {
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+  box-shadow: rgba(165, 70, 86, 0.35) 0px 0px 8px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-lin-row.is-sheet .r-lin-mark {
+  background-color: rgb(112, 35, 48);
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-lin-row.is-self .r-lin-mark {
+  border-top-color: rgb(199, 56, 80);
+  border-right-color: rgb(199, 56, 80);
+  border-bottom-color: rgb(199, 56, 80);
+  border-left-color: rgb(199, 56, 80);
+  box-shadow: rgba(165, 70, 86, 0.6) 0px 0px 8px;
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-lin-row.is-named .r-lin-mark {
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-lin-row.is-child .r-lin-mark {
+  background-color: rgb(88, 25, 35);
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-lin-row.is-drop.is-over {
+  border-top-color: rgb(165, 70, 86);
+  border-right-color: rgb(165, 70, 86);
+  border-bottom-color: rgb(165, 70, 86);
+  border-left-color: rgb(165, 70, 86);
+  background-color: rgba(112, 35, 48, 0.14);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-lin-check.is-warn {
+  border-left-color: rgb(165, 70, 86);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-fx-card.is-power.is-hour {
+  border-left-color: rgb(157, 173, 200);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-fx-card.is-ritual {
+  border-left-color: rgb(112, 35, 48);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-fx-bar > i {
+  background-image: linear-gradient(90deg, rgb(88, 25, 35), rgb(165, 70, 86));
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-cot-sheet-pool.is-primary b {
+  color: rgb(202, 102, 119);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-assignat.is-faith {
+  border-top-color: rgb(121, 133, 153);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-assignat.is-faith .r-drop svg {
+  stroke: rgb(73, 81, 93);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-assignat.is-faith .r-drop.is-filled svg {
+  fill: rgb(137, 150, 174);
+  stroke: rgb(161, 178, 205);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-assignat-meta a.is-on {
+  color: rgb(161, 178, 205);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-host-card.is-abyss {
+  border-top-color: rgb(112, 35, 48);
+  border-right-color: rgb(112, 35, 48);
+  border-bottom-color: rgb(112, 35, 48);
+  border-left-color: rgb(112, 35, 48);
+  background-color: rgba(112, 35, 48, 0.14);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-form.is-on {
+  border-left-color: rgb(121, 133, 153);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-h2-btn.is-on {
+  color: rgb(161, 178, 205);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-seal-veins {
+  border-top-color: rgb(112, 35, 48);
+  border-right-color: rgb(112, 35, 48);
+  border-bottom-color: rgb(112, 35, 48);
+  border-left-color: rgb(112, 35, 48);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-vc-hint.is-gold {
+  color: rgb(183, 202, 233);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .r-notice.r-golconda i {
+  color: rgb(183, 202, 233);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-ritae .r-edge-text {
+  border-left-color: rgba(165, 70, 86, 0.4);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-ritae-box .r-ritae .r-edge.r-ritae-card2 {
+  border-left-color: rgba(165, 70, 86, 0.45);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-hbox.is-extra .r-hbox-mark {
+  border-top-color: rgba(160, 176, 203, 0.7);
+  border-right-color: rgba(160, 176, 203, 0.7);
+  border-bottom-color: rgba(160, 176, 203, 0.7);
+  border-left-color: rgba(160, 176, 203, 0.7);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-hbox.is-extra.is-empty .r-hbox-mark {
+  background-color: rgba(160, 176, 203, 0.06);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-hbox.is-extra .r-hbox-pen {
+  color: rgb(160, 176, 203);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-gh-blood .r-vc-status b {
+  color: rgb(202, 76, 97);
+}
+:where(body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light))) .vtm20 .r-gh-step.is-filled:last-child .r-drop svg {
+  filter: drop-shadow(rgba(202, 74, 95, 0.5) 0px 0px 3px);
+}
+
+/* ── из styles/r-dark-ages.css ── */
 body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) {
   --da-gold: #9cacc6;
   --da-gold-l: #c6dbfd;
@@ -161,3 +685,4 @@ body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampi
 body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-drop.is-filled .r-drop-hi {
   fill: rgba(246, 181, 192, 0.72);
 }
+
