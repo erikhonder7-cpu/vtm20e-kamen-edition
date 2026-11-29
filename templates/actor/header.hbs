@@ -1,7 +1,7 @@
 {{!-- Шапка «дела»: портрет с подписью (поколение), имя и амплуа, сведения строками, справа — запас крови;
      под сведениями, рядом с портретом, — полоса ночных действий. --}}
 <header class="r-head">
-  {{#if sigil.sym}}{{rSym sigil.sym "r-head-watermark"}}{{/if}}
+  {{#if sigil.sym}}{{#unless sigil.rail}}{{rSym sigil.sym "r-head-watermark"}}{{/unless}}{{/if}}
 
   <div class="r-head-main">
     <figure class="r-portrait-frame {{portraitState.cls}}" style="--wound: {{portraitState.wound}}">

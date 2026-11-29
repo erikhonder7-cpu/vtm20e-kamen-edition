@@ -22,8 +22,13 @@ export const MS_MIN = 60000;
 export const MS_HOUR = 3600000;
 export const MS_DAY = 86400000;
 
-/** Начало хроники по умолчанию: Париж, 14 июля 1789 года, 21:00 — ночь после взятия Бастилии. */
-const DEFAULT_CLOCK = new Date(1789, 6, 14, 21, 0).getTime();
+/** Эпоха хроники (настройка мира «Эпоха»): modern, revolution, darkAges. */
+const eraNow = () => { try { return game.settings.get(SYSTEM_ID, "era"); } catch { return "revolution"; } };
+/**
+ * Начало хроники по умолчанию (пока мастер не выставил часы): Париж, 14 июля 1789 года, 21:00 — ночь после взятия Бастилии;
+ * в Тёмных веках — 1242 год, год хроники V20 Dark Ages (число — 1 октября, 21:00 — правило системы, в книге его нет).
+ */
+const defaultClock = () => eraNow() === "darkAges" ? new Date(1242, 9, 1, 21, 0).getTime() : new Date(1789, 6, 14, 21, 0).getTime();
 
 const L = k => game.i18n.localize(`VTM20.Calendar.${k}`);
 const pad = n => String(n).padStart(2, "0");
@@ -79,7 +84,7 @@ function clockAnchor() {
   const base = Number(v?.base);
   const rate = Number(v?.rate) > 0 ? Number(v.rate) : 1;
   return {
-    base: Number.isFinite(base) && base ? base : DEFAULT_CLOCK,
+    base: Number.isFinite(base) && base ? base : defaultClock(),
     since: Number(v?.since) || 0,
     srv: v?.srv === undefined || v?.srv === null ? NaN : Number(v.srv),
     running: !!v?.running,
@@ -214,8 +219,9 @@ function republicYearStart(year) {                 // year — номер рес
   return new Date(1791 + year, 8, day).getTime();
 }
 
-/** «28 вандемьера II года», «санкюлотида V года»; до Республики — «I год Свободы». */
+/** «28 вандемьера II года», «санкюлотида V года»; до Республики — «I год Свободы». Только в эпохе Революции. */
 export function republicanDate(ms = getClock()) {
+  if (eraNow() !== "revolution") return "";
   const d = new Date(ms);
   const dayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   if (dayStart < republicYearStart(1)) {
@@ -311,7 +317,7 @@ export function chronicleStart() {
 }
 /** Номер ночи хроники: ночь считается от заката, поэтому сдвигаем на полдень. */
 export function nightNumber(ms = getClock()) {
-  const start = chronicleStart() || DEFAULT_CLOCK;
+  const start = chronicleStart() || defaultClock();
   const dayOf = t => Math.floor((t - 12 * MS_HOUR) / MS_DAY);
   return dayOf(ms) - dayOf(start) + 1;
 }
@@ -366,7 +372,7 @@ const nightNotes = () => game.settings.get(SYSTEM_ID, "nightNotes") ?? {};
 
 /** Вечер ночи хроники n (ночь считается от заката, как в nightNumber). */
 function nightEvening(n) {
-  const start = chronicleStart() || DEFAULT_CLOCK, s = new Date(start - 12 * MS_HOUR);
+  const start = chronicleStart() || defaultClock(), s = new Date(start - 12 * MS_HOUR);
   return new Date(s.getFullYear(), s.getMonth(), s.getDate() + n - 1, 20);
 }
 
@@ -606,7 +612,7 @@ export class NightCalendar extends HandlebarsApplicationMixin(ApplicationV2) {
       await setClock(t);
       // дата раньше начала хроники (например, хроника Тёмных веков в мире, где началом стоит 1789 год) — хроника начинается
       // с этой ночи, иначе номер ночи уходит в минус
-      if (t < (chronicleStart() || DEFAULT_CLOCK)) await game.settings.set(SYSTEM_ID, "chronicleStart", t);
+      if (t < (chronicleStart() || defaultClock())) await game.settings.set(SYSTEM_ID, "chronicleStart", t);
     }
     if (o.latitude !== undefined) await game.settings.set(SYSTEM_ID, "latitude", Number(o.latitude) || 55.75);
     if (o.longitude !== undefined && o.longitude !== null && o.longitude !== "") await game.settings.set(SYSTEM_ID, "longitude", Number(o.longitude));

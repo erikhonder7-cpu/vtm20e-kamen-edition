@@ -1,0 +1,309 @@
+@charset "UTF-8";
+/* ══════════════════════════════════════════════════════════════════════════
+   Тёмные века (era = darkAges): обсидиан на чёрном мраморе.
+   Вместо копоти Парижа 1793-го — камень склепов и соборов 1242 года. Фон окна — чёрный мрамор с белыми прожилками во всю
+   силу (assets/ui/marble-black.webp — сгенерирован Nano Banana 2 через IMG.LY, сшит в бесшовную плитку: tools/make_marble_tile.mjs). Всё, что лежит на нём, — пластины чёрного обсидиана: глухое
+   стекло, зеркальный блик наискось с резкой кромкой, тонкая светлая грань сверху и чёрный контур, так панели не сливаются
+   с камнем. Монохром: цвет — только у крови (точки-гранаты, капли, главная кнопка, выбранное). Герб клана стоит в шапке
+   корешка крупно, слева сверху — цветной герб эпохи.
+   Тема только для вампира (r-type-vampire) и общих окон (окна других линеек со своим r-type-* не трогает) и только тёмная
+   («Пергамент» — как был). Класс body.r-era-dark-ages ставит vtm20.mjs (настройка «Эпоха»). Файл грузится последним.
+   Тени — без размытия (см. r-depth.css: размытые тени роняли частоту кадров при перетаскивании окна).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) {
+  --da-marble: url("../assets/ui/marble-black.webp");
+  /* обсидиан: блик наискось с резкой кромкой поверх глухого чёрного стекла */
+  --da-glass:
+    linear-gradient(168deg, rgba(255, 255, 255, .1) 0%, rgba(255, 255, 255, .028) 17%, transparent 17.6%),
+    linear-gradient(180deg, #0c0c0e, #040405);
+  --da-glass-edge: inset 0 1px 0 rgba(255, 255, 255, .13), 0 0 0 1px #000, 0 4px 0 rgba(0, 0, 0, .45);
+  /* «Рукопись»: линейки и нити — потёртое золото, рубрики — киноварь (как в манускриптах XIII века) */
+  --da-gold: #c9a45c; --da-gold-l: #ecd49c; --da-gold-d: #7d5e27;
+  --da-gilt: linear-gradient(180deg, #f3dfa8 0%, #d2ad62 42%, #a07a35 70%, #c9a45c 100%);
+  --da-cinnabar: #d4452f; --da-cinnabar-d: #8f2716;
+  --da-rim: rgba(201, 164, 92, .3);
+  --da-hair: linear-gradient(90deg, transparent, rgba(214, 178, 106, .5) 20%, rgba(214, 178, 106, .5) 80%, transparent);
+
+  --r-blood: #8a1222; --r-blood-l: #d23447; --r-blood-d: #2a030a;
+  --r-ink: #ebe7e1;
+  --r-ink-2: #bdb8b1;
+  --r-muted: #8d8983;
+  --r-line: rgba(201, 164, 92, .11);
+  --r-line-2: rgba(201, 164, 92, .24);
+  --r-s1: rgba(255, 255, 255, .02); --r-s2: rgba(255, 255, 255, .04); --r-s3: rgba(255, 255, 255, .08);
+  --r-accent: #de5866;
+  --r-red-t: var(--r-accent);
+  --r-dot-border: rgba(255, 255, 255, .22);
+  --r-dot-fill: radial-gradient(circle at 35% 28%, #ffd9dc 0 6%, #d23447 17%, #820f20 55%, #2a030a 100%);
+  --r-gap-ring: #000;
+  --r-card-bg: transparent;
+  --r-option-bg: #0c0c0e;
+  --r-tricolor: var(--da-hair);
+  /* фон — камень под тёмной вуалью: блик полировки наискось, глубокое затемнение к краям; жилы проступают, но не спорят
+     с текстом, который лежит прямо на камне (родословная, подсказки «пока пусто») */
+  --r-bg:
+    linear-gradient(118deg, rgba(255, 255, 255, .045) 0%, rgba(255, 255, 255, .012) 30%, transparent 48%, transparent 72%, rgba(255, 255, 255, .02) 100%),
+    radial-gradient(ellipse at 50% 42%, transparent 42%, rgba(0, 0, 0, .55) 100%),
+    linear-gradient(rgba(6, 6, 8, .24), rgba(6, 6, 8, .24)),
+    var(--da-marble) 0 0 / 1400px auto,
+    #0b0b0c;
+  --r-head-bg: var(--da-glass);
+  --r-panel-bg: rgba(0, 0, 0, .4);
+}
+
+/* ── Окно: рамка — грань стекла; шапка окна — обсидиан со светлой нитью снизу ── */
+body.r-era-dark-ages:not(.r-theme-light) .application.vtm20:is(.r-type-vampire, :not([class*="r-type-"])) {
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: 0 0 0 1px #000, 0 24px 60px rgba(0, 0, 0, .85);
+}
+body.r-era-dark-ages:not(.r-theme-light) .application.vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .window-header {
+  background: linear-gradient(180deg, #17171a, #070708);
+  border-bottom-color: #000; color: #dcd7d0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+body.r-era-dark-ages:not(.r-theme-light) .application.vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .window-header::after { opacity: .7; }
+
+/* ── Панели — пластины обсидиана ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-vcard, .r-tcol, .r-disc, .r-card-sec, .r-lib-card, .r-fx-card, .r-path, .r-assignat, .r-head-acts) {
+  border: 1px solid var(--da-rim); border-bottom-color: rgba(255, 255, 255, .05); border-radius: 3px;
+  background: var(--da-glass);
+  box-shadow: var(--da-glass-edge);
+}
+/* красный штрих по кромке у карточек не нужен: монохром, цвет — только у крови */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-vcard, .r-tcol)::before { display: none; }
+/* клановая дисциплина — гранатовая метка слева, как в основной теме */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-disc.is-clan { box-shadow: inset 2px 0 0 #a51b2c, var(--da-glass-edge); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-act:hover { background: rgba(255, 255, 255, .06); }
+
+/* ── Заголовки разделов — рубрики рукописи: надпись потёртым золотом, буквица киноварью с золотой кромкой,
+   капля крови в золотом ободке, золотая филигрань. Тень — фильтром: при золоте через background-clip text-shadow мутит ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2 { color: var(--da-gold); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2 > span:first-child:not(.r-h2-tools) {
+  display: inline-block; line-height: 1.55; padding-top: 1px;
+  color: #d8b874; text-shadow: 0 1px 0 #000, 0 0 4px rgba(0, 0, 0, .95), 0 -1px 0 rgba(255, 236, 190, .12);
+}
+/* ::first-letter не принимает text-fill-color, поэтому золото — обычным цветом, а кромка буквицы — тенью */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2 > span:first-child:not(.r-h2-tools)::first-letter {
+  font-size: 1.6em; line-height: 1; margin-right: 1px; color: var(--da-cinnabar);
+  text-shadow: 0 0 1px rgba(236, 212, 156, .9), 0 1px 0 #000, 0 0 5px rgba(0, 0, 0, .9);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2::before {
+  width: 7px; height: 7px; border-radius: 0 50% 50% 50%; transform: rotate(45deg) translateY(1px);
+  background: radial-gradient(circle at 60% 60%, #e04556, #8a1222 60%, #2a030a); box-shadow: 0 0 0 1px #000, 0 0 0 2px rgba(201, 164, 92, .55);
+}
+/* нить начинается филигранью рукописи (assets/ui/da-divider.svg, tools/make_ornaments.mjs) и тает вправо — золотом */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2::after {
+  height: 16px; align-self: center;
+  background: linear-gradient(90deg, #e6c983, #c9a45c 22%, rgba(201, 164, 92, .5) 30%, rgba(201, 164, 92, .16) 70%, transparent);
+  -webkit-mask: url("../assets/ui/da-divider.svg") left center / auto 16px no-repeat, linear-gradient(#000, #000) 110px center / calc(100% - 110px) 1px no-repeat;
+  mask: url("../assets/ui/da-divider.svg") left center / auto 16px no-repeat, linear-gradient(#000, #000) 110px center / calc(100% - 110px) 1px no-repeat;
+}
+
+/* ── Корешок — узкая обсидиановая колонна ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-rail {
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 40%, transparent 41%),
+    linear-gradient(180deg, #0c0c0e, #030304);
+  border-right: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 1px 0 0 #000;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-rail::after {
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .1) 0 3px, transparent 3px 7px);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-rtab { color: #8d8983; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-rtab-coin {
+  border-color: rgba(255, 255, 255, .18);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .1) 0%, transparent 45%), #050506;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-rtab.active {
+  color: #f3f0eb; background: linear-gradient(90deg, rgba(255, 255, 255, .07), transparent 80%);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-rtab.active .r-rtab-coin {
+  border-color: #d23447; color: #fff;
+  background: radial-gradient(circle at 35% 28%, #ffd9dc 0 4%, #d23447 16%, #820f20 55%, #2a030a 100%);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-rtab.active::before { background: #ebe7e1; box-shadow: none; }
+
+/* ── Шапка — широкая пластина обсидиана над мрамором (текст сведений не ложится на прожилки) ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-head {
+  background: linear-gradient(176deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 34%, transparent 34.6%), linear-gradient(180deg, #0d0d0f, #050506);
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 1px 0 #000, 0 4px 0 rgba(0, 0, 0, .4);
+  padding-bottom: 12px;
+}
+/* полоса действий в шапке — тот же обсидиан, чуть глубже */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-head-acts { background: linear-gradient(180deg, #08080a, #020203); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-portrait-frame .r-portrait {
+  border-color: rgba(255, 255, 255, .2);
+  box-shadow: 0 0 0 3px #000, 0 0 0 4px rgba(255, 255, 255, .1);
+}
+
+/* Цветной герб клана — крупно в корешке слева сверху, без медальона (assets/clans/da, PNG без потерь). В шапке герба нет. */
+body.r-era-dark-ages .vtm20.r-actor .r-rail-sigil.is-era {
+  width: 88px; height: 92px; padding: 0; margin: 0 auto 24px; border: 0; border-radius: 0;
+  background: none; box-shadow: none;
+}
+body.r-era-dark-ages .vtm20.r-actor .r-rail-sigil.is-era .r-sym { transform: none; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-actor .r-rail-sigil.is-era .r-sym.is-color { filter: drop-shadow(0 0 1px rgba(240, 236, 228, .45)) drop-shadow(0 2px 4px #000); }
+body.r-era-dark-ages .vtm20.r-actor .r-rail-sigil.is-era.is-link:hover .r-sym { filter: drop-shadow(0 0 1px rgba(250, 246, 240, .8)) drop-shadow(0 0 8px rgba(0, 0, 0, .9)) brightness(1.1); }
+/* под гербом — флерон рукописи (assets/ui/da-fleuron.svg) вместо ромбика с нитью */
+body.r-era-dark-ages .vtm20.r-actor .r-rail-sigil.is-era::before { display: none; }
+body.r-era-dark-ages .vtm20.r-actor .r-rail-sigil.is-era::after {
+  bottom: -21px; width: 30px; height: 18px; box-shadow: none;
+  background: linear-gradient(180deg, rgba(240, 236, 228, .7), rgba(240, 236, 228, .32));
+  -webkit-mask: url("../assets/ui/da-fleuron.svg") center / contain no-repeat; mask: url("../assets/ui/da-fleuron.svg") center / contain no-repeat;
+}
+@container rsheet (max-width: 700px) {
+  body.r-era-dark-ages .vtm20.r-actor .r-rail-sigil.is-era { width: 44px; height: 46px; margin-bottom: 22px; }
+}
+
+/* ── Запас крови: обсидиан, кровь — гранатовые капли; заголовок — светлый, цифры — крупно ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-assignat { border-top: 1px solid var(--da-rim); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-assignat-title { color: #ebe7e1; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-drop svg { stroke: rgba(255, 255, 255, .22); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-drop.is-filled svg { fill: #a51b2c; stroke: #e04556; }
+
+/* ── Кнопки: обычные — маленькие пластины обсидиана со светлой гранью; главные и выбранные — гранат ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-btn, button, .r-vc-btn, .r-diff):not(.is-primary):not(.is-accent):not(.header-control):not(.is-active):not(.is-on) {
+  color: #e4e0da; border: 1px solid rgba(255, 255, 255, .22); border-radius: 2px;
+  background: linear-gradient(180deg, #1e1e21, #0a0a0b);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 0 0 1px #000;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-btn, button, .r-vc-btn, .r-diff):not(.is-primary):not(.is-accent):not(.header-control):not(.is-active):not(.is-on):hover {
+  color: #fff; border-color: rgba(255, 255, 255, .5); background: linear-gradient(180deg, #2c2c30, #111113);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-btn, button).is-primary,
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-btn, button).is-accent,
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-diff.is-active, .r-vc-btn.is-on) {
+  color: #fff; border: 1px solid #d23447; border-radius: 2px;
+  background: linear-gradient(180deg, #a01a2c, #5a0a16);
+  box-shadow: inset 0 1px 0 rgba(255, 210, 215, .25), 0 0 0 1px #000;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .5);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-btn, button).is-primary:hover,
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-btn, button).is-accent:hover {
+  background: linear-gradient(180deg, #b8233a, #6a0c1b);
+}
+
+/* ── Поля ввода — чёрные колодцы с тонкой гранью (сведения и имя в шапке листа остаются строками) ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(input[type=text], input[type=number], input[type=search], select, textarea):not(.r-name, .r-concept, .r-df *, .r-seal-select) {
+  background: #020203; border: 1px solid rgba(255, 255, 255, .14); border-radius: 2px;
+  box-shadow: inset 0 1px 0 #000;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(input, select, textarea):not(.r-name, .r-concept, .r-df *):focus { border-color: rgba(255, 255, 255, .5); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) input[type=checkbox] { background: #020203; border-color: rgba(255, 255, 255, .3); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) input[type=checkbox]:checked { background: linear-gradient(180deg, #a01a2c, #5a0a16); border-color: #d23447; }
+
+/* ── Клетки здоровья и квадраты Воли — чёрные колодцы ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-hbox-mark { background: #020203; border-color: rgba(255, 255, 255, .16); }
+
+/* ── Подвал — нижняя кромка обсидиана ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-foot {
+  background: linear-gradient(180deg, #0c0c0e, #030304);
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 -1px 0 #000;
+}
+
+/* ── Небольшие окна (броски, подтверждения): панелей в них нет, текст лежит прямо на камне — мрамор под вуалью ── */
+body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-dialog:is(.r-type-vampire, :not([class*="r-type-"])) {
+  --r-bg:
+    linear-gradient(118deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, .012) 30%, transparent 48%),
+    linear-gradient(rgba(6, 6, 7, .62), rgba(6, 6, 7, .62)),
+    var(--da-marble) -380px -260px / 1400px auto,
+    #0b0b0c;
+}
+
+/* ── Чат: сообщения и карточки бросков — те же пластины обсидиана, что и в окнах (чат лежит вне окон системы) ── */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .chat-message {
+  border: 1px solid rgba(255, 255, 255, .13); border-bottom-color: rgba(255, 255, 255, .05);
+  background:
+    linear-gradient(168deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 17%, transparent 17.6%),
+    linear-gradient(180deg, #0c0c0e, #040405);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 0 1px #000;
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .chat-message .message-header { border-bottom-color: rgba(255, 255, 255, .08); }
+body.r-era-dark-ages:not(.r-theme-light) :is(.r-roll-card, .r-item-card) {
+  --r-ink: #ebe7e1; --r-ink-2: #bdb8b1; --r-muted: #8d8983; --r-accent: #de5866; --r-red-t: #de5866;
+  background: linear-gradient(180deg, #08080a, #020203);
+  border-color: rgba(255, 255, 255, .1);
+}
+body.r-era-dark-ages:not(.r-theme-light) .r-roll-card::before { background: #a51b2c; }
+
+/* ── «Рукопись»: заголовки панелей и колонок — ровным золотом (буквицы — только у заголовков разделов: у панелей
+   r-banner на flex, а ::first-letter на flex не работает); кромки панелей — золотая линейка ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-banner, .r-colhead) {
+  color: var(--da-gold); text-shadow: 0 1px 0 #000;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-vcard, .r-tcol, .r-disc, .r-card-sec, .r-lib-card, .r-fx-card, .r-path, .r-assignat, .r-head-acts) {
+  border-bottom-color: rgba(201, 164, 92, .08);
+  box-shadow: inset 0 1px 0 rgba(236, 212, 156, .16), inset 0 0 0 1px rgba(0, 0, 0, .5), 0 0 0 1px #000, 0 4px 0 rgba(0, 0, 0, .45);
+}
+/* флерон под гербом и золотая нить шапки */
+body.r-era-dark-ages .vtm20.r-actor .r-rail-sigil.is-era::after { background: linear-gradient(180deg, #ecd49c, #a07a35); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-head { border-bottom-color: rgba(201, 164, 92, .3); }
+
+/* ── Золотое тиснение, как на кожаном переплёте XIII века: двойная золотая рамка внутри панели и ромбы-штампы
+   по углам (вместо кровавого штриха по кромке). Рамка — псевдоэлемент поверх панели, клики не ловит ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-vcard, .r-tcol) { padding: 12px 16px 11px; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-vcard, .r-tcol)::before {
+  display: block; content: ""; position: absolute; inset: 4px; width: auto; height: auto; left: 4px; top: 4px;
+  pointer-events: none; border-radius: 2px; border: 3px double rgba(201, 164, 92, .3);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%23d2ad62'/%3E%3Cpath d='M5 3L7 5L5 7L3 5Z' fill='%23140f08'/%3E%3C/svg%3E") 0 0 / 9px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%23d2ad62'/%3E%3Cpath d='M5 3L7 5L5 7L3 5Z' fill='%23140f08'/%3E%3C/svg%3E") 100% 0 / 9px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%23d2ad62'/%3E%3Cpath d='M5 3L7 5L5 7L3 5Z' fill='%23140f08'/%3E%3C/svg%3E") 0 100% / 9px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='%23d2ad62'/%3E%3Cpath d='M5 3L7 5L5 7L3 5Z' fill='%23140f08'/%3E%3C/svg%3E") 100% 100% / 9px no-repeat;
+  background-origin: border-box; background-clip: border-box;
+  margin: -1px;
+}
+
+/* ── Гравюрные значки корешка и полосы действий (assets/ui/icons-da, tools/make_da_icons.mjs — Recraft V4.1 Vector через IMG.LY):
+   значок game-icons (styles/r-icons.css, маска на ::after через --gi) подменяется гравюрой, цвет — от значка (золото, на открытой вкладке — белый, у опасных бросков — кровь) ── */
+/* слой маски — для всех семнадцати (у части знаков, например fa-book-open-reader, своего слоя в r-icons.css нет) */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire :is(.r-rtab[data-tab="traits"] .r-rtab-coin i, .r-rtab[data-tab="disciplines"] .r-rtab-coin i, .r-rtab[data-tab="gear"] .r-rtab-coin i, .r-rail-tool[data-action="openCreator"] i, .r-rail-tool[data-action="openRules"] i, .r-rail-tool[data-action="rollFree"] i, .r-act[data-action="hunt"] i, .r-act[data-action="awaken"] i, .r-act[data-action="downtime"] i, .r-act[data-action="attack"] i, .r-act[data-action="rollInitiative"] i, .r-act[data-action="takeDamage"] i, .r-act[data-action="hazard"] i, .r-act[data-action="rollVirtue"][data-kind="weakness"] i, .r-act[data-action="rollVirtue"][data-kind="frenzy"] i, .r-act[data-action="diablerie"] i, .r-act[data-action="rollVirtue"][data-kind="rotschreck"] i) { position: relative; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire :is(.r-rtab[data-tab="traits"] .r-rtab-coin i, .r-rtab[data-tab="disciplines"] .r-rtab-coin i, .r-rtab[data-tab="gear"] .r-rtab-coin i, .r-rail-tool[data-action="openCreator"] i, .r-rail-tool[data-action="openRules"] i, .r-rail-tool[data-action="rollFree"] i, .r-act[data-action="hunt"] i, .r-act[data-action="awaken"] i, .r-act[data-action="downtime"] i, .r-act[data-action="attack"] i, .r-act[data-action="rollInitiative"] i, .r-act[data-action="takeDamage"] i, .r-act[data-action="hazard"] i, .r-act[data-action="rollVirtue"][data-kind="weakness"] i, .r-act[data-action="rollVirtue"][data-kind="frenzy"] i, .r-act[data-action="diablerie"] i, .r-act[data-action="rollVirtue"][data-kind="rotschreck"] i)::before { color: transparent; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire :is(.r-rtab[data-tab="traits"] .r-rtab-coin i, .r-rtab[data-tab="disciplines"] .r-rtab-coin i, .r-rtab[data-tab="gear"] .r-rtab-coin i, .r-rail-tool[data-action="openCreator"] i, .r-rail-tool[data-action="openRules"] i, .r-rail-tool[data-action="rollFree"] i, .r-act[data-action="hunt"] i, .r-act[data-action="awaken"] i, .r-act[data-action="downtime"] i, .r-act[data-action="attack"] i, .r-act[data-action="rollInitiative"] i, .r-act[data-action="takeDamage"] i, .r-act[data-action="hazard"] i, .r-act[data-action="rollVirtue"][data-kind="weakness"] i, .r-act[data-action="rollVirtue"][data-kind="frenzy"] i, .r-act[data-action="diablerie"] i, .r-act[data-action="rollVirtue"][data-kind="rotschreck"] i)::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 1.25em; height: 1.25em; transform: translate(-50%, -50%); pointer-events: none;
+  background-color: currentColor; -webkit-mask: var(--gi) center / contain no-repeat; mask: var(--gi) center / contain no-repeat;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab[data-tab="traits"] .r-rtab-coin i::after { --gi: url("../assets/ui/icons-da/quill.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab[data-tab="disciplines"] .r-rtab-coin i::after { --gi: url("../assets/ui/icons-da/blood.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab[data-tab="gear"] .r-rtab-coin i::after { --gi: url("../assets/ui/icons-da/sword.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool[data-action="openCreator"] i::after { --gi: url("../assets/ui/icons-da/inkwell.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool[data-action="openRules"] i::after { --gi: url("../assets/ui/icons-da/tome.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool[data-action="rollFree"] i::after { --gi: url("../assets/ui/icons-da/dice.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="hunt"] i::after { --gi: url("../assets/ui/icons-da/moon.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="awaken"] i::after { --gi: url("../assets/ui/icons-da/moon-cloud.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="downtime"] i::after { --gi: url("../assets/ui/icons-da/hourglass.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="attack"] i::after { --gi: url("../assets/ui/icons-da/swords.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="rollInitiative"] i::after { --gi: url("../assets/ui/icons-da/bolt.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="takeDamage"] i::after { --gi: url("../assets/ui/icons-da/heart-crack.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="hazard"] i::after { --gi: url("../assets/ui/icons-da/sun.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="rollVirtue"][data-kind="weakness"] i::after { --gi: url("../assets/ui/icons-da/shield-crack.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="rollVirtue"][data-kind="frenzy"] i::after { --gi: url("../assets/ui/icons-da/wolf.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="diablerie"] i::after { --gi: url("../assets/ui/icons-da/skull.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="rollVirtue"][data-kind="rotschreck"] i::after { --gi: url("../assets/ui/icons-da/flame.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab-coin i { color: #c9a45c; font-size: 19px; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab.active .r-rtab-coin i { color: #fff6e6; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool { color: #b39257; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool:hover { color: #ecd49c; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act i { color: rgba(201, 164, 92, .88); font-size: 14.5px; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act:hover i { color: #ecd49c; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act.is-hot i { color: var(--r-accent); font-size: 16.5px; }
+
+/* ── Вкладки: списки, лежавшие прямо на мраморе (достоинства, оружие, броня, снаряжение, эффекты, ритусы, родословная,
+   хроника, опыт), — на тихих пластинах обсидиана с тонкой золотой кромкой: мрамор виден в полях, под текстом спокойно ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire :is(.r-fx-mods, .r-fx-trait, .r-fx-weakness, .r-cols2 > .r-col, .r-cols2 > .r-row-wrap, .r-wpn-list, .r-lin, .r-timeline, .r-xp-sum, .r-xp-log, .r-edge-list > *) {
+  background: linear-gradient(180deg, rgba(11, 11, 13, .88), rgba(4, 4, 5, .88));
+  border: 1px solid rgba(201, 164, 92, .15); border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(236, 212, 156, .07), 0 0 0 1px rgba(0, 0, 0, .7);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire :is(.r-fx-mods, .r-cols2 > .r-col, .r-cols2 > .r-row-wrap, .r-wpn-list, .r-lin, .r-xp-log, .r-xp-sum) { padding: 8px 12px; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-fx-trait { padding: 6px 12px; margin-bottom: 4px; }
+/* заголовок раздела внутри колонки-пластины (достоинства, недостатки, броня…) — без лишнего отступа сверху */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-cols2 > .r-col > .r-h2:first-child { margin-top: 2px; }
+/* значки корешка — одного зрительного размера: широкие прежние (палочка, свиток, книга) чуть меньше,
+   узкие гравюры (перо, капля, меч) чуть больше */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab-coin i::after { width: 21px; height: 21px; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire :is(.r-rtab[data-tab="traits"], .r-rtab[data-tab="disciplines"], .r-rtab[data-tab="gear"]) .r-rtab-coin i::after { width: 27px; height: 27px; }

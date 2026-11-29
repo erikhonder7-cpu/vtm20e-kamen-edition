@@ -252,6 +252,7 @@ Hooks.once("setup", () => {
   ensureStyles(["styles/r-foundry.css", "styles/r-hud.css", "styles/r-city.css", "styles/r-pause.css"]);
   document.body.classList.toggle("r-skin", game.settings.get(SYSTEM_ID, "uiSkin"));
   document.body.classList.toggle("r-theme-light", game.settings.get(SYSTEM_ID, "sheetTheme") === "light");
+  document.body.classList.toggle("r-era-dark-ages", game.settings.get(SYSTEM_ID, "era") === "darkAges");   // тема эпохи: styles/r-dark-ages.css
 });
 
 // Список игроков: «[Ведущий]» или «[персонаж]» из имени — отдельной подписью, без скобок
@@ -564,8 +565,10 @@ function registerSettings() {
     name: "VTM20.Settings.Era.Name", hint: "VTM20.Settings.Era.Hint",
     scope: "world", config: true, type: String, default: "revolution",
     choices: Object.fromEntries(Object.entries(VTM20.eras).map(([k, v]) => [k, v.label])),
-    onChange: () => {
+    onChange: v => {
+      document.body.classList.toggle("r-era-dark-ages", v === "darkAges");
       for (const app of foundry.applications.instances.values()) if (app.document?.documentName === "Actor") app.render();
+      refreshCalendar(); paintClockBar();   // от эпохи зависят дата по умолчанию и подпись «год Свободы»
     }
   });
   // прежний переключатель «Контент из Dark Ages» — заменён настройкой «Редакции и источники»; хранится, чтобы перенести

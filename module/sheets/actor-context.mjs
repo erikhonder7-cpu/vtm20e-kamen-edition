@@ -145,6 +145,8 @@ export function prepareHeader(sheet, ctx) {
     : actor.type === "demon" ? Codex.houseSymbol(actor.system.house) : null;   // падший — герб Дома
   ctx.sigil = { sym: sym(a) ?? Codex.sectSymbol(s.details.sect), label: ctx.house?.name || a.clanLabel || s.details.sect || "", clan: a.type === "vampire" && !!Codex.clan(s.clan),
     img: VTM20.typeSigil(a.type) };
+  // Тёмные века: цветной герб клана — крупно в корешке слева сверху; в шапке тогда водяного знака нет
+  if (VTM20.isDarkAges() && a.type === "vampire" && ctx.sigil.sym?.color) ctx.sigil.rail = ctx.sigil.sym;
   // Состояние на портрете: раны — кровавая дымка по краям, состояния (ярость, торпор…) — оттенок и значки
   const st = a.statuses ?? new Set();
   // призрак: Корпус до 10 ячеек — дымка по доле урона, как на шкале из семи
