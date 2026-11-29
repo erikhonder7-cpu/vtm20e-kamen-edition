@@ -325,7 +325,22 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-creator:is(.r-type-vampire, :n
   box-shadow: inset 2px 0 0 #d23447, 0 0 0 1px #000;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-creator:is(.r-type-vampire, :not([class*="r-type-"])) .r-cr-clancard { box-shadow: inset 2px 0 0 #a51b2c, 0 0 0 1px #000; }
-body.r-era-dark-ages .vtm20.r-creator .r-cr-medal:has(> .r-sym.is-color) {
+/* мастер и справочник кланов (у обоих медальон — r-cr-medal) */
+body.r-era-dark-ages .vtm20 .r-cr-medal:has(> .r-sym.is-color) {
   border: 0; border-radius: 0; padding: 0; background: none; box-shadow: none;
 }
-body.r-era-dark-ages .vtm20.r-creator .r-cr-medal > .r-sym.is-color { transform: none; filter: drop-shadow(0 0 1px rgba(240, 236, 228, .45)) drop-shadow(0 2px 0 #000); }
+body.r-era-dark-ages .vtm20 .r-cr-medal > .r-sym.is-color { transform: none; filter: drop-shadow(0 0 1px rgba(240, 236, 228, .45)) drop-shadow(0 2px 0 #000); }
+
+/* Справочник кланов: цветной герб уже стоит крупно в шапке карточки — бледный водяной знак того же герба справа его дублировал */
+body.r-era-dark-ages .vtm20 .r-sym.r-cl-watermark.is-color { display: none; }
+
+/* ── Кубики в чате (Тёмные века): резная кость вместо гравированного куба Революции. Успех — старая кость с тёмной резьбой
+   цифры, десятка — кость с золочёными боками и цифрой кровью, промах — обсидиан с потускневшим золотом по рёбрам,
+   единица — кровь. Цвета — переменными граней (r-chat.css, .r-die.is-d10), форма та же ── */
+body.r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([class*="r-type-"])) .r-die.is-d10 {
+  --d-hatch: repeating-linear-gradient(125deg, rgba(60, 38, 14, .32) 0 1px, transparent 1px 3px);
+}
+body.r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([class*="r-type-"])) .r-die.is-d10.is-hit { --d-face: #e8dcc0; --d-side: #a8895c; color: #2b1d12; }
+body.r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([class*="r-type-"])) .r-die.is-d10.is-ten { --d-face: #f3e8cf; --d-side: #c9a45c; color: #a51b2c; }
+body.r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([class*="r-type-"])) .r-die.is-d10.is-miss { --d-face: #121113; --d-side: #1c1a1d; --d-edge: rgba(201, 164, 92, .45); --d-ink: #a39478; }
+body.r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([class*="r-type-"])) .r-die.is-d10.is-one { --d-face: #7a0f1d; --d-edge: rgba(236, 212, 156, .55); color: #f3e8cf; }
