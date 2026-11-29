@@ -48,7 +48,8 @@ for (const [src, dst] of PAIRS) {
         if (r instanceof CSSStyleRule) {
           const lines = [];
           for (let i = 0; i < r.style.length; i++) {
-            const name = r.style[i], val = r.style.getPropertyValue(name), nv = conv(val);
+            const name = r.style[i]; if (name.startsWith("--rj-")) continue;                // пергамент журналов — один на оба стиля
+            const val = r.style.getPropertyValue(name), nv = conv(val);
             if (nv !== val) lines.push(`  ${name}: ${nv}${r.style.getPropertyPriority(name) ? " !important" : ""};`);
           }
           if (lines.length) { text += `${guard(r.selectorText)} {\n${lines.join("\n")}\n}\n`; rules++; decls += lines.length; }

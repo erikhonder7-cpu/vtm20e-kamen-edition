@@ -110,12 +110,12 @@ body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journa
 }
 body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(input, select, textarea):focus { border-color: #c9a45c; box-shadow: 0 0 0 1px rgba(201, 164, 92, .35); outline: none; }
 /* выбранный пункт в боковых списках окон (категории настроек и т. п.) */
-body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) :is(button.plain, a, li).active {
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(button.plain, a, li).active {
   box-shadow: inset 2px 0 0 #c9a45c, 0 0 0 1px rgba(201, 164, 92, .25); background: linear-gradient(90deg, rgba(201, 164, 92, .12), transparent 85%);
 }
-body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) :is(h2, h3, legend) { color: #d8b874; border-bottom-color: rgba(201, 164, 92, .22); }
-body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) :is(fieldset) { border-color: rgba(201, 164, 92, .18); }
-body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) .form-group > label { color: #e3d6b6; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(h2, h3, legend) { color: #d8b874; border-bottom-color: rgba(201, 164, 92, .22); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(fieldset) { border-color: rgba(201, 164, 92, .18); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) .form-group > label { color: #e3d6b6; }
 
 /* ── Уведомления, HUD жетона, трекер боя ── */
 body.r-era-dark-ages.r-skin:not(.r-theme-light) #notifications .notification:not(.error, .warning) {
@@ -129,3 +129,12 @@ body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(a.button, button, kbd) { --b
 body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(input, select, textarea, code-mirror) { --input-focus-outline-color: #a07a35; }
 body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(input[type=checkbox], input[type=radio]) { --checkbox-checked-color: #a07a35; accent-color: #a07a35; }
 body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(input[type=checkbox], input[type=radio]):hover { --checkbox-background-color: #2a2213; }
+
+/* Журналы в Тёмных веках — пергамент: тёплая кожа вместо серой бумаги, бурые чернила, подпалённые края.
+   Переменные --rj-* (r-foundry.css) серебрение не трогает (tools/make_da_silver.mjs): пергамент один в обоих стилях. */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .journal-entry {
+  --rj-paper: #ddc9a0; --rj-paper-2: #cfb889; --rj-ink: #2a1c10; --rj-ink-2: #5a442d; --rj-rule: rgba(70, 44, 18, .32);
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .journal-entry .journal-entry-content {
+  box-shadow: inset 0 0 90px rgba(120, 72, 24, .5), inset 0 0 22px rgba(80, 48, 14, .55), inset 0 0 3px rgba(40, 24, 8, .6);
+}

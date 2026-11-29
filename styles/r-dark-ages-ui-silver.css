@@ -162,21 +162,21 @@ body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not
   border-left-color: rgb(156, 172, 198);
   box-shadow: rgba(156, 172, 198, 0.35) 0px 0px 0px 1px;
 }
-body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) :is(button.plain, a, li).active {
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(button.plain, a, li).active {
   box-shadow: rgb(156, 172, 198) 2px 0px 0px inset, rgba(156, 172, 198, 0.25) 0px 0px 0px 1px;
   background-image: linear-gradient(90deg, rgba(156, 172, 198, 0.12), transparent 85%);
 }
-body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) :is(h2, h3, legend) {
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(h2, h3, legend) {
   color: rgb(173, 191, 221);
   border-bottom-color: rgba(156, 172, 198, 0.22);
 }
-body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) :is(fieldset) {
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(fieldset) {
   border-top-color: rgba(156, 172, 198, 0.18);
   border-right-color: rgba(156, 172, 198, 0.18);
   border-bottom-color: rgba(156, 172, 198, 0.18);
   border-left-color: rgba(156, 172, 198, 0.18);
 }
-body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) .form-group > label {
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) .form-group > label {
   color: rgb(200, 220, 254);
 }
 body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .placeable-hud .control-icon {
