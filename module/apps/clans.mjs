@@ -3,7 +3,7 @@
 // секта, Дисциплины, слабость, клановые достоинства и недостатки (data/merits.json, поле clan).
 // Открывается из мастера создания (карточка клана) и из листа (герб на корешке, прозвище в шапке).
 
-import { SYSTEM_PATH } from "../config.mjs";
+import { SYSTEM_PATH, VTM20 } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
 import { applyGlossary } from "../ui/glossary.mjs";
 import { cardTools } from "../ui/atlas-links.mjs";
@@ -68,7 +68,7 @@ class ClanAtlas extends HandlebarsApplicationMixin(ApplicationV2) {
       .map(x => ({ key: x.key, name: apos(x.name), sym: Codex.clanSymbol(x.key) }));
     return {
       ...c, name: apos(c.name), sym: Codex.clanSymbol(c.key), groupLabel: t(`ClanGroup.${c.group}`), parent: parent && { ...parent, name: apos(parent.name) },
-      kin, kinLabel: t(parent ? "Clans.KinOther" : "Clans.Kin"),
+      kin, kinLabel: t(parent ? "Clans.KinOther" : VTM20.isDarkAges() ? "Clans.KinDA" : "Clans.Kin"),   // в 1242 году антитрибу нет — нет Шабаша
       // о клане: кто они и чем живут (data/clan-lore.json, пересказ по книгам); в Тёмных веках — текст эпохи (lore в data/dark-ages.json)
       lore: c.lore ?? Codex["clan-lore"]?.[c.key] ?? "",
       discs: (c.disciplines ?? []).map(k => ({ label: Codex.disciplineLabel(k), sym: Codex.disciplineSymbol(k) })),
