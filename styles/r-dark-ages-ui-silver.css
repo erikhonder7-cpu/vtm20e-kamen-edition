@@ -207,3 +207,87 @@ body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) :is(input[type="
   --checkbox-checked-color: #758195;
   accent-color: rgb(117, 129, 149);
 }
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap {
+  --c-line: rgba(156, 172, 198, .12);
+  --c-line-2: rgba(156, 172, 198, .24);
+  --c-line-3: rgba(156, 172, 198, .38);
+  --c-bone: #c8dcfe;
+  --c-bone-b: #d7ecff;
+  --c-bone-2: #adbfdc;
+  --c-muted: #818fa5;
+  --c-dim: #6a7587;
+  --c-blood: #822333;
+  --c-blood-b: #a13b4c;
+  --c-blood-d: #541620;
+  --c-blood-dd: #25090e;
+  --c-warn: #9cacc6;
+  --c-plate-shadow: 0 0 0 1px #000, 0 0 0 2px rgba(156, 172, 198, .22), 0 18px 40px rgba(0, 0, 0, .7);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-sheet {
+  border-bottom-color: rgba(156, 172, 198, 0.45);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-side {
+  border-right-color: rgba(156, 172, 198, 0.22);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap :is(.rc-tgroup, .rc-tools > .rc-toolset, .rc-clock, .rc-modes, .rc-inspector, .maplibregl-ctrl-group) {
+  border-top-color: rgba(156, 172, 198, 0.3);
+  border-right-color: rgba(156, 172, 198, 0.3);
+  border-bottom-color: rgba(156, 172, 198, 0.3);
+  border-left-color: rgba(156, 172, 198, 0.3);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap :is(.rc-toolset a, .rc-modes a, .rc-seg a, .rc-paces a) {
+  border-right-color: rgba(156, 172, 198, 0.12);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap :is(.rc-toolset a, .rc-modes a, .rc-seg a, .rc-paces a).on {
+  color: rgb(215, 236, 255);
+  background-image: linear-gradient(rgba(156, 172, 198, 0.2), rgba(156, 172, 198, 0.04));
+  box-shadow: rgb(156, 172, 198) 0px -2px 0px inset;
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .maplibregl-ctrl-group button:hover {
+  background-color: rgba(156, 172, 198, 0.14);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .maplibregl-ctrl-group button + button {
+  border-top-color: rgba(156, 172, 198, 0.14);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-handle {
+  color: rgb(184, 203, 234);
+  border-bottom-color: rgba(156, 172, 198, 0.55);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-handle:hover {
+  color: rgb(215, 236, 255);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-handle > i:first-child {
+  color: rgb(156, 172, 198);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap :is(.rc-head h2, .rc-city) {
+  color: rgb(203, 224, 255);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-sect {
+  color: rgb(156, 172, 198);
+  border-bottom-color: rgba(156, 172, 198, 0.26);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-body li.on {
+  border-left-color: rgb(156, 172, 198);
+  background-image: linear-gradient(90deg, rgba(156, 172, 198, 0.14), transparent 85%);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap :is(.rc-search, .rc-citysel, .rc-edit input, .rc-edit select, .rc-edit textarea) {
+  border-top-color: rgba(156, 172, 198, 0.22);
+  border-right-color: rgba(156, 172, 198, 0.22);
+  border-bottom-color: rgba(156, 172, 198, 0.22);
+  border-left-color: rgba(156, 172, 198, 0.22);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-group h4 {
+  color: rgb(184, 203, 234);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-edit {
+  border-left-color: rgb(156, 172, 198);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rs-board {
+  --rs-brass: #828fa5;
+  --rs-brass-b: #d7ecff;
+  --rs-bone: #d0e6ff;
+  --rs-bone-2: #adbfdc;
+  --rs-dim: #6f7a8d;
+  --rs-blood: #822333;
+  --rs-blood-b: #a13b4c;
+}

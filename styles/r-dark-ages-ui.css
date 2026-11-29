@@ -138,3 +138,50 @@ body.r-era-dark-ages.r-skin:not(.r-theme-light) .journal-entry {
 body.r-era-dark-ages.r-skin:not(.r-theme-light) .journal-entry .journal-entry-content {
   box-shadow: inset 0 0 90px rgba(120, 72, 24, .5), inset 0 0 22px rgba(80, 48, 14, .55), inset 0 0 3px rgba(40, 24, 8, .6);
 }
+
+/* ══ Штора карты («Город», с модулем Руси — «Русь») и стол «Стратегии» в Тёмных веках ══
+   Как боковая панель: мрамор под вуалью; плашки инструментов, часы, вкладки и ярлык шторы — обсидиан с золотой кромкой;
+   включённое — золотом (в стиле «Серебро и бордо» — серебром), кость — тёплая, кровь — та же, что на листе.
+   r-city.css грузится вне слоя (ensureStyles), r-strategy.css — в слое; правила ниже сильнее обоих. */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap {
+  --c-ink-2: #0b0b0d; --c-line: rgba(201, 164, 92, .12); --c-line-2: rgba(201, 164, 92, .24); --c-line-3: rgba(201, 164, 92, .38);
+  --c-bone: #e3d6b6; --c-bone-b: #f3e6c4; --c-bone-2: #c9b994; --c-muted: #9a8a66; --c-dim: #7f7155; --c-dim-2: #5e5440;
+  --c-blood: #a3192d; --c-blood-b: #c8323f; --c-blood-d: #6a0f1c; --c-blood-dd: #2e060c; --c-warn: #c9a45c;
+  --c-mat-asphalt: linear-gradient(rgba(5, 5, 7, .82), rgba(5, 5, 7, .82)), url("../assets/ui/marble-black.webp") 0 0 / 1400px auto, #0b0b0c;
+  --c-mat-steel: linear-gradient(rgba(6, 6, 8, .76), rgba(6, 6, 8, .76)), url("../assets/ui/marble-black.webp") 300px 0 / 1400px auto, #0b0b0c;
+  --c-mat-concrete: linear-gradient(168deg, rgba(255, 255, 255, .06) 0%, rgba(255, 255, 255, .015) 17%, transparent 17.6%), linear-gradient(180deg, #121215, #070708);
+  --c-mat-leather: linear-gradient(168deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 17%, transparent 17.6%), linear-gradient(180deg, #111114, #050506);
+  --c-plate-shadow: 0 0 0 1px #000, 0 0 0 2px rgba(201, 164, 92, .22), 0 18px 40px rgba(0, 0, 0, .7);
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-sheet { border-bottom: 1px solid rgba(201, 164, 92, .45); box-shadow: 0 1px 0 #000, 0 12px 40px rgba(0, 0, 0, .85); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-side { border-right: 1px solid rgba(201, 164, 92, .22); box-shadow: 1px 0 0 #000; }
+/* плашки поверх карты: обсидиан, золотая кромка */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap :is(.rc-tgroup, .rc-tools > .rc-toolset, .rc-clock, .rc-modes, .rc-inspector, .maplibregl-ctrl-group) {
+  border: 1px solid rgba(201, 164, 92, .3); box-shadow: 0 0 0 1px #000, 0 6px 18px rgba(0, 0, 0, .65);
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap :is(.rc-modes, .maplibregl-ctrl-group) { background: var(--c-mat-leather); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap :is(.rc-toolset a, .rc-modes a, .rc-seg a, .rc-paces a) { border-right-color: rgba(201, 164, 92, .12); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap :is(.rc-toolset a, .rc-modes a, .rc-seg a, .rc-paces a).on {
+  color: #f3e6c4; background: linear-gradient(180deg, rgba(201, 164, 92, .2), rgba(201, 164, 92, .04)); box-shadow: inset 0 -2px 0 #c9a45c;
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .maplibregl-ctrl-group button:hover { background: rgba(201, 164, 92, .14); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .maplibregl-ctrl-group button + button { border-top-color: rgba(201, 164, 92, .14); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap :is(.rc-hintbar, .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib.maplibregl-compact) { background: rgba(6, 6, 8, .88); }
+/* ярлык шторы */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-handle { color: #d8c49a; border-bottom: 1px solid rgba(201, 164, 92, .55); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-handle:hover { color: #f3e6c4; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-handle > i:first-child { color: #c9a45c; }
+/* боковая панель: заголовки разделов — золотом, выбранное — золотая кромка */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap :is(.rc-head h2, .rc-city) { color: #ecd9ad; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-sect { color: #c9a45c; border-bottom-color: rgba(201, 164, 92, .26); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-body li.on { border-left-color: #c9a45c; background: linear-gradient(90deg, rgba(201, 164, 92, .14), transparent 85%); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap :is(.rc-search, .rc-citysel, .rc-edit input, .rc-edit select, .rc-edit textarea) { border-color: rgba(201, 164, 92, .22); background: rgba(0, 0, 0, .55); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-group h4 { color: #d8c49a; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rc-edit { border-left-color: #c9a45c; }
+/* стол «Стратегии»: обсидиан и мрамор, латунь — золотом */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #r-citymap .rs-board {
+  --rs-table: #08080a; --rs-felt: #0e0e10; --rs-plate: #141417; --rs-brass: #a08a5c; --rs-brass-d: #4a4232; --rs-brass-b: #f3e6c4;
+  --rs-bone: #ecdfc0; --rs-bone-2: #c9b994; --rs-dim: #84765a; --rs-blood: #a3192d; --rs-blood-b: #c8323f;
+  background: radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0, 0, 0, .6) 100%),
+    linear-gradient(rgba(5, 5, 7, .84), rgba(5, 5, 7, .84)), url("../assets/ui/marble-black.webp") 0 0 / 1400px auto, #0b0b0c;
+}
