@@ -56,13 +56,13 @@ export function openCourt(sect, seatId) {
 }
 
 /** Новое поселение с должностями по умолчанию. */
-const newSeat = (id, name = "", extra = {}) => ({ id, name, rule: "prince", liege: "", relation: "vassal", enabled: true, place: null, lat: null, lng: null, note: "",
+const newSeat = (id, name = "", extra = {}) => ({ id, name, rule: "prince", liege: "", relation: "vassal", enabled: false, place: null, lat: null, lng: null, note: "",
   offices: {}, history: [], ...extra });
 /** Все поселения; старый общий двор — «main». Должности по умолчанию — там, где ведущий ещё ничего не менял. */
 export function readSeats() {
   const raw = foundry.utils.deepClone(game.settings.get(SYSTEM_ID, "court") ?? {});
   if (!raw.seats) {
-    const main = newSeat("main", "", { offices: raw.offices ?? {}, history: raw.history ?? [] });
+    const main = newSeat("main", "", { offices: raw.offices ?? {}, history: raw.history ?? [], enabled: true });   // прежний общий двор игроки видели
     raw.seats = { main }; raw.current = "main"; raw.v = 2;
     delete raw.offices; delete raw.history;
   }
@@ -91,7 +91,6 @@ export async function courtAtPlace(kind, it) {
   const all = readSeats();
   let s = Object.values(all.seats).find(x => x.place?.kind === kind && x.place?.id === it.id);
   if (!s) { s = newSeat(uid(), it.name || "", { place: { kind, id: it.id }, lat: it.lat ?? null, lng: it.lng ?? null }); all.seats[s.id] = s; }
-  else s.enabled = true;
   all.current = s.id;
   await writeSeats(all);
   return openCourt(null, s.id);
@@ -103,12 +102,69 @@ const officeTitle = o => o.title || t(`Court.Office.${o.key || "custom"}`);
 function statusOf(actor) {
   return Math.max(0, ...(actor?.items ?? []).filter(i => i.type === "background" && /^статус/i.test(i.name)).map(i => i.system.value ?? 0));
 }
-/** Глава поселения — первая занятая должность главного раздела (князь, архиепископ…). */
+/** Главный раздел поселения: в Тёмных веках — двор князя, иначе по форме власти. */
+const mainSect = s => VTM20.isDarkAges() ? "court" : s.rule === "sabbat" ? "sabbat" : s.rule === "anarch" ? "anarch" : "camarilla";
+/** Глава поселения — первая должность главного раздела (князь, архиепископ…). */
 function headOf(s) {
-  const first = (s.offices[VTM20.isDarkAges() ? "court" : s.rule === "sabbat" ? "sabbat" : s.rule === "anarch" ? "anarch" : "camarilla"] ?? [])[0];
+  const first = (s.offices[mainSect(s)] ?? [])[0];
   const a = first?.actorId ? game.actors.get(first.actorId) : null;
   return a?.name ?? first?.name ?? "";
 }
+/** Портрет и герб клана для досок: лист персонажа или только имя. */
+function whoOf(o) {
+  const a = o?.actorId ? game.actors.get(o.actorId) : null;
+  const sym = a?.isVampire ? Codex.clanSymbol(a.system.clan) : null;
+  return { id: o?.id ?? "", title: o ? officeTitle(o) : "", name: a?.name ?? o?.name ?? "", img: a && !/mystery-man/.test(a.img) ? a.img : null, actorId: a?.id ?? "",
+    vacant: !a && !o?.name, crest: sym?.src ?? null, crestColor: !!sym?.color, crestLum: !!sym?.lum,
+    clan: a ? (a.isVampire ? a.clanLabel : game.i18n.localize(`TYPES.Actor.${a.type}`)) : "", gen: a?.isVampire ? a.system.generation : null };
+}
+/** Подробно о занимающем должность — для карточки персонажа на доске: Статус, домен, заметка ведущего;
+ *  происхождение (сир, секта, образ, возраст) — тем, кому лист открыт хотя бы для наблюдения. */
+export function officeDetail(seatId, officeId) {
+  const s = readSeats().seats[seatId];
+  const o = s && Object.values(s.offices).flat().find(x => x.id === officeId);
+  if (!o) return null;
+  const a = o.actorId ? game.actors.get(o.actorId) : null, gm = game.user.isGM;
+  const see = !!a && (gm || a.testUserPermission(game.user, "OBSERVER"));
+  const d = a?.system.details ?? {};
+  const spots = citySpots(), dom = o.domain ? [...spots.zones, ...spots.markers].find(x => x.kind === o.domain.kind && x.id === o.domain.id) : null;
+  return { ...whoOf(o), seat: seatName(s), status: a ? statusOf(a) : 0, img: a?.img ?? null, sheet: !!a && (gm || a.testUserPermission(game.user, "LIMITED")),
+    domain: dom?.name ?? null, domainRef: dom ? `${o.domain.kind}:${o.domain.id}` : null, note: gm ? o.note ?? "" : "",
+    bio: see ? [["Сир", d.sire], ["Секта", d.sect], ["Образ", d.concept], ["Обращён", d.embraced], ["Возраст на вид", d.apparentAge]].filter(([, v]) => v) : [] };
+}
+/** Сводка поселения для досок модулей (Русь: роспись дворов и грамота поселения): разделы с должностями, вассалы. */
+export function seatSummary(id) {
+  const all = readSeats(), s = all.seats[id];
+  if (!s) return null;
+  const gm = game.user.isGM;
+  return {
+    id: s.id, name: seatName(s), rule: s.rule || "prince", ruleLabel: t(`Court.Rule.${s.rule || "prince"}`), head: headOf(s), headWho: whoOf((s.offices[mainSect(s)] ?? [])[0]), main: mainSect(s),
+    liege: all.seats[s.liege] && (all.seats[s.liege].enabled || gm) ? { id: s.liege, name: seatName(all.seats[s.liege]) } : null,
+    relation: s.relation || "vassal", relLabel: t(`Court.Rel.${s.relation || "vassal"}`), open: !!s.enabled, place: s.place, lat: s.lat, lng: s.lng,
+    note: gm ? s.note : "",
+    history: s.history.slice(0, 6),
+    sects: sectsFor().map(k => ({ key: k, label: t(`Court.Sect.${k}`), rows: s.offices[k].map(whoOf) })).filter(x => x.rows.length),
+    vassals: Object.values(all.seats).filter(x => x.liege === s.id && (x.enabled || gm)).map(x => ({ id: x.id, name: seatName(x), relation: x.relation || "vassal", rel: t(`Court.Rel.${x.relation || "vassal"}`), open: !!x.enabled,
+      ruleLabel: t(`Court.Rule.${x.rule || "prince"}`), headWho: whoOf((x.offices[mainSect(x)] ?? [])[0]) }))
+  };
+}
+/** Открыть двор поселения игрокам или закрыть (ведущий). */
+export async function setSeatOpen(id, open) {
+  if (!game.user.isGM) return;
+  const all = readSeats();
+  if (!all.seats[id]) return;
+  all.seats[id].enabled = !!open;
+  await writeSeats(all);
+}
+/** Новое поселение по имени (ведущий) — id нового. */
+export async function addSeat(name) {
+  if (!game.user.isGM || !name) return null;
+  const all = readSeats(), s = newSeat(uid(), String(name).slice(0, 60));
+  all.seats[s.id] = s; all.current = s.id;
+  await writeSeats(all);
+  return s.id;
+}
+
 /** Строка о дворе для карточки места на карте. */
 export function courtLine(s) {
   const all = readSeats().seats, liege = all[s.liege];
@@ -387,9 +443,9 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
 let mapApi = null;
 const EMPTY = { type: "FeatureCollection", features: [] };
 function courtGeo() {
-  const seats = courtSeats().filter(s => s.enabled && s.lat != null), by = Object.fromEntries(seats.map(s => [s.id, s]));
+  const seats = courtSeats().filter(s => s.lat != null), by = Object.fromEntries(seats.map(s => [s.id, s]));
   return {
-    pts: { type: "FeatureCollection", features: seats.map(s => ({ type: "Feature", properties: { id: s.id, head: !s.liege || !by[s.liege] ? 1 : 0 },
+    pts: { type: "FeatureCollection", features: seats.map(s => ({ type: "Feature", properties: { id: s.id, head: !s.liege || !by[s.liege] ? 1 : 0, open: s.enabled ? 1 : 0 },
       geometry: { type: "Point", coordinates: [s.lng, s.lat] } })) },
     lines: { type: "FeatureCollection", features: seats.filter(s => by[s.liege]).map(s => ({ type: "Feature", properties: { rel: s.relation || "vassal" },
       geometry: { type: "LineString", coordinates: [[s.lng, s.lat], [by[s.liege].lng, by[s.liege].lat]] } })) }
@@ -411,7 +467,7 @@ registerCityExtension({
       paint: { "line-color": ["match", ["get", "rel"], "rival", "#b0404c", "#c9a45c"], "line-opacity": .75, "line-width": z(6, 1.2, 12, 2.4),
         "line-dasharray": ["match", ["get", "rel"], "vassal", ["literal", [1, 0]], ["literal", [2, 2]]] } });
     add({ id: "rc-courts", type: "circle", source: "rc-courts", paint: { "circle-radius": ["case", ["==", ["get", "head"], 1], z(6, 12, 12, 22), z(6, 9, 12, 17)],
-      "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#d6b26a", "circle-stroke-width": ["case", ["==", ["get", "head"], 1], 2.6, 1.6], "circle-stroke-opacity": .9 } });
+      "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#d6b26a", "circle-stroke-width": ["case", ["==", ["get", "head"], 1], 2.6, 1.6], "circle-stroke-opacity": ["case", ["==", ["get", "open"], 1], .9, .4] } });
     drawCourtLayer();
   } }]
 });
