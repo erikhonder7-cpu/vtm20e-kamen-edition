@@ -19,11 +19,21 @@
     </div>
     <nav class="r-xw-cats r-court-side-scroll">
       {{#each cats}}
-      <a class="r-xw-cat {{#if active}}is-active{{/if}}" data-action="sect" data-sect="{{key}}"><i class="fa-solid {{icon}}"></i><span>{{label}}</span><small>{{filled}}/{{n}}</small></a>
+      <a class="r-xw-cat {{#if active}}is-active{{/if}} {{#if head}}is-head{{/if}}" data-action="sect" data-sect="{{key}}" {{#if head}}data-tooltip="{{localize 'VTM20.Court.Group.Head'}}"{{/if}}><i class="fa-solid {{icon}}"></i><span>{{label}}</span><small>{{filled}}/{{n}}</small></a>
+      {{#if (and @root.gm active)}}
+      <div class="r-court-gtools">
+        <a data-action="moveGroup" data-group="{{key}}" data-dir="-1" class="{{#if first}}is-off{{/if}}" data-tooltip="{{localize 'VTM20.Court.Group.Up'}}"><i class="fa-solid fa-arrow-up"></i></a>
+        <a data-action="moveGroup" data-group="{{key}}" data-dir="1" class="{{#if last}}is-off{{/if}}" data-tooltip="{{localize 'VTM20.Court.Group.Down'}}"><i class="fa-solid fa-arrow-down"></i></a>
+        <a data-action="renameGroup" data-group="{{key}}" data-tooltip="{{localize 'VTM20.Court.Group.Rename'}}"><i class="fa-solid fa-pen"></i></a>
+        {{#unless head}}<a data-action="headGroup" data-group="{{key}}" data-tooltip="{{localize 'VTM20.Court.Group.MakeHead'}}"><i class="fa-solid fa-crown"></i></a>{{/unless}}
+        <a data-action="removeGroup" data-group="{{key}}" data-tooltip="{{localize 'VTM20.Court.Group.Remove'}}"><i class="fa-solid fa-trash"></i></a>
+      </div>
+      {{/if}}
       {{/each}}
+      {{#if gm}}<a class="r-xw-cat r-court-gadd" data-action="addGroup"><i class="fa-solid fa-folder-plus"></i><span>{{localize "VTM20.Court.Group.Add"}}</span></a>{{/if}}
       <a class="r-xw-cat {{#if history}}is-active{{/if}}" data-action="sect" data-sect="history"><i class="fa-solid fa-clock-rotate-left"></i><span>{{localize "VTM20.Court.History"}}</span><small>{{historyList.length}}</small></a>
     </nav>
-    {{#if gm}}{{#unless history}}<a class="r-h2-btn r-court-add" data-action="addOffice"><i class="fa-solid fa-plus"></i> {{#if (rEq sect 'notable')}}{{localize "VTM20.Court.AddNotable"}}{{else}}{{localize "VTM20.Court.AddOffice"}}{{/if}}</a>{{/unless}}{{/if}}
+    {{#if gm}}{{#unless history}}<a class="r-h2-btn r-court-add" data-action="addOffice"><i class="fa-solid fa-plus"></i> {{#if notable}}{{localize "VTM20.Court.AddNotable"}}{{else}}{{localize "VTM20.Court.AddOffice"}}{{/if}}</a>{{/unless}}{{/if}}
     {{/unless}}
   </aside>
 
@@ -40,6 +50,7 @@
       </div>
       <div class="r-court-seatrow">
         <label class="r-court-seatf"><span>{{localize "VTM20.Court.Seat.Rule"}}</span><select data-seat-field="rule">{{#each seatInfo.rules}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+        {{#if seatInfo.customRule}}<label class="r-court-seatf"><span>{{localize "VTM20.Court.RuleName"}}</span><input type="text" data-seat-field="ruleName" value="{{seatInfo.ruleName}}" maxlength="60" placeholder="{{localize 'VTM20.Court.RuleNameHint'}}"></label>{{/if}}
         <label class="r-court-seatf"><span>{{localize "VTM20.Court.Seat.Liege"}}</span><select data-seat-field="liege"><option value="">{{localize "VTM20.Court.Seat.Independent"}}</option>{{#each seatInfo.lieges}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
         {{#if seatInfo.liegeLabel}}<label class="r-court-seatf"><span>{{localize "VTM20.Court.Seat.Relation"}}</span><select data-seat-field="relation">{{#each seatInfo.relations}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
       </div>
@@ -59,14 +70,8 @@
         {{#each historyList}}<li><b>{{date}}</b><span>{{text}}</span></li>{{/each}}
       </ol>
       {{else}}
+      {{#unless list.length}}<p class="r-empty">{{localize "VTM20.Court.NoOffices"}}</p>{{/unless}}
       {{#each list as |o|}}
-      {{#if o.eldersLink}}
-      <a class="r-trait r-court-row is-link" data-action="pick" data-office="elders-link">
-        <span class="r-trait-main"><span class="r-trait-label">{{o.title}}</span><span class="r-leader"></span>
-          <span class="r-court-who"><em>{{localize "VTM20.Court.PrimogenSeats" n=o.seats filled=o.filled}}</em></span>
-          <span class="r-h2-btn is-plain"><i class="fa-solid fa-arrow-right"></i> {{localize "VTM20.Court.Open"}}</span></span>
-      </a>
-      {{else}}
       <a class="r-trait r-court-row {{#if o.picked}}is-picked{{/if}} {{#if o.vacant}}is-vacant{{/if}}" data-action="pick" data-office="{{o.id}}">
         <span class="r-trait-main">
           <span class="r-trait-label">{{o.title}}</span>
@@ -78,8 +83,11 @@
           </span>
           <span class="r-dots">{{#each o.dots}}<span class="r-dot {{#if on}}is-filled{{/if}}"></span>{{/each}}</span>
         </span>
+        {{#if @root.gm}}<span class="r-court-otools">
+          <i class="fa-solid fa-arrow-up {{#if o.first}}is-off{{/if}}" data-action="moveOffice" data-office="{{o.id}}" data-dir="-1" data-tooltip="{{localize 'VTM20.Court.MoveUp'}}"></i>
+          <i class="fa-solid fa-arrow-down {{#if o.last}}is-off{{/if}}" data-action="moveOffice" data-office="{{o.id}}" data-dir="1" data-tooltip="{{localize 'VTM20.Court.MoveDown'}}"></i>
+        </span>{{/if}}
       </a>
-      {{/if}}
       {{/each}}
       {{/if}}
     </div>
@@ -124,6 +132,8 @@
     <textarea data-field="note" rows="3" placeholder="{{localize 'VTM20.Court.NoteHint'}}">{{picked.note}}</textarea>
     <h3 class="r-h3 r-colhead"><span>{{localize "VTM20.Court.Rename"}}</span></h3>
     <input type="text" data-field="title" value="{{picked.title}}" aria-label="{{localize 'VTM20.Court.Rename'}}" placeholder="{{localize 'VTM20.Court.Rename'}}">
+    {{#if moveTargets.length}}<h3 class="r-h3 r-colhead"><span>{{localize "VTM20.Court.MoveTo"}}</span></h3>
+    <select data-field="moveTo" aria-label="{{localize 'VTM20.Court.MoveTo'}}"><option value="">—</option>{{#each moveTargets}}<option value="{{value}}">{{label}}</option>{{/each}}</select>{{/if}}
     <a class="r-h2-btn is-plain r-court-del" data-action="removeOffice"><i class="fa-solid fa-trash"></i> {{localize "VTM20.Court.RemoveOffice"}}</a>
     {{/if}}
   </aside>

@@ -33,9 +33,8 @@ const DEFAULTS = {
 };
 /** Разделы двора по эпохе. */
 const sectsFor = () => VTM20.isDarkAges() ? ["court", "council", "notable"] : ["camarilla", "primogen", "sabbat", "anarch", "notable"];
-const ALL_SECTS = Object.keys(DEFAULTS);
 /** Форма власти поселения; sabbat и anarch — не в Тёмных веках. */
-const RULES = ["prince", "baron", "council", "triumvirate", "sabbat", "anarch", "free"];
+const RULES = ["prince", "baron", "council", "triumvirate", "sabbat", "anarch", "free", "custom"];
 const RELATIONS = ["vassal", "ally", "rival"];
 const uid = () => foundry.utils.randomID(8);
 
@@ -55,25 +54,46 @@ export function openCourt(sect, seatId) {
   return app.render({ force: true });
 }
 
-/** Новое поселение с должностями по умолчанию. */
-const newSeat = (id, name = "", extra = {}) => ({ id, name, rule: "prince", liege: "", relation: "vassal", enabled: false, place: null, lat: null, lng: null, note: "",
-  offices: {}, history: [], ...extra });
-/** Все поселения; старый общий двор — «main». Должности по умолчанию — там, где ведущий ещё ничего не менял. */
+/** Новое поселение: разделы и должности по эпохе — дальше ведущий меняет их как угодно. */
+const newSeat = (id, name = "", extra = {}) => ({ id, name, rule: "prince", ruleName: "", liege: "", relation: "vassal", enabled: false, place: null, lat: null, lng: null, note: "",
+  groups: sectsFor().map(k => ({ id: uid(), key: k, label: "", offices: DEFAULTS[k].map(key => office(key)) })), history: [], ...extra });
+const office = (key = "custom", title = "") => ({ id: uid(), key, title, actorId: "", name: "", domain: null, note: "" });
+/**
+ * Все поселения; старый общий двор — «main».
+ * Структура власти у каждого поселения своя: groups — разделы по порядку ({ id, key?, label, icon?, offices: [...] }),
+ * headGroup — главный раздел (его первая должность — глава поселения). Прежние поселения (offices по разделам эпохи)
+ * читаются в разделы эпохи; должности по умолчанию — с постоянными id, пока ведущий ничего не сохранил.
+ */
 export function readSeats() {
   const raw = foundry.utils.deepClone(game.settings.get(SYSTEM_ID, "court") ?? {});
   if (!raw.seats) {
-    const main = newSeat("main", "", { offices: raw.offices ?? {}, history: raw.history ?? [], enabled: true });   // прежний общий двор игроки видели
+    const main = { ...newSeat("main", "", { history: raw.history ?? [], enabled: true }), groups: undefined, offices: raw.offices ?? {} };   // прежний общий двор игроки видели
     raw.seats = { main }; raw.current = "main"; raw.v = 2;
     delete raw.offices; delete raw.history;
   }
   for (const s of Object.values(raw.seats)) {
-    s.offices ??= {}; s.history ??= [];
-    // у должностей по умолчанию — постоянные id: пока ведущий ничего не сохранил, двор читается заново при каждой перерисовке
-    for (const k of ALL_SECTS) s.offices[k] ??= DEFAULTS[k].map((key, i) => ({ id: `${s.id}-${k}-${i}`, key, title: "", actorId: "", name: "", domain: null, note: "" }));
+    s.history ??= [];
+    if (!Array.isArray(s.groups)) {
+      const old = s.offices ?? {};
+      s.groups = sectsFor().map(k => ({ id: k, key: k, label: "",
+        offices: old[k] ?? DEFAULTS[k].map((key, i) => ({ id: `${s.id}-${k}-${i}`, key, title: "", actorId: "", name: "", domain: null, note: "" })) }));
+      s.headGroup ??= legacyHead(s);
+      delete s.offices;
+    }
+    for (const g of s.groups) g.offices ??= [];
+    if (!s.groups.some(g => g.id === s.headGroup)) s.headGroup = s.groups[0]?.id ?? "";
   }
   raw.current = raw.seats[raw.current] ? raw.current : Object.keys(raw.seats)[0];
   return raw;
 }
+/** Главный раздел прежних поселений: в Тёмных веках — двор князя, иначе по форме власти. */
+const legacyHead = s => VTM20.isDarkAges() ? "court" : s.rule === "sabbat" ? "sabbat" : s.rule === "anarch" ? "anarch" : "camarilla";
+/** Подпись раздела: своя, иначе — по ключу эпохи. */
+const groupLabel = g => g.label || (g.key ? t(`Court.Sect.${g.key}`) : t("Court.Group.Unnamed"));
+const allOffices = s => s.groups.flatMap(g => g.offices);
+const headGroupOf = s => s.groups.find(g => g.id === s.headGroup) ?? s.groups[0] ?? { id: "", offices: [] };
+/** Форма власти: из списка или своя (посадник, вече, игумен…). */
+const ruleLabel = s => s.rule === "custom" ? (s.ruleName || t("Court.Rule.custom")) : t(`Court.Rule.${s.rule || "prince"}`);
 const writeSeats = all => game.settings.set(SYSTEM_ID, "court", all);
 
 /** Имя поселения: своё, иначе — имя города карты (для «main»). */
@@ -102,11 +122,9 @@ const officeTitle = o => o.title || t(`Court.Office.${o.key || "custom"}`);
 function statusOf(actor) {
   return Math.max(0, ...(actor?.items ?? []).filter(i => i.type === "background" && /^статус/i.test(i.name)).map(i => i.system.value ?? 0));
 }
-/** Главный раздел поселения: в Тёмных веках — двор князя, иначе по форме власти. */
-const mainSect = s => VTM20.isDarkAges() ? "court" : s.rule === "sabbat" ? "sabbat" : s.rule === "anarch" ? "anarch" : "camarilla";
-/** Глава поселения — первая должность главного раздела (князь, архиепископ…). */
+/** Глава поселения — первая должность главного раздела (князь, архиепископ, посадник…). */
 function headOf(s) {
-  const first = (s.offices[mainSect(s)] ?? [])[0];
+  const first = headGroupOf(s).offices[0];
   const a = first?.actorId ? game.actors.get(first.actorId) : null;
   return a?.name ?? first?.name ?? "";
 }
@@ -122,7 +140,7 @@ function whoOf(o) {
  *  происхождение (сир, секта, образ, возраст) — тем, кому лист открыт хотя бы для наблюдения. */
 export function officeDetail(seatId, officeId) {
   const s = readSeats().seats[seatId];
-  const o = s && Object.values(s.offices).flat().find(x => x.id === officeId);
+  const o = s && allOffices(s).find(x => x.id === officeId);
   if (!o) return null;
   const a = o.actorId ? game.actors.get(o.actorId) : null, gm = game.user.isGM;
   const see = !!a && (gm || a.testUserPermission(game.user, "OBSERVER"));
@@ -138,14 +156,14 @@ export function seatSummary(id) {
   if (!s) return null;
   const gm = game.user.isGM;
   return {
-    id: s.id, name: seatName(s), rule: s.rule || "prince", ruleLabel: t(`Court.Rule.${s.rule || "prince"}`), head: headOf(s), headWho: whoOf((s.offices[mainSect(s)] ?? [])[0]), main: mainSect(s),
+    id: s.id, name: seatName(s), rule: s.rule || "prince", ruleLabel: ruleLabel(s), head: headOf(s), headWho: whoOf(headGroupOf(s).offices[0]), main: headGroupOf(s).id,
     liege: all.seats[s.liege] && (all.seats[s.liege].enabled || gm) ? { id: s.liege, name: seatName(all.seats[s.liege]) } : null,
     relation: s.relation || "vassal", relLabel: t(`Court.Rel.${s.relation || "vassal"}`), open: !!s.enabled, place: s.place, lat: s.lat, lng: s.lng,
     note: gm ? s.note : "",
     history: s.history.slice(0, 6),
-    sects: sectsFor().map(k => ({ key: k, label: t(`Court.Sect.${k}`), rows: s.offices[k].map(whoOf) })).filter(x => x.rows.length),
+    sects: s.groups.map(g => ({ key: g.id, label: groupLabel(g), rows: g.offices.map(whoOf) })).filter(x => x.rows.length),
     vassals: Object.values(all.seats).filter(x => x.liege === s.id && (x.enabled || gm)).map(x => ({ id: x.id, name: seatName(x), relation: x.relation || "vassal", rel: t(`Court.Rel.${x.relation || "vassal"}`), open: !!x.enabled,
-      ruleLabel: t(`Court.Rule.${x.rule || "prince"}`), headWho: whoOf((x.offices[mainSect(x)] ?? [])[0]) }))
+      ruleLabel: ruleLabel(x), headWho: whoOf(headGroupOf(x).offices[0]) }))
   };
 }
 /** Открыть двор поселения игрокам или закрыть (ведущий). */
@@ -169,7 +187,7 @@ export async function addSeat(name) {
 export function courtLine(s) {
   const all = readSeats().seats, liege = all[s.liege];
   const head = headOf(s);
-  return [t(`Court.Rule.${s.rule || "prince"}`) + (head ? `: ${head}` : ""), liege ? t(`Court.Rel.${s.relation || "vassal"}Of`, { name: seatName(liege) }) : ""].filter(Boolean).join(" · ");
+  return [ruleLabel(s) + (head ? `: ${head}` : ""), liege ? t(`Court.Rel.${s.relation || "vassal"}Of`, { name: seatName(liege) }) : ""].filter(Boolean).join(" · ");
 }
 
 class Court extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -182,7 +200,10 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
       sect: Court.#onSect, pick: Court.#onPick, vacate: Court.#onVacate, addOffice: Court.#onAdd,
       removeOffice: Court.#onRemove, showDomain: Court.#onShowDomain, allDomains: Court.#onAllDomains,
       openSheet: Court.#onOpenSheet, seat: Court.#onSeat, addSeat: Court.#onAddSeat, removeSeat: Court.#onRemoveSeat,
-      showPlace: Court.#onShowPlace
+      showPlace: Court.#onShowPlace,
+      // структура власти: разделы и должности как угодно
+      addGroup: Court.#onAddGroup, renameGroup: Court.#onRenameGroup, removeGroup: Court.#onRemoveGroup,
+      moveGroup: Court.#onMoveGroup, headGroup: Court.#onHeadGroup, moveOffice: Court.#onMoveOffice
     }
   };
 
@@ -200,10 +221,7 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
     const visible = Object.values(all.seats).filter(s => s.enabled || gm);
     if (!this.seat || !all.seats[this.seat] || !(all.seats[this.seat].enabled || gm)) this.seat = (visible.find(s => s.id === all.current) ?? visible[0])?.id ?? null;
     const c = all.seats[this.seat];
-    const sects = sectsFor();
-    if (!this.sect || (this.sect !== "history" && !sects.includes(this.sect))) this.sect = sects[0];
     const spotName = d => d ? ([...spots.zones, ...spots.markers].find(x => x.kind === d.kind && x.id === d.id)?.name ?? null) : null;
-    const elders = VTM20.isDarkAges() ? "council" : "primogen", head = VTM20.isDarkAges() ? "court" : "camarilla";
     const row = o => {
       const a = o.actorId ? game.actors.get(o.actorId) : null;
       const st = statusOf(a);
@@ -217,30 +235,33 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
     };
     // поселения слева: выбранное, форма власти, глава, зависимость
     const seats = visible.map(s => ({ id: s.id, name: seatName(s), active: s.id === this.seat, off: !s.enabled,
-      rule: t(`Court.Rule.${s.rule || "prince"}`), head: headOf(s), liege: all.seats[s.liege] ? seatName(all.seats[s.liege]) : "",
+      rule: ruleLabel(s), head: headOf(s), liege: all.seats[s.liege] ? seatName(all.seats[s.liege]) : "",
       icon: s.relation === "vassal" && s.liege ? "fa-chess-pawn" : s.rule === "council" ? "fa-users" : s.rule === "free" ? "fa-flag" : "fa-crown" }));
     if (!c) return { gm, empty: true, seats };
-    const filled = s => c.offices[s].filter(o => o.actorId || o.name).length;
-    const cats = sects.map(s => ({ key: s, label: t(`Court.Sect.${s}`), n: c.offices[s].length, filled: filled(s), active: this.sect === s,
-      icon: { primogen: "fa-chess-rook", council: "fa-chess-rook", sabbat: "fa-cross", anarch: "fa-fire", notable: "fa-users" }[s] ?? "fa-crown" }));
+    // разделы — своя структура поселения, по порядку; главный помечен короной
+    if (!this.sect || (this.sect !== "history" && !c.groups.some(g => g.id === this.sect))) this.sect = c.groups[0]?.id ?? "history";
+    const filled = g => g.offices.filter(o => o.actorId || o.name).length;
+    const cats = c.groups.map((g, i) => ({ key: g.id, label: groupLabel(g), n: g.offices.length, filled: filled(g), active: this.sect === g.id,
+      head: g.id === c.headGroup, first: i === 0, last: i === c.groups.length - 1,
+      icon: g.id === c.headGroup ? "fa-crown" : { primogen: "fa-chess-rook", council: "fa-chess-rook", sabbat: "fa-cross", anarch: "fa-fire", notable: "fa-users" }[g.key] ?? "fa-folder" }));
     const history = this.sect === "history";
-    const list = history ? [] : c.offices[this.sect].map(row);
-    // совет старейшин (примогены) в списке двора — одна строка-ссылка на свой раздел
-    if (this.sect === head) list.push({ id: "elders-link", eldersLink: true, title: t(`Court.Sect.${elders}`), seats: c.offices[elders].length, filled: filled(elders) });
-    const pickedRow = !history && this.picked ? c.offices[this.sect].map(row).find(r => r.id === this.picked) ?? null : null;
+    const group = history ? null : c.groups.find(g => g.id === this.sect);
+    const list = group ? group.offices.map((o, i, arr) => ({ ...row(o), first: i === 0, last: i === arr.length - 1 })) : [];
+    const pickedRow = list.find(r => r.id === this.picked) ?? null;
     if (!pickedRow) this.picked = null;
-    const offs = sects.flatMap(s => c.offices[s]);
+    const offs = allOffices(c);
     const actors = game.actors.filter(a => !["creature", "spirit"].includes(a.type)).sort((x, y) => x.name.localeCompare(y.name, "ru"))
       .map(a => ({ id: a.id, name: a.name, selected: pickedRow?.actorId === a.id }));
     const da = VTM20.isDarkAges();
     const vassals = Object.values(all.seats).filter(s => s.liege === c.id && (s.enabled || gm)).map(s => ({ id: s.id, name: seatName(s), rel: t(`Court.Rel.${s.relation || "vassal"}`) }));
     return {
       gm, cats, list, history, historyList: c.history.slice(0, 80), sect: this.sect, seats,
-      sectLabel: history ? t("Court.History") : t(`Court.Sect.${this.sect}`),
+      sectLabel: history ? t("Court.History") : groupLabel(group), groupIsHead: !!group && group.id === c.headGroup, notable: group?.key === "notable",
+      moveTargets: c.groups.filter(g => g !== group).map(g => ({ value: g.id, label: groupLabel(g) })),
       seatInfo: {
         id: c.id, name: seatName(c), rawName: c.name, enabled: c.enabled, main: c.id === "main", place: !!c.place, note: gm ? c.note : "",
         rules: RULES.filter(r => !da || !["sabbat", "anarch"].includes(r)).map(r => ({ value: r, label: t(`Court.Rule.${r}`), selected: (c.rule || "prince") === r })),
-        ruleLabel: t(`Court.Rule.${c.rule || "prince"}`),
+        ruleLabel: ruleLabel(c), customRule: c.rule === "custom", ruleName: c.ruleName ?? "",
         lieges: Object.values(all.seats).filter(s => s.id !== c.id && (s.enabled || gm)).map(s => ({ value: s.id, label: seatName(s), selected: c.liege === s.id })),
         liegeLabel: all.seats[c.liege] ? seatName(all.seats[c.liege]) : "",
         relations: RELATIONS.map(r => ({ value: r, label: t(`Court.Rel.${r}`), selected: (c.relation || "vassal") === r })),
@@ -295,7 +316,7 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
   /** Записать изменение одной должности (и, если нужно, строку истории). */
   async #edit(id, fn, historyText = null) {
     await this.#seatEdit(c => {
-      const o = Object.values(c.offices).flat().find(x => x.id === id);
+      const o = allOffices(c).find(x => x.id === id);
       if (!o) return;
       fn(o, c);
       if (historyText) c.history.unshift({ date: t("Court.Date", { date: shortDate(new Date(getClock())), n: nightNumber() }), text: historyText(o) });
@@ -319,6 +340,13 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
       return this.#edit(id, o => { o.domain = ref ? { kind, id: ref } : null; });
     }
     if (field === "title") return this.#edit(id, o => { o.title = String(value).trim(); });
+    if (field === "moveTo") return this.#seatEdit(c => {
+      const from = c.groups.find(g => g.offices.some(o => o.id === id)), to = c.groups.find(g => g.id === value);
+      if (!from || !to || from === to) return;
+      const i = from.offices.findIndex(o => o.id === id);
+      to.offices.push(...from.offices.splice(i, 1));
+      this.sect = to.id;
+    });
     if (field === "note") return this.#edit(id, o => { o.note = String(value); });
   }
 
@@ -327,6 +355,7 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
     await this.#seatEdit((s, all) => {
       if (field === "name") s.name = String(value).trim().slice(0, 60);
       else if (field === "rule" && RULES.includes(value)) s.rule = value;
+      else if (field === "ruleName") s.ruleName = String(value).trim().slice(0, 60);
       else if (field === "relation" && RELATIONS.includes(value)) s.relation = value;
       else if (field === "enabled") s.enabled = !!value;
       else if (field === "note") s.note = String(value);
@@ -345,9 +374,76 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static #onPick(event, target) {
-    if (target.dataset.office === "elders-link") { this.sect = VTM20.isDarkAges() ? "council" : "primogen"; this.picked = null; return this.render(); }
     this.picked = this.picked === target.dataset.office ? null : target.dataset.office;
     this.render();
+  }
+
+  /* ── Структура власти: разделы ── */
+
+  /** Имя раздела или должности — короткое окно с полем. */
+  async #askName(title, label, value = "", hint = "") {
+    return foundry.applications.api.DialogV2.prompt({
+      window: { title, icon: "fa-solid fa-pen" }, classes: ["vtm20", "r-dialog"], rejectClose: false,
+      content: `<div class="r-form"><label class="r-field"><span>${esc(label)}</span><input type="text" name="v" value="${esc(value)}" maxlength="60" autofocus${hint ? ` placeholder="${esc(hint)}"` : ""}></label></div>`,
+      ok: { label: t("Court.Save"), callback: (e, b) => b.form.elements.v.value.trim() }
+    });
+  }
+
+  static async #onAddGroup() {
+    const label = await this.#askName(t("Court.Group.AddTitle"), t("Court.Group.Name"), "", t("Court.Group.NameHint"));
+    if (!label) return;
+    const id = uid();
+    this.sect = id; this.picked = null;
+    await this.#seatEdit(c => { c.groups.push({ id, label, offices: [] }); if (!c.headGroup) c.headGroup = id; });
+  }
+
+  static async #onRenameGroup(event, target) {
+    const all = readSeats(), g = all.seats[this.seat]?.groups.find(x => x.id === target.dataset.group);
+    if (!g) return;
+    const label = await this.#askName(t("Court.Group.Rename"), t("Court.Group.Name"), groupLabel(g));
+    if (!label) return;
+    await this.#seatEdit(c => { const x = c.groups.find(y => y.id === g.id); if (x) x.label = label; });
+  }
+
+  static async #onRemoveGroup(event, target) {
+    const all = readSeats(), c = all.seats[this.seat], g = c?.groups.find(x => x.id === target.dataset.group);
+    if (!g) return;
+    if (g.offices.length) {
+      const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: t("Court.Group.Remove") }, classes: ["vtm20", "r-dialog"], rejectClose: false,
+        content: `<p>${esc(t("Court.Group.RemoveAsk", { name: groupLabel(g), n: g.offices.length }))}</p>` });
+      if (!ok) return;
+    }
+    this.sect = null; this.picked = null;
+    await this.#seatEdit(s => {
+      s.groups = s.groups.filter(x => x.id !== g.id);
+      if (s.headGroup === g.id) s.headGroup = s.groups[0]?.id ?? "";
+    });
+  }
+
+  static async #onMoveGroup(event, target) {
+    const id = target.dataset.group, d = Number(target.dataset.dir);
+    await this.#seatEdit(s => {
+      const i = s.groups.findIndex(g => g.id === id), j = i + d;
+      if (i < 0 || j < 0 || j >= s.groups.length) return;
+      [s.groups[i], s.groups[j]] = [s.groups[j], s.groups[i]];
+    });
+  }
+
+  /** Главный раздел: его первая должность — глава поселения (на карте, в росписи дворов, у вассалов). */
+  static async #onHeadGroup(event, target) {
+    await this.#seatEdit(s => { s.headGroup = target.dataset.group; });
+  }
+
+  /** Должность выше или ниже в своём разделе (первая в главном разделе — глава). */
+  static async #onMoveOffice(event, target) {
+    const id = target.dataset.office ?? this.picked, d = Number(target.dataset.dir);
+    await this.#seatEdit(s => {
+      const g = s.groups.find(x => x.offices.some(o => o.id === id));
+      if (!g) return;
+      const i = g.offices.findIndex(o => o.id === id), j = i + d;
+      if (j < 0 || j >= g.offices.length) return;
+      [g.offices[i], g.offices[j]] = [g.offices[j], g.offices[i]];
+    });
   }
 
   static async #onVacate(event, target) {
@@ -357,7 +453,7 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
   /** Своя должность (или важный Сородич) — в конец открытого раздела. */
   static async #onAdd() {
     if (this.sect === "history") return;
-    const notable = this.sect === "notable";
+    const notable = readSeats().seats[this.seat]?.groups.find(g => g.id === this.sect)?.key === "notable";
     const title = await foundry.applications.api.DialogV2.prompt({
       window: { title: t(notable ? "Court.AddNotable" : "Court.AddTitle"), icon: "fa-solid fa-plus" },
       classes: ["vtm20", "r-dialog"],
@@ -368,13 +464,13 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!title) return;
     const id = uid(), sect = this.sect;
     this.picked = id;
-    await this.#seatEdit(c => c.offices[sect].push({ id, key: "custom", title, actorId: "", name: "", domain: null, note: "" }));
+    await this.#seatEdit(c => c.groups.find(g => g.id === sect)?.offices.push({ id, key: "custom", title, actorId: "", name: "", domain: null, note: "" }));
   }
 
   static async #onRemove() {
-    const sect = this.sect, id = this.picked;
+    const id = this.picked;
     this.picked = null;
-    await this.#seatEdit(c => { c.offices[sect] = c.offices[sect].filter(o => o.id !== id); });
+    await this.#seatEdit(c => { for (const g of c.groups) g.offices = g.offices.filter(o => o.id !== id); });
   }
 
   static #onSeat(event, target) {
