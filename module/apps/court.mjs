@@ -578,7 +578,7 @@ registerCityExtension({
     add({ id: "rc-court-links", type: "line", source: "rc-court-links", layout: { "line-cap": "round" },
       paint: { "line-color": ["match", ["get", "rel"], "rival", "#b0404c", "#c9a45c"], "line-opacity": .75, "line-width": z(6, 1.2, 12, 2.4),
         "line-dasharray": ["match", ["get", "rel"], "vassal", ["literal", [1, 0]], ["literal", [2, 2]]] } });
-    add({ id: "rc-courts", type: "circle", source: "rc-courts", paint: { "circle-radius": ["case", ["==", ["get", "head"], 1], z(6, 12, 12, 22), z(6, 9, 12, 17)],
+    add({ id: "rc-courts", type: "circle", source: "rc-courts", paint: { "circle-radius": z(6, ["case", ["==", ["get", "head"], 1], 12, 9], 12, ["case", ["==", ["get", "head"], 1], 22, 17]),   // zoom — только снаружи выражения (MapLibre)
       "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#d6b26a", "circle-stroke-width": ["case", ["==", ["get", "head"], 1], 2.6, 1.6], "circle-stroke-opacity": ["case", ["==", ["get", "open"], 1], .9, .4] } });
     drawCourtLayer();
   } }]
