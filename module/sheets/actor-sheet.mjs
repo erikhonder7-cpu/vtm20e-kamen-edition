@@ -613,6 +613,28 @@ openStrategy: () => openStrategy(),
         game.tooltip.activate(el);
       }, true);
     }
+    this.#warmPanes();
+  }
+
+  /** Раскладка скрытых вкладок заранее — в простое браузера, по одной за раз. Скрытая вкладка — content-visibility: hidden
+   *  (styles/r-sheet.css): браузер хранит её раскладку, и первое открытие Дисциплин или Преимуществ не раскладывает вкладку
+   *  целиком на щелчке (замер: 60–75 мс → ~20). Заменённая при перерисовке вкладка — новый элемент без пометки, греется снова. */
+  #warmPanes() {
+    if (this._rWarming) return;
+    this._rWarming = true;
+    // окна простоя в Foundry короткие (поле сцены рисуется каждый кадр), поэтому длинного окна не ждём: по одной вкладке
+    // в каждом простое, с паузой между ними, чтобы не нагружать кадры подряд
+    const idle = cb => (window.requestIdleCallback ?? (f => setTimeout(f, 50)))(cb, { timeout: 1000 });
+    const step = () => {
+      const pane = this.rendered ? this.element?.querySelector(".r-pane.tab:not(.active):not([data-r-warm])") : null;
+      if (!pane) { this._rWarming = false; return; }
+      pane.classList.add("r-warm");
+      void pane.offsetHeight;                             // раскладка — сейчас, пока игрок ничего не делает
+      pane.classList.remove("r-warm");
+      pane.dataset.rWarm = "1";
+      setTimeout(() => idle(step), 250);
+    };
+    setTimeout(() => idle(step), 400);
   }
 
   async changeTab(tab, group, options) {
