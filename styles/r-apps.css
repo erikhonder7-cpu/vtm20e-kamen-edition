@@ -2439,3 +2439,28 @@ body.r-theme-light .vtm20 .r-sp-state img { filter: none; }
 .vtm20 .r-cur-foot .r-vc-btn { margin-left: auto; }
 .vtm20 .r-cur-actions { display: flex; gap: 8px; }
 .vtm20 .r-cur-save { display: flex; justify-content: flex-end; }
+
+/* ── Дворы поселений (apps/court.mjs): список поселений слева, карточка поселения над должностями ── */
+.vtm20 .r-court-body { grid-template-columns: 250px minmax(0, 1fr); }
+.vtm20 .r-court-body.has-card { grid-template-columns: 250px minmax(0, 1fr) 290px; }
+.vtm20 .r-court-seats { display: flex; flex-direction: column; gap: 3px; max-height: 42%; overflow-y: auto; padding-bottom: 8px; border-bottom: 1px solid var(--r-line-2); }
+.vtm20 .r-court-seat { display: flex; align-items: center; gap: 9px; padding: 5px 8px; cursor: pointer; border: 1px solid transparent; }
+.vtm20 .r-court-seat i { width: 16px; text-align: center; color: var(--r-muted); }
+.vtm20 .r-court-seat span { display: flex; flex-direction: column; min-width: 0; }
+.vtm20 .r-court-seat b { font-family: var(--r-display); font-weight: 400; font-size: 15px; color: var(--r-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vtm20 .r-court-seat small { font-size: 11.5px; color: var(--r-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vtm20 .r-court-seat:hover { background: var(--r-s2); }
+.vtm20 .r-court-seat.is-active { border-color: var(--r-line-2); background: linear-gradient(90deg, rgba(140, 28, 34, .28), rgba(140, 28, 34, .04)); box-shadow: inset 2px 0 0 var(--r-accent); }
+.vtm20 .r-court-seat.is-active i { color: var(--r-accent); }
+.vtm20 .r-court-seat.is-off { opacity: .55; }
+.vtm20 .r-court-seatcard { gap: 6px; margin: 6px 0 10px; }
+.vtm20 .r-court-seatcard.is-off { opacity: .7; }
+.vtm20 .r-court-seatrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.vtm20 .r-court-seatname { flex: 1 1 200px; font-family: var(--r-display); font-size: 19px; font-weight: 400; color: var(--r-ink); }
+.vtm20 .r-court-seatf { display: flex; align-items: center; gap: 6px; flex: 1 1 180px; }
+.vtm20 .r-court-seatf span { font-family: var(--r-caps); font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--r-muted); white-space: nowrap; }
+.vtm20 .r-court-seatf select { flex: 1; min-width: 0; }
+.vtm20 .r-court-seatcard textarea { min-height: 38px; resize: vertical; }
+.vtm20 .r-court-seatmeta { margin: 0; font-size: 13px; color: var(--r-ink-2); }
+.vtm20 .r-court-seatmeta i { color: var(--r-muted); margin-right: 3px; }
+.vtm20 .r-court-seatmeta a { cursor: pointer; color: var(--r-ink); text-decoration: underline dotted; }

@@ -3317,7 +3317,12 @@
       "Siblings": "By the same sire"
     },
     "Court": {
-      "Title": "City court",
+      "AddNotable": "Notable Kindred",
+      "NotableRole": "Their role in the settlement",
+      "Rule": {"prince":"Prince","baron":"Baron, minor holding","council":"Council of elders","triumvirate":"Triumvirate","sabbat":"Sabbat: bishop","anarch":"Anarchs: baron","free":"No rule"},
+      "Rel": {"vassal":"vassal","ally":"ally","rival":"rival","vassalOf":"vassal of {name}","allyOf":"ally of {name}","rivalOf":"rival of {name}"},
+      "Seat": {"Add":"Settlement","AddTitle":"New settlement","Name":"Settlement name","NameHint":"city, village, monastery…","AddHint":"Your own settlement — by name. A court at a map place is created from the place's card: “Kindred court”.","Unnamed":"Settlement","None":"No settlements with courts yet.","Enabled":"Court on","EnabledHint":"Players don't see a court that is off — neither in the window nor on the map","OnMap":"Show on map","Remove":"Remove settlement","RemoveAsk":"Remove settlement “{name}” with all offices and history? Its vassals become independent.","Rule":"Rule","Liege":"Depends on","Relation":"As","Independent":"independent","NoteHint":"Storyteller's note on the settlement — hidden from players","Under":"Beneath it","Loop":"That would make a loop: the settlement would become its own vassal's vassal.","MapBtn":"Kindred court","MapBtnHint":"This place's Kindred court: rule, offices, notable Kindred; turns on with a click","MapOpen":"Open court"},
+      "Title": "Kindred courts",
       "Offices": "Offices",
       "History": "Court history",
       "NoHistory": "No appointments yet.",
@@ -3354,12 +3359,16 @@
       "Appointed": "{who} — {office}",
       "Vacated": "{office}: the office is vacant",
       "Sect": {
+        "court": "Prince's court",
+        "council": "Council of elders",
+        "notable": "Notable Kindred",
         "camarilla": "Camarilla",
         "primogen": "Primogen",
         "sabbat": "Sabbat",
         "anarch": "Anarchs"
       },
       "Office": {
+        "elder": "Elder",
         "prince": "Prince",
         "seneschal": "Seneschal",
         "sheriff": "Sheriff",

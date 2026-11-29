@@ -1,6 +1,15 @@
-{{!-- Двор города (план 3): слева — секта и счётчик должностей, посередине — должности строками как черты листа, справа — карточка выбранной. --}}
+{{!-- Дворы поселений (apps/court.mjs): слева — поселения, разделы двора и счётчик должностей; посередине — карточка
+     поселения (власть, сюзерен) и должности строками как черты листа; справа — карточка выбранной должности. --}}
 <div class="r-court-body {{#if picked}}has-card{{/if}}">
   <aside class="r-xw-side r-court-side">
+    <div class="r-court-seats">
+      {{#each seats}}
+      <a class="r-court-seat {{#if active}}is-active{{/if}} {{#if off}}is-off{{/if}}" data-action="seat" data-seat="{{id}}">
+        <i class="fa-solid {{icon}}"></i><span><b>{{name}}</b><small>{{rule}}{{#if head}}: {{head}}{{/if}}{{#if liege}} · {{liege}}{{/if}}</small></span></a>
+      {{/each}}
+      {{#if gm}}<a class="r-h2-btn r-court-add" data-action="addSeat" data-tooltip="{{localize 'VTM20.Court.Seat.AddHint'}}"><i class="fa-solid fa-city"></i> {{localize "VTM20.Court.Seat.Add"}}</a>{{/if}}
+    </div>
+    {{#unless empty}}
     <div class="r-assignat r-xw-purse">
       <div class="r-assignat-head">
         <span class="r-assignat-title">{{localize "VTM20.Court.Offices"}}</span>
@@ -10,14 +19,37 @@
     </div>
     <nav class="r-xw-cats r-court-side-scroll">
       {{#each cats}}
-      <a class="r-xw-cat {{#if active}}is-active{{/if}}" data-action="sect" data-sect="{{key}}"><i class="fa-solid {{#if (rEq key 'primogen')}}fa-chess-rook{{else if (rEq key 'sabbat')}}fa-cross{{else if (rEq key 'anarch')}}fa-flag{{else}}fa-crown{{/if}}"></i><span>{{label}}</span><small>{{filled}}/{{n}}</small></a>
+      <a class="r-xw-cat {{#if active}}is-active{{/if}}" data-action="sect" data-sect="{{key}}"><i class="fa-solid {{icon}}"></i><span>{{label}}</span><small>{{filled}}/{{n}}</small></a>
       {{/each}}
       <a class="r-xw-cat {{#if history}}is-active{{/if}}" data-action="sect" data-sect="history"><i class="fa-solid fa-clock-rotate-left"></i><span>{{localize "VTM20.Court.History"}}</span><small>{{historyList.length}}</small></a>
     </nav>
-    {{#if gm}}{{#unless history}}<a class="r-h2-btn r-court-add" data-action="addOffice"><i class="fa-solid fa-plus"></i> {{localize "VTM20.Court.AddOffice"}}</a>{{/unless}}{{/if}}
+    {{#if gm}}{{#unless history}}<a class="r-h2-btn r-court-add" data-action="addOffice"><i class="fa-solid fa-plus"></i> {{#if (rEq sect 'notable')}}{{localize "VTM20.Court.AddNotable"}}{{else}}{{localize "VTM20.Court.AddOffice"}}{{/if}}</a>{{/unless}}{{/if}}
+    {{/unless}}
   </aside>
 
+  {{#if empty}}<main class="r-court-main"><p class="r-empty">{{localize "VTM20.Court.Seat.None"}}</p></main>{{else}}
   <main class="r-court-main">
+    {{!-- поселение: имя, форма власти, сюзерен и отношение, включён ли двор, заметка ведущего --}}
+    <section class="r-vcard r-court-seatcard {{#unless seatInfo.enabled}}is-off{{/unless}}">
+      {{#if gm}}
+      <div class="r-court-seatrow">
+        <input type="text" class="r-court-seatname" data-seat-field="name" value="{{seatInfo.rawName}}" placeholder="{{seatInfo.name}}" aria-label="{{localize 'VTM20.Court.Seat.Name'}}">
+        <label class="r-check" data-tooltip="{{localize 'VTM20.Court.Seat.EnabledHint'}}"><input type="checkbox" data-seat-field="enabled" {{#if seatInfo.enabled}}checked{{/if}}> {{localize "VTM20.Court.Seat.Enabled"}}</label>
+        {{#if seatInfo.place}}<a class="r-vc-btn is-sq" data-action="showPlace" data-tooltip="{{localize 'VTM20.Court.Seat.OnMap'}}"><i class="fa-solid fa-location-crosshairs"></i></a>{{/if}}
+        {{#unless seatInfo.main}}<a class="r-vc-btn is-sq" data-action="removeSeat" data-tooltip="{{localize 'VTM20.Court.Seat.Remove'}}"><i class="fa-solid fa-trash"></i></a>{{/unless}}
+      </div>
+      <div class="r-court-seatrow">
+        <label class="r-court-seatf"><span>{{localize "VTM20.Court.Seat.Rule"}}</span><select data-seat-field="rule">{{#each seatInfo.rules}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+        <label class="r-court-seatf"><span>{{localize "VTM20.Court.Seat.Liege"}}</span><select data-seat-field="liege"><option value="">{{localize "VTM20.Court.Seat.Independent"}}</option>{{#each seatInfo.lieges}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+        {{#if seatInfo.liegeLabel}}<label class="r-court-seatf"><span>{{localize "VTM20.Court.Seat.Relation"}}</span><select data-seat-field="relation">{{#each seatInfo.relations}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+      </div>
+      <textarea data-seat-field="note" rows="2" placeholder="{{localize 'VTM20.Court.Seat.NoteHint'}}">{{seatInfo.note}}</textarea>
+      {{else}}
+      <div class="r-court-seatrow"><b class="r-court-seatname">{{seatInfo.name}}</b>{{#if seatInfo.place}}<a class="r-vc-btn is-sq" data-action="showPlace" data-tooltip="{{localize 'VTM20.Court.Seat.OnMap'}}"><i class="fa-solid fa-location-crosshairs"></i></a>{{/if}}</div>
+      <p class="r-court-seatmeta">{{seatInfo.ruleLabel}}{{#if seatInfo.liegeLabel}} · {{seatInfo.relLabel}}: {{seatInfo.liegeLabel}}{{else}} · {{localize "VTM20.Court.Seat.Independent"}}{{/if}}</p>
+      {{/if}}
+      {{#if seatInfo.vassals.length}}<p class="r-court-seatmeta"><i class="fa-solid fa-sitemap"></i> {{localize "VTM20.Court.Seat.Under"}}: {{#each seatInfo.vassals}}<a data-action="seat" data-seat="{{id}}">{{name}}</a> <em>({{rel}})</em>{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+    </section>
     <h2 class="r-h2"><span>{{sectLabel}}</span>
       {{#unless history}}<span class="r-h2-tools"><a class="r-h2-btn" data-action="allDomains"><i class="fa-solid fa-map-location-dot"></i> <span class="r-h2-lbl">{{localize "VTM20.Court.AllDomains"}}</span></a></span>{{/unless}}
     </h2>
@@ -28,8 +60,8 @@
       </ol>
       {{else}}
       {{#each list as |o|}}
-      {{#if o.primogenLink}}
-      <a class="r-trait r-court-row is-link" data-action="pick" data-office="primogen-link">
+      {{#if o.eldersLink}}
+      <a class="r-trait r-court-row is-link" data-action="pick" data-office="elders-link">
         <span class="r-trait-main"><span class="r-trait-label">{{o.title}}</span><span class="r-leader"></span>
           <span class="r-court-who"><em>{{localize "VTM20.Court.PrimogenSeats" n=o.seats filled=o.filled}}</em></span>
           <span class="r-h2-btn is-plain"><i class="fa-solid fa-arrow-right"></i> {{localize "VTM20.Court.Open"}}</span></span>
@@ -96,4 +128,5 @@
     {{/if}}
   </aside>
   {{/if}}
+{{/if}}
 </div>

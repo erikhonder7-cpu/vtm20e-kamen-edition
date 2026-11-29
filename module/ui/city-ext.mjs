@@ -7,7 +7,7 @@ import { CITY_KINDS, SEAL_SVG, CITY_CATEGORIES, WAX } from "./city-kinds.mjs";
  * разметка поверх карты, доска режимов (вкладки над картой), печати. Регистрируются до открытия шторы — на init.
  * Пустая система — общий инструмент: свои города, метки, папки, зоны, персонажи, часы, современные стили.
  */
-export const EXT = { styles: [], presets: [], overlays: [], tools: [], toolModes: [], acts: {}, clicks: [], kinds: {}, mounts: [], boards: [], seals: [],
+export const EXT = { styles: [], presets: [], overlays: [], tools: [], toolModes: [], toolGroups: [], acts: {}, clicks: [], kinds: {}, mounts: [], boards: [], seals: [],
   // виды мест модуля (k меток готового города): { ключ: { icon: "fa-…", cat: "power", svg: "modules/…/эмблема.svg" } }
   placeKinds: {},
   // виды меток модуля (категории в окне метки): эмблема печати по ключу и подписи групп в выборе вида
@@ -19,7 +19,8 @@ export const EXT = { styles: [], presets: [], overlays: [], tools: [], toolModes
 export function registerCityExtension(e = {}) {
   if (e.strategy?.presets) EXT.strategy.presets.push(...[].concat(e.strategy.presets));
   if (e.strategy?.districts) EXT.strategy.districts.push(...[].concat(e.strategy.districts));
-  for (const k of ["styles", "presets", "overlays", "tools", "toolModes", "clicks", "mounts", "boards", "seals", "sealed"]) if (e[k]) EXT[k].push(...[].concat(e[k]));
+  // toolGroups: [{ label, html: api => "кнопки" }] — своя группа кнопок с подписью на панели карты (после «Слоёв»)
+  for (const k of ["styles", "presets", "overlays", "tools", "toolModes", "toolGroups", "clicks", "mounts", "boards", "seals", "sealed"]) if (e[k]) EXT[k].push(...[].concat(e[k]));
   if (e.acts) Object.assign(EXT.acts, e.acts);
   if (e.kinds) Object.assign(EXT.kinds, e.kinds);
   for (const [k, v] of Object.entries(e.placeKinds ?? {})) {

@@ -407,3 +407,8 @@
 #r-citymap .rc-masq-lv b { font: 16px var(--c-font-display); color: var(--c-bone-2); }
 #r-citymap .rc-masq-lv:hover { color: var(--c-bone-b); }
 #r-citymap .rc-masq-lv.on { border-color: #c4474c; background: rgba(140, 28, 34, .35); color: var(--c-bone-b); }
+/* двор Сородичей у места (apps/court.mjs): строка власти и кнопка «Открыть двор» */
+#r-citymap .rc-court-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 8px; font-size: 12.5px; color: var(--c-bone-2);
+  background: rgba(0, 0, 0, .35); border-left: 2px solid #c9a45c; }
+#r-citymap .rc-court-line > i { color: #d6b26a; }
+#r-citymap .rc-court-line > span { flex: 1 1 140px; min-width: 0; }

@@ -97,10 +97,12 @@ export async function makeDomainFor(kind, it) {
 }
 
 /** Открыть город на зоне или метке и выбрать её (домен из «Двора»). */
-export async function showSpotOnMap(kind, id) {
+export async function showSpotOnMap(kind, id, at = null) {
   await openCity();
   for (let i = 0; i < 60 && !(S.state && S.map?.loaded?.()); i++) await new Promise(r => setTimeout(r, 100));
   if (!S.state || !S.map) return;
+  // готовое место города (poi) — по известным координатам (двор поселения хранит их сам)
+  if (kind === "poi" && at?.[0] != null) { fly(at[0], at[1], 12); pick("poi", id); return; }
   const c = city();
   const it = kind === "zone" ? c.zones.find(z => z.id === id) : kind === "domain" ? domainById(id) : c.markers.find(m => m.id === id);
   if (!it) return ui.notifications.info(L("NoSpotFound"));

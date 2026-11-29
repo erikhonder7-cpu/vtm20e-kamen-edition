@@ -40,7 +40,18 @@ export { sceneHasSpot, showSceneOnMap, citySpots, makeDomainFor, showSpotOnMap, 
 import { mapActors, npcActors, actorTree, drawChars, spreadChars, clearChars, charCard, onDrop, npcHidden } from "./city-people.mjs";
 import { frame, drawClock } from "./city-clock.mjs";
 import { iconOk, buildIcons } from "./city-icons.mjs";
+import { seatForPlace, courtLine, courtAtPlace } from "../apps/court.mjs";
 export { registerCityExtension, CITY_CATEGORIES, CITY_KINDS, CITY_STYLES, CITY_LANGS };
+
+/** Двор Сородичей у места (apps/court.mjs): включённый — строка «Князь: … · вассал: …» и «Открыть двор»; ведущему без
+ *  двора — кнопка «Двор Сородичей» (заводит поселение у места одним щелчком). */
+function courtRow(kind, it) {
+  let seat = null;
+  try { seat = seatForPlace(kind, it.id); } catch { return ""; }
+  if (seat?.enabled) return `<div class="rc-court-line"><i class="fa-solid fa-crown"></i><span>${esc(courtLine(seat))}</span>
+    <a class="r-btn" data-act="courtHere"><i class="fa-solid fa-book-open"></i> ${esc(game.i18n.localize("VTM20.Court.Seat.MapOpen"))}</a></div>`;
+  return game.user.isGM ? `<div class="rc-edit-acts"><a class="r-btn" data-act="courtHere" data-tooltip="${esc(game.i18n.localize("VTM20.Court.Seat.MapBtnHint"))}"><i class="fa-solid fa-crown"></i> ${esc(game.i18n.localize("VTM20.Court.Seat.MapBtn"))}</a></div>` : "";
+}
 
 /** Подпись вида метки: свой у вида модуля, иначе — строка системы. */
 const catLabel = k => CITY_CATEGORIES[k]?.label ?? L(`Cat.${k}`);
@@ -771,10 +782,11 @@ function drawTools() {
   const group = (cap, inner, cls = "", attrs = "") => inner.trim() ? `<div class="rc-tgroup">
       <div class="rc-toolset ${cls}" ${attrs}>${inner}</div><small>${esc(L(`Group.${cap}`))}</small></div>` : "";
   box.innerHTML = `
-    ${group("Tools", `${btn("select", "fa-arrow-pointer", "ToolSelect")}${btn("marker", "fa-location-dot", "ToolMarker")}${btn("zone", "fa-draw-polygon", "ToolZone", true)}${btn("grounds", "fa-paw", "ToolGrounds", true)}${domainOwners().length ? btn("domain", "fa-crown", "ToolDomain") : ""}${EXT.toolModes.filter(t => !t.when || t.when()).map(t => btn(t.id, t.icon, t.tip, t.gm)).join("")}`)}
+    ${group("Tools", `${btn("select", "fa-arrow-pointer", "ToolSelect")}${btn("marker", "fa-location-dot", "ToolMarker")}${btn("zone", "fa-draw-polygon", "ToolZone", true)}${btn("grounds", "fa-paw", "ToolGrounds", true)}${domainOwners().length ? btn("domain", "fa-crown", "ToolDomain") : ""}${EXT.toolModes.filter(t => t.button !== false && (!t.when || t.when())).map(t => btn(t.id, t.icon, t.tip, t.gm)).join("")}`)}
     ${group("Era", eraStyles().map(k => `<a class="${v.style === k ? "on" : ""}" data-act="style" data-style="${k}">${esc(styleExt(k)?.label ?? L(`Style.${k}`))}</a>`).join(""), "rc-textset")}
     ${group("Lang", eraLangs().map(k => `<a class="${v.lang === k ? "on" : ""}" data-act="lang" data-lang="${k}">${esc(L(`Lang.${k}`))}</a>`).join(""), "rc-textset", `data-tooltip="${esc(L("LangHint"))}"`)}
     ${group("Layers", `<a class="${v.hunt ? "on" : ""}" data-act="huntLayer" data-tooltip="${esc(L("HuntLayer"))}"><i class="fa-solid fa-layer-group"></i></a>${S.metros[city().preset] ? `<a class="${v.metro ? "on" : ""}" data-act="metro" data-tooltip="${esc(L("MetroToggle"))}"><i class="fa-solid fa-train-subway"></i></a>` : ""}${EXT.tools.map(t => t(api)).join("")}`)}
+    ${EXT.toolGroups.map(g => { const inner = g.html(api); return inner?.trim() ? `<div class="rc-tgroup"><div class="rc-toolset rc-textset">${inner}</div><small>${esc(g.label)}</small></div>` : ""; }).join("")}
     ${group("View", `${styleExt(v.style) ? "" : `<a data-act="tilt" data-tooltip="${esc(L("Tilt"))}"><i class="fa-solid fa-cube"></i></a>`}<a data-act="goHome" data-tooltip="${esc(L("GoHome"))}"><i class="fa-solid fa-house"></i></a>`)}
     ${hint()}`;
   syncAim();
@@ -960,6 +972,7 @@ function editor(it) {
     <label>${esc(L("Scene"))}<select data-field="sceneId" ${ro}>${scenes}</select></label>
     <label>${esc(L("Journal"))}<select data-field="journalId" ${ro}>${journals}</select></label>
     ${game.user.isGM && !it.mine ? `<label class="rc-row rc-check"><input type="checkbox" data-field="gmOnly" ${it.gmOnly ? "checked" : ""}> ${esc(L("GmOnly"))}</label>` : ""}
+    ${isZone ? "" : courtRow(kind, it)}
     <div class="rc-edit-acts">
       ${isZone && it.grounds ? `<a class="r-btn" data-act="huntZone" data-tooltip="${esc(L("HuntZoneHint"))}"><i class="fa-solid fa-moon"></i> ${esc(L("HuntZone"))}</a>` : ""}
       ${it.sceneId ? `<a class="r-btn" data-act="openScene"><i class="fa-solid fa-map"></i> ${esc(L("OpenScene"))}</a>` : ""}
@@ -1219,6 +1232,7 @@ export async function act(name, el) {
     case "openDomain": game.actors.get(el.dataset.id)?.sheet.render(true); break;
     case "makeDomain": { const it = findPicked(); if (it && (S.picked.kind === "zone" || S.picked.kind === "domain")) await makeDomainFor(S.picked.kind, it); break; }
     default: if (EXT.acts[name]) await EXT.acts[name](el, api); break;
+    case "courtHere": { const it = findPicked(); if (it) courtAtPlace(S.picked.kind, it); break; }
     case "ping": {
       const it = findPicked(); if (!it) break;
       const [lat, lng] = S.picked.kind === "zone" ? centroid(it.points) : [it.lat, it.lng];
