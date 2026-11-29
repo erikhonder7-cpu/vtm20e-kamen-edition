@@ -1,0 +1,85 @@
+@charset "UTF-8";
+/* Тёмные века — интерфейс Foundry (шкура body.r-skin) и сообщения чата. Отдельно от r-dark-ages.css: системные стили Foundry
+   грузит в каскадный слой system, а шкура styles/r-foundry.css — вне слоя (ensureStyles в vtm20.mjs), и правила вне слоя
+   побеждают слой при любой специфичности. Этот файл тоже подключается вне слоя, после шкуры. */
+
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .chat-message {
+  border: 1px solid rgba(255, 255, 255, .13); border-bottom-color: rgba(255, 255, 255, .05);
+  background:
+    linear-gradient(168deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 17%, transparent 17.6%),
+    linear-gradient(180deg, #0c0c0e, #040405);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 0 1px #000;
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .chat-message .message-header { border-bottom-color: rgba(255, 255, 255, .08); }
+
+/* ══ Интерфейс Foundry в Тёмных веках (шкура body.r-skin, styles/r-foundry.css): мрамор под обсидианом, золотые кромки ══
+   Боковая панель — чёрный мрамор под плотной вуалью (жилы — лишь намёком, чат и списки читаются); полосы, заголовки окон,
+   папки, макросы, игроки, инструменты сцены, навигация, меню и подсказки — пластины обсидиана с золотой кромкой;
+   триколор под заголовками окон и каталогов — золотая нить. Тени без размытия на новых местах (см. r-depth.css). */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) {
+  --rk-line: rgba(201, 164, 92, .13); --rk-line-2: rgba(201, 164, 92, .28);
+  --da-ui-glass: linear-gradient(168deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 17%, transparent 17.6%), linear-gradient(180deg, #111114, #050506);
+  --da-ui-rim: rgba(201, 164, 92, .26);
+  --da-ui-thread: linear-gradient(90deg, transparent, rgba(214, 178, 106, .65) 18%, rgba(214, 178, 106, .65) 82%, transparent);
+}
+/* боковая панель: мрамор под вуалью */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar {
+  border: 1px solid var(--da-ui-rim);
+  background: linear-gradient(rgba(5, 5, 7, .8), rgba(5, 5, 7, .8)), url("../assets/ui/marble-black.webp") 0 0 / 1400px auto, #0b0b0c;
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar :is(.chat-sidebar:not(.sidebar-popout), .sidebar-tab:not(.sidebar-popout)) { background: transparent; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar-tabs { background: var(--da-ui-glass); border-bottom: 1px solid var(--da-ui-rim); box-shadow: 0 1px 0 #000; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar-tabs .ui-control { color: #9a8a66; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar-tabs .ui-control:hover { color: #ecd49c; background: rgba(201, 164, 92, .06); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar-tabs .ui-control.active { color: #f3e6c4; background: linear-gradient(180deg, rgba(201, 164, 92, .16), transparent); box-shadow: inset 0 -2px 0 #c9a45c; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar .directory-header { background: rgba(0, 0, 0, .45); border-bottom: 1px solid #000; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(#sidebar .directory-header, .application:not(.vtm20) > .window-header)::after { background: var(--da-ui-thread); opacity: .7; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar .folder > .folder-header { background: var(--da-ui-glass); border-left: 2px solid #a07a35; color: #e6d3a6; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar .directory-item.entry:hover { box-shadow: inset 2px 0 0 #c9a45c; background: rgba(201, 164, 92, .05); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar :is(.entry-name, .document-name):hover { color: #ecd49c; }
+/* окна ядра: рамка — золотая кромка, шапка — обсидиан */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) { border-color: var(--da-ui-rim); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) > .window-header { background: var(--da-ui-glass); border-bottom-color: #000; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application > .window-header .window-icon { color: #c9a45c; }
+/* инструменты сцены, навигация, макросы, игроки — пластины обсидиана */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(#scene-controls-layers, #scene-controls-tools, #hotbar) {
+  background: var(--da-ui-glass); border: 1px solid var(--da-ui-rim); box-shadow: inset 0 1px 0 rgba(236, 212, 156, .1), 0 0 0 1px #000;
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(#scene-controls-layers, #scene-controls-tools) .ui-control { color: #c9a45c; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(#scene-controls-layers, #scene-controls-tools) .ui-control:hover { color: #f3e6c4; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .ui-control.active, body.r-era-dark-ages.r-skin:not(.r-theme-light) .ui-control[aria-pressed=true] { box-shadow: inset 2px 0 0 #c9a45c; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #hotbar :is(.macro, .slot) { background: #070708; border-color: rgba(201, 164, 92, .16); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #hotbar .macro:hover { border-color: #c9a45c; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #players :is(#players-active, #players-inactive) {
+  background: var(--da-ui-glass); border: 1px solid var(--da-ui-rim); box-shadow: inset 0 1px 0 rgba(236, 212, 156, .1), 0 0 0 1px #000;
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #players #players-active { border-top: 2px solid #a07a35; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(#scene-navigation, #scene-navigation-active) .ui-control {
+  background: var(--da-ui-glass); border: 1px solid rgba(201, 164, 92, .2); color: #d8c497;
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(#scene-navigation, #scene-navigation-active) .ui-control:is(.active, [aria-pressed=true], :hover) { border-color: #c9a45c; color: #f3e6c4; }
+/* контекстное меню и подсказки */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(#context-menu, #context-menu-root, #tooltip, .locked-tooltip) {
+  background: var(--da-ui-glass); border: 1px solid var(--da-ui-rim);
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #context-menu .context-item:hover { background: rgba(201, 164, 92, .12); color: #f3e6c4; }
+
+/* акценты Foundry — потёртое золото вместо крови: активные кнопки инструментов, переключатели, обводка поля при фокусе */
+body.r-era-dark-ages.r-skin:not(.r-theme-light), body.r-era-dark-ages.r-skin:not(.r-theme-light) .themed:not(.vtm20) {
+  --color-warm-1: #c9a45c; --color-warm-2: #8a6a2e; --input-focus-outline-color: #a07a35; --button-focus-outline-color: #a07a35;
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(.ui-control, .placeable-hud) {
+  --control-active-bg-color: rgba(201, 164, 92, .16); --control-active-border-color: #a07a35;
+  --control-button-border-color: #a07a35; --control-button-hover-bg-color: rgba(201, 164, 92, .14); --control-button-hover-border-color: #c9a45c;
+  --toggle-active-bg-color: rgba(201, 164, 92, .18); --toggle-active-border-color: #a07a35;
+}
+/* плашка ночи (сцена, время, «до рассвета») и плашка нексуса — обсидиан с золотой кромкой */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .r-np {
+  background: var(--da-ui-glass); border: 1px solid var(--da-ui-rim); border-top: 2px solid #a07a35;
+  box-shadow: inset 0 1px 0 rgba(236, 212, 156, .1), 0 0 0 1px #000;
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .r-np > * + * { border-left-color: rgba(201, 164, 92, .16); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .r-np-nexus { color: #c9a45c; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .r-np-nexus:hover { color: #ecd49c; background: rgba(201, 164, 92, .06); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) nav.tabs > :is(.item, a).active { box-shadow: inset 0 -2px 0 #c9a45c; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #chat-message:focus { border-color: #a07a35; }

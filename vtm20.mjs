@@ -249,7 +249,7 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("setup", () => {
-  ensureStyles(["styles/r-foundry.css", "styles/r-hud.css", "styles/r-city.css", "styles/r-pause.css"]);
+  ensureStyles(["styles/r-foundry.css", "styles/r-hud.css", "styles/r-city.css", "styles/r-pause.css", "styles/r-dark-ages-ui.css"]);   // r-dark-ages-ui — после шкуры, вне слоя
   document.body.classList.toggle("r-skin", game.settings.get(SYSTEM_ID, "uiSkin"));
   document.body.classList.toggle("r-theme-light", game.settings.get(SYSTEM_ID, "sheetTheme") === "light");
   document.body.classList.toggle("r-era-dark-ages", game.settings.get(SYSTEM_ID, "era") === "darkAges");   // тема эпохи: styles/r-dark-ages.css

@@ -222,14 +222,6 @@ body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-dialog:is(.r-type-
 }
 
 /* ── Чат: сообщения и карточки бросков — те же пластины обсидиана, что и в окнах (чат лежит вне окон системы) ── */
-body.r-era-dark-ages.r-skin:not(.r-theme-light) .chat-message {
-  border: 1px solid rgba(255, 255, 255, .13); border-bottom-color: rgba(255, 255, 255, .05);
-  background:
-    linear-gradient(168deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 17%, transparent 17.6%),
-    linear-gradient(180deg, #0c0c0e, #040405);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 0 1px #000;
-}
-body.r-era-dark-ages.r-skin:not(.r-theme-light) .chat-message .message-header { border-bottom-color: rgba(255, 255, 255, .08); }
 body.r-era-dark-ages:not(.r-theme-light) :is(.r-roll-card, .r-item-card) {
   --r-ink: #ebe7e1; --r-ink-2: #bdb8b1; --r-muted: #8d8983; --r-accent: #de5866; --r-red-t: #de5866;
   background: linear-gradient(180deg, #08080a, #020203);
