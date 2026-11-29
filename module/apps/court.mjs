@@ -147,7 +147,7 @@ export function officeDetail(seatId, officeId) {
   const d = a?.system.details ?? {};
   const spots = citySpots(), dom = o.domain ? [...spots.zones, ...spots.markers].find(x => x.kind === o.domain.kind && x.id === o.domain.id) : null;
   return { ...whoOf(o), seat: seatName(s), status: a ? statusOf(a) : 0, img: a?.img ?? null, sheet: !!a && (gm || a.testUserPermission(game.user, "LIMITED")),
-    domain: dom?.name ?? null, domainRef: dom ? `${o.domain.kind}:${o.domain.id}` : null, note: gm ? o.note ?? "" : "",
+    domain: dom?.name ?? null, domainRef: dom ? `${o.domain.kind}:${o.domain.id}` : null, note: gm ? o.note ?? "" : "", desc: o.desc ?? "",
     bio: see ? [["Сир", d.sire], ["Секта", d.sect], ["Образ", d.concept], ["Обращён", d.embraced], ["Возраст на вид", d.apparentAge]].filter(([, v]) => v) : [] };
 }
 /** Сводка поселения для досок модулей (Русь: роспись дворов и грамота поселения): разделы с должностями, вассалы. */
@@ -165,6 +165,14 @@ export function seatSummary(id) {
     vassals: Object.values(all.seats).filter(x => x.liege === s.id && (x.enabled || gm)).map(x => ({ id: x.id, name: seatName(x), relation: x.relation || "vassal", rel: t(`Court.Rel.${x.relation || "vassal"}`), open: !!x.enabled,
       ruleLabel: ruleLabel(x), headWho: whoOf(headGroupOf(x).offices[0]) }))
   };
+}
+/** Краткое описание того, кто на должности (ведущий) — его видят все, кому двор открыт. */
+export async function setOfficeDesc(seatId, officeId, text) {
+  if (!game.user.isGM) return;
+  const all = readSeats(), o = all.seats[seatId] && allOffices(all.seats[seatId]).find(x => x.id === officeId);
+  if (!o) return;
+  o.desc = String(text ?? "").trim().slice(0, 600);
+  await writeSeats(all);
 }
 /** Открыть двор поселения игрокам или закрыть (ведущий). */
 export async function setSeatOpen(id, open) {
@@ -230,7 +238,7 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
         clan: a ? (a.isVampire ? a.clanLabel : game.i18n.localize(`TYPES.Actor.${a.type}`)) : "",
         gen: a?.isVampire ? a.system.generation : null, noSheet: !a && !!o.name,
         status: st, dots: Array.from({ length: Math.max(5, st) }, (_, i) => ({ on: i < st })),
-        domain: spotName(o.domain), domainRef: o.domain, note: gm ? o.note : "", picked: o.id === this.picked
+        domain: spotName(o.domain), domainRef: o.domain, note: gm ? o.note : "", desc: o.desc ?? "", picked: o.id === this.picked
       };
     };
     // поселения слева: выбранное, форма власти, глава, зависимость
@@ -348,6 +356,7 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
       this.sect = to.id;
     });
     if (field === "note") return this.#edit(id, o => { o.note = String(value); });
+    if (field === "desc") return this.#edit(id, o => { o.desc = String(value).trim().slice(0, 600); });
   }
 
   /** Поле поселения: имя, форма власти, сюзерен и отношение, включён ли двор, заметка. Сюзерен — без петель. */

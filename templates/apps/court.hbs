@@ -127,6 +127,9 @@
     {{#unless hasSpots}}<small class="r-court-hint" data-keep>{{localize "VTM20.Court.NoSpots"}}</small>{{/unless}}
     {{else}}<p>{{#if picked.domain}}{{picked.domain}}{{else}}{{localize "VTM20.Court.WholeCity"}}{{/if}}</p>{{/if}}
 
+    <h3 class="r-h3 r-colhead"><span>{{localize "VTM20.Court.Desc"}}</span></h3>
+    {{#if gm}}<textarea data-field="desc" rows="3" maxlength="600" placeholder="{{localize 'VTM20.Court.DescHint'}}">{{picked.desc}}</textarea>
+    {{else}}{{#if picked.desc}}<p class="r-court-desc">{{picked.desc}}</p>{{else}}<p class="r-empty">—</p>{{/if}}{{/if}}
     {{#if gm}}
     <h3 class="r-h3 r-colhead"><span>{{localize "VTM20.Court.Note"}}</span></h3>
     <textarea data-field="note" rows="3" placeholder="{{localize 'VTM20.Court.NoteHint'}}">{{picked.note}}</textarea>

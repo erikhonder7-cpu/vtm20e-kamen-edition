@@ -1025,6 +1025,7 @@ body.r-theme-light .vtm20 .r-ng-concept { color: #7a4f1d; }
 .vtm20 .r-court-person b { font-family: var(--r-display); font-weight: 400; font-size: 16px; color: var(--r-ink); }
 .vtm20 .r-court-person em { font-size: 12.5px; color: var(--r-muted); }
 .vtm20 .r-court-hint { font-style: italic; font-size: 12px; color: var(--r-muted); }
+.vtm20 .r-court-desc { margin: 2px 0 6px; font-size: 14px; line-height: 1.45; color: var(--r-ink); white-space: pre-line; }
 .vtm20 .r-court-card textarea { resize: vertical; min-height: 56px; }
 .vtm20 .r-court-del { margin-top: auto; justify-content: center; }
 .vtm20 .r-court-hist li { grid-template-columns: 130px minmax(0, 1fr); }
