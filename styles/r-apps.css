@@ -724,8 +724,10 @@ body.r-theme-light .vtm20 .r-ng-concept { color: #7a4f1d; }
 .r-tile.is-big { padding: 11px 3px 8px; gap: 5px; font-family: var(--r-caps); font-size: 10.5px; letter-spacing: 0; text-transform: uppercase; }
 .r-tile.is-big span { max-width: 100%; text-align: center; line-height: 1.15; }
 .r-tile.is-big i { font-size: 20px; }
-/* пять плиток в ряд (опасности падшего): длинные слова — «Электричество» — помещаются в плитку */
-.r-tiles[style*="--cols: 5"] .r-tile.is-big { font-size: 10px; }
+/* пять плиток в ряд (опасности падшего): длинные слова — «Электричество» — помещаются в плитку.
+   Число колонок — классом is-colsN, а не [style*="--cols: 5"]: правило по атрибуту style заставляло браузер на каждое
+   изменение style у любого предка (перетаскивание окна — каждый шаг) пересчитывать все span внутри — окна лагали */
+.r-tiles.is-cols5 .r-tile.is-big { font-size: 10px; }
 .r-tile.is-big span { overflow-wrap: anywhere; }
 .r-tile.is-flat { justify-content: center; min-height: 34px; padding: 6px 18px 5px; }
 .vtm20 .r-hunt-method { flex: 1; min-width: 0; }
@@ -1591,7 +1593,7 @@ body.r-theme-light .vtm20 .r-sp-state img { filter: none; }
 .vtm20 .r-bw-tile { cursor: pointer; flex-direction: row; gap: 6px; min-height: 30px; padding: 5px 6px 4px; }
 .vtm20 .r-bw-tile input { position: absolute; opacity: 0; pointer-events: none; }
 .vtm20 .r-bw-tile span { font-family: "Forum", serif; font-size: 15px; }
-.vtm20 .r-bw-tiles[style*="--cols: 4"] .r-bw-tile span { font-family: inherit; font-size: 12px; }
+.vtm20 .r-bw-tiles.is-cols4 .r-bw-tile span { font-family: inherit; font-size: 12px; }
 .vtm20 .r-bw-scale { display: flex; justify-content: space-between; margin-top: -2px; font-size: 11px; font-style: italic; color: var(--r-muted); }
 .vtm20 .r-bw-dots { display: flex; justify-content: center; padding: 4px 0 2px; }
 .vtm20 .r-bw-dots .r-dot { width: 15px; height: 15px; cursor: pointer; }

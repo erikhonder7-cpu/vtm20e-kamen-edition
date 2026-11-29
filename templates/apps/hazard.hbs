@@ -1,12 +1,12 @@
 {{!-- Опасности среды (V20, гл. 4) в стиле окна броска: вид и сила опасности плитками, прочность, шансы. --}}
 <div class="r-roll-form r-hazard-form">
-  <div class="r-tiles" style="--cols: {{kindCols}}">
+  <div class="r-tiles is-cols{{kindCols}}" style="--cols: {{kindCols}}">
     {{#each kinds}}<a class="r-tile is-big {{#if active}}is-active{{/if}}" data-action="kind" data-kind="{{key}}"><i class="fa-solid {{icon}}"></i><span>{{label}}</span></a>{{/each}}
   </div>
 
   {{#if levels}}
   <div class="r-roll-label r-tiles-cap">{{levels.cap}}</div>
-  <div class="r-tiles" style="--cols: {{levels.cols}}">
+  <div class="r-tiles is-cols{{levels.cols}}" style="--cols: {{levels.cols}}">
     {{#each levels.list}}<a class="r-tile is-flat {{#if active}}is-active{{/if}}" data-action="pick" data-field="{{field}}" data-key="{{key}}"><span>{{label}}</span><b>{{n}}</b></a>{{/each}}
   </div>
   {{/if}}

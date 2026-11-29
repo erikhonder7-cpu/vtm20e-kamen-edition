@@ -1,7 +1,7 @@
 {{!-- Ночь простоя: факт биографии → цель, пул «характеристика + факт (или способность)», сложность, шансы. --}}
 <div class="r-roll-form r-downtime-form">
   <div class="r-roll-label r-tiles-cap">{{localize "VTM20.Downtime.Background"}}</div>
-  <div class="r-tiles" style="--cols: 5">
+  <div class="r-tiles is-cols5" style="--cols: 5">
     {{#each tiles}}
     <a class="r-tile {{#if active}}is-active{{/if}} {{#if dim}}is-dim{{/if}}" data-action="pick" data-key="{{key}}">
       <i class="fa-solid {{icon}}"></i><span>{{label}}</span><b>{{value}}</b>

@@ -29,7 +29,7 @@ export function normBone(c = {}) {
 }
 
 /** Плитки-переключатели одной группы. */
-const tiles = (name, list, cur, cols) => `<div class="r-tiles r-bw-tiles" style="--cols: ${cols}">${list.map(([v, label, icon]) =>
+const tiles = (name, list, cur, cols) => `<div class="r-tiles r-bw-tiles is-cols${cols}" style="--cols: ${cols}">${list.map(([v, label, icon]) =>
   `<label class="r-tile is-flat r-bw-tile${String(v) === String(cur) ? " is-active" : ""}"><input type="radio" name="${name}" value="${v}"${String(v) === String(cur) ? " checked" : ""}>${icon ? `<i class="fa-solid ${icon}"></i>` : ""}<span>${esc(label)}</span></label>`).join("")}</div>`;
 
 /** Счётчик − n + (скрытое поле name). */
