@@ -65,7 +65,7 @@ body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(#context-menu, #context-menu
 body.r-era-dark-ages.r-skin:not(.r-theme-light) #context-menu .context-item:hover { background: rgba(201, 164, 92, .12); color: #f3e6c4; }
 
 /* акценты Foundry — потёртое золото вместо крови: активные кнопки инструментов, переключатели, обводка поля при фокусе */
-body.r-era-dark-ages.r-skin:not(.r-theme-light), body.r-era-dark-ages.r-skin:not(.r-theme-light) .themed:not(.vtm20) {
+body.r-era-dark-ages.r-skin:not(.r-theme-light), body.r-era-dark-ages.r-skin:not(.r-theme-light) .themed {
   --color-warm-1: #c9a45c; --color-warm-2: #8a6a2e; --input-focus-outline-color: #a07a35; --button-focus-outline-color: #a07a35;
 }
 body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(.ui-control, .placeable-hud) {
@@ -83,3 +83,49 @@ body.r-era-dark-ages.r-skin:not(.r-theme-light) .r-np-nexus { color: #c9a45c; }
 body.r-era-dark-ages.r-skin:not(.r-theme-light) .r-np-nexus:hover { color: #ecd49c; background: rgba(201, 164, 92, .06); }
 body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) nav.tabs > :is(.item, a).active { box-shadow: inset 0 -2px 0 #c9a45c; }
 body.r-era-dark-ages.r-skin:not(.r-theme-light) #chat-message:focus { border-color: #a07a35; }
+
+/* ── Палитра Foundry: подсветка, тени, ссылки, выделение, наведение, флажки — золото вместо крови (ошибки — по-прежнему красные) ── */
+body.r-era-dark-ages.r-skin:not(.r-theme-light), body.r-era-dark-ages.r-skin:not(.r-theme-light) .themed {
+  --color-text-selection-bg: #6b4f1f; --color-text-hyperlink: #d8b874; --content-link-icon-color: #c9a45c;
+  --color-border-highlight: #a07a35; --color-shadow-primary: rgba(201, 164, 92, .3); --color-shadow-highlight: #a07a35;
+  --sidebar-entry-hover-bg: rgba(201, 164, 92, .09); --table-row-color-highlight: rgba(201, 164, 92, .12);
+  --checkbox-checked-color: #a07a35; accent-color: #a07a35;
+}
+
+/* ── Окна ядра (настройки, конфиги, диалоги, компендии, таблицы…): мрамор под вуалью, обсидиановые кнопки, поля-колодцы.
+   Журналы — со своим пергаментом, их не трогаем ── */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) {
+  background: linear-gradient(118deg, rgba(255, 255, 255, .04) 0%, transparent 40%), linear-gradient(rgba(6, 6, 8, .82), rgba(6, 6, 8, .82)),
+    url("../assets/ui/marble-black.webp") -300px -200px / 1400px auto, #0b0b0c;
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(button, a.button):not(.header-control, .icon, .plain, .ui-control, .inline-control) {
+  color: #e8dcc0; border: 1px solid rgba(201, 164, 92, .3); border-radius: 2px;
+  background: linear-gradient(180deg, #1c1c1f, #09090a); box-shadow: inset 0 1px 0 rgba(236, 212, 156, .12), 0 0 0 1px #000;
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(button, a.button):not(.header-control, .icon, .plain, .ui-control, .inline-control):hover {
+  color: #fff6e0; border-color: #c9a45c; background: linear-gradient(180deg, #26262a, #0f0f11);
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(input[type=text], input[type=search], input[type=number], input[type=password], input:not([type]), select, textarea) {
+  background: rgba(2, 2, 3, .85); border: 1px solid rgba(201, 164, 92, .22); border-radius: 2px; box-shadow: inset 0 1px 0 #000; color: #ece4d4;
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(input, select, textarea):focus { border-color: #c9a45c; box-shadow: 0 0 0 1px rgba(201, 164, 92, .35); outline: none; }
+/* выбранный пункт в боковых списках окон (категории настроек и т. п.) */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) :is(button.plain, a, li).active {
+  box-shadow: inset 2px 0 0 #c9a45c, 0 0 0 1px rgba(201, 164, 92, .25); background: linear-gradient(90deg, rgba(201, 164, 92, .12), transparent 85%);
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) :is(h2, h3, legend) { color: #d8b874; border-bottom-color: rgba(201, 164, 92, .22); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) :is(fieldset) { border-color: rgba(201, 164, 92, .18); }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) .form-group > label { color: #e3d6b6; }
+
+/* ── Уведомления, HUD жетона, трекер боя ── */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #notifications .notification:not(.error, .warning) {
+  background: var(--da-ui-glass); border: 1px solid var(--da-ui-rim); color: #ece4d4; box-shadow: 0 0 0 1px #000;
+}
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .placeable-hud .control-icon { background: linear-gradient(180deg, #17171a, #070708); border: 1px solid rgba(201, 164, 92, .3); color: #d8c497; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) .placeable-hud .control-icon:is(:hover, .active) { border-color: #c9a45c; color: #f3e6c4; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #combat .combatant.r-ct.active { border-left-color: #c9a45c; background: linear-gradient(90deg, rgba(201, 164, 92, .16), transparent 75%); }
+/* шкура задаёт переменные фокуса прямо на кнопках и полях (r-foundry.css, «a.button, button, kbd» и «input, select, textarea») */
+body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(a.button, button, kbd) { --button-focus-outline-color: #a07a35; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(input, select, textarea, code-mirror) { --input-focus-outline-color: #a07a35; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(input[type=checkbox], input[type=radio]) { --checkbox-checked-color: #a07a35; accent-color: #a07a35; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(input[type=checkbox], input[type=radio]):hover { --checkbox-background-color: #2a2213; }
