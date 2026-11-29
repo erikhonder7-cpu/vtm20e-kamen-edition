@@ -88,14 +88,23 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*
   font-size: 1.6em; line-height: 1; margin-right: 1px; color: var(--da-cinnabar);
   text-shadow: 0 0 1px rgba(236, 212, 156, .9), 0 1px 0 #000, 0 0 5px rgba(0, 0, 0, .9);
 }
-/* начало заголовка отмечает буквица — капля-маркер перед ней не нужна */
-body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2::before { display: none; }
-/* нить начинается филигранью рукописи (assets/ui/da-divider.svg, tools/make_ornaments.mjs) и тает вправо — золотом */
+/* нить после заголовка — тонкая золотая линия, тает вправо */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2 { position: relative; }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2::after {
-  height: 16px; align-self: center;
-  background: linear-gradient(90deg, #e6c983, #c9a45c 22%, rgba(201, 164, 92, .5) 30%, rgba(201, 164, 92, .16) 70%, transparent);
-  -webkit-mask: url("../assets/ui/da-divider.svg") left center / auto 16px no-repeat, linear-gradient(#000, #000) 110px center / calc(100% - 110px) 1px no-repeat;
-  mask: url("../assets/ui/da-divider.svg") left center / auto 16px no-repeat, linear-gradient(#000, #000) 110px center / calc(100% - 110px) 1px no-repeat;
+  height: 1px; align-self: center; -webkit-mask: none; mask: none;
+  background: linear-gradient(90deg, rgba(214, 178, 106, .6), rgba(201, 164, 92, .32) 55%, rgba(201, 164, 92, .08) 90%, transparent);
+}
+/* филигрань рукописи (assets/ui/da-divider.svg, tools/make_ornaments.mjs) — ровно по центру строки заголовка: у всех
+   заголовков вкладки на одной вертикали (раньше шла сразу за текстом и у «Характеристик» и «Способностей» стояла
+   в разных местах), крупнее — в 16 пикселях тонкая филигрань сливалась в кашу; нить проходит сквозь неё. Место капли-
+   маркера (::before) — начало заголовка и так отмечает буквица. У заголовков с кнопками и числом справа филиграни нет:
+   по центру она легла бы на кнопки */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2::before { display: none; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2:not(:has(.r-h2-tools, .r-h2-total, .r-h2-tool))::before {
+  display: block; content: ""; position: absolute; left: 50%; top: 50%; width: 168px; height: 24px; margin: 0;
+  transform: translate(-50%, -50%); border-radius: 0; box-shadow: none; pointer-events: none;
+  background: linear-gradient(90deg, #8f6c2e, #d6b26a 30%, #f3e0aa 50%, #d6b26a 70%, #8f6c2e);
+  -webkit-mask: url("../assets/ui/da-divider.svg") center / contain no-repeat; mask: url("../assets/ui/da-divider.svg") center / contain no-repeat;
 }
 
 /* ── Корешок — узкая обсидиановая колонна ── */
