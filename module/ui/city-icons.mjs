@@ -12,7 +12,7 @@ export const iconOk = {};
 
 /** Эмблема (SVG одним путём) цветом кости — картинка для холста. */
 export async function emblem(key) {
-  const url = EXT.placeKinds[key]?.svg ?? `${SYSTEM_PATH}/assets/icons/city/${key}.svg`;   // эмблемы видов мест модулей — из модуля
+  const url = EXT.placeKinds[key]?.svg ?? EXT.catSvg?.[key] ?? `${SYSTEM_PATH}/assets/icons/city/${key}.svg`;   // эмблемы видов мест модулей — из модуля
   const txt = await fetch(url).then(r => r.ok ? r.text() : "").catch(() => "");
   if (!txt) return null;
   const img = new Image();

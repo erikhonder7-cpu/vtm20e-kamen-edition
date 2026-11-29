@@ -21,7 +21,7 @@
 // Персонажи — фишки с портретом (флаг актёра `city`, см. citychars.mjs): их ставят на карту,
 // передвигают перетаскиванием (владелец и ведущий), собирают в группы, прячут от игроков.
 
-import { SYSTEM_ID, SYSTEM_PATH } from "../config.mjs";
+import { SYSTEM_ID, SYSTEM_PATH, VTM20 } from "../config.mjs";
 import { getClock, clockRunning, setClockRunning, setClockRate, glideTo, advanceClock, sunTimes, realNow, MS_MIN, MS_DAY } from "../apps/calendar.mjs";
 import {
   whereIs, cityFlag, placeActor, leaderOf, followersOf, groupOf, joinGroup, leaveGroup, mapVisible, isHiddenOnMap, meters
@@ -41,6 +41,9 @@ import { mapActors, npcActors, actorTree, drawChars, spreadChars, clearChars, ch
 import { frame, drawClock } from "./city-clock.mjs";
 import { iconOk, buildIcons } from "./city-icons.mjs";
 export { registerCityExtension, CITY_CATEGORIES, CITY_KINDS, CITY_STYLES, CITY_LANGS };
+
+/** Подпись вида метки: свой у вида модуля, иначе — строка системы. */
+const catLabel = k => CITY_CATEGORIES[k]?.label ?? L(`Cat.${k}`);
 
 /** Что карта даёт расширениям: состояние и перерисовки (обёртки — объявленное ниже доступно при вызове). */
 const api = {
@@ -75,7 +78,7 @@ function poiTip(ev) {
 /** Подсказка над меткой хроники (DOM-булавка). */
 function pinTip(ev, m) {
   const r = S.map.getContainer().getBoundingClientRect();
-  showTip(ev.clientX - r.left, ev.clientY - r.top, L(`Cat.${m.cat in CITY_CATEGORIES ? m.cat : "other"}`), m.name || L("Unnamed"), m.text, spotLines(m));
+  showTip(ev.clientX - r.left, ev.clientY - r.top, catLabel(m.cat in CITY_CATEGORIES ? m.cat : "other"), m.name || L("Unnamed"), m.text, spotLines(m));
 }
 
 /** Строки карточки места при наведении (Г4): кто рядом, связанная сцена и журнал. */
@@ -922,11 +925,15 @@ function editor(it) {
   const scenes = [`<option value="">—</option>`, ...game.scenes.filter(s => s.visible || game.user.isGM).map(s => opt(s.id, it.sceneId, s.name))].join("");
   const journals = [`<option value="">—</option>`, ...game.journal.filter(j => j.testUserPermission(game.user, "OBSERVER")).map(j => opt(j.id, it.journalId, j.name))].join("");
   const groupOf = k => CITY_CATEGORIES[k].group ?? (CITY_CATEGORIES[k].chronicle ? "chronicle" : "city");
-  const catGroup = g => Object.keys(CITY_CATEGORIES).filter(k => groupOf(k) === g).map(k => opt(k, it.cat, L(`Cat.${k}`))).join("");
+  // в Тёмных веках — без современных видов (полиция, отель, ночная жизнь…), если метка уже не стоит с таким видом
+  const fits = k => !(CITY_CATEGORIES[k].modern && VTM20.isDarkAges()) || k === it.cat;
+  const catGroup = g => Object.keys(CITY_CATEGORIES).filter(k => groupOf(k) === g && fits(k)).map(k => opt(k, it.cat, catLabel(k))).join("");
   const cats = `<optgroup label="${esc(L("CatChronicle"))}">${catGroup("chronicle")}</optgroup>`
     + (revolution() || ["night", "faction"].includes(groupOf(it.cat in CITY_CATEGORIES ? it.cat : "other"))
       ? `<optgroup label="${esc(L("CatNight"))}">${catGroup("night")}</optgroup><optgroup label="${esc(L("CatFaction"))}">${catGroup("faction")}</optgroup>` : "")
     + `<optgroup label="${esc(L("CatLines"))}">${catGroup("lines")}</optgroup>`
+    // виды меток модулей (местность Руси…) — своими группами, сразу после хроники
+    + Object.entries(EXT.catGroups).map(([g, label]) => catGroup(g) ? `<optgroup label="${esc(label)}">${catGroup(g)}</optgroup>` : "").join("")
     + `<optgroup label="${esc(L("CatCity"))}">${catGroup("city")}</optgroup>`;
   const ownFolders = city().folders.map(f => opt(f.id, it.folder ?? CHRONICLE, f.name)).join("");
   const text = edit
