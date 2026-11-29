@@ -29,6 +29,7 @@ import { lifeState } from "../apps/ghoul-life.mjs";
 import { formFeatures, mechLabel, needsPick, signed } from "../data/form.mjs";
 import { ritualNeed, thrallState, thrallCap, reliquaryInfo } from "../apps/torment.mjs";
 import { plainText } from "../data/text.mjs";
+import { actorOffices } from "../apps/court.mjs";
 
 export const TextEditor = () => foundry.applications.ux.TextEditor.implementation;
 export const t = (k, d) => d ? game.i18n.format(`VTM20.${k}`, d) : game.i18n.localize(`VTM20.${k}`);
@@ -159,6 +160,10 @@ export function prepareHeader(sheet, ctx) {
     ]
   };
   ctx.sectSym = Codex.sectSymbol(s.details.sect);
+  // должности при дворах (apps/court.mjs) — в шапке первая, остальные значком «+N» с подсказкой; щелчок открывает двор
+  { const offs = actorOffices(a.id);
+    ctx.courtOffice = offs[0] ?? null;
+    ctx.courtMore = offs.length > 1 ? { n: offs.length - 1, tip: offs.slice(1).map(o => `${o.title}, ${o.seatName}`).join("<br>"), seat: offs[1].seat } : null; }
   ctx.archetypes = Codex.archetypes.map(x => x.name);
   // Способности эпох и сект (data/abilities.json) — подсказки для вторичных способностей по группам;
   // Тёмные века — с настройкой, Способности секты — персонажам этой секты

@@ -3360,6 +3360,7 @@
       "NoteHint": "Not visible to players.",
       "Desc": "Description",
       "DescHint": "A short line about whoever holds the office: everyone the court is open to sees it",
+      "OnSheet": "Court office — open the court",
       "Rename": "Office name",
       "RemoveOffice": "Remove office",
       "Date": "{date} · night {n}",

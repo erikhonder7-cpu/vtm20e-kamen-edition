@@ -166,6 +166,13 @@ export function seatSummary(id) {
       ruleLabel: ruleLabel(x), headWho: whoOf(headGroupOf(x).offices[0]) }))
   };
 }
+/** Должности персонажа во всех дворах — для шапки листа: «Шериф, Москва»; игроку — только из открытых дворов. */
+export function actorOffices(actorId) {
+  if (!actorId) return [];
+  const gm = game.user.isGM;
+  return Object.values(readSeats().seats).filter(s => s.enabled || gm)
+    .flatMap(s => allOffices(s).filter(o => o.actorId === actorId).map(o => ({ seat: s.id, seatName: seatName(s), title: officeTitle(o), off: !s.enabled })));
+}
 /** Краткое описание того, кто на должности (ведущий) — его видят все, кому двор открыт. */
 export async function setOfficeDesc(seatId, officeId, text) {
   if (!game.user.isGM) return;

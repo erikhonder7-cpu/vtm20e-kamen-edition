@@ -163,6 +163,9 @@
 .vtm20 .r-kicker > span { overflow: hidden; text-overflow: ellipsis; }
 .vtm20 .r-kicker-type { color: var(--r-muted); }
 .vtm20 .r-kicker-nick { font-family: var(--r-fell); font-size: 14px; letter-spacing: .3px; text-transform: none; color: var(--r-accent); }
+.vtm20 .r-kicker-court { white-space: nowrap; }
+.vtm20 .r-kicker-court i { font-size: .8em; opacity: .8; }
+.vtm20 .r-kicker-court.is-off { opacity: .55; }   /* двор утаён от игроков — ведущий видит должность тусклой */
 .vtm20 .r-kicker em { font-family: var(--r-body); text-transform: none; letter-spacing: .3px; color: var(--r-muted); }
 .vtm20 .r-kicker-dia { width: 4px; height: 4px; flex: 0 0 auto; transform: rotate(45deg); background: var(--r-muted); opacity: .6; }
 .vtm20 .r-motto {

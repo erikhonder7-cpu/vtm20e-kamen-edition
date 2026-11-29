@@ -183,6 +183,7 @@ openUuid: VtMActorSheet.#onOpenUuid,
       hazard: VtMActorSheet.#onHazard,
       diablerie: VtMActorSheet.#onDiablerie,
       clanAtlas: VtMActorSheet.#onClanAtlas,
+      openCourtSeat: VtMActorSheet.#onOpenCourtSeat,
       bogMantle: VtMActorSheet.#onBogMantle, bogRegen: VtMActorSheet.#onBogRegen,
       ghToggle: VtMActorSheet.#onGhouled, ghVitae: VtMActorSheet.#onGhouled, ghHeal: VtMActorSheet.#onGhouled, ghFamilyDiscs: VtMActorSheet.#onGhouled, ghPride: VtMActorSheet.#onGhouled,
       lineAtlas: VtMActorSheet.#onLineAtlas,
@@ -800,6 +801,8 @@ openStrategy: () => openStrategy(),
   static #onHazard() { return openHazard(this.actor); }
   static #onDiablerie() { return openDiablerie(this.actor); }
   static #onClanAtlas() { return openClans(this.actor.system.clan); }
+  // должность при дворе в шапке — открыть двор этого поселения (apps/court.mjs)
+  static async #onOpenCourtSeat(event, target) { return (await import("../apps/court.mjs")).openCourt(null, target.dataset.seat); }
   // Богатырь (хоумрул, apps/bogatyr.mjs): Плащ Старейшего и регенерация
   static async #onBogMantle() { return (await import("../apps/bogatyr.mjs")).toggleMantle(this.actor); }
   static async #onBogRegen() { return (await import("../apps/bogatyr.mjs")).regenerate(this.actor); }
