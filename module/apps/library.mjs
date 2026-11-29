@@ -156,6 +156,7 @@ export class VtMLibrary extends HandlebarsApplicationMixin(ApplicationV2) {
       buy: VtMLibrary.#onBuy,
       peek: VtMLibrary.#onPeek,
       expand: VtMLibrary.#onExpand,
+      fold: VtMLibrary.#onFold,
       setFilter: VtMLibrary.#onSetFilter,
       toggleCompact: VtMLibrary.#onToggleCompact,
       pickAct: VtMLibrary.#onPickAct
@@ -511,6 +512,7 @@ export class VtMLibrary extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onRender(context, options);
     const input = this.element.querySelector("[data-search]");
     input?.addEventListener("input", () => { this.search = norm(input.value.trim()); this.#applyFilter(); });
+    for (const id of this._folded) this.element.querySelector(`[data-entry="${CSS.escape(id)}"]`)?.classList.add("is-unfold");
     this.#applyFilter();
   }
 
@@ -587,6 +589,17 @@ export class VtMLibrary extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static #onExpand(event, target) {
     target.closest("[data-entry]")?.classList.toggle("is-open");
+  }
+
+  /** «Кратко»: щелчок по заголовку карточки раскрывает её целиком (текст, силы, пути), повторный — сворачивает.
+   *  Раскрытые переживают перерисовку (_folded). В обычном виде заголовок ничего не делает. */
+  _folded = new Set();
+  static #onFold(event, target) {
+    if (!this.compact) return;
+    const card = target.closest("[data-entry]"), id = card?.dataset.entry;
+    if (!id) return;
+    if (this._folded.has(id)) this._folded.delete(id); else this._folded.add(id);
+    card.classList.toggle("is-unfold", this._folded.has(id));
   }
 
   /* ── Взять и купить ──────────────────────────────────────────────────── */

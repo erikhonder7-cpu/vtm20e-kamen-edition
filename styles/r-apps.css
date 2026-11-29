@@ -397,6 +397,16 @@
 .vtm20 .r-lib.is-compact .r-lib-foot { flex: 0 1 auto; margin: 0 0 0 auto; }
 .vtm20 .r-lib.is-compact .r-lib-list { gap: 4px; }
 .vtm20 .r-lib.is-compact .r-lib-sym { flex-basis: 26px; width: 26px; height: 26px; padding: 4px; }
+/* «Кратко»: щелчок по заголовку раскрывает карточку целиком (библиотека, #onFold), повторный — сворачивает */
+.vtm20 .r-lib.is-compact .r-lib-title { cursor: pointer; }
+.vtm20 .r-lib.is-compact .r-lib-title:hover .r-lib-name b { color: var(--r-accent); }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold .r-lib-title { flex: 0 0 auto; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold .r-lib-foot { margin: 0 0 0 auto; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold :is(.r-lib-text, .r-lib-paths) { display: block; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold .r-lib-powers { display: grid; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold .r-lib-text { max-height: none; -webkit-mask-image: none; mask-image: none; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold .r-lib-peek:not([hidden]) { display: block; }
 .vtm20 .r-lib .r-chip.is-active { color: var(--r-ink); border-color: var(--r-blood-l); background: rgba(140, 28, 34, .25); }
 .vtm20 .r-lib .r-chip.is-active b { color: var(--r-ink); }
 .vtm20 .r-lib-info {
@@ -2413,3 +2423,4 @@ body.r-theme-light .vtm20 .r-sp-state img { filter: none; }
 .vtm20 .r-gs-tab:not(.is-active) { display: none; }
 .vtm20 .r-gs-tab > .r-h2:first-child { margin-top: 2px; }
 @container (max-width: 640px) { .vtm20 .r-gs.is-domain > .r-gs-tabs { width: 56px; } .vtm20 .r-gs.is-domain .r-rtab-label { display: none; } }
+
