@@ -230,6 +230,9 @@
 .vtm20 .r-drop svg { width: 100%; height: 100%; fill: transparent; stroke: #5a1a1e; stroke-width: 1.4; transition: transform .1s; }
 .vtm20 .r-drop.is-filled svg { fill: #9e2328; stroke: #c4474c; stroke-width: 1; }
 .vtm20 .r-drop:hover svg { transform: scale(1.15); }
+/* объём капли (градиент #r-drop-vol в шапке листа, блик .r-drop-hi) — включает тема; по умолчанию капля плоская */
+.vtm20 .r-svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.vtm20 .r-drop .r-drop-hi { display: none; }
 .vtm20 .r-drop:nth-child(5n):not(:last-child) { margin-right: 4px; }
 /* Глубокий запас (больше 10): «вены» — по десять капель в ряд с равными промежутками; под рядом жила, налитая кровью до
    последней полной капли; справа мелко — сколько пунктов до конца ряда. Полная вена светится, пустая — тёмная. */

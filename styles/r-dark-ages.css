@@ -345,3 +345,10 @@ body.r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([
 body.r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([class*="r-type-"])) .r-die.is-d10.is-ten { --d-face: #f3e8cf; --d-side: #c9a45c; color: #a51b2c; }
 body.r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([class*="r-type-"])) .r-die.is-d10.is-miss { --d-face: #121113; --d-side: #1c1a1d; --d-edge: rgba(201, 164, 92, .45); --d-ink: #a39478; }
 body.r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([class*="r-type-"])) .r-die.is-d10.is-one { --d-face: #7a0f1d; --d-edge: rgba(236, 212, 156, .55); color: #f3e8cf; }
+
+/* ── Запас крови: объёмные капли — радиальный градиент (светлая алая сердцевина у левого верхнего края, тёмная глубина
+   внизу, #r-drop-vol в шапке листа), глянцевый блик, тёмная кромка; пустая капля — тёмное стекло ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) { --r-drop-c1: #ec5a6e; --r-drop-c2: #a3192d; --r-drop-c3: #3a0610; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-drop.is-filled svg path { fill: url(#r-drop-vol); stroke: #4a0812; stroke-width: 1; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-drop.is-filled .r-drop-hi { display: inline; fill: rgba(255, 230, 232, .72); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-drop:not(.is-filled) svg path { fill: rgba(0, 0, 0, .5); stroke: rgba(255, 255, 255, .2); }

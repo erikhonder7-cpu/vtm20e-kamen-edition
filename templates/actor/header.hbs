@@ -1,6 +1,7 @@
 {{!-- Шапка «дела»: портрет с подписью (поколение), имя и амплуа, сведения строками, справа — запас крови;
      под сведениями, рядом с портретом, — полоса ночных действий. --}}
 <header class="r-head">
+  <svg class="r-svg-defs" aria-hidden="true" width="0" height="0" focusable="false"><defs><radialGradient id="r-drop-vol" cx="40%" cy="60%" r="70%" fx="36%" fy="52%"><stop offset="0" style="stop-color: var(--r-drop-c1, #e2485c)"/><stop offset=".5" style="stop-color: var(--r-drop-c2, #a0182c)"/><stop offset="1" style="stop-color: var(--r-drop-c3, #3c0711)"/></radialGradient></defs></svg>
   {{#if sigil.sym}}{{#unless sigil.rail}}{{rSym sigil.sym "r-head-watermark"}}{{/unless}}{{/if}}
 
   <div class="r-head-main">
@@ -267,13 +268,13 @@
       {{!-- Запас больше 10 (низкие поколения): «вены» по десять капель — сетка с равными промежутками; жила под рядом налита кровью --}}
       <div class="r-veins">
         {{#each bloodRows}}<div class="r-vein {{#if full}}is-full{{/if}} {{#if empty}}is-empty{{/if}}" style="--fill: {{fill}}%">
-          <div class="r-vein-drops">{{#each drops}}<a class="r-drop {{#if filled}}is-filled{{/if}}" data-action="setDots" data-path="{{path}}" data-n="{{n}}"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2C12 2 4 12 4 18a8 8 0 0 0 16 0C20 12 12 2 12 2z"/></svg></a>{{/each}}</div>
+          <div class="r-vein-drops">{{#each drops}}<a class="r-drop {{#if filled}}is-filled{{/if}}" data-action="setDots" data-path="{{path}}" data-n="{{n}}"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2C12 2 4 12 4 18a8 8 0 0 0 16 0C20 12 12 2 12 2z"/><ellipse class="r-drop-hi" cx="9.2" cy="18.2" rx="1.8" ry="3.3" transform="rotate(-20 9.2 18.2)"/></svg></a>{{/each}}</div>
           <span class="r-vein-mark">{{mark}}</span>
         </div>{{/each}}
       </div>
       {{else}}
       <div class="r-drops">
-        {{#each bloodBoxes}}<a class="r-drop {{#if filled}}is-filled{{/if}}" data-action="setDots" data-path="{{path}}" data-n="{{n}}"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2C12 2 4 12 4 18a8 8 0 0 0 16 0C20 12 12 2 12 2z"/></svg></a>{{/each}}
+        {{#each bloodBoxes}}<a class="r-drop {{#if filled}}is-filled{{/if}}" data-action="setDots" data-path="{{path}}" data-n="{{n}}"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2C12 2 4 12 4 18a8 8 0 0 0 16 0C20 12 12 2 12 2z"/><ellipse class="r-drop-hi" cx="9.2" cy="18.2" rx="1.8" ry="3.3" transform="rotate(-20 9.2 18.2)"/></svg></a>{{/each}}
       </div>
       {{/if}}
       <div class="r-assignat-meta">
