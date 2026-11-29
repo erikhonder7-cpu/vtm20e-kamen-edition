@@ -1,0 +1,163 @@
+@charset "UTF-8";
+/* СОБРАНО tools/make_da_silver.mjs из styles/r-dark-ages.css — не править руками: правь основную тему и пересобери.
+   Стиль Тёмных веков «Серебро и бордо» (основной): золото → голубоватое серебро, кровь → холодное бордо; действует, пока не выбрано
+   «Золото и кровь» (body.r-da-gold). */
+
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) {
+  --da-gold: #9cacc6;
+  --da-gold-l: #c6dbfd;
+  --da-gold-d: #5a6473;
+  --da-gilt: linear-gradient(180deg, #d0e5ff 0%, #a4b4d0 42%, #758195 70%, #9cacc6 100%);
+  --da-cinnabar: #ad3a4d;
+  --da-cinnabar-d: #6e1b29;
+  --da-rim: rgba(156, 172, 198, .3);
+  --da-hair: linear-gradient(90deg, transparent, rgba(168, 186, 214, .5) 20%, rgba(168, 186, 214, .5) 80%, transparent);
+  --r-blood: #6e1b29;
+  --r-blood-l: #ad3a4d;
+  --r-blood-d: #21060b;
+  --r-line: rgba(156, 172, 198, .11);
+  --r-line-2: rgba(156, 172, 198, .24);
+  --r-accent: #c64a5f;
+  --r-dot-fill: radial-gradient(circle at 35% 28%, #f5abb7 0 6%, #ad3a4d 17%, #671825 55%, #21060b 100%);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-disc.is-clan {
+  box-shadow: inset 2px 0 0 #842535, var(--da-glass-edge);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2 > span:first-child:not(.r-h2-tools) {
+  color: rgb(173, 191, 221);
+  text-shadow: rgb(0, 0, 0) 0px 1px 0px, rgba(0, 0, 0, 0.95) 0px 0px 4px, rgba(221, 243, 255, 0.12) 0px -1px 0px;
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2 > span:first-child:not(.r-h2-tools)::first-letter {
+  text-shadow: rgba(198, 219, 253, 0.9) 0px 0px 1px, rgb(0, 0, 0) 0px 1px 0px, rgba(0, 0, 0, 0.9) 0px 0px 5px;
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2::after {
+  background-image: linear-gradient(90deg, rgba(168, 186, 214, 0.6), rgba(156, 172, 198, 0.32) 55%, rgba(156, 172, 198, 0.08) 90%, transparent);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-h2:not(:has(.r-h2-tools, .r-h2-total, .r-h2-tool))::before {
+  background-image: linear-gradient(90deg, rgb(104, 115, 132), rgb(168, 186, 214) 30%, rgb(209, 230, 255) 50%, rgb(168, 186, 214) 70%, rgb(104, 115, 132));
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-rtab.active .r-rtab-coin {
+  border-top-color: rgb(173, 58, 77);
+  border-right-color: rgb(173, 58, 77);
+  border-bottom-color: rgb(173, 58, 77);
+  border-left-color: rgb(173, 58, 77);
+  background-image: radial-gradient(circle at 35% 28%, rgb(245, 171, 183) 0px, rgb(245, 171, 183) 4%, rgb(173, 58, 77) 16%, rgb(103, 24, 37) 55%, rgb(33, 6, 11) 100%);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-drop.is-filled svg {
+  fill: rgb(132, 37, 53);
+  stroke: rgb(199, 59, 82);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-btn, button).is-primary,
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-btn, button).is-accent,
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-diff.is-active, .r-vc-btn.is-on) {
+  border-top-color: rgb(173, 58, 77);
+  border-right-color: rgb(173, 58, 77);
+  border-bottom-color: rgb(173, 58, 77);
+  border-left-color: rgb(173, 58, 77);
+  background-image: linear-gradient(rgb(128, 36, 51), rgb(71, 17, 26));
+  box-shadow: rgba(244, 165, 178, 0.25) 0px 1px 0px inset, rgb(0, 0, 0) 0px 0px 0px 1px;
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-btn, button).is-primary:hover,
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-btn, button).is-accent:hover {
+  background-image: linear-gradient(rgb(147, 45, 62), rgb(84, 20, 30));
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) input[type="checkbox"]:checked {
+  background-image: linear-gradient(rgb(128, 36, 51), rgb(71, 17, 26));
+  border-top-color: rgb(173, 58, 77);
+  border-right-color: rgb(173, 58, 77);
+  border-bottom-color: rgb(173, 58, 77);
+  border-left-color: rgb(173, 58, 77);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) :is(.r-roll-card, .r-item-card) {
+  --r-accent: #c64a5f;
+  --r-red-t: #c64a5f;
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .r-roll-card::before {
+  background-color: rgb(132, 37, 53);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-vcard, .r-tcol, .r-disc, .r-card-sec, .r-lib-card, .r-fx-card, .r-path, .r-assignat, .r-head-acts) {
+  border-bottom-color: rgba(156, 172, 198, 0.08);
+  box-shadow: rgba(198, 219, 253, 0.16) 0px 1px 0px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px inset, rgb(0, 0, 0) 0px 0px 0px 1px, rgba(0, 0, 0, 0.45) 0px 4px 0px;
+}
+body:not(.r-da-gold).r-era-dark-ages .vtm20.r-actor .r-rail-sigil.is-era::after {
+  background-image: linear-gradient(rgb(198, 219, 253), rgb(117, 129, 149));
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-head {
+  border-bottom-color: rgba(156, 172, 198, 0.3);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-vcard, .r-tcol)::before {
+  border-top-color: rgba(156, 172, 198, 0.3);
+  border-right-color: rgba(156, 172, 198, 0.3);
+  border-bottom-color: rgba(156, 172, 198, 0.3);
+  border-left-color: rgba(156, 172, 198, 0.3);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab-coin i {
+  color: rgb(156, 172, 198);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool {
+  color: rgb(139, 153, 177);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool:hover {
+  color: rgb(198, 219, 253);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act i {
+  color: rgba(156, 172, 198, 0.88);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act:hover i {
+  color: rgb(198, 219, 253);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire :is(.r-fx-mods, .r-fx-trait, .r-fx-weakness, .r-cols2 > .r-col, .r-cols2 > .r-row-wrap, .r-wpn-list, .r-lin, .r-timeline, .r-xp-sum, .r-xp-log, .r-edge-list > *) {
+  border-top-color: rgba(156, 172, 198, 0.15);
+  border-right-color: rgba(156, 172, 198, 0.15);
+  border-bottom-color: rgba(156, 172, 198, 0.15);
+  border-left-color: rgba(156, 172, 198, 0.15);
+  box-shadow: rgba(198, 219, 253, 0.07) 0px 1px 0px inset, rgba(0, 0, 0, 0.7) 0px 0px 0px 1px;
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20.r-creator:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-cr-tile, .r-cr-sect, .r-cr-clan, .r-cr-bg, .r-cr-mf, .r-cr-disc, .r-cr-sum-item, .r-cr-clancard) {
+  box-shadow: rgba(198, 219, 253, 0.1) 0px 1px 0px inset, rgb(0, 0, 0) 0px 0px 0px 1px;
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20.r-creator:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-cr-tile, .r-cr-sect, .r-cr-clan, .r-cr-bg, .r-cr-mf):hover {
+  border-top-color: rgba(156, 172, 198, 0.35);
+  border-right-color: rgba(156, 172, 198, 0.35);
+  border-bottom-color: rgba(156, 172, 198, 0.35);
+  border-left-color: rgba(156, 172, 198, 0.35);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20.r-creator:is(.r-type-vampire, :not([class*="r-type-"])) :is(.r-cr-tile.is-active, .r-cr-sect.is-active, .r-cr-clan.is-active, .r-cr-bg.is-on, .r-cr-mf.is-on) {
+  border-top-color: rgba(173, 58, 77, 0.6);
+  border-right-color: rgba(173, 58, 77, 0.6);
+  border-bottom-color: rgba(173, 58, 77, 0.6);
+  border-left-color: rgba(173, 58, 77, 0.6);
+  box-shadow: rgb(173, 58, 77) 2px 0px 0px inset, rgb(0, 0, 0) 0px 0px 0px 1px;
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20.r-creator:is(.r-type-vampire, :not([class*="r-type-"])) .r-cr-clancard {
+  box-shadow: rgb(132, 37, 53) 2px 0px 0px inset, rgb(0, 0, 0) 0px 0px 0px 1px;
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([class*="r-type-"])) .r-die.is-d10 {
+  --d-hatch: repeating-linear-gradient(125deg, rgba(39, 43, 50, .32) 0 1px, transparent 1px 3px);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([class*="r-type-"])) .r-die.is-d10.is-hit {
+  --d-side: #8491a8;
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([class*="r-type-"])) .r-die.is-d10.is-ten {
+  --d-side: #9cacc6;
+  color: rgb(132, 37, 53);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([class*="r-type-"])) .r-die.is-d10.is-miss {
+  --d-edge: rgba(156, 172, 198, .45);
+  --d-ink: #8b9ab1;
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .r-roll-card:is(.r-type-vampire, :not([class*="r-type-"])) .r-die.is-d10.is-one {
+  --d-face: #611824;
+  --d-edge: rgba(198, 219, 253, .55);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) {
+  --r-drop-c1: #d44a61;
+  --r-drop-c2: #822333;
+  --r-drop-c3: #2e0a10;
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-drop.is-filled svg path {
+  stroke: rgb(59, 13, 21);
+}
+body:not(.r-da-gold).r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-drop.is-filled .r-drop-hi {
+  fill: rgba(246, 181, 192, 0.72);
+}

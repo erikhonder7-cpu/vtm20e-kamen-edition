@@ -249,9 +249,10 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("setup", () => {
-  ensureStyles(["styles/r-foundry.css", "styles/r-hud.css", "styles/r-city.css", "styles/r-pause.css", "styles/r-dark-ages-ui.css"]);   // r-dark-ages-ui — после шкуры, вне слоя
+  ensureStyles(["styles/r-foundry.css", "styles/r-hud.css", "styles/r-city.css", "styles/r-pause.css", "styles/r-dark-ages-ui.css", "styles/r-dark-ages-ui-silver.css"]);   // r-dark-ages-ui — после шкуры, вне слоя
   document.body.classList.toggle("r-skin", game.settings.get(SYSTEM_ID, "uiSkin"));
   document.body.classList.toggle("r-theme-light", game.settings.get(SYSTEM_ID, "sheetTheme") === "light");
+  document.body.classList.toggle("r-da-gold", game.settings.get(SYSTEM_ID, "daStyle") === "gold");   // стиль Тёмных веков
   document.body.classList.toggle("r-era-dark-ages", game.settings.get(SYSTEM_ID, "era") === "darkAges");   // тема эпохи: styles/r-dark-ages.css
 });
 
@@ -644,6 +645,13 @@ function registerSettings() {
     scope: "client", config: true, type: String, default: "dark",
     choices: { dark: "VTM20.Settings.SheetTheme.dark", light: "VTM20.Settings.SheetTheme.light" },
     onChange: v => document.body.classList.toggle("r-theme-light", v === "light")
+  });
+  // Стиль Тёмных веков: «Серебро и бордо» (основной; styles/r-dark-ages*-silver.css, tools/make_da_silver.mjs) или «Золото и кровь»
+  game.settings.register(SYSTEM_ID, "daStyle", {
+    name: "VTM20.Settings.DaStyle.Name", hint: "VTM20.Settings.DaStyle.Hint",
+    scope: "client", config: true, type: String, default: "silver",
+    choices: { silver: "VTM20.Settings.DaStyle.silver", gold: "VTM20.Settings.DaStyle.gold" },
+    onChange: v => document.body.classList.toggle("r-da-gold", v === "gold")
   });
   game.settings.register(SYSTEM_ID, "uiSkin", {
     name: "VTM20.Settings.UiSkin.Name", hint: "VTM20.Settings.UiSkin.Hint",

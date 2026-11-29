@@ -4243,6 +4243,12 @@
         "dark": "Night over Paris (dark)",
         "light": "Parchment (light)"
       },
+      "DaStyle": {
+        "Name": "Dark Ages style",
+        "Hint": "Look of the sheet and interface in the Dark Ages era (dark theme): cold bluish silver with claret — or worn gold with blood.",
+        "silver": "Silver and claret",
+        "gold": "Gold and blood"
+      },
       "DawnWarnings": {
         "Name": "Dawn warnings",
         "Hint": "30 minutes before sunrise and at sunrise — a chat card and a bell for everyone (by the night clock)."

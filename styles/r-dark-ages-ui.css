@@ -34,7 +34,7 @@ body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar-tabs .ui-control:hover 
 body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar-tabs .ui-control.active { color: #f3e6c4; background: linear-gradient(180deg, rgba(201, 164, 92, .16), transparent); box-shadow: inset 0 -2px 0 #c9a45c; }
 body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar .directory-header { background: rgba(0, 0, 0, .45); border-bottom: 1px solid #000; }
 body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(#sidebar .directory-header, .application:not(.vtm20) > .window-header)::after { background: var(--da-ui-thread); opacity: .7; }
-body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar .folder > .folder-header { background: var(--da-ui-glass); border-left: 2px solid #a07a35; color: #e6d3a6; }
+body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar .folder > .folder-header:not([style*="background-color"]) { background: var(--da-ui-glass); border-left: 2px solid #a07a35; color: #e6d3a6; }
 body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar .directory-item.entry:hover { box-shadow: inset 2px 0 0 #c9a45c; background: rgba(201, 164, 92, .05); }
 body.r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar :is(.entry-name, .document-name):hover { color: #ecd49c; }
 /* окна ядра: рамка — золотая кромка, шапка — обсидиан */

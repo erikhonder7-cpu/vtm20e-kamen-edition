@@ -1,0 +1,209 @@
+@charset "UTF-8";
+/* СОБРАНО tools/make_da_silver.mjs из styles/r-dark-ages-ui.css — не править руками: правь основную тему и пересобери.
+   Стиль Тёмных веков «Серебро и бордо» (основной): золото → голубоватое серебро, кровь → холодное бордо; действует, пока не выбрано
+   «Золото и кровь» (body.r-da-gold). */
+
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) {
+  --rk-line: rgba(156, 172, 198, .13);
+  --rk-line-2: rgba(156, 172, 198, .28);
+  --da-ui-rim: rgba(156, 172, 198, .26);
+  --da-ui-thread: linear-gradient(90deg, transparent, rgba(168, 186, 214, .65) 18%, rgba(168, 186, 214, .65) 82%, transparent);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar-tabs .ui-control {
+  color: rgb(129, 143, 165);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar-tabs .ui-control:hover {
+  color: rgb(198, 219, 253);
+  background-color: rgba(156, 172, 198, 0.06);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar-tabs .ui-control.active {
+  color: rgb(215, 236, 255);
+  background-image: linear-gradient(rgba(156, 172, 198, 0.16), transparent);
+  box-shadow: rgb(156, 172, 198) 0px -2px 0px inset;
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar .folder > .folder-header:not([style*="background-color"]) {
+  border-left-color: rgb(117, 129, 149);
+  color: rgb(197, 218, 251);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar .directory-item.entry:hover {
+  box-shadow: rgb(156, 172, 198) 2px 0px 0px inset;
+  background-color: rgba(156, 172, 198, 0.05);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #sidebar :is(.entry-name, .document-name):hover {
+  color: rgb(198, 219, 253);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application > .window-header .window-icon {
+  color: rgb(156, 172, 198);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) :is(#scene-controls-layers, #scene-controls-tools, #hotbar) {
+  box-shadow: rgba(198, 219, 253, 0.1) 0px 1px 0px inset, rgb(0, 0, 0) 0px 0px 0px 1px;
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) :is(#scene-controls-layers, #scene-controls-tools) .ui-control {
+  color: rgb(156, 172, 198);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) :is(#scene-controls-layers, #scene-controls-tools) .ui-control:hover {
+  color: rgb(215, 236, 255);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .ui-control.active,
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .ui-control[aria-pressed="true"] {
+  box-shadow: rgb(156, 172, 198) 2px 0px 0px inset;
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #hotbar :is(.macro, .slot) {
+  border-top-color: rgba(156, 172, 198, 0.16);
+  border-right-color: rgba(156, 172, 198, 0.16);
+  border-bottom-color: rgba(156, 172, 198, 0.16);
+  border-left-color: rgba(156, 172, 198, 0.16);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #hotbar .macro:hover {
+  border-top-color: rgb(156, 172, 198);
+  border-right-color: rgb(156, 172, 198);
+  border-bottom-color: rgb(156, 172, 198);
+  border-left-color: rgb(156, 172, 198);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #players :is(#players-active, #players-inactive) {
+  box-shadow: rgba(198, 219, 253, 0.1) 0px 1px 0px inset, rgb(0, 0, 0) 0px 0px 0px 1px;
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #players #players-active {
+  border-top-color: rgb(117, 129, 149);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) :is(#scene-navigation, #scene-navigation-active) .ui-control {
+  border-top-color: rgba(156, 172, 198, 0.2);
+  border-right-color: rgba(156, 172, 198, 0.2);
+  border-bottom-color: rgba(156, 172, 198, 0.2);
+  border-left-color: rgba(156, 172, 198, 0.2);
+  color: rgb(184, 202, 234);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) :is(#scene-navigation, #scene-navigation-active) .ui-control:is(.active, [aria-pressed="true"], :hover) {
+  border-top-color: rgb(156, 172, 198);
+  border-right-color: rgb(156, 172, 198);
+  border-bottom-color: rgb(156, 172, 198);
+  border-left-color: rgb(156, 172, 198);
+  color: rgb(215, 236, 255);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #context-menu .context-item:hover {
+  background-color: rgba(156, 172, 198, 0.12);
+  color: rgb(215, 236, 255);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light),
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .themed {
+  --color-warm-1: #9cacc6;
+  --color-warm-2: #657081;
+  --input-focus-outline-color: #758195;
+  --button-focus-outline-color: #758195;
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) :is(.ui-control, .placeable-hud) {
+  --control-active-bg-color: rgba(156, 172, 198, .16);
+  --control-active-border-color: #758195;
+  --control-button-border-color: #758195;
+  --control-button-hover-bg-color: rgba(156, 172, 198, .14);
+  --control-button-hover-border-color: #9cacc6;
+  --toggle-active-bg-color: rgba(156, 172, 198, .18);
+  --toggle-active-border-color: #758195;
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .r-np {
+  border-top-color: rgb(117, 129, 149);
+  box-shadow: rgba(198, 219, 253, 0.1) 0px 1px 0px inset, rgb(0, 0, 0) 0px 0px 0px 1px;
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .r-np > * + * {
+  border-left-color: rgba(156, 172, 198, 0.16);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .r-np-nexus {
+  color: rgb(156, 172, 198);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .r-np-nexus:hover {
+  color: rgb(198, 219, 253);
+  background-color: rgba(156, 172, 198, 0.06);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) nav.tabs > :is(.item, a).active {
+  box-shadow: rgb(156, 172, 198) 0px -2px 0px inset;
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #chat-message:focus {
+  border-top-color: rgb(117, 129, 149);
+  border-right-color: rgb(117, 129, 149);
+  border-bottom-color: rgb(117, 129, 149);
+  border-left-color: rgb(117, 129, 149);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light),
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .themed {
+  --color-text-selection-bg: #4c5461;
+  --color-text-hyperlink: #adbfdd;
+  --content-link-icon-color: #9cacc6;
+  --color-border-highlight: #758195;
+  --color-shadow-primary: rgba(156, 172, 198, .3);
+  --color-shadow-highlight: #758195;
+  --sidebar-entry-hover-bg: rgba(156, 172, 198, .09);
+  --table-row-color-highlight: rgba(156, 172, 198, .12);
+  --checkbox-checked-color: #758195;
+  accent-color: rgb(117, 129, 149);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(button, a.button):not(.header-control, .icon, .plain, .ui-control, .inline-control) {
+  border-top-color: rgba(156, 172, 198, 0.3);
+  border-right-color: rgba(156, 172, 198, 0.3);
+  border-bottom-color: rgba(156, 172, 198, 0.3);
+  border-left-color: rgba(156, 172, 198, 0.3);
+  box-shadow: rgba(198, 219, 253, 0.12) 0px 1px 0px inset, rgb(0, 0, 0) 0px 0px 0px 1px;
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(button, a.button):not(.header-control, .icon, .plain, .ui-control, .inline-control):hover {
+  border-top-color: rgb(156, 172, 198);
+  border-right-color: rgb(156, 172, 198);
+  border-bottom-color: rgb(156, 172, 198);
+  border-left-color: rgb(156, 172, 198);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(input[type="text"], input[type="search"], input[type="number"], input[type="password"], input:not([type]), select, textarea) {
+  border-top-color: rgba(156, 172, 198, 0.22);
+  border-right-color: rgba(156, 172, 198, 0.22);
+  border-bottom-color: rgba(156, 172, 198, 0.22);
+  border-left-color: rgba(156, 172, 198, 0.22);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(input, select, textarea):focus {
+  border-top-color: rgb(156, 172, 198);
+  border-right-color: rgb(156, 172, 198);
+  border-bottom-color: rgb(156, 172, 198);
+  border-left-color: rgb(156, 172, 198);
+  box-shadow: rgba(156, 172, 198, 0.35) 0px 0px 0px 1px;
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) :is(button.plain, a, li).active {
+  box-shadow: rgb(156, 172, 198) 2px 0px 0px inset, rgba(156, 172, 198, 0.25) 0px 0px 0px 1px;
+  background-image: linear-gradient(90deg, rgba(156, 172, 198, 0.12), transparent 85%);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) :is(h2, h3, legend) {
+  color: rgb(173, 191, 221);
+  border-bottom-color: rgba(156, 172, 198, 0.22);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) :is(fieldset) {
+  border-top-color: rgba(156, 172, 198, 0.18);
+  border-right-color: rgba(156, 172, 198, 0.18);
+  border-bottom-color: rgba(156, 172, 198, 0.18);
+  border-left-color: rgba(156, 172, 198, 0.18);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) .form-group > label {
+  color: rgb(200, 220, 254);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .placeable-hud .control-icon {
+  border-top-color: rgba(156, 172, 198, 0.3);
+  border-right-color: rgba(156, 172, 198, 0.3);
+  border-bottom-color: rgba(156, 172, 198, 0.3);
+  border-left-color: rgba(156, 172, 198, 0.3);
+  color: rgb(184, 202, 234);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .placeable-hud .control-icon:is(:hover, .active) {
+  border-top-color: rgb(156, 172, 198);
+  border-right-color: rgb(156, 172, 198);
+  border-bottom-color: rgb(156, 172, 198);
+  border-left-color: rgb(156, 172, 198);
+  color: rgb(215, 236, 255);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #combat .combatant.r-ct.active {
+  border-left-color: rgb(156, 172, 198);
+  background-image: linear-gradient(90deg, rgba(156, 172, 198, 0.16), transparent 75%);
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) :is(a.button, button, kbd) {
+  --button-focus-outline-color: #758195;
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) :is(input, select, textarea, code-mirror) {
+  --input-focus-outline-color: #758195;
+}
+body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) :is(input[type="checkbox"], input[type="radio"]) {
+  --checkbox-checked-color: #758195;
+  accent-color: rgb(117, 129, 149);
+}
