@@ -447,6 +447,11 @@ openStrategy: () => openStrategy(),
    * Снимок — прошлый вывод шаблона, нетронутый: с ним сравниваем новый вывод, отличия переносим на живую разметку.
    */
   _replaceHTML(result, content, options) {
+    // прокрутка вкладок: Foundry возвращает её сразу после замены части, пока картинки не догрузились и вёрстка ещё
+    // короче — браузер поджимает прокрутку (глубоко в длинном списке это выглядело как сброс к началу при смене клана,
+    // Натуры и т. п.). Запоминаем сами и докручиваем, когда вёрстка устоится (_onRender → #restoreScroll)
+    this._rScroll = Object.fromEntries([...content.querySelectorAll("[data-application-part].r-pane")]
+      .filter(el => el.scrollTop > 0).map(el => [el.dataset.applicationPart, el.scrollTop]));
     const snaps = (this._rSnap ??= {}), rest = {};
     this._rMorphed = new Set();
     for (const [id, el] of Object.entries(result)) {
@@ -456,6 +461,26 @@ openStrategy: () => openStrategy(),
       rest[id] = el;
     }
     if (Object.keys(rest).length) super._replaceHTML(rest, content, options);
+  }
+
+  /** Вернуть прокрутку вкладок, сохранённую в _replaceHTML: сразу, на следующих кадрах и по загрузке картинок (до ~1 с) —
+   *  пока вёрстка растёт, браузер поджимает scrollTop. Пользователь сам прокрутил — больше не трогаем. */
+  #restoreScroll() {
+    const saved = this._rScroll; this._rScroll = null;
+    for (const [part, top] of Object.entries(saved ?? {})) {
+      const el = this.element.querySelector(`[data-application-part="${part}"]`);
+      if (!el) continue;
+      let left = 12, touched = false;
+      const stop = () => { touched = true; };
+      el.addEventListener("wheel", stop, { once: true, passive: true });
+      el.addEventListener("pointerdown", stop, { once: true, passive: true });
+      const apply = () => { if (!touched && el.isConnected && Math.abs(el.scrollTop - top) > 1) el.scrollTop = top; };
+      apply();
+      const tick = () => { apply(); if (--left > 0 && !touched && el.scrollTop !== top) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+      for (const img of el.querySelectorAll("img")) if (!img.complete) img.addEventListener("load", apply, { once: true });
+      setTimeout(() => { apply(); el.removeEventListener("wheel", stop); el.removeEventListener("pointerdown", stop); }, 1000);
+    }
   }
 
   /** Перед перерисовкой — что было заполнено, чтобы после показать изменения (ui/pulse.mjs). */
@@ -514,6 +539,7 @@ openStrategy: () => openStrategy(),
     this.element.classList.toggle("is-dead", !!context.death);
     applyMood(this.element, this.actor);   // голод, раны, ярость — styles/r-mood.css
     playChanges(this.element, this._rPulse); this._rPulse = null;   // капля гаснет, клетка вспыхивает, точка проявляется
+    this.#restoreScroll();
     // AppV2 заменяет только перерисованные части: убираем ворота после создания и лист — до него
     const gated = this.needsCreation;
     const stale = gated ? Object.keys(this.constructor.PARTS).filter(p => !["header", "gate"].includes(p)) : ["gate"];
