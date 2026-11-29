@@ -2424,3 +2424,18 @@ body.r-theme-light .vtm20 .r-sp-state img { filter: none; }
 .vtm20 .r-gs-tab > .r-h2:first-child { margin-top: 2px; }
 @container (max-width: 640px) { .vtm20 .r-gs.is-domain > .r-gs-tabs { width: 56px; } .vtm20 .r-gs.is-domain .r-rtab-label { display: none; } }
 
+/* ── «Валюты мира» (apps/currency-config.mjs): валюта — карточка, монеты — таблица из пяти колонок ── */
+.vtm20.r-currencies .window-content { padding: 14px 16px; }
+.vtm20 .r-cur { display: flex; flex-direction: column; gap: 10px; }
+.vtm20 .r-cur-list { display: flex; flex-direction: column; gap: 10px; max-height: 62vh; overflow-y: auto; padding-right: 2px; }
+.vtm20 .r-cur-card { gap: 8px; padding: 10px 12px; }
+.vtm20 .r-cur-head { display: grid; grid-template-columns: minmax(0, 1fr) 90px 22px; gap: 8px; align-items: center; }
+.vtm20 .r-cur-head input:first-child { font-family: var(--r-display); font-size: 16px; }
+.vtm20 .r-cur-units { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .7fr) minmax(0, .9fr) 80px 22px; gap: 5px 8px; align-items: center; }
+.vtm20 .r-cur-th { font-family: var(--r-caps); font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--r-muted); }
+.vtm20 .r-cur-foot { display: flex; align-items: center; gap: 10px; }
+.vtm20 .r-cur-rate { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-style: italic; color: var(--r-ink-2); }
+.vtm20 .r-cur-rate i { color: var(--r-muted); margin-right: 3px; }
+.vtm20 .r-cur-foot .r-vc-btn { margin-left: auto; }
+.vtm20 .r-cur-actions { display: flex; gap: 8px; }
+.vtm20 .r-cur-save { display: flex; justify-content: flex-end; }
