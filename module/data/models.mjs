@@ -65,6 +65,8 @@ class BaseActorData extends foundry.abstract.TypeDataModel {
         paper: new NumberField({ required: true, min: 0, initial: 0 }),
         // ливры, су, денье — как лежат в кошельке, без самовольного размена (amount — их общая цена)
         coins: new SchemaField({ l: int(0, 0, 999999999), s: int(0, 0, 999999), d: int(0, 0, 999999) }),
+        // монеты валюты мира с набором монет (настройка «Валюты мира»): { ключ монеты: сколько } — как лежат в кошельке
+        pieces: new ObjectField({ initial: {} }),
         currency: str(),
         // другие валюты в кошельке — вписывает игрок или рассказчик (флорины, безанты, дирхемы…): название, знак, сумма
         extra: new ArrayField(new SchemaField({ name: str(), symbol: str(), amount: new NumberField({ required: true, min: 0, initial: 0 }) }))

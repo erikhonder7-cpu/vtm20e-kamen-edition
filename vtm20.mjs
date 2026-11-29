@@ -84,6 +84,7 @@ import { registerHintFold } from "./module/ui/hint-fold.mjs";
 import { registerTooltipTidy } from "./module/ui/tooltip-tidy.mjs";
 import * as Money from "./module/data/money.mjs";
 import { EditionsConfig, migrateEditions } from "./module/apps/editions-config.mjs";
+import { CurrencyConfig } from "./module/apps/currency-config.mjs";
 
 /* ── init ──────────────────────────────────────────────────────────────── */
 
@@ -598,6 +599,11 @@ function registerSettings() {
   // Деньги: валюта хроники и курс ассигната (% номинала, задаёт рассказчик)
   // валюты мира, заведённые рассказчиком в окне кошелька (module/data/money.mjs): [{ key, label, symbol }]
   game.settings.register(SYSTEM_ID, "customCurrencies", { scope: "world", config: false, type: Array, default: [] });
+  // «Валюты мира»: свои валюты хроники и их монеты с разменом (module/apps/currency-config.mjs)
+  game.settings.registerMenu(SYSTEM_ID, "currenciesMenu", {
+    name: "VTM20.Money.Cfg.Title", label: "VTM20.Money.Cfg.Open", hint: "VTM20.Money.Cfg.Hint",
+    icon: "fa-solid fa-coins", type: CurrencyConfig, restricted: true
+  });
   game.settings.register(SYSTEM_ID, "currency", {
     name: "VTM20.Settings.Currency.Name", hint: "VTM20.Settings.Currency.Hint",
     scope: "world", config: true, type: String, default: "auto",

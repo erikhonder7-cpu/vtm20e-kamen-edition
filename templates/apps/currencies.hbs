@@ -1,0 +1,38 @@
+{{!-- «Валюты мира» (apps/currency-config.mjs): валюты хроники и их монеты; цена монеты — в самых мелких этой валюты. --}}
+<div class="r-form r-cur">
+  <p class="r-hint">{{localize "VTM20.Money.Cfg.Lead"}}</p>
+  <div class="r-cur-list">
+    {{#each currencies}}
+    <section class="r-vcard r-cur-card">
+      <div class="r-cur-head">
+        <input type="text" name="{{key}}.label" value="{{label}}" placeholder="{{localize 'VTM20.Money.Cfg.Name'}}" maxlength="40">
+        <input type="text" class="r-cur-sym" name="{{key}}.symbol" value="{{symbol}}" placeholder="{{localize 'VTM20.Money.Cfg.Symbol'}}" maxlength="6">
+        <a class="r-vc-btn is-sq" data-action="dropCur" data-cur="{{key}}" data-tooltip="{{localize 'VTM20.Money.Cfg.DropCur'}}"><i class="fa-solid fa-trash"></i></a>
+      </div>
+      {{#if units.length}}
+      <div class="r-cur-units">
+        <span class="r-cur-th">{{localize "VTM20.Money.Cfg.Coin"}}</span><span class="r-cur-th">{{localize "VTM20.Money.Cfg.Short"}}</span>
+        <span class="r-cur-th">{{localize "VTM20.Money.Cfg.Metal"}}</span><span class="r-cur-th" data-tooltip="{{localize 'VTM20.Money.Cfg.ValueHint'}}">{{localize "VTM20.Money.Cfg.Value"}}</span><span></span>
+        {{#each units}}
+        <input type="text" name="{{../key}}.{{key}}.name" value="{{name}}" placeholder="{{localize 'VTM20.Money.Cfg.CoinPh'}}" maxlength="30">
+        <input type="text" name="{{../key}}.{{key}}.short" value="{{short}}" placeholder="{{localize 'VTM20.Money.Cfg.ShortPh'}}" maxlength="8">
+        <select name="{{../key}}.{{key}}.metal">{{#each metals}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <input type="number" name="{{../key}}.{{key}}.value" value="{{value}}" min="1" step="any">
+        <a class="r-vc-btn is-sq" data-action="dropUnit" data-cur="{{../key}}" data-unit="{{key}}" data-tooltip="{{localize 'VTM20.Money.Cfg.DropUnit'}}"><i class="fa-solid fa-xmark"></i></a>
+        {{/each}}
+      </div>
+      {{else}}<p class="r-note">{{localize "VTM20.Money.Cfg.NoUnits"}}</p>{{/if}}
+      <div class="r-cur-foot">
+        {{#if rate}}<span class="r-cur-rate"><i class="fa-solid fa-right-left"></i> {{rate}}</span>{{/if}}
+        <a class="r-vc-btn" data-action="addUnit" data-cur="{{key}}"><i class="fa-solid fa-plus"></i> {{localize "VTM20.Money.Cfg.AddUnit"}}</a>
+      </div>
+    </section>
+    {{/each}}
+    {{#if empty}}<p class="r-empty">{{localize "VTM20.Money.Cfg.Empty"}}</p>{{/if}}
+  </div>
+  <div class="r-cur-actions">
+    <a class="r-btn" data-action="addCur"><i class="fa-solid fa-plus"></i> {{localize "VTM20.Money.Cfg.AddCur"}}</a>
+    <a class="r-btn is-ghost" data-action="sample" data-tooltip="{{localize 'VTM20.Money.Cfg.SampleHint'}}"><i class="fa-solid fa-landmark"></i> {{localize "VTM20.Money.Cfg.Sample"}}</a>
+  </div>
+  <footer class="r-cur-save"><button type="submit" class="is-primary"><i class="fa-solid fa-check"></i> {{localize "VTM20.Money.Cfg.Save"}}</button></footer>
+</div>
