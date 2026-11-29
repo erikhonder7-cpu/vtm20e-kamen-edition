@@ -28,6 +28,15 @@
   box-shadow: 0 12px 40px rgba(0, 0, 0, .85);
 }
 #r-citymap.open .rc-sheet { transform: translateY(0); pointer-events: all; }
+/* левая панель сворачивается язычком на её краю (citymap.mjs, data-sidefold) */
+#r-citymap .rc-sheet { --rc-side: 320px; grid-template-columns: var(--rc-side) minmax(0, 1fr); transition: transform .46s cubic-bezier(.2, .8, .25, 1), grid-template-columns .28s ease; }
+#r-citymap .rc-sheet.is-folded { --rc-side: 0px; }
+#r-citymap .rc-sheet.is-folded > .rc-side { visibility: hidden; padding: 0; border: 0; overflow: hidden; }
+#r-citymap .rc-sidefold { position: absolute; z-index: 11; left: var(--rc-side); top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 16px; height: 64px; cursor: pointer;
+  color: var(--c-muted); font-size: 10px; background: var(--c-mat-steel); border: 1px solid #000; border-left: 0; box-shadow: 4px 0 12px rgba(0, 0, 0, .5); transition: left .28s ease; }
+#r-citymap .rc-sidefold:hover { color: var(--c-bone-b); box-shadow: 4px 0 12px rgba(0, 0, 0, .5), inset -2px 0 0 var(--c-blood); }
+#r-citymap .rc-sheet.is-folded .rc-sidefold i { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { #r-citymap .rc-sheet, #r-citymap .rc-sidefold { transition: none; } }
 #r-citymap .rc-slats { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; perspective: 1400px; z-index: 900; }
 #r-citymap .rc-slats i { display: block; flex: 0 0 auto; background: var(--c-mat-leather); border-bottom: 1px solid #000; transform-origin: top; transition: transform .28s ease-in, opacity .28s; transform: rotateX(90deg); opacity: 0; }
 #r-citymap .rc-slats.shut i { transform: rotateX(0); opacity: 1; }

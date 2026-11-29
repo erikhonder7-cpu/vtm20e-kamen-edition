@@ -6392,6 +6392,8 @@
       "HuntWho": "Who is hunting? Select the character's token or assign a character to the player.",
       "OwnerHint": "character name — the domain's owner",
       "Button": "City",
+      "SideFold": "Collapse panel",
+      "SideUnfold": "Expand panel",
       "DefaultCity": "City",
       "TipNear": "Nearby",
       "TipClick": "in the place card",

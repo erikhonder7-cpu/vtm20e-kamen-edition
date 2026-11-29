@@ -274,6 +274,7 @@ function mount() {
         <label class="rc-search" data-tooltip="${esc(L("SearchHint"))}"><i class="fa-solid fa-magnifying-glass"></i><input data-search placeholder="${esc(L("Search"))}"></label>
         <div class="rc-body"></div>
       </aside>
+      <a class="rc-sidefold" data-sidefold><i class="fa-solid fa-chevron-left"></i></a>
       <div class="rc-map"><div class="rc-gl"></div><div class="rc-dawn"></div><div class="rc-tools"></div>
         <div class="rc-clock"></div><aside class="rc-inspector" hidden></aside>
         <nav class="rc-modes is-empty"></nav><div class="rc-stain-tip" hidden></div></div>
@@ -302,6 +303,17 @@ function mount() {
     if (f) edit(f, ev.target.type === "checkbox" ? ev.target.checked : ev.target.value);
   });
   const box = root.querySelector(".rc-map");
+  // левая панель сворачивается: у каждого игрока своё, помнится в браузере
+  const sheet = root.querySelector(".rc-sheet"), foldBtn = root.querySelector("[data-sidefold]");
+  const setFold = on => {
+    sheet.classList.toggle("is-folded", on);
+    foldBtn.dataset.tooltip = L(on ? "SideUnfold" : "SideFold");
+    try { localStorage.setItem("vtm20.citySideFolded", on ? "1" : ""); } catch {}
+  };
+  let folded = false;
+  try { folded = localStorage.getItem("vtm20.citySideFolded") === "1"; } catch {}
+  setFold(folded);
+  foldBtn.addEventListener("click", () => setFold(!sheet.classList.contains("is-folded")));
   // разметка и доски режимов от модулей (свеча над старинным планом, вкладки Собрания…)
   for (const m of EXT.mounts) m(root, api);
   // Доски режимов (Собрание модуля, Стратегия системы…): у каждой своя часть полосы вкладок и свой стол поверх карты;
