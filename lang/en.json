@@ -1325,6 +1325,11 @@
       "VitaeOver": "{name} overdoses on vitae: {n} points beyond their pool (V20, p. 502 — overdose consequences)."
     },
     "Inquisitor": {
+      "ActVictory": "Victory",
+      "ActPiety": "Piety",
+      "ActCurse": "Curse",
+      "ActRelic": "Relic",
+      "ActExorcism": "Exorcism",
       "TypeLabel": "Inquisitor",
       "Order": "Order",
       "PrimaryVirtue": "Primary Higher Virtue",

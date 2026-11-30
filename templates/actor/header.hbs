@@ -379,6 +379,14 @@
       <a class="r-act" data-action="rollInitiative" data-tooltip="{{localize 'VTM20.Sheet.Initiative'}}"><i class="fa-solid fa-bolt"></i><span>{{localize "VTM20.Sheet.Initiative"}}</span><b>{{system.initiative}}</b></a>
       <a class="r-act is-minor" data-action="takeDamage" data-tooltip="{{localize 'VTM20.Sheet.TakeDamageShort'}}"><i class="fa-solid fa-heart-crack"></i><span>{{localize "VTM20.Sheet.TakeDamageShort"}}</span></a>
       <a class="r-act is-minor" data-action="hazard" data-tooltip="{{localize 'VTM20.Hazard.Title'}}"><i class="fa-solid fa-triangle-exclamation"></i><span>{{localize "VTM20.Hud.Hazard"}}</span></a>
+      {{#if inqInfo}}
+      {{!-- Инквизитор: проверки Веры — гравюрами на панели действий, как у прочих линеек (раньше — квадратные кнопки в шкалах) --}}
+      <a class="r-act" data-action="inqVictory" data-tooltip="{{localize 'VTM20.Inquisitor.VictoryHint'}}"><i class="fa-solid fa-crown"></i><span>{{localize "VTM20.Inquisitor.ActVictory"}}</span></a>
+      <a class="r-act is-minor" data-action="inqPiety" data-tooltip="{{localize 'VTM20.Inquisitor.PietyCheckHint'}}"><i class="fa-solid fa-scale-balanced"></i><span>{{localize "VTM20.Inquisitor.ActPiety"}}</span></a>
+      <a class="r-act is-minor" data-action="inqCurseRoll" data-tooltip="{{localize 'VTM20.Inquisitor.CurseRollHint'}}"><i class="fa-solid fa-skull"></i><span>{{localize "VTM20.Inquisitor.ActCurse"}}</span></a>
+      <a class="r-act is-minor" data-action="inqRelic" data-tooltip="{{localize 'VTM20.Inquisitor.RelicHint'}}"><i class="fa-solid fa-candle-holder"></i><span>{{localize "VTM20.Inquisitor.ActRelic"}}</span></a>
+      <a class="r-act is-minor {{#if system.exorcist.target}}is-on{{/if}}" data-action="exorcist" data-tooltip="{{localize 'VTM20.Exorcist.BtnHint'}}"><i class="fa-solid fa-book"></i><span>{{localize "VTM20.Inquisitor.ActExorcism"}}</span></a>
+      {{/if}}
       {{#if isWerewolf}}
       {{!-- Гару: действия боя и превращения — наверху; Умбра, септ, Слава и Бред — на вкладке шкал у Ярости и Гнозиса --}}
       <a class="r-act" data-action="wwActions" data-tooltip="{{localize 'VTM20.Werewolf.ActionsHint'}}"><i class="fa-solid fa-forward-fast"></i><span>{{localize "VTM20.Werewolf.Actions"}}</span></a>

@@ -264,12 +264,8 @@
     <div class="r-vc-tools">
       {{#unless inqInfo.noPrayer}}<a class="r-vc-btn" data-action="inqPray" data-tooltip="{{localize 'VTM20.Inquisitor.PrayHint'}}"><i class="fa-solid fa-hands-praying"></i> {{localize "VTM20.Inquisitor.PrayBtn"}}</a>{{/unless}}
       <a class="r-vc-btn" data-action="inqResist" data-tooltip="{{localize 'VTM20.Inquisitor.ResistHint'}}"><i class="fa-solid fa-shield-halved"></i> {{localize "VTM20.Inquisitor.ResistBtn"}}</a>
-      <a class="r-vc-btn is-sq" data-action="inqVictory" data-tooltip="{{localize 'VTM20.Inquisitor.VictoryHint'}}"><i class="fa-solid fa-sun"></i></a>
-      {{#if editable}}<a class="r-vc-btn is-sq" data-action="inqBank" data-tooltip="{{localize 'VTM20.Inquisitor.BankHint'}}"><i class="fa-solid fa-vault"></i></a>{{/if}}
-      <a class="r-vc-btn is-sq" data-action="inqPiety" data-tooltip="{{localize 'VTM20.Inquisitor.PietyCheckHint'}}"><i class="fa-solid fa-scale-balanced"></i></a>
-      <a class="r-vc-btn is-sq" data-action="inqCurseRoll" data-tooltip="{{localize 'VTM20.Inquisitor.CurseRollHint'}}"><i class="fa-solid fa-bolt"></i></a>
-      <a class="r-vc-btn is-sq" data-action="inqRelic" data-tooltip="{{localize 'VTM20.Inquisitor.RelicHint'}}"><i class="fa-solid fa-cross"></i></a>
-      <a class="r-vc-btn is-sq {{#if system.exorcist.target}}is-on{{/if}}" data-action="exorcist" data-tooltip="{{localize 'VTM20.Exorcist.BtnHint'}}"><i class="fa-solid fa-book-bible"></i></a>
+      {{!-- Победа, проверка Благочестия, Проклятие, реликвия и экзорцизм — на панели действий в шапке (templates/actor/header.hbs);
+           копилка — щелчком по «Копилке» у Убеждённости --}}
     </div>
   </div>
   {{else if hunterInfo.lost}}
