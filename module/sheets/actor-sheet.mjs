@@ -97,6 +97,9 @@ const { ActorSheetV2 } = foundry.applications.sheets;
 /** Правка только этих полей не трогает Черты, Дисциплины и Биографию (_configureRenderOptions). */
 const VITALS_ONLY = /^system\.(blood|willpower|health)\./;
 const VITALS_SAFE_TABS = new Set(["traits", "disciplines", "bio"]);
+/** Время последнего действия игрока (щелчок, клавиша, колесо) — прогрев вкладок (#warmPanes) ему не мешает. */
+let lastInput = 0;
+for (const ev of ["pointerdown", "keydown", "wheel"]) document.addEventListener(ev, () => { lastInput = performance.now(); }, { capture: true, passive: true });
 
 export class VtMActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
@@ -258,8 +261,9 @@ openStrategy: () => openStrategy(),
   _full = false;
 
   /**
-   * До создания рисуем только шапку и ворота. Дальше: первый показ — весь лист; правка персонажа — шапка, шкалы, подвал
-   * и открытая вкладка (скрытые пять вкладок — это две трети разметки листа, а их никто не видит).
+   * До создания рисуем только шапку и ворота. Дальше — шапка, шкалы, подвал и открытая вкладка; скрытые вкладки (две трети
+   * разметки листа, а их никто не видит) строятся при первом заходе на них (changeTab). Первый показ листа — тоже так:
+   * на месте скрытых вкладок пустые секции (_replaceHTML), открытие листа не строит и не раскладывает шесть вкладок разом.
    */
   _configureRenderOptions(options) {
     const asked = !!options.parts;                       // части названы явно — рисуем их как просили
@@ -267,11 +271,13 @@ openStrategy: () => openStrategy(),
     if (this.needsCreation) { options.parts = ["header", "gate"]; this._full = false; return; }
     options.parts = options.parts.filter(p => p !== "gate");
     if (asked) { for (const p of options.parts) this._staleTabs.delete(p); return; }
-    if (!this.rendered || !this._full || options.force) { this._full = true; this._staleTabs.clear(); return; }   // render(true) — весь лист
-    const tabs = this.constructor.TABS.primary.tabs.map(x => x.id), active = this.tabGroups.primary;
+    const full = !this.rendered || !this._full || options.force;   // первый показ, после ворот, render(true)
+    if (full) { this._full = true; this._staleTabs.clear(); }
+    const tabs = this.constructor.TABS.primary.tabs.map(x => x.id), active = this.tabGroups.primary ?? this.constructor.TABS.primary.initial;
     if (!tabs.includes(active)) return;
     options.parts = options.parts.filter(p => !tabs.includes(p) || p === active);
     for (const p of tabs) if (p !== active) this._staleTabs.add(p);
+    if (full) return;
     // потратил кровь, получил урон, потратил Волю — меняются шапка, шкалы и подвал; Черты, Дисциплины и Биография
     // этих чисел не показывают, их не перерисовываем (вкладка — самая тяжёлая часть листа)
     if (options.renderContext === "updateActor" && options.renderData && VITALS_SAFE_TABS.has(active)) {
@@ -317,6 +323,7 @@ openStrategy: () => openStrategy(),
     if (this.actor.type === "demon" && tabs.disciplines) Object.assign(tabs.disciplines, { label: "VTM20.Demon.Lores", icon: "fa-solid fa-fire-flame-curved" });
     let i = 0;
     for (const tab of Object.values(tabs)) tab.roman = ROMAN[i++];
+    if (group === "primary") this._rTabIds = Object.keys(tabs);          // вкладки этого персонажа (_replaceHTML)
     return tabs;
   }
 
@@ -473,6 +480,17 @@ openStrategy: () => openStrategy(),
       rest[id] = el;
     }
     if (Object.keys(rest).length) super._replaceHTML(rest, content, options);
+    // скрытые вкладки, которых ещё нет в окне (первый показ, после ворот), — пустые секции на их месте: вкладка построится
+    // при первом заходе (changeTab → render({ parts: [вкладка] }) заменит секцию)
+    if (this.needsCreation) return;
+    const foot = content.querySelector('[data-application-part="foot"]');
+    for (const id of this._rTabIds ?? []) {
+      if (!this._staleTabs.has(id) || content.querySelector(`[data-application-part="${id}"]`)) continue;
+      const ph = document.createElement("section");
+      ph.className = "tab r-pane r-pane-lazy";
+      Object.assign(ph.dataset, { tab: id, group: "primary", applicationPart: id });
+      if (foot) foot.before(ph); else content.append(ph);
+    }
   }
 
   /** Вернуть прокрутку вкладок, сохранённую в _replaceHTML: сразу, на следующих кадрах и по загрузке картинок (до ~1 с) —
@@ -636,31 +654,43 @@ openStrategy: () => openStrategy(),
     layerActivePane(this.element);
   }
 
-  /** Раскладка скрытых вкладок заранее — в простое браузера, по одной за раз. Скрытая вкладка — content-visibility: hidden
-   *  (styles/r-sheet.css): браузер хранит её раскладку, и первое открытие Дисциплин или Преимуществ не раскладывает вкладку
-   *  целиком на щелчке (замер: 60–75 мс → ~20). Заменённая при перерисовке вкладка — новый элемент без пометки, греется снова. */
+  /** Скрытые вкладки — заранее, в простое браузера, по шагу за раз и только пока игрок ничего не делает:
+   *  · не построенная (пустая секция после открытия листа, _replaceHTML) — строим (render, 20–40 мс);
+   *  · построенная, но ещё не разложенная — раскладываем. Скрытая вкладка — content-visibility: hidden (styles/r-sheet.css):
+   *    браузер хранит её раскладку, и первый заход на Дисциплины или Преимущества не раскладывает вкладку на щелчке
+   *    (замер: 60–100 мс → ~20). Заменённая при перерисовке вкладка — новый элемент без пометки, греется снова.
+   *  Открытие листа так строит одну вкладку вместо семи, а к первому заходу остальные уже готовы. */
   #warmPanes() {
     if (this._rWarming) return;
     this._rWarming = true;
-    // окна простоя в Foundry короткие (поле сцены рисуется каждый кадр), поэтому длинного окна не ждём: по одной вкладке
-    // в каждом простое, с паузой между ними, чтобы не нагружать кадры подряд
+    // окна простоя в Foundry короткие (поле сцены рисуется каждый кадр), поэтому длинного окна не ждём: по шагу в каждом
+    // простое, с паузой между ними, чтобы не нагружать кадры подряд
     const idle = cb => (window.requestIdleCallback ?? (f => setTimeout(f, 50)))(cb, { timeout: 1000 });
-    const step = () => {
-      const pane = this.rendered ? this.element?.querySelector(".r-pane.tab:not(.active):not([data-r-warm])") : null;
+    const next = (ms = 250) => setTimeout(() => idle(step), ms);
+    const step = async () => {
+      if (!this.rendered || this.needsCreation) { this._rWarming = false; return; }
+      // игрок что-то делает (щёлкнул, печатает, крутит) — шаг пришёлся бы на его действие: позже
+      if (performance.now() - lastInput < 700) return next(700);
+      const lazy = this.element.querySelector(".r-pane-lazy:not(.active)")?.dataset.applicationPart;
+      if (lazy && this._staleTabs.has(lazy)) {
+        try { await this.render({ parts: [lazy], rFresh: true }); } catch (e) { console.error(e); this._rWarming = false; return; }
+        return next();
+      }
+      const pane = this.element.querySelector(".r-pane.tab:not(.active):not(.r-pane-lazy):not([data-r-warm])");
       if (!pane) { this._rWarming = false; return; }
       pane.classList.add("r-warm");
       void pane.offsetHeight;                             // раскладка — сейчас, пока игрок ничего не делает
       pane.classList.remove("r-warm");
       pane.dataset.rWarm = "1";
-      setTimeout(() => idle(step), 250);
+      next();
     };
-    setTimeout(() => idle(step), 400);
+    next(400);
   }
 
   async changeTab(tab, group, options) {
     // вкладка устарела, пока была скрыта, — сначала дорисовываем её (10–20 мс), потом показываем: появление одно
     // (styles/r-core.css, .tab.active), а не старая вкладка с подменой на новую посреди анимации
-    if (group === "primary" && this._staleTabs.has(tab)) await this.render({ parts: [tab] });
+    if (group === "primary" && this._staleTabs.has(tab)) await this.render({ parts: [tab], rFresh: true });
     const r = super.changeTab(tab, group, options);
     if (group === "primary") layerActivePane(this.element);
     return r;

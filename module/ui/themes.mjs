@@ -77,8 +77,10 @@ export function registerThemes() {
     // анимации появления не выключаем классом, а завершаем: снятие класса через 260 мс запустило бы их снова — моргание
     // лист, у которого все части обновлены на месте (module/ui/morph.mjs), — пропускаем: элементы прежние, анимации появления
     // не начинаются заново, а класс на корне окна — пересчёт стилей всего листа (~26 мс) дважды на каждый щелчок по точке
+    // вкладка листа, построенная заново (первый заход, достройка в простое — options.rFresh), — тоже: она новая, её появление
+    // и должно сыграть
     const morphed = app._rMorphed, allMorphed = morphed && (options?.parts ?? []).every(p => morphed.has(p));
-    if (element?.classList?.contains("vtm20") && options && !options.isFirstRender && !allMorphed) {
+    if (element?.classList?.contains("vtm20") && options && !options.isFirstRender && !allMorphed && !options.rFresh) {
       element.classList.add("r-quiet");
       clearTimeout(quiet.get(element));
       quiet.set(element, setTimeout(() => element.classList.remove("r-quiet"), 260));
