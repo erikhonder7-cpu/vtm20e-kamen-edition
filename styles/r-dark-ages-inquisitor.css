@@ -177,6 +177,29 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-hunter :is(.r-banner, .r-
   color: var(--da-gold); text-shadow: 0 1px 0 #000;
 }
 
+/* Вкладки: разделы в колонках (достоинства, недостатки, расстройства, броня, снаряжение, жизнеописание, заметки),
+   эффекты и списки — на тихих пластинах обсидиана с отступом, как у вампира Тёмных веков (r-dark-ages.css; там правило
+   только для r-type-vampire — у Инквизитора текст лежал вплотную к краю пластины) */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-hunter :is(.r-fx-mods, .r-fx-trait, .r-cols2 > .r-col, .r-cols2 > .r-row-wrap, .r-wpn-list, .r-lin, .r-timeline, .r-xp-sum, .r-xp-log) {
+  background: linear-gradient(180deg, rgba(11, 11, 13, .88), rgba(4, 4, 5, .88));
+  border: 1px solid rgba(201, 164, 92, .15); border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(236, 212, 156, .07), 0 0 0 1px rgba(0, 0, 0, .7);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-hunter :is(.r-fx-mods, .r-cols2 > .r-col, .r-cols2 > .r-row-wrap, .r-wpn-list, .r-lin, .r-xp-log, .r-xp-sum) { padding: 8px 14px 10px; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-hunter .r-fx-trait { padding: 6px 12px; margin-bottom: 4px; }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-hunter .r-cols2 > .r-col > .r-h2:first-child { margin-top: 2px; }
+/* филигрань по центру заголовка — только во всю ширину вкладки: в узкой колонке она ложилась на длинное название
+   («Жизнеописание»); нить остаётся */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20 .r-cols2 > .r-col .r-h2::before { display: none; }
+
+/* Добродетели во вкладке «Благословения» — пластины обсидиана; главная Высшая ордена — золотой чертой слева */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-hunter .r-inq-pairs.is-row .r-inq-pair {
+  padding: 8px 12px 9px; border: 1px solid var(--da-rim); border-bottom-color: rgba(210, 174, 100, .09); border-radius: 3px;
+  background: var(--da-glass); box-shadow: var(--da-glass-edge);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-hunter .r-inq-pairs.is-row .r-inq-pair.is-primary { box-shadow: inset 2px 0 0 #d6b26a, var(--da-glass-edge); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-hunter .r-inq-pairs.is-row .r-inq-pair.is-over { border-color: rgba(210, 52, 71, .65); }
+
 /* Корешок и шапка */
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-hunter .r-rail {
   background:
