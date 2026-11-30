@@ -181,7 +181,8 @@ export class WriteCreator {
       // Отшельник (Hunter Players Guide, с. 19): Покровители 3 даром, купленные точки — сверху (4-я и 5-я — как 1-я и 2-я)
       const free = this.isHunter && !this.isLost && b.en === "Patron" ? this.creedData?.patron ?? 0 : 0;
       const v = Math.min(5, this.value("bg", b.name) + free);
-      if (v > 0) items.push({ name: b.name, type: "background", img: backgroundIcon(b.en) ?? icon("background"), system: { value: v, description: b.html, source: b.en } });
+      const beast = this.bgBeast?.(b.name) && st.ww.beast?.[b.name] ? `<p><b>${t("GarouCr.BeastNote")}</b></p>` : "";
+      if (v > 0) items.push({ name: b.name, type: "background", img: backgroundIcon(b.en) ?? icon("background"), system: { value: v, description: beast + b.html, source: b.en } });
     }
     for (const m of st.merits) {
       // у «Дополнительной Дисциплины» в описании — какая Дисциплина выбрана

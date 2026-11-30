@@ -252,6 +252,10 @@
 .vtm20 .r-cr-bg { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; min-width: 0; }
 .vtm20 .r-cr-bg.is-open, .vtm20 .r-cr-mf.is-open { grid-column: 1 / -1; }
 .vtm20 .r-cr-bg-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+/* Красные Когти: отметка «только волки и звери» у Связей и Родни; пока не стоит — подсвечена (проблема мастера) */
+.vtm20 .r-cr-beast { display: flex; align-items: center; gap: 6px; margin: 6px 0 0 30px; font-size: 12px; color: var(--r-ink-2); cursor: pointer; }
+.vtm20 .r-cr-beast input { margin: 0; }
+.vtm20 .r-cr-beast.is-need { color: var(--r-accent); }
 .vtm20 .r-cr-bg-name { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vtm20 .r-cr-bg-name b { font-family: var(--r-display); font-weight: 400; font-size: 15px; color: var(--r-ink); }
 .vtm20 .r-cr-bg-name:hover b { color: var(--r-accent); }

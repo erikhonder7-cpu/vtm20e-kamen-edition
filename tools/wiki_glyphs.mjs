@@ -3,7 +3,8 @@
 //   · Искусства подменышей: Infusion.png → art-infusion, Tale_Craft.png → art-taleCraft (цветные «витражи», как прочие
 //     Искусства: белый фон вокруг знака вырезается, 192 px по большей стороне, webp; имена — в assets/changeling/index.json);
 //   · гербы семи Домов падших: LogoHouseDevil/Scourge/Malefactor/Fiend/Defiler/Devourer/Slayer.png → assets/demon/house-<ключ>.png
-//     (маски 256×256: чёрный знак на прозрачном, цвет задаёт CSS — как контурные знаки Dark Ages: Fae).
+//     (маски 256×256: чёрный знак на прозрачном, цвет задаёт CSS — как контурные знаки Dark Ages: Fae);
+//   · знак Хранителей Людей (Dark Ages: Werewolf): LogoTribeWardersofMen.png → assets/werewolf/tribe-wardersOfMen.png (маска, как знаки племён).
 // Скачанные файлы лежат в tools/.cache/dl-wiki (*.webp — CDN отдаёт их в webp). CDN пускает только запросы со страницы
 // в браузере, поэтому скачивание — вручную из браузера; этот скрипт только переводит их в формат системы.
 // Запуск: node tools/wiki_glyphs.mjs
@@ -14,7 +15,8 @@ import path from "node:path";
 const SRC = "tools/.cache/dl-wiki";
 const JOBS = [
   ["art-infusion", "assets/changeling", "color"], ["art-taleCraft", "assets/changeling", "color"],
-  ...["devils", "scourges", "malefactors", "fiends", "defilers", "devourers", "slayers"].map(k => [`house-${k}`, "assets/demon", "mask"])
+  ...["devils", "scourges", "malefactors", "fiends", "defilers", "devourers", "slayers"].map(k => [`house-${k}`, "assets/demon", "mask"]),
+  ["tribe-wardersOfMen", "assets/werewolf", "mask"]
 ];
 
 const b = await chromium.launch({ channel: "msedge", headless: true });

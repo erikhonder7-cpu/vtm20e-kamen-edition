@@ -114,7 +114,7 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
         inanCourt: s.changeling?.inanimae?.court || "gladeling", anchor: s.changeling?.inanimae?.anchor || "", husk: s.changeling?.inanimae?.husk || "",
         origin: s.changeling?.daf?.origin || "", dafCourt: s.changeling?.daf?.court || "", cantrips: [...(s.changeling?.daf?.cantrips ?? [])] },
       ww: { breed: s.werewolf?.breed || "homid", auspice: s.werewolf?.auspice || "ragabash", tribe: s.werewolf?.tribe || "boneGnawers",
-        fera: s.werewolf?.fera || "", sub: {}, gifts: {}, extra: [], deform: "", renown: { glory: 0, honor: 0, wisdom: 0 } }
+        fera: s.werewolf?.fera || "", sub: {}, gifts: {}, extra: [], deform: "", renown: { glory: 0, honor: 0, wisdom: 0 }, beast: {} }
     };
     this.ui = { clanGroup: "clan", mfTab: "merit", mfCat: "all", mfSearch: "", open: new Set() };
   }

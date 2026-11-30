@@ -741,6 +741,7 @@
               {{#if on}}<span class="r-dots">{{#each dots}}<a class="r-dot r-cr-dot is-{{state}}" data-action="dot" data-kind="{{kind}}" data-key="{{key}}" data-n="{{n}}"></a>{{/each}}</span>{{/if}}
               <a class="r-cr-readbtn" data-action="read" data-key="bg:{{name}}" data-tooltip="{{#if open}}{{localize 'VTM20.Creator.Collapse'}}{{else}}{{localize 'VTM20.Creator.Read'}}{{/if}}"><i class="fa-solid {{#if open}}fa-book{{else}}fa-book-open{{/if}}"></i></a>
             </div>
+            {{#if beast}}<label class="r-cr-beast {{#unless beast.on}}is-need{{/unless}}"><input type="checkbox" data-action="bgBeast" data-name="{{name}}" {{checked beast.on}}> {{localize "VTM20.GarouCr.BeastOnly" tribe=beast.tribe}}</label>{{/if}}
             {{#if open}}<div class="r-cr-fulltext">{{{html}}}</div>
             {{else}}<p class="r-cr-preview" data-action="read" data-key="bg:{{name}}">{{text}} <span>{{localize "VTM20.Creator.Read"}}</span></p>{{/if}}
           </div>

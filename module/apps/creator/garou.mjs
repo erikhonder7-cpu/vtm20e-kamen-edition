@@ -73,6 +73,8 @@ export class GarouCreator {
    * data/werewolf.json → darkAges): запрет Факта, наименьшее число точек, Факт вдвое дороже; Способности лупуса — только за бонусные очки.
    */
   get garouBgRules() { return this.feraData ? {} : this.garouTribe?.bgRules ?? {}; }
+  /** Факт, который у племени — только среди волков и зверей (Красные Когти: Связи, Родня). */
+  bgBeast(name) { return this.isWerewolf && !!this.garouBgRules.beast?.includes(name); }
   bgWeight(name) { return this.isWerewolf && this.garouBgRules.double?.includes(name) ? 2 : 1; }
   /** Точки Фактов с ценой: у Хранителей Людей Чистая кровь и Предки — по две. */
   bgPoints(o) { return Object.entries(o ?? {}).reduce((n, [k, v]) => n + (v || 0) * this.bgWeight(k), 0); }
@@ -81,6 +83,7 @@ export class GarouCreator {
     const r = this.garouBgRules, tribe = this.garouTribe?.name ?? "", out = [];
     for (const k of r.ban ?? []) if (this.value("bg", k) > 0) out.push(t("GarouCr.BgBanned", { tribe, name: k }));
     for (const [k, n] of Object.entries(r.min ?? {})) if (this.value("bg", k) < n) out.push(t("GarouCr.BgMin", { tribe, name: k, n }));
+    for (const k of r.beast ?? []) if (this.value("bg", k) > 0 && !this.st.ww.beast?.[k]) out.push(t("GarouCr.BgBeast", { tribe, name: k }));
     return out;
   }
   get garouAbilIssues() {

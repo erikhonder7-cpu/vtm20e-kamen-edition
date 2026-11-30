@@ -296,6 +296,13 @@ function onBgToggle(event, target) {
   this.render();
 }
 
+/** Красные Когти: Связи и Родня — только волки и звери (отметка на карточке Факта). */
+function onBgBeast(event, target) {
+  const b = this.st.ww.beast ??= {}, n = target.dataset.name;
+  if (b[n]) delete b[n]; else b[n] = true;
+  this.render();
+}
+
 function onMfTab(event, target) { this.ui.mfTab = target.dataset.tab; this.render(); }
 function onMfCat(event, target) { this.ui.mfCat = target.dataset.cat; this.render(); }
 function onMfToggle(event, target) {
@@ -398,7 +405,7 @@ export const ACTIONS = {
       house: onHouse, earthbound: onEarthbound, thrall: onThrall, mark: onMark, markPower: onMarkPower, pactShare: onPactShare, pactGift: onPactGift, reliquary: onReliquary, visage: onVisage, faction: onFaction, houseAtlas: onHouseAtlas,
       gen: onGen, choice: onChoice, originDisc: onOriginDisc, bmPath: onBmPath, krPath: onKrPath, bmRitDrop: onBmRitDrop, clanAtlas: onClanAtlas, pickPath: onPickPath, archLib: onArchLib,
       dot: onDot, prio: onPrio,
-      bgToggle: onBgToggle, mfToggle: onMfToggle, mfTab: onMfTab, mfCat: onMfCat,
+      bgToggle: onBgToggle, bgBeast: onBgBeast, mfToggle: onMfToggle, mfTab: onMfTab, mfCat: onMfCat,
       addDisc: onAddDisc, dropDisc: onDropDisc, read: onRead,
       free: { handler: onFree, buttons: [0, 2] },
       xp: { handler: onXp, buttons: [0, 2] },
