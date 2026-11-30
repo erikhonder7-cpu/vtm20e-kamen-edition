@@ -9,6 +9,7 @@ import { MAGE_ACTIONS } from "./actor/mage.mjs";
 import { applyMood } from "../ui/mood.mjs";
 import { snapState, playChanges } from "../ui/pulse.mjs";
 import { morphPart } from "../ui/morph.mjs";
+import { foldVitals, layerActivePane } from "../ui/vitals-fold.mjs";
 import { WRAITH_ACTIONS, arcFold } from "./actor/wraith.mjs";
 import { CHANGELING_ACTIONS } from "./actor/changeling.mjs";
 import { THAUM_ACTIONS } from "./actor/thaum.mjs";
@@ -631,6 +632,7 @@ openStrategy: () => openStrategy(),
       }, true);
     }
     this.#warmPanes();
+    layerActivePane(this.element);
   }
 
   /** Раскладка скрытых вкладок заранее — в простое браузера, по одной за раз. Скрытая вкладка — content-visibility: hidden
@@ -658,7 +660,9 @@ openStrategy: () => openStrategy(),
     // вкладка устарела, пока была скрыта, — сначала дорисовываем её (10–20 мс), потом показываем: появление одно
     // (styles/r-core.css, .tab.active), а не старая вкладка с подменой на новую посреди анимации
     if (group === "primary" && this._staleTabs.has(tab)) await this.render({ parts: [tab] });
-    return super.changeTab(tab, group, options);
+    const r = super.changeTab(tab, group, options);
+    if (group === "primary") layerActivePane(this.element);
+    return r;
   }
 
   async close(options) {
@@ -1173,12 +1177,11 @@ openStrategy: () => openStrategy(),
     list.splice(Number(target.dataset.index), 1);
     await this.actor.update({ "system.bonds": list });
   }
-  /** Свернуть или развернуть шкалы — классом, без перерисовки, чтобы сыграла анимация. */
+  /** Свернуть или развернуть шкалы — без перерисовки листа, плавно и без подвисаний (module/ui/vitals-fold.mjs). */
   static #onToggleVitals(event, target) {
     this._vitalsClosed = !this._vitalsClosed;
     try { localStorage.setItem("vtm20.vitalsClosed", this._vitalsClosed ? "1" : "0"); } catch { /* приватный режим */ }
-    const wrap = this.element.querySelector(".r-vitals-wrap");
-    wrap?.classList.toggle("is-closed", this._vitalsClosed);
+    foldVitals(this.element.querySelector(".r-vitals-wrap"), this._vitalsClosed);
     target.dataset.tooltip = t(this._vitalsClosed ? "Sheet.VitalsOpen" : "Sheet.VitalsClose");
   }
   /* ── Родословная (план 6) ───────────────────────────────────────────── */

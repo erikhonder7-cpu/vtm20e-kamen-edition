@@ -242,7 +242,7 @@
     <div class="r-toolbar"><a class="r-vc-btn is-lib" data-action="library" data-kind="spiritTpl" data-tooltip="{{localize 'VTM20.Library.Open'}}"><i class="fa-solid fa-book-skull"></i> {{localize "VTM20.Werewolf.Spirit.tpl"}}</a></div>{{/if}}
   </div>
   {{else if inqInfo}}
-  {{!-- Инквизитор (Dark Ages: Inquisitor): Благочестие 0–10, Убеждённость 0–10 + копилка, три пары Добродетелей (Базовая + Высшая), Чёрствость и Коцит --}}
+  {{!-- Инквизитор (Dark Ages: Inquisitor): Благочестие 0–10, Убеждённость 0–10 + копилка, Чёрствость и Коцит; пары Добродетелей — во вкладке «Благословения» (templates/actor/blessings.hbs), в шкалах они растягивали лист --}}
   <div class="r-vcard r-vc-morality r-vc-hunter r-vc-inquisitor {{#if inqInfo.callous}}is-callous{{/if}} {{#if inqInfo.cocytus}}is-cocytus{{/if}}">
     <div class="r-vc-head">
       <h4 class="r-banner"><a data-action="inqPiety" data-tooltip="{{localize 'VTM20.Inquisitor.PietyHint'}}">{{localize "VTM20.Inquisitor.Piety"}}</a></h4>
@@ -261,20 +261,6 @@
       </div>
     </div>
     <div class="r-hconv">{{> rDots dots=inqInfo.convDots cls="is-ten"}}</div>
-    <div class="r-virtues r-inq-pairs">
-      {{#each inqInfo.virtuePairs}}
-      <div class="r-inq-pair {{#if primary}}is-primary{{/if}} {{#if over}}is-over{{/if}}" data-tooltip="{{tip}}">
-        <div class="r-virtue">
-          <a class="r-trait-label" data-action="rollTrait" data-trait="virtues.{{bKey}}">{{bLabel}}</a>
-          {{> rDots dots=bDots cls="is-small"}}
-        </div>
-        <div class="r-virtue is-higher">
-          <a class="r-trait-label" data-action="rollTrait" data-trait="inquisitor.{{hKey}}">{{hLabel}}{{#if rank}} <small>· {{rank}}</small>{{/if}}</a>
-          {{> rDots dots=hDots cls="is-small is-gold"}}
-        </div>
-      </div>
-      {{/each}}
-    </div>
     <div class="r-vc-tools">
       {{#unless inqInfo.noPrayer}}<a class="r-vc-btn" data-action="inqPray" data-tooltip="{{localize 'VTM20.Inquisitor.PrayHint'}}"><i class="fa-solid fa-hands-praying"></i> {{localize "VTM20.Inquisitor.PrayBtn"}}</a>{{/unless}}
       <a class="r-vc-btn" data-action="inqResist" data-tooltip="{{localize 'VTM20.Inquisitor.ResistHint'}}"><i class="fa-solid fa-shield-halved"></i> {{localize "VTM20.Inquisitor.ResistBtn"}}</a>

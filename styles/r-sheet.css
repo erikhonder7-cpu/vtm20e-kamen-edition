@@ -320,6 +320,11 @@
 .vtm20 .r-vitals-wrap.is-closed .r-vitals-strip:hover { background: rgba(140, 28, 34, .14); }
 .vtm20 .r-vitals-wrap.is-closed .r-vs-sum { max-width: 100%; opacity: 1; transition-delay: .12s; }
 .vtm20 .r-vitals-wrap.is-closed .r-vs-caret { transform: rotate(180deg); }
+/* сворачивание приёмом FLIP (module/ui/vitals-fold.mjs): на время движения переходы высоты выключены — раскладка один раз,
+   движение — сдвигом и прозрачностью; шеврон поворачивается как раньше */
+.vtm20 .r-vitals-wrap.is-snap :is(.r-vitals-fold, .r-vitals-strip, .r-vs-sum) { transition: none; }
+/* открытая вкладка — своим слоем, выставляется в простое (layerActivePane): сдвиг при сворачивании шкал без растеризации на щелчке */
+.vtm20 .r-pane.tab.active.r-layer { will-change: transform; }
 .vtm20 .r-vitals { display: grid; grid-template-columns: 1.1fr .9fr 1.2fr; gap: 10px; padding: 10px 20px 4px; }
 .vtm20 .r-vcard { display: flex; flex-direction: column; }
 .vtm20 .r-vcard > .r-vc-tools { margin-top: auto; }

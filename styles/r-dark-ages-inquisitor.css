@@ -29,6 +29,10 @@
   border: 1px solid var(--r-line); background: var(--r-s1);
 }
 .vtm20 .r-inq-pair.is-primary { border-left: 2px solid var(--r-accent); }
+/* во вкладке «Благословения» — три пары в ряд (на узком листе — столбиком) */
+.vtm20 .r-inq-pairs.is-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
+.vtm20 .r-inq-pairs.is-row .r-inq-pair { padding: 6px 10px; }
+@container rsheet (max-width: 620px) { .vtm20 .r-inq-pairs.is-row { grid-template-columns: 1fr; } }
 .vtm20 .r-inq-pair.is-over { border-color: rgba(210, 52, 71, .65); }
 .vtm20 .r-inq-pair .r-virtue { margin: 0; padding: 1px 0; }
 .vtm20 .r-inq-pair .r-virtue.is-higher .r-trait-label { color: var(--r-accent); font-weight: 600; }

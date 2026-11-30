@@ -1,6 +1,25 @@
 {{!-- II. Благословения Инквизитора (Dark Ages: Inquisitor, гл. 5): Орисоны, Дарования (3 аспекта), Святое Искусство и Обряды, Проклятия. --}}
 <section class="tab r-pane r-disciplines r-edges r-blessings {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
 
+  {{!-- 0. Добродетели: Базовая и над ней — Высшая (Вера, Мудрость, Рвение питают Благословения); главная Высшая ордена — с чертой --}}
+  {{#if inqInfo}}
+  <h2 class="r-h2"><span>{{localize "VTM20.Sheet.Virtues"}}</span></h2>
+  <div class="r-virtues r-inq-pairs is-row">
+    {{#each inqInfo.virtuePairs}}
+    <div class="r-inq-pair {{#if primary}}is-primary{{/if}} {{#if over}}is-over{{/if}}" data-tooltip="{{tip}}">
+      <div class="r-virtue">
+        <a class="r-trait-label" data-action="rollTrait" data-trait="virtues.{{bKey}}">{{bLabel}}</a>
+        {{> rDots dots=bDots cls="is-small"}}
+      </div>
+      <div class="r-virtue is-higher">
+        <a class="r-trait-label" data-action="rollTrait" data-trait="inquisitor.{{hKey}}">{{hLabel}}{{#if rank}} <small>· {{rank}}</small>{{/if}}</a>
+        {{> rDots dots=hDots cls="is-small is-gold"}}
+      </div>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
   {{!-- 1. Орисоны --}}
   <h2 class="r-h2"><span>{{localize "VTM20.Inquisitor.Orisons"}}</span>
     <span class="r-h2-tools">
