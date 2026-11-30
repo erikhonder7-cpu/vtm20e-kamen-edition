@@ -120,7 +120,7 @@ const officeTitle = o => o.title || t(`Court.Office.${o.key || "custom"}`);
 
 /** Статус персонажа — фон «Статус…» с листа (наибольший из сектантских). */
 function statusOf(actor) {
-  return Math.max(0, ...(actor?.items ?? []).filter(i => i.type === "background" && /^статус/i.test(i.name)).map(i => i.system.value ?? 0));
+  return Math.max(0, ...(actor?.items ?? []).filter(i => i.type === "background" && /^(?:статус|status)/i.test(i.name)).map(i => i.system.value ?? 0));
 }
 /** Глава поселения — первая должность главного раздела (князь, архиепископ, посадник…). */
 function headOf(s) {
@@ -149,7 +149,7 @@ export function officeDetail(seatId, officeId) {
   const spots = citySpots(), dom = o.domain ? [...spots.zones, ...spots.markers].find(x => x.kind === o.domain.kind && x.id === o.domain.id) : null;
   return { ...whoOf(o), seat: seatName(s), status: a ? statusOf(a) : 0, img: a?.img ?? null, sheet: !!a && (gm || a.testUserPermission(game.user, "LIMITED")),
     domain: dom?.name ?? null, domainRef: dom ? `${o.domain.kind}:${o.domain.id}` : null, note: gm ? o.note ?? "" : "", desc: o.desc ?? "",
-    bio: see ? [["Сир", d.sire], ["Секта", d.sect], ["Образ", d.concept], ["Обращён", d.embraced], ["Возраст на вид", d.apparentAge]].filter(([, v]) => v) : [] };
+    bio: see ? [[game.i18n.localize("VTM20.Details.sire"), d.sire], [game.i18n.localize("VTM20.Details.sect"), d.sect], [game.i18n.localize("VTM20.Details.concept"), d.concept], [game.i18n.localize("VTM20.Details.embraced"), d.embraced], [game.i18n.localize("VTM20.Details.apparentAge"), d.apparentAge]].filter(([, v]) => v) : [] };
 }
 /** Сводка поселения для досок модулей (Русь: роспись дворов и грамота поселения): разделы с должностями, вассалы. */
 export function seatSummary(id) {

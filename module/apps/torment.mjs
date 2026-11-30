@@ -8,6 +8,7 @@
 import { SYSTEM_ID } from "../config.mjs";
 import { rollPool, evaluate, renderCard } from "../dice/roll.mjs";
 import { Codex } from "../data/codex.mjs";
+import { matchBgName } from "../data/i18n-data.mjs";
 import { RollDialog } from "../dice/dialog.mjs";
 import { registerCardBlock } from "../ui/themes.mjs";
 
@@ -343,7 +344,7 @@ export async function pactFaith(actor) {
   // список слуг на вкладке «Преимущества» важнее факта биографии «Договоры»
   const list = actor.system.thralls ?? [];
   const n = list.length ? list.reduce((s, x) => s + Math.min(x.share, thrallCap(x.faith)), 0)
-    : actor.items.find(i => i.type === "background" && i.name === "Договоры")?.system.value ?? 0;
+    : actor.items.find(i => i.type === "background" && matchBgName(i.name, "Договоры"))?.system.value ?? 0;
   if (!n) return ui.notifications.info(t("NoPacts"));
   const f = actor.system.faith.temporary, next = Math.min(10, f + n);
   await actor.update({ "system.faith.temporary": next });
@@ -428,7 +429,7 @@ export async function revelation(actor) {
  * Ритуал поклонения даёт по Вере за участника в центре — по «Поклонению» 2 / 4 / 6 / 8 / 10; Вера идёт в реликварий.
  */
 export function reliquaryInfo(actor) {
-  const bg = name => actor.items.find(i => i.type === "background" && i.name === name)?.system.value ?? 0;
+  const bg = name => actor.items.find(i => i.type === "background" && matchBgName(i.name, name))?.system.value ?? 0;
   const r = actor.system.reliquary ?? { kind: "ideal", faith: 0 };
   const hoard = r.kind === "improvised" ? Math.min(3, bg("Запасы")) : bg("Запасы");
   return { kind: r.kind, faith: r.faith, max: 10 + 5 * hoard, worship: 2 * Math.min(5, bg("Поклонение")), cult: bg("Культ") };

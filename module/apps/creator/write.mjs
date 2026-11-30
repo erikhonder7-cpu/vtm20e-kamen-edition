@@ -206,6 +206,7 @@ export class WriteCreator {
     }
     await a.createEmbeddedDocuments("Item", items);
     await a.setFlag(SYSTEM_ID, "created", true);
+    await this.clearDraft?.();
     if (this.isThrall) await this.writePact();
     ui.notifications.info(t("Creator.Done", { name: st.name }));
     // форма зуло (хоумрул, apps/zulo.mjs): Изменчивость 4+ — сразу собрать Чудовищный облик

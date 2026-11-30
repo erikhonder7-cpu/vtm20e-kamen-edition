@@ -30,13 +30,13 @@ const ROMAN = ["", "I", "II", "III", "IV", "V", "VI"];
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 // прямой апостроф между буквами (Д'Хаби) в шрифте заголовков прилипает и теряется — выводим типографский
 const apos = s => typeof s === "string" ? s.replace(/(\p{L})'(\p{L})/gu, "$1’$2") : s;
-// английские вставки в скобках — «(Craft)», «(botch)», «Хитрость/Subterfuge» — в справочнике лишние: русское имя уже есть
-const noEn = h => typeof h === "string" ? h.replace(/\s*\((?:[A-Za-z][A-Za-z .,'’\/&-]*)\)/g, "").replace(/([А-Яа-яЁё])\/[A-Za-z][A-Za-z -]*/g, "$1") : h;
+// английские вставки в скобках — «(Craft)», «(botch)», «Хитрость/Subterfuge» — в русском справочнике лишние (в английском не трогаем)
+const noEn = h => typeof h === "string" && !VTM20.enUI() ? h.replace(/\s*\((?:[A-Za-z][A-Za-z .,'’\/&-]*)\)/g, "").replace(/([А-Яа-яЁё])\/[A-Za-z][A-Za-z -]*/g, "$1") : h;
 // Системы Арканоса — без вводного абзаца о Гильдии (он в предании)
 const arcSystems = a => {
-  const h = a.html ?? "", i = h.search(/<p><strong>Систем/);
+  const h = a.html ?? "", i = h.search(/<p><strong>(?:Систем|System)/);
   if (i >= 0) return feats(h.slice(i).replace(/^<p><strong>[^<]*<\/strong><\/p>/, ""));
-  const j = h.indexOf("<b>Система:</b>");
+  const j = h.search(/<b>(?:Система|System):<\/b>/);
   return j >= 0 ? `<p>${h.slice(j).replace(/<\/p>[\s\S]*$/, "")}</p>` : h;
 };
 // данные свои (пересказ книг): строка с разметкой внутри (<strong>, <em>) не экранируется

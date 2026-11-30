@@ -6,7 +6,7 @@
 import { SYSTEM_ID } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
 
-const L = "А-Яа-яЁё";
+const L = "A-Za-zА-Яа-яЁё";
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** Падежные формы одного слова: «Аргос» → Аргоса, Аргосу…; «Фианна» → Фианны…; несколько слов — как есть. */

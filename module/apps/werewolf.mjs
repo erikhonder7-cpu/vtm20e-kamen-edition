@@ -457,7 +457,7 @@ export async function frenzyCheck(actor) {
       let s = r?.successes ?? 0;
       // Спокойное сердце (W20, Calm Heart: «два лишних кубика, чтобы сопротивляться бешенству»): 2 кубика той же сложности,
       // каждый их успех гасит успех Ярости — бросаются, только когда бешенство иначе наступило бы
-      if (s >= need && actor.items.some(i => (i.type === "merit" || i.type === "flaw") && i.name === "Спокойное сердце")) {
+      if (s >= need && actor.hasTrait?.("Спокойное сердце")) {
         const dz = r?.difficulty ?? diff, calm = await new Roll("2d10").evaluate();
         const vals = calm.dice[0].results.map(x => x.result), hits = vals.filter(v => v >= dz).length;
         s -= hits;

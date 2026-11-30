@@ -22,6 +22,7 @@
 
 import { ART_EFFECTS } from "./art-effects.mjs";
 import { SYSTEM_ID } from "../config.mjs";
+import { tr, tData } from "./i18n-data.mjs";
 import { zuloDef, ZULO_POWER } from "./zulo.mjs";
 import { GIFT_EFFECTS } from "./gift-effects.mjs";
 import { EDGE_EFFECTS } from "./edge-effects.mjs";
@@ -194,21 +195,33 @@ export const POWER_EFFECTS = {
 };
 
 /** Ключ эффекта силы: основная книга 1–5 — «Дисциплина:уровень», прочие — «Дисциплина:название». */
-export const fxKey = (disc, p) => !p.source && p.level <= 5 ? `${disc}:${p.level}` : `${disc}:${p.name}`;
+export const fxKey = (disc, p) => !p.source && p.level <= 5 ? `${disc}:${p.level}` : `${disc}:${p.ru ?? p.name}`;
 
 /** Сила справочника по ключу эффекта (уровень или название). */
 export function powerOfKey(Codex, power) {
   const i = power.indexOf(":"), disc = power.slice(0, i), rest = power.slice(i + 1);
   const list = Codex.discipline(disc)?.powers ?? [];
-  const p = /^\d+$/.test(rest) ? list.find(x => x.level === Number(rest) && !x.source) ?? list.find(x => x.level === Number(rest)) : list.find(x => x.name === rest);
+  const p = /^\d+$/.test(rest) ? list.find(x => x.level === Number(rest) && !x.source) ?? list.find(x => x.level === Number(rest)) : list.find(x => x.name === rest || x.ru === rest || x.en === rest);
   return { disc, power: p ?? null, level: p?.level ?? (Number(rest) || 0) };
 }
 
 /** Подпись вида длительности: сцена, до выключения, час, до рассвета. */
 export const MODE_LABEL = { scene: "Fx.Scene", toggle: "Fx.Toggleable", hour: "Fx.Hour", night: "Fx.Night" };
 
+const locWeapons = def => {
+  if (!def || (!def.weapon && !def.weapons)) return def;
+  return {
+    ...def,
+    ...(def.weapon ? { weapon: { ...def.weapon, name: tData(def.weapon.name) } } : {}),
+    ...(def.weapons ? { weapons: def.weapons.map(w => ({ ...w, name: tData(w.name) })) } : {})
+  };
+};
+
 /** Определение эффекта силы с учётом варианта и сохранённых форм персонажа. */
 export function effectDef(power, variant = "", shapeConfig = null) {
+  return locWeapons(effectDefRaw(power, variant, shapeConfig));
+}
+function effectDefRaw(power, variant = "", shapeConfig = null) {
   // Дары Гару (data/gift-effects.mjs): правки с учётом формы и успехов — во флаге эффекта (giftFx)
   if (String(power).startsWith("gift:")) return GIFT_EFFECTS[power] ? { ...GIFT_EFFECTS[power], ...(shapeConfig ?? {}) } : null;
   // Грани охотников (data/edge-effects.mjs): так же — правки по успехам во флаге эффекта
@@ -237,10 +250,10 @@ export function effectDef(power, variant = "", shapeConfig = null) {
       const attr = {};
       for (const key of ["strength", "dexterity", "stamina"]) attr[key] = Math.max(0, Math.min(5, Number(form.attr?.[key]) || 0));
       return { ...base, beastForm: "modified", attr, diff, runMultiplier: 2,
-        modifiedShape: { role, animal: String(form.animal || "зверь"), sense },
+        modifiedShape: { role, animal: String(form.animal || tr("зверь", "beast")), sense },
         weapons: [
-          { name: `Когти (${String(form.animal || "зверь")})`, kind: "brawl", damage: 1, strength: true, damageType: "aggravated", difficulty: 6, naturalFormWeapon: true, supernatural: true },
-          { name: `Укус (${String(form.animal || "зверь")})`, kind: "brawl", damage: 0, strength: true, damageType: "aggravated", difficulty: 6, naturalFormWeapon: true, supernatural: true }
+          { name: `${tr("Когти", "Claws")} (${String(form.animal || tr("зверь", "beast"))})`, kind: "brawl", damage: 1, strength: true, damageType: "aggravated", difficulty: 6, naturalFormWeapon: true, supernatural: true },
+          { name: `${tr("Укус", "Bite")} (${String(form.animal || tr("зверь", "beast"))})`, kind: "brawl", damage: 0, strength: true, damageType: "aggravated", difficulty: 6, naturalFormWeapon: true, supernatural: true }
         ] };
     }
     const attr = {};
@@ -249,7 +262,7 @@ export function effectDef(power, variant = "", shapeConfig = null) {
     if (!form.large) diff.hit = 2;
     return { ...base, beastForm: "modified", attr, diff,
       moveEqualRun: !!form.flying,
-      modifiedShape: { role, animal: String(form.animal || "зверь"), sense, flying: !!form.flying, large: !!form.large } };
+      modifiedShape: { role, animal: String(form.animal || tr("зверь", "beast")), sense, flying: !!form.flying, large: !!form.large } };
   }
   if (power === ZULO_POWER && Array.isArray(shapeConfig?.zulo)) return zuloDef(base, shapeConfig.zulo, shapeConfig);
   return variant && base.variants?.[variant] ? { ...base, ...base.variants[variant] } : base;

@@ -562,7 +562,7 @@ function registerSettings() {
     onChange: v => {
       document.body.classList.toggle("r-era-dark-ages", v === "darkAges");
       for (const app of foundry.applications.instances.values()) if (app.document?.documentName === "Actor") app.render();
-      refreshCalendar(); paintClockBar();   // от эпохи зависят дата по умолчанию и подпись «год Свободы»
+      refreshCalendar(); paintClockBar(); renderHud();   // от эпохи зависят дата, подпись «год Свободы» и тема HUD
     }
   });
   // прежний переключатель «Контент из Dark Ages» — заменён настройкой «Редакции и источники»; хранится, чтобы перенести

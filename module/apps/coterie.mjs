@@ -105,8 +105,8 @@ export function totemOf(actor) {
    вместо своих очков и восстанавливаются в конце каждой истории. Нарушенный запрет лишает стаю всех бонусов
    до Ритуала Раскаяния. */
 const ATTR_ALIAS = { "харизма": "charisma", "манипулирование": "manipulation", "стойкость": "stamina", "внешность": "appearance" };
-const RENOWN_STEM = [["слав", "glory"], ["чест", "honor"], ["мудрост", "wisdom"]];
-const POOL_STEM = [["вол", "willpower"], ["ярост", "rage"], ["гнозис", "gnosis"]];
+const RENOWN_STEM = [["слав", "glory"], ["чест", "honor"], ["мудрост", "wisdom"], ["glor", "glory"], ["honor", "honor"], ["honour", "honor"], ["wisd", "wisdom"]];
+const POOL_STEM = [["вол", "willpower"], ["ярост", "rage"], ["гнозис", "gnosis"], ["will", "willpower"], ["rage", "rage"], ["gnosis", "gnosis"]];
 const plain = s => String(s ?? "").replace(/<[^>]+>/g, "");
 const stem = (list, w) => list.find(([p]) => w.startsWith(p))?.[1] ?? null;
 
@@ -116,14 +116,14 @@ function totemPerks(tt) {
   const attrs = { ...ATTR_ALIAS }, abil = {};
   for (const [k, x] of Object.entries(VTM20.attributes)) attrs[game.i18n.localize(x.label).toLowerCase()] = k;
   for (const [k, x] of Object.entries(VTM20.abilities)) abil[game.i18n.localize(x.label).toLowerCase()] = k;
-  // «+2 Чести», «+1 Сила», «+2 Лидерство» — отдельной частью перечня, без оговорок после названия
-  for (const [, sign, n, word] of plain(tt.individual).matchAll(/(?:^|[;,]\s*)([+−-])(\d+)\s+([А-ЯЁ][а-яё]+)(?=\s*(?:[;,.]|$))/g)) {
+  // «+2 Чести», «+1 Сила», «+2 Лидерство» (RU + EN)
+  for (const [, sign, n, word] of plain(tt.individual).matchAll(/(?:^|[;,]\s*)([+−-])(\d+)\s+([A-ZА-ЯЁ][a-zа-яё]+)(?=\s*(?:[;,.]|$))/g)) {
     const v = (sign === "+" ? 1 : -1) * Number(n), w = word.toLowerCase(), rk = stem(RENOWN_STEM, w);
     if (rk) out.renown[rk] = (out.renown[rk] ?? 0) + v;
     else if (attrs[w]) out.attr[attrs[w]] = (out.attr[attrs[w]] ?? 0) + v;
     else if (abil[w]) out.traits[`abilities.${abil[w]}`] = v;
   }
-  for (const [, n, word] of plain(tt.pack).matchAll(/(\d+)\s+(Вол\S*|Ярост\S*|Гнозис\S*)/g)) {
+  for (const [, n, word] of plain(tt.pack).matchAll(/(\d+)\s+(Вол\S*|Ярост\S*|Гнозис\S*|Willpower\S*|Rage\S*|Gnosis\S*)/gi)) {
     const k = stem(POOL_STEM, word.toLowerCase());
     if (k) out.pools[k] = Number(n);
   }

@@ -34,7 +34,8 @@ const huntingMethods = () => VTM20.isDarkAges() ? { ...HUNTING_METHODS, alleys: 
 export const huntGroundLabel = k => t(`${VTM20.isDarkAges() ? "Hunt.GroundDA" : "Hunt.Ground"}.${k}`);
 const huntMethodLabel = k => t(`${VTM20.isDarkAges() ? "Hunt.MethodDA" : "Hunt.Method"}.${k}`);
 
-const bgValue = (actor, name) => actor.items.find(i => i.type === "background" && i.name.toLowerCase() === name)?.system.value ?? 0;
+import { matchBgName } from "../data/i18n-data.mjs";
+const bgValue = (actor, name) => actor.items.find(i => i.type === "background" && matchBgName(i.name, name))?.system.value ?? 0;
 /** Свой факт или общий факт котерии (apps/coterie.mjs) — что больше. */
 const bgOrCoterie = (actor, name, pooled) => Math.max(bgValue(actor, name), coterieBg(actor, pooled), name === "домен" ? domainRating(actor) : 0);
 

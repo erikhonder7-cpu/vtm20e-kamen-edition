@@ -67,8 +67,16 @@ const COMBAT_POWERS = {
 /** Боевая сила по данным броска: { disc, path, level, name }. */
 export function combatPowerOf(p) {
   if (!p?.disc || p.noHit) return null;
-  if (p.path) return COMBAT_POWERS[`${p.disc}|${p.path}|${p.level}`] ?? COMBAT_POWERS[`${p.disc}|${p.path}`] ?? null;
-  return COMBAT_POWERS[`${p.disc}|${p.name}`] ?? null;
+  const cx = globalThis.game?.vtm20Codex;
+  if (p.path) {
+    const bp = cx?.bloodPath?.(p.disc, p.path);
+    const pr = bp?.ru ?? p.path;
+    return COMBAT_POWERS[`${p.disc}|${p.path}|${p.level}`] ?? COMBAT_POWERS[`${p.disc}|${p.path}`]
+      ?? COMBAT_POWERS[`${p.disc}|${pr}|${p.level}`] ?? COMBAT_POWERS[`${p.disc}|${pr}`] ?? null;
+  }
+  const pw = cx?.discipline?.(p.disc)?.powers?.find(x => x.name === p.name || x.en === p.name);
+  const nr = pw?.ru ?? p.name;
+  return COMBAT_POWERS[`${p.disc}|${p.name}`] ?? COMBAT_POWERS[`${p.disc}|${nr}`] ?? null;
 }
 
 /** Подпись кнопки на карточке. */

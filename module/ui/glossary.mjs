@@ -4,7 +4,7 @@
 
 import { glossaryFor } from "../data/glossary.mjs";
 
-const L = "А-Яа-яЁё";
+const L = "A-Za-zА-Яа-яЁё";
 const cache = new Map();
 /** Регулярные выражения линейки: каждая форма — отдельным словом, с учётом регистра. */
 function compiled(line) {

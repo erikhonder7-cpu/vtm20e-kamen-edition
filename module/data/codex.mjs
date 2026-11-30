@@ -4,6 +4,7 @@
 // tools/build_data.py из книг (books/Мир Тьмы), здесь — только загрузка и поиск.
 
 import { VTM20, SYSTEM_PATH, SYSTEM_ID } from "../config.mjs";
+import { isEn, fetchData, fetchEnMap, setModEnMap, setGlossaryEn } from "./i18n-data.mjs";
 import { mergeTexts } from "./text-split.mjs";
 import { zuloOn } from "./zulo.mjs";
 import { bogatyrOn } from "./bogatyr.mjs";
@@ -41,7 +42,7 @@ const TRAIT_CLAN_PARENT = {
   kolduny: "tzimisce", staryyKlanTsimishov: "tzimisce"
 };
 /** Линии с клановыми чертами, но без карточки в data/clans.json. */
-const TRAIT_CLAN_NAMES = { synySamuila: "Сыны Самуила" };
+const TRAIT_CLAN_NAMES = { synySamuila: { name: "Сыны Самуила", en: "Sons of Samuel" } };
 /** Своего знака у Дисциплины нет — берём родственный. */
 // «Vampire: Age of the Living Gods», «Paths of Dur-An-Ki»: пути V20, которые книга даёт ассамитам своей эпохи (часть — под своими
 // именами: Covenant of Enki = Neptune's Might, Echo of Nirvana = Focused Mind, Demon's Gift = Conjuring, Ailing Jackal = Father's
@@ -56,8 +57,8 @@ const DA_LORE_MODERN = new Set(["Blessed by St. Gustav", "Advanced Tech"]);
 const DISCIPLINE_SYMBOL_PARENT = { assamiteSorcery: "thaumaturgy", koldunism: "thaumaturgy", setiteSorcery: "serpentis", darkThaumaturgy: "daimoinon" };
 const LUMINANCE = /\/markers\/|\/disciplines\/|clans\/(assamite|setite|ravnos|istinnyeBruha)\./;
 const SECT_KEYS = [
-  [/камарил/i, "camarilla"], [/шабаш/i, "sabbat"], [/анарх/i, "anarchs"], [/инквизи/i, "inquisition"],
-  [/ересь/i, "cainiteHeresy"], [/роялист/i, "royalists"], [/аширр/i, "ashirra"], [/корол/i, "royalPower"], [/таль.?махе|tal.?mahe/i, "talMaheRa"],
+  [/камарил|camarilla/i, "camarilla"], [/шабаш|sabbat/i, "sabbat"], [/анарх|anarch/i, "anarchs"], [/инквизи|inquisit/i, "inquisition"],
+  [/ересь|heresy/i, "cainiteHeresy"], [/роялист|royalist/i, "royalists"], [/аширр|ashirra/i, "ashirra"], [/корол|royal/i, "royalPower"], [/таль.?махе|tal.?mahe/i, "talMaheRa"],
   [/независим|independ/i, "independent"], [/автарх|autark/i, "autarkis"]
 ];
 
@@ -96,11 +97,13 @@ export const Codex = {
    */
   async load({ texts = true } = {}) {
     if (!this.ready) {
-      this._loading ??= Promise.all(FILES.map(async f => {
-        const res = await fetch(`${SYSTEM_PATH}/data/${f}.json`);
-        if (!res.ok) throw new Error(`HTTP ${res.status} loading data/${f}.json`);
-        this[f] = await res.json();
-      })).then(() => { this.ready = true; this._index(); return this; })
+      this._loading ??= Promise.all([
+        ...FILES.map(async f => { this[f] = await fetchData(f); }),
+        ...(isEn() ? [
+          fetchEnMap("module-strings").then(m => { setModEnMap(m); }),
+          fetchEnMap("glossary").then(g => { setGlossaryEn(g); })
+        ] : [])
+      ]).then(() => { this.ready = true; this._index(); return this; })
         .catch(e => { this._loading = null; throw e; });
       await this._loading;
     }
@@ -113,11 +116,7 @@ export const Codex = {
     if (this.textsReady) return this;
     this._texts ??= (async () => {
       await this.load({ texts: false });
-      const [d, r] = await Promise.all(["disciplines", "rituals"].map(async f => {
-        const res = await fetch(`${SYSTEM_PATH}/data/${f}-text.json`);
-        if (!res.ok) throw new Error(`HTTP ${res.status} loading data/${f}-text.json`);
-        return res.json();
-      }));
+      const [d, r] = await Promise.all(["disciplines", "rituals"].map(f => fetchData(`${f}-text`)));
       mergeTexts("disciplines", this.disciplines, d);
       mergeTexts("rituals", this.rituals, r);
       this._daThaum();                    // тексты вернули прежние карточки путей Тауматургии V20 DA — снова заменить
@@ -131,8 +130,8 @@ export const Codex = {
     // формы Фера нужны модели актёра (formData) — даём справочник без импорта, чтобы не завязывать модели на него
     if (globalThis.game) game.vtm20Codex = this;
     // общие черты «только вампирам» (data/vampire-only.json, правило системы): гулю, смертному, охотнику и дампиру не видны
-    const vOnly = new Set((this["vampire-only"]?.traits ?? []).map(x => `${x.kind}:${x.name}`));
-    for (const m of this.merits) if (vOnly.has(`${m.kind}:${m.name}`) && !m.clan) m.vampire = true;
+    const vOnly = new Set((this["vampire-only"]?.traits ?? []).map(x => `${x.kind}:${x.ru ?? x.name}`));
+    for (const m of this.merits) if (vOnly.has(`${m.kind}:${m.ru ?? m.name}`) && !m.clan) m.vampire = true;
     // черты гулей и ревенантов (Ghouls & Revenants) — в конце общего списка: номера прежних черт не сдвигаются
     this.merits = [...this.merits, ...(this["merits-ghouls"] ?? []).map(m => ({ ...m, ghoul: true }))];
     // черты и Дополнения демонов — своей линией (VTM20.traitLine) в самом конце, по той же причине
@@ -224,6 +223,22 @@ export const Codex = {
     this.loreByKey = Object.fromEntries(this.lores.map(l => [l.key, l]));
     this.houseByKey = Object.fromEntries((dm.houses ?? []).map(h => [h.key, h]));
     this.factionByKey = Object.fromEntries((dm.factions ?? []).map(f => [f.key, f]));
+    // двусторонний индекс имён черт (RU ↔ EN) для merit-mods, actor.hasTrait и обратной совместимости
+    this.meritRuByEn = new Map();
+    this.meritEnByRu = new Map();
+    for (const m of this.merits) {
+      const ru = m.ru ?? m.name, en = m.en;
+      if (ru && en) {
+        this.meritRuByEn.set(en.toLowerCase(), ru);
+        this.meritEnByRu.set(ru.toLowerCase(), en);
+      }
+    }
+  },
+
+  /** Каноническое русское имя черты по любому (RU или EN) имени — для MERIT_MODS и проверок механики. */
+  meritRu(name) {
+    const s = String(name ?? "").trim();
+    return this.meritRuByEn?.get(s.toLowerCase()) ?? s;
   },
 
   /** Демоны: Знание, Дом и фракция по ключу; все Знания и Дома. */
@@ -248,7 +263,7 @@ export const Codex = {
   clan(key) { return (VTM20.isDarkAges() && this.clanByKeyDA?.[key]) || this.clanByKey?.[key] || this.clanByKeyDA?.[key] || null; },
 
   /** Название клана или линии по ключу (в т. ч. линий, у которых есть черты, но нет карточки клана). */
-  clanName(key) { const c = this.clan(key); return c ? VTM20.label(c) : TRAIT_CLAN_NAMES[key] ?? key; },
+  clanName(key) { const c = this.clan(key); return c ? VTM20.label(c) : (TRAIT_CLAN_NAMES[key] ? VTM20.label(TRAIT_CLAN_NAMES[key]) : key); },
 
   /** Чьи клановые черты доступны персонажу: антитрибу и ветви берут черты родительского клана. */
   traitClan(key) { return TRAIT_CLAN_PARENT[key] ?? key; },
@@ -475,6 +490,7 @@ export const Codex = {
    * Только для показа: связь предмета со справочником — по русскому имени.
    */
   enOf(item) {
+    if (VTM20.enUI()) return "";
     const key = `${item.type}|${item.name}`;
     this._en ??= new Map();
     if (!this._en.has(key)) {
@@ -498,7 +514,7 @@ export const Codex = {
 
   /** Путь магии крови по имени внутри Дисциплины. */
   bloodPath(disc, name) {
-    return this.disciplines[disc]?.paths?.find(p => p.name === name || p.aliases?.includes(name)) ?? null;
+    return this.disciplines[disc]?.paths?.find(p => p.name === name || p.en === name || p.ru === name || p.aliases?.includes(name)) ?? null;
   },
 
   /** Кланы по группам для выпадающего списка. */

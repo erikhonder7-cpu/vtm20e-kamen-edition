@@ -487,7 +487,7 @@ function layoutPath(html) {
     const first = n.firstElementChild, before = n.firstChild !== first ? n.firstChild?.textContent?.trim() : "";
     // сноска или источник: абзац целиком курсивом
     if (n.tagName === "P" && n.children.length === 1 && first?.tagName === "EM" && n.textContent.trim() === first.textContent.trim()) {
-      if (/^Источник/.test(first.textContent.trim())) out.src = first.innerHTML; else out.notes.push(first.innerHTML);
+      if (/^(?:Источник|Source)/.test(first.textContent.trim())) out.src = first.innerHTML; else out.notes.push(first.innerHTML);
       continue;
     }
     // этика Дороги у пути — свёрнута под этикой пути
@@ -498,7 +498,7 @@ function layoutPath(html) {
     first.remove();
     // подпись ушла — абзац начинается с заглавной
     const rest = n.innerHTML.replace(/^\s*:?\s*/, "").trim().replace(/^((?:<[^>]+>)*\s*)([a-zа-яё])/, (m, t, c) => t + c.toUpperCase()), restText = n.textContent.replace(/^\s*:?\s*/, "").trim();
-    if (/^Аура/.test(label)) { out.aura = rest; continue; }
+    if (/^(?:Аура|Aura|Bearing)/.test(label)) { out.aura = rest; continue; }
     // подпись и сразу список — этика (или иной перечень сути)
     if (nodes[i + 1]?.tagName === "UL" && (!restText || /^\(.*\):?$/.test(restText))) {
       out.ethics.push({ title: esc(label) + (restText ? ` <span>${esc(restText.replace(/:$/, ""))}</span>` : ""), list: nodes[++i].outerHTML });

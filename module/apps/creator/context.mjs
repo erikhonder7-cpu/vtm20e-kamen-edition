@@ -113,7 +113,7 @@ export class ContextCreator {
 
     // I. Концепция и возраст
     // Привязанному чужды архетипы человеческих надежд (Earthbound, гл. 3)
-    const EB_NO = ["Бонвиван", "Опекун", "Ребёнок", "Конформист", "Щёголь", "Мученик", "Кающийся грешник", "Искатель удовольствий"];
+    const EB_NO = ["Бонвиван", "Bon Vivant", "Опекун", "Caregiver", "Ребёнок", "Child", "Конформист", "Conformist", "Щёголь", "Gallant", "Мученик", "Martyr", "Кающийся грешник", "Penitent", "Искатель удовольствий", "Thrill-Seeker"];
     const RELIC_ICON = { ideal: "fa-gem", improvised: "fa-box-open", natural: "fa-mountain-sun" };
     ctx.reliquaryKinds = ["ideal", "improvised", "natural"].map(k => ({ value: k, label: t(`Demon.ReliquaryKind.${k}`), hint: t(`Demon.ReliquaryHint.${k}`).replace(/^[^:]+:\s*/, ""), icon: RELIC_ICON[k], active: (st.reliquary || "ideal") === k }));
     // вид гуля: плитки на шаге концепции; у ревенанта — семья (Дисциплины, изъян рода)

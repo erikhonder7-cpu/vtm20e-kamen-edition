@@ -19,7 +19,8 @@ import { getClock, nightPhase } from "../apps/calendar.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 /** Черты, при которых одна «1» в броске не считается (рискованный трюк): отмечаются галочкой в окне броска. */
-const SPARE_ONE = ["Каскадёр", "Сорвиголова"];
+import { matchBgName } from "../data/i18n-data.mjs";
+const SPARE_ONE = ["Каскадёр", "Сорвиголова", "Daredevil"];
 const t = (k, d) => d ? game.i18n.format(`VTM20.${k}`, d) : game.i18n.localize(`VTM20.${k}`);
 
 /** Люциферианское очарование (Book of the Fallen): социальный бросок Падшего открывается со сложностью 4. */
@@ -309,7 +310,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   #overdrawMax() {
     const a = this.actor;
     if (this.cfg.extra?.torment == null || a.type !== "demon") return 0;
-    const pacts = a.system.thralls?.length || a.items.some(i => i.type === "background" && i.name === "Договоры" && i.system.value > 0);
+    const pacts = a.system.thralls?.length || a.items.some(i => i.type === "background" && matchBgName(i.name, "Договоры") && i.system.value > 0);
     return pacts ? a.system.faith.permanent : 0;
   }
   #overdraw() { return Math.clamp(this.values.overdraw ?? 0, 0, this.#overdrawMax()); }

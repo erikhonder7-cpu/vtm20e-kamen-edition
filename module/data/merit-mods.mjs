@@ -9,6 +9,10 @@
 //   group — группа характеристик (social, physical, mental); willOrVirtue — проверки Воли и Добродетелей.
 
 import { VTM20 } from "../config.mjs";
+import { Codex } from "./codex.mjs";
+import { tData } from "./i18n-data.mjs";
+
+const hintText = h => (h ? tData(h) : "");
 
 export const MERIT_MODS = {
   // ── физические
@@ -236,7 +240,13 @@ function fits(when, { attrs, abilities, kind, groups, willOrVirtue }) {
  */
 export function meritModsFor(actor, { traits = [], kind = "check", attributeGroups = {} } = {}) {
   // черты и расстройства: у расстройств свои правки бросков (Паранойя, Голоса, Холерик…)
-  const names = new Set(actor.items.filter(i => ["merit", "flaw", "derangement"].includes(i.type)).map(i => i.name));
+  const byRu = new Map();
+  for (const i of actor.items) {
+    if (!["merit", "flaw", "derangement"].includes(i.type)) continue;
+    byRu.set(i.name, i.name);
+    const ru = Codex.meritRu(i.name);
+    if (ru !== i.name) byRu.set(ru, i.name);
+  }
   const attrs = traits.filter(p => p?.startsWith("attributes.")).map(p => p.split(".")[1]);
   const abilities = traits.filter(p => p?.startsWith("abilities.")).map(p => p.split(".")[1]);
   const groups = Object.entries(attributeGroups).filter(([, g]) => attrs.some(a => g.attributes?.includes(a))).map(([k]) => k);
@@ -244,12 +254,13 @@ export function meritModsFor(actor, { traits = [], kind = "check", attributeGrou
   const ctx = { attrs, abilities, kind, groups, willOrVirtue };
   const out = { auto: [], situ: [] };
   for (const [name, rules] of Object.entries(MERIT_MODS)) {
-    if (!names.has(name)) continue;
+    if (!byRu.has(name)) continue;
+    const label = byRu.get(name);
     for (const [k, m] of meritRules(rules).entries()) {
       if (!fits(m.when, ctx)) continue;
       // общие (без условий) — только по обстоятельствам и только если в броске есть черты
       if (!Object.keys(m.when).length && !traits.some(Boolean)) continue;
-      (m.auto ? out.auto : out.situ).push({ label: name, key: k ? `${name}#${k}` : name, diff: m.diff ?? 0, dice: m.dice ?? 0, hint: m.hint ?? "" });
+      (m.auto ? out.auto : out.situ).push({ label, key: k ? `${name}#${k}` : name, diff: m.diff ?? 0, dice: m.dice ?? 0, hint: hintText(m.hint) });
     }
   }
   return out;
@@ -260,16 +271,17 @@ export function meritModsFor(actor, { traits = [], kind = "check", attributeGrou
  * @returns {{what:string, where:string, hint:string, auto:boolean}[]|null} — по строке на правило
  */
 export function describeMeritMod(name) {
-  if (!MERIT_MODS[name]) return null;
+  const key = MERIT_MODS[name] ? name : Codex.meritRu(name);
+  if (!MERIT_MODS[key]) return null;
   const L = (k, d) => d ? game.i18n.format(`VTM20.FxTab.${k}`, d) : game.i18n.localize(`VTM20.FxTab.${k}`);
   const loc = k => game.i18n.localize(k);
   const signed = n => n > 0 ? `+${n}` : `${n}`;
-  return meritRules(MERIT_MODS[name]).map(m => {
+  return meritRules(MERIT_MODS[key]).map(m => {
     const w = m.when ?? {};
     const where = [...(w.attrs ?? []).map(k => loc(VTM20.attributes[k]?.label ?? k)), ...(w.abilities ?? []).map(k => loc(VTM20.abilities[k]?.label ?? k)),
       w.group && L(`Group.${w.group}`), ...(w.kinds ?? []).map(k => L(`Kind.${k}`)), w.willOrVirtue && L("WillOrVirtue")].filter(Boolean).join(", ");
     const except = (w.notAbilities ?? []).map(k => loc(VTM20.abilities[k]?.label ?? k)).join(", ");
     const what = [m.dice && L("Dice", { n: signed(m.dice) }), m.diff && L("DiffShort", { n: signed(m.diff) })].filter(Boolean).join(", ");
-    return { what, where: (where || L("AnyRoll")) + (except ? ` ${L("Except", { x: except })}` : ""), hint: m.hint ?? "", auto: !!m.auto };
+    return { what, where: (where || L("AnyRoll")) + (except ? ` ${L("Except", { x: except })}` : ""), hint: hintText(m.hint), auto: !!m.auto };
   });
 }

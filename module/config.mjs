@@ -101,7 +101,7 @@ VTM20.abilitiesForEra = (era, type = "") => {
     out[a.group].push(k);
   }
   for (const g of Object.keys(out)) {
-    out[g].sort((a, b) => game.i18n.localize(VTM20.abilities[a].label).localeCompare(game.i18n.localize(VTM20.abilities[b].label), "ru"));
+    out[g].sort((a, b) => game.i18n.localize(VTM20.abilities[a].label).localeCompare(game.i18n.localize(VTM20.abilities[b].label), game.i18n.lang || "ru"));
   }
   return out;
 };
@@ -241,9 +241,9 @@ VTM20.mageSpheres = ["correspondence", "entropy", "forces", "life", "matter", "m
  * Английский интерфейс: имена записей справочника (силы, черты, факты, Дисциплины) — английские, если они есть;
  * тексты остаются русскими. altLabel — второе имя для подписи (при английском — русское, при русском — английское).
  */
-VTM20.enUI = () => globalThis.game?.i18n?.lang === "en";
+VTM20.enUI = () => { const l = globalThis.game?.i18n?.lang; return !!l && !String(l).toLowerCase().startsWith("ru"); };
 VTM20.label = x => String((VTM20.enUI() && x?.en) || x?.name || "");
-VTM20.altLabel = x => String(VTM20.enUI() ? (x?.en ? x?.name ?? "" : "") : (x?.en ?? ""));
+VTM20.altLabel = x => String(VTM20.enUI() ? "" : (x?.en ?? ""));
 
 /**
  * Кому видна черта (библиотека и мастер — одно правило). who: { type, dhampir, lost, thrall }; без type — библиотека без
@@ -326,7 +326,7 @@ VTM20.soilClans = ["tzimisce", "kolduny", "staryyKlanTsimishov"];
 /* ── Деньги (module/data/money.mjs) ───────────────────────────────────── */
 // Ливр: 1 ливр = 20 су = 240 денье (счётная система старого режима), плюс ассигнаты.
 VTM20.currencies = {
-  livre:  { label: L("Money.Cur.livre"),  symbol: "л.", lsd: true },
+  livre:  { label: L("Money.Cur.livre"),  get symbol() { return VTM20.enUI() ? "L." : "л."; }, lsd: true },
   dollar: { label: L("Money.Cur.dollar"), symbol: "$" },
   euro:   { label: L("Money.Cur.euro"),   symbol: "€" },
   pound:  { label: L("Money.Cur.pound"),  symbol: "£" },

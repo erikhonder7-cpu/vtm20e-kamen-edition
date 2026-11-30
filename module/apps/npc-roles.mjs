@@ -4,6 +4,8 @@
 // слова для подбора Даров/Граней/сил и сторону Добродетели охотника; специализация (subs) сдвигает способности и даёт концепцию.
 // Веса — строкой «ключ:вес»; чего у типа или эпохи нет (Религия, Загадки), просто не выпадет.
 
+import { tData } from "../data/i18n-data.mjs";
+
 const W = s => Object.fromEntries(String(s ?? "").split(/\s+/).filter(Boolean).map(x => { const [k, v] = x.split(":"); return [k, Number(v ?? 1)]; }));
 
 /**
@@ -200,7 +202,7 @@ export const ROLES = [
 ];
 
 /** Подпись из языка (VTM20.NpcGen.<path>) или русская по умолчанию. */
-export const lab = (path, fallback) => { const k = `VTM20.NpcGen.${path}`; return game.i18n.has(k) ? game.i18n.localize(k) : fallback; };
+export const lab = (path, fallback) => { const k = `VTM20.NpcGen.${path}`; return game.i18n.has(k) ? game.i18n.localize(k) : tData(fallback); };
 
 export const roleOf = key => ROLES.find(r => r.key === key) ?? null;
 

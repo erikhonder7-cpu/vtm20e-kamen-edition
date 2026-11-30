@@ -32,7 +32,8 @@ function onSect(event, target) {
   if (this.sum(st.disc) > r.disc) { st.disc = {}; reset.push(t("Sheet.Disciplines")); }
   if (this.sum(st.bg) > r.bg) {
     // «Поколение» Шабаш покупает свободными пунктами — переносим туда
-    if (!r.bg && st.bg["Поколение"]) st.free.bg["Поколение"] = (st.free.bg["Поколение"] ?? 0) + st.bg["Поколение"];
+    const genK = this.bgKey("Поколение");
+    if (!r.bg && st.bg[genK]) st.free.bg[genK] = (st.free.bg[genK] ?? 0) + st.bg[genK];
     for (const k of Object.keys(st.bg)) st.bg[k] = 0;
     reset.push(t("Sheet.Backgrounds"));
   }
@@ -219,9 +220,10 @@ async function onPickPath() {
 /** Поколение покупается фактом биографии «Поколение» (01). */
 function onGen(event, target) {
   const n = VTM20.baseGeneration() - Number(target.dataset.gen);
+  const genK = this.bgKey("Поколение");
   // у Шабаша фактов биографии на старте нет — «Поколение» идёт за свободные пункты
-  if (n > 0 && !this.rules.bg) { this.st.bg["Поколение"] = 0; this.st.free.bg["Поколение"] = n; }
-  else if (n > 0) this.st.bg["Поколение"] = n; else { delete this.st.bg["Поколение"]; delete this.st.free.bg["Поколение"]; }
+  if (n > 0 && !this.rules.bg) { this.st.bg[genK] = 0; this.st.free.bg[genK] = n; }
+  else if (n > 0) this.st.bg[genK] = n; else { delete this.st.bg[genK]; delete this.st.free.bg[genK]; }
   this.render();
 }
 

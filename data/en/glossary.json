@@ -1,0 +1,1427 @@
+{
+  "changeling": [
+    {
+      "def": "The realm of dreams and imagination from which the fae hail.",
+      "forms": [
+        "The Dreaming",
+        "Dreaming",
+        "the Dreaming"
+      ]
+    },
+    {
+      "def": "Mortal disbelief and mundanity; a slow poison to the fae.",
+      "forms": [
+        "Banality",
+        "banality"
+      ]
+    },
+    {
+      "def": "The power of dreams that changelings use to weave magic.",
+      "forms": [
+        "Glamour",
+        "glamour"
+      ]
+    },
+    {
+      "def": "A changeling's sixth sense for Glamour, chimerical things, and cantrips.",
+      "forms": [
+        "Kenning",
+        "kenning"
+      ]
+    },
+    {
+      "def": "A creature or object born of pure dreams, invisible to ordinary mortals.",
+      "forms": [
+        "Chimera",
+        "Chimeras",
+        "chimera",
+        "chimeras",
+        "Chimerical",
+        "chimerical"
+      ]
+    },
+    {
+      "def": "A fae spell combining an Art and a Realm.",
+      "forms": [
+        "Cantrip",
+        "Cantrips",
+        "cantrip",
+        "cantrips"
+      ]
+    },
+    {
+      "def": "A category of fae magic defining what a cantrip does.",
+      "forms": [
+        "Art",
+        "Arts"
+      ]
+    },
+    {
+      "def": "What a cantrip targets: mortals, fae, objects, nature, or time.",
+      "forms": [
+        "Realm",
+        "Realms"
+      ]
+    },
+    {
+      "def": "A fae sanctuary of power where the Dreaming remains strong.",
+      "forms": [
+        "Freehold",
+        "Freeholds",
+        "freehold",
+        "freeholds"
+      ]
+    },
+    {
+      "def": "The ancestral homeland of the fae, severed from the mortal world.",
+      "forms": [
+        "Arcadia"
+      ]
+    },
+    {
+      "def": "The fae nobility, leaders of the Seelie and Unseelie Houses.",
+      "forms": [
+        "Sidhe",
+        "sidhe"
+      ]
+    },
+    {
+      "def": "A changeling's fae kind—boggan, eshu, pooka, sidhe, and others—defining Birthrights and Frailty.",
+      "forms": [
+        "Kith",
+        "Kiths",
+        "kith",
+        "kiths"
+      ]
+    },
+    {
+      "def": "A changeling's apparent age and stage of life: Childling, Wilder, or Grump.",
+      "forms": [
+        "Seeming",
+        "Seemings",
+        "seeming",
+        "seemings"
+      ]
+    },
+    {
+      "def": "The force that makes the chimerical real; a Wyrd cantrip becomes visible even to mortals.",
+      "forms": [
+        "Wyrd",
+        "wyrd"
+      ]
+    },
+    {
+      "def": "The mortal world, where the Dreaming has nearly faded.",
+      "forms": [
+        "Autumn World",
+        "The Autumn World",
+        "the Autumn World"
+      ]
+    },
+    {
+      "def": "A magical item from the Dreaming with its own enchanted power.",
+      "forms": [
+        "Treasure",
+        "Treasures"
+      ]
+    },
+    {
+      "def": "A vow sealed with Glamour; breaking it brings severe supernatural consequences.",
+      "forms": [
+        "Oath",
+        "Oaths"
+      ]
+    },
+    {
+      "def": "A dangerous surge of raw Glamour channeled directly through an Art without Realms.",
+      "forms": [
+        "Unleashing",
+        "unleashing"
+      ]
+    },
+    {
+      "def": "The dark side of the Dreaming within a changeling; Nightmare dice can bring disaster.",
+      "forms": [
+        "Nightmare",
+        "Nightmares"
+      ]
+    },
+    {
+      "def": "The state in which Nightmare overwhelms a changeling.",
+      "forms": [
+        "Imbalance",
+        "imbalance"
+      ]
+    },
+    {
+      "def": "The madness of a changeling who loses themselves completely in the Dreaming.",
+      "forms": [
+        "Bedlam",
+        "bedlam"
+      ]
+    },
+    {
+      "def": "The veil of forgetfulness that erases mortal memories of fae encounters.",
+      "forms": [
+        "The Mists",
+        "Mists",
+        "the Mists"
+      ]
+    },
+    {
+      "def": "When Banality wins: a changeling forgets their fae soul and becomes an ordinary mortal.",
+      "forms": [
+        "Undoing",
+        "The Undoing",
+        "the Undoing"
+      ]
+    },
+    {
+      "def": "Mortals whose creativity and wonder nourish the fae with Glamour.",
+      "forms": [
+        "Dreamer",
+        "Dreamers"
+      ]
+    },
+    {
+      "def": "The fae court of tradition, honor, and romance.",
+      "forms": [
+        "Seelie Court",
+        "Seelie"
+      ]
+    },
+    {
+      "def": "The fae court of change, freedom, and passion.",
+      "forms": [
+        "Unseelie Court",
+        "Unseelie"
+      ]
+    },
+    {
+      "def": "Changelings awakened wrongly—twisted enemies of the Dreaming.",
+      "forms": [
+        "Dauntain",
+        "Dauntains",
+        "dauntain",
+        "dauntains"
+      ]
+    },
+    {
+      "def": "Mortals with a drop of fae blood.",
+      "forms": [
+        "Kinain",
+        "kinain"
+      ]
+    }
+  ],
+  "demon": [
+    {
+      "def": "Angels who rebelled against Heaven and were imprisoned in the Abyss.",
+      "forms": [
+        "Fallen",
+        "The Fallen",
+        "the Fallen"
+      ]
+    },
+    {
+      "def": "The timeless prison of the fallen angels.",
+      "forms": [
+        "Abyss",
+        "The Abyss",
+        "the Abyss"
+      ]
+    },
+    {
+      "def": "Spiritual power a demon draws from mortals; the fuel of Evocations.",
+      "forms": [
+        "Faith"
+      ]
+    },
+    {
+      "def": "The memory of the Abyss: hatred and pain that twist a fallen angel's nature.",
+      "forms": [
+        "Torment"
+      ]
+    },
+    {
+      "def": "Ancient fallen bound into reliquaries, sustained by the worship of mortal cults.",
+      "forms": [
+        "Earthbound",
+        "The Earthbound",
+        "the Earthbound"
+      ]
+    },
+    {
+      "def": "An object or place to which a demon's spirit is anchored.",
+      "forms": [
+        "Reliquary",
+        "Reliquaries",
+        "reliquary",
+        "reliquaries"
+      ]
+    },
+    {
+      "def": "A fallen angel's true visage, erupting through their mortal host.",
+      "forms": [
+        "Apocalyptic Form",
+        "apocalyptic form"
+      ]
+    },
+    {
+      "def": "A demon's secret celestial name; anyone who knows it holds power over them.",
+      "forms": [
+        "True Name",
+        "True Names",
+        "true name",
+        "true names"
+      ]
+    },
+    {
+      "def": "The brightest of angels, who led the rebellion and has since vanished.",
+      "forms": [
+        "Lucifer"
+      ]
+    },
+    {
+      "def": "A fallen angel's supernatural power drawn from their Lores.",
+      "forms": [
+        "Evocation",
+        "Evocations",
+        "evocation",
+        "evocations"
+      ]
+    },
+    {
+      "def": "A rapid, forceful way to harvest Faith by confronting mortals with awe or terror.",
+      "forms": [
+        "Reaping",
+        "reaping"
+      ]
+    },
+    {
+      "def": "A supernatural bargain with a mortal, turning them into a steady source of Faith.",
+      "forms": [
+        "Pact",
+        "Pacts"
+      ]
+    },
+    {
+      "def": "A mortal bound to a fallen angel by a Pact.",
+      "forms": [
+        "Thrall",
+        "Thralls",
+        "thrall",
+        "thralls"
+      ]
+    }
+  ],
+  "dhampir": [
+    {
+      "def": "Vampires, as they call themselves.",
+      "forms": [
+        "Kindred"
+      ]
+    },
+    {
+      "def": "The largest vampire sect: upholds the Masquerade and rules cities through Princes.",
+      "forms": [
+        "Camarilla"
+      ]
+    },
+    {
+      "def": "A vampire sect that rejects Humanity and the Masquerade; at war with the Camarilla.",
+      "forms": [
+        "Sabbat"
+      ]
+    },
+    {
+      "def": "Vampires who rebel against the elders' authority and hold their own domains.",
+      "forms": [
+        "Anarch",
+        "Anarchs"
+      ]
+    },
+    {
+      "def": "The primary law of the Kindred: mortals must never learn of vampires.",
+      "forms": [
+        "Masquerade"
+      ]
+    },
+    {
+      "def": "The predatory fury within a vampire; erupts during Frenzy and Rötschreck.",
+      "forms": [
+        "The Beast",
+        "Beast",
+        "the Beast"
+      ]
+    },
+    {
+      "def": "A vampire's blind terror of fire and sunlight, driving them into headlong flight.",
+      "forms": [
+        "Rötschreck",
+        "Rotschreck",
+        "rötschreck",
+        "rotschreck"
+      ]
+    },
+    {
+      "def": "Vampire blood, the fuel of Disciplines and Blood Bonds.",
+      "forms": [
+        "Vitae",
+        "vitae"
+      ]
+    },
+    {
+      "def": "A supernatural bond forged by drinking a vampire's blood three times: near-slavish devotion.",
+      "forms": [
+        "Blood Bond",
+        "Blood Bonds",
+        "blood bond",
+        "blood bonds"
+      ]
+    },
+    {
+      "def": "The Road that keeps a vampire close to mortals; eroded by cruel acts.",
+      "forms": [
+        "Humanity"
+      ]
+    },
+    {
+      "def": "How many steps separate a vampire from Caine: the lower the number, the stronger the blood.",
+      "forms": [
+        "Generation",
+        "Generations"
+      ]
+    },
+    {
+      "def": "Draining another vampire's soul completely; the gravest crime among the Kindred.",
+      "forms": [
+        "Diablerie",
+        "diablerie"
+      ]
+    },
+    {
+      "def": "Clanless vampires whose blood is too thin to pass on a clan's lineage.",
+      "forms": [
+        "Caitiff",
+        "caitiff"
+      ]
+    },
+    {
+      "def": "Clan branches that joined the Sabbat and twisted their parent clan's traits.",
+      "forms": [
+        "Antitribu",
+        "antitribu"
+      ]
+    },
+    {
+      "def": "The First Vampire, cursed for slaying his brother; all Kindred trace their lineage to him.",
+      "forms": [
+        "Caine"
+      ]
+    },
+    {
+      "def": "A Kindred meeting place where violence is forbidden, such as a theater, museum, or club.",
+      "forms": [
+        "Elysium",
+        "Elysiums",
+        "elysium",
+        "elysiums"
+      ]
+    },
+    {
+      "def": "A mortal who drinks vampire blood: ages more slowly, gains minor powers, and falls under a Blood Bond.",
+      "forms": [
+        "Ghoul",
+        "Ghouls",
+        "ghoul",
+        "ghouls"
+      ]
+    },
+    {
+      "def": "A member of a family in which vampire vitae runs by inheritance; born a ghoul.",
+      "forms": [
+        "Revenant",
+        "Revenants",
+        "revenant",
+        "revenants"
+      ]
+    },
+    {
+      "def": "A vampire who feeds a ghoul their blood and holds them under a Blood Bond.",
+      "forms": [
+        "Domitor",
+        "Domitors",
+        "domitor",
+        "domitors"
+      ]
+    },
+    {
+      "def": "A vampire's moral code—Humanity or another philosophy—that keeps the Beast in check.",
+      "forms": [
+        "Road",
+        "Roads",
+        "Path",
+        "Paths"
+      ]
+    },
+    {
+      "def": "A dhampir's vampire parent.",
+      "forms": [
+        "Antecedent",
+        "Antecedents"
+      ]
+    },
+    {
+      "def": "The awakening of a dhampir's vampiric heritage at the end of adolescence.",
+      "forms": [
+        "Eduction",
+        "eduction"
+      ]
+    },
+    {
+      "def": "Unique dhampir powers possessed by neither vampires nor ghouls.",
+      "forms": [
+        "Bloodright",
+        "Bloodrights",
+        "bloodright",
+        "bloodrights"
+      ]
+    }
+  ],
+  "ghoul": [
+    {
+      "def": "Vampires, as they call themselves.",
+      "forms": [
+        "Kindred"
+      ]
+    },
+    {
+      "def": "The largest vampire sect: upholds the Masquerade and rules cities through Princes.",
+      "forms": [
+        "Camarilla"
+      ]
+    },
+    {
+      "def": "A vampire sect that rejects Humanity and the Masquerade; at war with the Camarilla.",
+      "forms": [
+        "Sabbat"
+      ]
+    },
+    {
+      "def": "Vampires who rebel against the elders' authority and hold their own domains.",
+      "forms": [
+        "Anarch",
+        "Anarchs"
+      ]
+    },
+    {
+      "def": "The primary law of the Kindred: mortals must never learn of vampires.",
+      "forms": [
+        "Masquerade"
+      ]
+    },
+    {
+      "def": "The predatory fury within a vampire; erupts during Frenzy and Rötschreck.",
+      "forms": [
+        "The Beast",
+        "Beast",
+        "the Beast"
+      ]
+    },
+    {
+      "def": "A vampire's blind terror of fire and sunlight, driving them into headlong flight.",
+      "forms": [
+        "Rötschreck",
+        "Rotschreck",
+        "rötschreck",
+        "rotschreck"
+      ]
+    },
+    {
+      "def": "Vampire blood, the fuel of Disciplines and Blood Bonds.",
+      "forms": [
+        "Vitae",
+        "vitae"
+      ]
+    },
+    {
+      "def": "A supernatural bond forged by drinking a vampire's blood three times: near-slavish devotion.",
+      "forms": [
+        "Blood Bond",
+        "Blood Bonds",
+        "blood bond",
+        "blood bonds"
+      ]
+    },
+    {
+      "def": "The Road that keeps a vampire close to mortals; eroded by cruel acts.",
+      "forms": [
+        "Humanity"
+      ]
+    },
+    {
+      "def": "How many steps separate a vampire from Caine: the lower the number, the stronger the blood.",
+      "forms": [
+        "Generation",
+        "Generations"
+      ]
+    },
+    {
+      "def": "Draining another vampire's soul completely; the gravest crime among the Kindred.",
+      "forms": [
+        "Diablerie",
+        "diablerie"
+      ]
+    },
+    {
+      "def": "Clanless vampires whose blood is too thin to pass on a clan's lineage.",
+      "forms": [
+        "Caitiff",
+        "caitiff"
+      ]
+    },
+    {
+      "def": "Clan branches that joined the Sabbat and twisted their parent clan's traits.",
+      "forms": [
+        "Antitribu",
+        "antitribu"
+      ]
+    },
+    {
+      "def": "The First Vampire, cursed for slaying his brother; all Kindred trace their lineage to him.",
+      "forms": [
+        "Caine"
+      ]
+    },
+    {
+      "def": "A Kindred meeting place where violence is forbidden, such as a theater, museum, or club.",
+      "forms": [
+        "Elysium",
+        "Elysiums",
+        "elysium",
+        "elysiums"
+      ]
+    },
+    {
+      "def": "A mortal who drinks vampire blood: ages more slowly, gains minor powers, and falls under a Blood Bond.",
+      "forms": [
+        "Ghoul",
+        "Ghouls",
+        "ghoul",
+        "ghouls"
+      ]
+    },
+    {
+      "def": "A member of a family in which vampire vitae runs by inheritance; born a ghoul.",
+      "forms": [
+        "Revenant",
+        "Revenants",
+        "revenant",
+        "revenants"
+      ]
+    },
+    {
+      "def": "A vampire who feeds a ghoul their blood and holds them under a Blood Bond.",
+      "forms": [
+        "Domitor",
+        "Domitors",
+        "domitor",
+        "domitors"
+      ]
+    },
+    {
+      "def": "A vampire's moral code—Humanity or another philosophy—that keeps the Beast in check.",
+      "forms": [
+        "Road",
+        "Roads",
+        "Path",
+        "Paths"
+      ]
+    },
+    {
+      "def": "In ghouls, a violent outburst when blood addiction or the Beast takes hold.",
+      "forms": [
+        "Frenzy",
+        "frenzy",
+        "Frenzies",
+        "frenzies"
+      ]
+    }
+  ],
+  "hunter": [
+    {
+      "def": "The mysterious voices that awaken Hunters during the Imbuing.",
+      "forms": [
+        "Messengers",
+        "The Messengers",
+        "the Messengers"
+      ]
+    },
+    {
+      "def": "The force of belief used by Hunters to fuel Edges and by Inquisitors to invoke Blessings.",
+      "forms": [
+        "Conviction"
+      ]
+    },
+    {
+      "def": "The supernatural powers granted to an Imbued Hunter.",
+      "forms": [
+        "Edge",
+        "Edges"
+      ]
+    },
+    {
+      "def": "The Virtue of Hunters who seek to save and redeem rather than destroy.",
+      "forms": [
+        "Mercy"
+      ]
+    },
+    {
+      "def": "The Virtue of Hunters who seek truth, insight, and understanding.",
+      "forms": [
+        "Vision"
+      ]
+    },
+    {
+      "def": "The Virtue of warrior Hunters who confront monsters head-on.",
+      "forms": [
+        "Zeal"
+      ]
+    },
+    {
+      "def": "Someone who witnessed a monster during the Imbuing but refused the Messengers' call.",
+      "forms": [
+        "Bystander",
+        "Bystanders",
+        "bystander",
+        "bystanders"
+      ]
+    },
+    {
+      "def": "A Hunter's philosophy of the hunt, defining their primary Virtue and path of Edges.",
+      "forms": [
+        "Creed",
+        "Creeds"
+      ]
+    },
+    {
+      "def": "A mortal agent of the Shadow Inquisition, gifted with faith-driven Blessings against the supernatural.",
+      "forms": [
+        "Inquisitor",
+        "Inquisitors",
+        "inquisitor",
+        "inquisitors"
+      ]
+    },
+    {
+      "def": "Measure of an Inquisitor's righteousness (1–10); sets prayer difficulty and determines when sins risk a Curse.",
+      "forms": [
+        "Piety"
+      ]
+    },
+    {
+      "def": "Common faith-driven prayers available to all Inquisitors regardless of Order.",
+      "forms": [
+        "Orison",
+        "Orisons",
+        "orison",
+        "orisons"
+      ]
+    },
+    {
+      "def": "Miraculous Blessings granted to Inquisitors as they advance through their Order's stages.",
+      "forms": [
+        "Endowment",
+        "Endowments",
+        "endowment",
+        "endowments"
+      ]
+    },
+    {
+      "def": "The state of Piety 0, stripping an Inquisitor of all Blessings until penance is completed.",
+      "forms": [
+        "Cocytus"
+      ]
+    },
+    {
+      "def": "The Red Order's sacred mystical discipline of paths and rituals powered by Conviction.",
+      "forms": [
+        "The Holy Art",
+        "Holy Art",
+        "the Holy Art"
+      ]
+    }
+  ],
+  "mage": [
+    {
+      "def": "Mages—mortals whose Avatar has awakened to see that reality can be reshaped.",
+      "forms": [
+        "Awakened",
+        "The Awakened",
+        "the Awakened"
+      ]
+    },
+    {
+      "def": "A mage's awakened soul, the source of their magickal power.",
+      "forms": [
+        "Avatar",
+        "Avatars"
+      ]
+    },
+    {
+      "def": "One of the nine facets of reality manipulated by a mage.",
+      "forms": [
+        "Sphere",
+        "Spheres"
+      ]
+    },
+    {
+      "def": "Reality's backlash against blatant magick: burns, spirits, and madness.",
+      "forms": [
+        "Paradox",
+        "paradox"
+      ]
+    },
+    {
+      "def": "The raw prime energy of creation, the fuel of magick.",
+      "forms": [
+        "Quintessence",
+        "quintessence"
+      ]
+    },
+    {
+      "def": "A mage's enlightenment: determines how many dice they roll for an effect and how high they can raise Spheres.",
+      "forms": [
+        "Arete",
+        "arete"
+      ]
+    },
+    {
+      "def": "The Union that turned science into the sole accepted reality and hunts traditional mages.",
+      "forms": [
+        "Technocracy",
+        "The Technocracy",
+        "the Technocracy"
+      ]
+    },
+    {
+      "def": "Mages who knowingly serve destruction and darkness.",
+      "forms": [
+        "Nephandi",
+        "Nephandus",
+        "nephandi"
+      ]
+    },
+    {
+      "def": "Mages lost to madness within their own magick; reality warps unpredictably around them.",
+      "forms": [
+        "Marauder",
+        "Marauders",
+        "marauder",
+        "marauders"
+      ]
+    },
+    {
+      "def": "The Council of Nine Traditions—an alliance of mystic schools opposing the Technocracy.",
+      "forms": [
+        "Traditions",
+        "Tradition",
+        "Council of Nine Traditions"
+      ]
+    },
+    {
+      "def": "Magick that looks like natural chance and rarely provokes Paradox.",
+      "forms": [
+        "Coincidental",
+        "Coincidence",
+        "coincidental"
+      ]
+    },
+    {
+      "def": "The imprint of a mage's personality and nature upon their magick.",
+      "forms": [
+        "Resonance",
+        "resonance"
+      ]
+    },
+    {
+      "def": "How a mage explains the workings of the world—and why their magick works.",
+      "forms": [
+        "Paradigm",
+        "Paradigms",
+        "paradigm",
+        "paradigms"
+      ]
+    },
+    {
+      "def": "The method a mage uses to work magick: ritual, science, martial arts, prayer.",
+      "forms": [
+        "Practice",
+        "Practices"
+      ]
+    },
+    {
+      "def": "A place of power where Quintessence gathers.",
+      "forms": [
+        "Node",
+        "Nodes"
+      ]
+    },
+    {
+      "def": "Quintessence crystallized into physical form.",
+      "forms": [
+        "Tass",
+        "tass"
+      ]
+    },
+    {
+      "def": "A state of magickal madness in which a mage slips out of shared reality.",
+      "forms": [
+        "Quiet"
+      ]
+    },
+    {
+      "def": "Ordinary mortals whose Avatar has not awakened.",
+      "forms": [
+        "Sleeper",
+        "Sleepers"
+      ]
+    },
+    {
+      "def": "Humanity's shared belief in how the world works, which defines reality.",
+      "forms": [
+        "Consensus",
+        "The Consensus",
+        "the Consensus"
+      ]
+    },
+    {
+      "def": "Magick that openly defies reality like a miracle—and draws Paradox.",
+      "forms": [
+        "Vulgar",
+        "vulgar"
+      ]
+    },
+    {
+      "def": "An inner spiritual ordeal required before a mage can raise Arete.",
+      "forms": [
+        "Seeking",
+        "Seekings"
+      ]
+    }
+  ],
+  "vampire": [
+    {
+      "def": "Vampires, as they call themselves.",
+      "forms": [
+        "Kindred"
+      ]
+    },
+    {
+      "def": "The largest vampire sect: upholds the Masquerade and rules cities through Princes.",
+      "forms": [
+        "Camarilla"
+      ]
+    },
+    {
+      "def": "A vampire sect that rejects Humanity and the Masquerade; at war with the Camarilla.",
+      "forms": [
+        "Sabbat"
+      ]
+    },
+    {
+      "def": "Vampires who rebel against the elders' authority and hold their own domains.",
+      "forms": [
+        "Anarch",
+        "Anarchs"
+      ]
+    },
+    {
+      "def": "The primary law of the Kindred: mortals must never learn of vampires.",
+      "forms": [
+        "Masquerade"
+      ]
+    },
+    {
+      "def": "The predatory fury within a vampire; erupts during Frenzy and Rötschreck.",
+      "forms": [
+        "The Beast",
+        "Beast",
+        "the Beast"
+      ]
+    },
+    {
+      "def": "A vampire's blind terror of fire and sunlight, driving them into headlong flight.",
+      "forms": [
+        "Rötschreck",
+        "Rotschreck",
+        "rötschreck",
+        "rotschreck"
+      ]
+    },
+    {
+      "def": "Vampire blood, the fuel of Disciplines and Blood Bonds.",
+      "forms": [
+        "Vitae",
+        "vitae"
+      ]
+    },
+    {
+      "def": "A supernatural bond forged by drinking a vampire's blood three times: near-slavish devotion.",
+      "forms": [
+        "Blood Bond",
+        "Blood Bonds",
+        "blood bond",
+        "blood bonds"
+      ]
+    },
+    {
+      "def": "The Road that keeps a vampire close to mortals; eroded by cruel acts.",
+      "forms": [
+        "Humanity"
+      ]
+    },
+    {
+      "def": "How many steps separate a vampire from Caine: the lower the number, the stronger the blood.",
+      "forms": [
+        "Generation",
+        "Generations"
+      ]
+    },
+    {
+      "def": "Draining another vampire's soul completely; the gravest crime among the Kindred.",
+      "forms": [
+        "Diablerie",
+        "diablerie"
+      ]
+    },
+    {
+      "def": "Clanless vampires whose blood is too thin to pass on a clan's lineage.",
+      "forms": [
+        "Caitiff",
+        "caitiff"
+      ]
+    },
+    {
+      "def": "Clan branches that joined the Sabbat and twisted their parent clan's traits.",
+      "forms": [
+        "Antitribu",
+        "antitribu"
+      ]
+    },
+    {
+      "def": "The First Vampire, cursed for slaying his brother; all Kindred trace their lineage to him.",
+      "forms": [
+        "Caine"
+      ]
+    },
+    {
+      "def": "A Kindred meeting place where violence is forbidden, such as a theater, museum, or club.",
+      "forms": [
+        "Elysium",
+        "Elysiums",
+        "elysium",
+        "elysiums"
+      ]
+    },
+    {
+      "def": "A mortal who drinks vampire blood: ages more slowly, gains minor powers, and falls under a Blood Bond.",
+      "forms": [
+        "Ghoul",
+        "Ghouls",
+        "ghoul",
+        "ghouls"
+      ]
+    },
+    {
+      "def": "A member of a family in which vampire vitae runs by inheritance; born a ghoul.",
+      "forms": [
+        "Revenant",
+        "Revenants",
+        "revenant",
+        "revenants"
+      ]
+    },
+    {
+      "def": "A vampire who feeds a ghoul their blood and holds them under a Blood Bond.",
+      "forms": [
+        "Domitor",
+        "Domitors",
+        "domitor",
+        "domitors"
+      ]
+    },
+    {
+      "def": "A vampire's moral code—Humanity or another philosophy—that keeps the Beast in check.",
+      "forms": [
+        "Road",
+        "Roads",
+        "Path",
+        "Paths"
+      ]
+    }
+  ],
+  "werewolf": [
+    {
+      "def": "Wolf-shifters, the warriors of Gaia.",
+      "forms": [
+        "Garou",
+        "garou"
+      ]
+    },
+    {
+      "def": "Mother Earth, whom the Garou serve.",
+      "forms": [
+        "Gaia"
+      ]
+    },
+    {
+      "def": "The force of decay and corruption, the Garou's chief enemy.",
+      "forms": [
+        "Wyrm",
+        "The Wyrm",
+        "the Wyrm"
+      ]
+    },
+    {
+      "def": "The force of order and stasis; once an ally, now mad and dangerous.",
+      "forms": [
+        "Weaver",
+        "The Weaver",
+        "the Weaver"
+      ]
+    },
+    {
+      "def": "The force of creation and change, third of the Triat alongside the Weaver and the Wyrm.",
+      "forms": [
+        "Wyld",
+        "The Wyld",
+        "the Wyld"
+      ]
+    },
+    {
+      "def": "The spirit world beyond the Gauntlet.",
+      "forms": [
+        "Umbra",
+        "umbra"
+      ]
+    },
+    {
+      "def": "A werewolf's spiritual power: Gifts, spirit communion, and stepping into the Umbra.",
+      "forms": [
+        "Gnosis",
+        "gnosis"
+      ]
+    },
+    {
+      "def": "A werewolf's bestial fury: extra actions, instant shapeshifting, and the risk of losing control.",
+      "forms": [
+        "Rage"
+      ]
+    },
+    {
+      "def": "Renown for deeds of war and valor; one of the three branches of Renown.",
+      "forms": [
+        "Glory"
+      ]
+    },
+    {
+      "def": "Loyalty to the Litany and one's word; one of the three branches of Renown.",
+      "forms": [
+        "Honor"
+      ]
+    },
+    {
+      "def": "Knowledge and sound judgment; one of the three branches of Renown.",
+      "forms": [
+        "Wisdom"
+      ]
+    },
+    {
+      "def": "The moon phase under which a werewolf was born, defining their role in the pack.",
+      "forms": [
+        "Auspice",
+        "Auspices",
+        "auspice",
+        "auspices"
+      ]
+    },
+    {
+      "def": "Non-wolf Changing Breeds: werecats, wereravens, wererats, and other shapeshifting peoples.",
+      "forms": [
+        "Fera",
+        "fera"
+      ]
+    },
+    {
+      "def": "The war form between human and wolf; mortals who witness it lose their minds to Delirium.",
+      "forms": [
+        "Crinos",
+        "crinos"
+      ]
+    },
+    {
+      "def": "A sacred place of power guarded by a werewolf sept.",
+      "forms": [
+        "Caern",
+        "Caerns",
+        "caern",
+        "caerns"
+      ]
+    },
+    {
+      "def": "A werewolf's soul-deep despair over helplessness before the Apocalypse.",
+      "forms": [
+        "Harano",
+        "harano"
+      ]
+    },
+    {
+      "def": "Humans and wolves who carry werewolf blood without the ability to shapeshift.",
+      "forms": [
+        "Kinfolk",
+        "kinfolk"
+      ]
+    },
+    {
+      "def": "The patron spirit of a tribe or pack.",
+      "forms": [
+        "Totem",
+        "Totems",
+        "totem",
+        "totems"
+      ]
+    },
+    {
+      "def": "The sacred code of laws of the Garou.",
+      "forms": [
+        "Litany",
+        "The Litany",
+        "the Litany"
+      ]
+    },
+    {
+      "def": "A Garou born human.",
+      "forms": [
+        "Homid",
+        "Homids",
+        "homid",
+        "homids"
+      ]
+    },
+    {
+      "def": "A Garou born a wolf.",
+      "forms": [
+        "Lupus",
+        "lupus"
+      ]
+    },
+    {
+      "def": "The child of two Garou: born in Crinos form, sterile, and marked by a deformity.",
+      "forms": [
+        "Metis",
+        "metis"
+      ]
+    },
+    {
+      "def": "A spirit of the Wyrm.",
+      "forms": [
+        "Bane",
+        "Banes"
+      ]
+    }
+  ],
+  "wraith": [
+    {
+      "def": "The barrier separating the world of the living from the Underworld.",
+      "forms": [
+        "Shroud",
+        "The Shroud",
+        "the Shroud"
+      ]
+    },
+    {
+      "def": "An ocean of churning darkness beneath the Shadowlands, leading to Stygia and the Labyrinth.",
+      "forms": [
+        "Tempest",
+        "The Tempest",
+        "the Tempest"
+      ]
+    },
+    {
+      "def": "The dim reflection of the living world where wraiths dwell.",
+      "forms": [
+        "Shadowlands",
+        "The Shadowlands",
+        "the Shadowlands"
+      ]
+    },
+    {
+      "def": "The City of the Dead in the Tempest, capital of the Hierarchy.",
+      "forms": [
+        "Stygia"
+      ]
+    },
+    {
+      "def": "Stygia's rule over the dead, enforced through the Legions and their Deathlords.",
+      "forms": [
+        "Hierarchy",
+        "The Hierarchy",
+        "the Hierarchy"
+      ]
+    },
+    {
+      "def": "The dark half of a wraith's soul, driving them toward Oblivion.",
+      "forms": [
+        "Shadow",
+        "The Shadow",
+        "the Shadow"
+      ]
+    },
+    {
+      "def": "The bright, conscious half of a wraith's soul—their true self.",
+      "forms": [
+        "Psyche",
+        "The Psyche",
+        "the Psyche"
+      ]
+    },
+    {
+      "def": "Spite and despair that feed the Shadow.",
+      "forms": [
+        "Angst"
+      ]
+    },
+    {
+      "def": "The emotions of the living that sustain a wraith and fuel Arcanoi.",
+      "forms": [
+        "Pathos"
+      ]
+    },
+    {
+      "def": "A wraith's plasmic body; its levels serve as health.",
+      "forms": [
+        "Corpus"
+      ]
+    },
+    {
+      "def": "People, places, and objects in the living world that anchor a wraith on this side.",
+      "forms": [
+        "Fetter",
+        "Fetters"
+      ]
+    },
+    {
+      "def": "The driving emotions—love, vengeance, duty—that keep a wraith from moving on.",
+      "forms": [
+        "Passion",
+        "Passions"
+      ]
+    },
+    {
+      "def": "The all-consuming nothingness toward which the Shadow pulls every wraith.",
+      "forms": [
+        "Oblivion"
+      ]
+    },
+    {
+      "def": "Wraiths wholly consumed by their Shadow, becoming servants of Oblivion.",
+      "forms": [
+        "Spectre",
+        "Spectres",
+        "spectre",
+        "spectres"
+      ]
+    },
+    {
+      "def": "Cataclysmic storms that shake the Underworld.",
+      "forms": [
+        "Maelstrom",
+        "Maelstroms",
+        "maelstrom",
+        "maelstroms"
+      ]
+    },
+    {
+      "def": "Oblivion's domain beneath the Tempest, lair of the Spectres.",
+      "forms": [
+        "Labyrinth",
+        "The Labyrinth",
+        "the Labyrinth"
+      ]
+    },
+    {
+      "def": "A wraith society that preserves and teaches a specific Arcanos.",
+      "forms": [
+        "Guild",
+        "Guilds"
+      ]
+    },
+    {
+      "def": "One of the Hierarchy's armies, sorting wraiths by the manner of their death.",
+      "forms": [
+        "Legion",
+        "Legions"
+      ]
+    },
+    {
+      "def": "The liberation of a soul: a wraith passes beyond into what lies past the Underworld.",
+      "forms": [
+        "Transcendence",
+        "transcendence"
+      ]
+    },
+    {
+      "def": "The moment when the Shadow seizes control of a wraith.",
+      "forms": [
+        "Catharsis",
+        "catharsis"
+      ]
+    },
+    {
+      "def": "The nightmare ordeal a wraith endures after losing all Corpus.",
+      "forms": [
+        "Harrowing",
+        "Harrowings",
+        "harrowing",
+        "harrowings"
+      ]
+    },
+    {
+      "def": "How strongly the living remember a wraith; generates Pathos.",
+      "forms": [
+        "Memoriam",
+        "memoriam"
+      ]
+    },
+    {
+      "def": "A place where the Shroud is thin and a wraith's existence is easier.",
+      "forms": [
+        "Haunt",
+        "Haunts"
+      ]
+    },
+    {
+      "def": "The ectoplasmic substance forming wraiths' bodies and Underworld objects.",
+      "forms": [
+        "Plasm",
+        "plasm"
+      ]
+    },
+    {
+      "def": "An Underworld item forged with supernatural power.",
+      "forms": [
+        "Artifact",
+        "Artifacts"
+      ]
+    },
+    {
+      "def": "An object destroyed in the living world that crossed over into the Underworld.",
+      "forms": [
+        "Relic",
+        "Relics"
+      ]
+    }
+  ]
+}

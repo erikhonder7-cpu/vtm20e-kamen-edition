@@ -8,6 +8,7 @@ import { W as WR } from "./wraith.mjs";
 import { C as CL } from "./changeling.mjs";
 import { VTM20, SYSTEM_ID } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
+import { localized } from "../data/i18n-data.mjs";
 import { LibraryItems } from "./library.mjs";
 import { REVENANT_FAMILIES } from "../data/revenants.mjs";
 import { W as WW, ownGift, createSpirit } from "./werewolf.mjs";
@@ -57,7 +58,7 @@ const wordW = (role, ...texts) => role?.words && role.words.test(texts.filter(Bo
 
 /* ── Подвиды ────────────────────────────────────────────────────────────── */
 
-export const KIND_GROUPS = [
+export const KIND_GROUPS = localized([
   { key: "kindred", label: "Сородичи и их кровь", icon: "fa-droplet" },
   { key: "mortal", label: "Люди", icon: "fa-user" },
   { key: "garou", label: "Мир Гару", icon: "fa-paw" },
@@ -67,8 +68,8 @@ export const KIND_GROUPS = [
   { key: "dream", label: "Грёза", icon: "fa-wand-sparkles" },
   { key: "groups", label: "Группы", icon: "fa-people-group" },
   { key: "book", label: "Из книги", icon: "fa-book" }
-];
-export const KINDS = [
+]);
+export const KINDS = localized([
   { key: "vampire", group: "kindred", label: "Сородич", icon: "fa-droplet", actor: "vampire" },
   { key: "ghoul", group: "kindred", label: "Гуль", icon: "fa-hand-holding-droplet", actor: "ghoul" },
   { key: "revenant", group: "kindred", label: "Ревенант", icon: "fa-people-roof", actor: "ghoul" },
@@ -107,7 +108,7 @@ export const KINDS = [
   { key: "autumnPerson", group: "dream", label: "Осенний человек", icon: "fa-leaf", actor: "mortal" },
   { key: "group", group: "groups", label: "Группа целиком", icon: "fa-people-group", actor: null },
   { key: "book", group: "book", label: "Статблоки книги", icon: "fa-book", actor: null }
-];
+]);
 
 /**
  * Готовые группы: кто входит (подвид, роль, специализация, сдвиг силы от выбранной, выбор подвида) и какой котерией
@@ -115,7 +116,7 @@ export const KINDS = [
  * В Тёмных веках у участника может быть свой подвид эпохи (subDA): князю 1242 года — барон, а не «босс».
  */
 const M = (kind, role, sub = "", shift = 0, params = {}, subDA = "") => ({ kind, role, sub, shift, params, subDA });
-export const GROUPS = [
+export const GROUPS = localized([
   { key: "court", label: "Двор князя", coterie: "coterie", members: [M("vampire", "leader", "boss", 2, { sect: "camarilla" }, "baron"), M("vampire", "schemer", "harpy", 1, { sect: "camarilla" }),
     M("vampire", "bodyguard", "elysium", 1, { sect: "camarilla" }, "housecarl"), M("vampire", "detective", "", 0, { sect: "camarilla" }, "bailiff"), M("ghoul", "servant", "butler", 0, { ghoulType: "vassal" }, "steward"), M("ghoul", "bodyguard", "escort", 0, { ghoulType: "vassal" })] },
   { key: "anarchs", noDA: true, label: "Банда анархов", coterie: "coterie", members: [M("vampire", "leader", "gangleader", 1, { sect: "anarchs" }), M("vampire", "brute", "biker", 0, { sect: "anarchs" }),
@@ -151,7 +152,7 @@ export const GROUPS = [
     M("hunter", "tracker", "huntsman", 0), M("hunter", "scholar", "astrologer", 0)] },
   { key: "watch", da: true, label: "Городская стража", coterie: "", members: [M("mortal", "detective", "watchman", 1), M("mortal", "soldier", "crossbowman", 0),
     M("mortal", "soldier", "manatarms", 0), M("mortal", "detective", "bailiff", -1)] }
-];
+]);
 /** Общие для группы параметры: выбираются один раз (Легион Круга). */
 const SHARED = { legion: () => pick(WR().legions ?? [{ key: "" }]).key };
 /** Группы эпохи: в Тёмных веках — без групп Нового времени (noDA), в остальных — без групп Тёмных веков (da). */

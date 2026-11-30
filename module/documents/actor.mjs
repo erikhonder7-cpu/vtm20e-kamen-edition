@@ -153,9 +153,10 @@ export class VtMActor extends Actor {
     return Codex.clan(s.clan)?.name ?? "";
   }
 
-  /** Есть ли у персонажа достоинство или недостаток с таким названием. */
+  /** Есть ли у персонажа достоинство или недостаток с таким названием (узнаёт и RU, и EN). */
   hasTrait(name) {
-    return this.items.some(i => (i.type === "merit" || i.type === "flaw") && i.name === name);
+    const want = Codex.meritRu(name).toLowerCase();
+    return this.items.some(i => (i.type === "merit" || i.type === "flaw") && (i.name === name || Codex.meritRu(i.name).toLowerCase() === want));
   }
 
   /** Тратится ли кровь вдвое: Слабая кровь, Пятнадцатое поколение (V20, Appendix). */

@@ -4,6 +4,7 @@
 
 import { VTM20 } from "../../config.mjs";
 import { Codex } from "../../data/codex.mjs";
+import { matchBgName } from "../../data/i18n-data.mjs";
 import { checkTraits } from "../../data/trait-rules.mjs";
 import { RULES, DEMON_FAITH, SECT_RULES, CAMARILLA_BANNED, HUNTER_SLOTS, LOST_SLOTS, EXTRA_DISC_MERIT, preview } from "./rules.mjs";
 import { M as mageData } from "../mage.mjs";
@@ -248,13 +249,22 @@ export class CalcCreator {
     if (kind === "disc") return this.type === "ghoul" && k === "potence" && !(this.isDhampir && this.st.dhSwap) ? 1 : 0;
     return 0;
   }
+  /** Текущее имя Фона (RU или EN) в справочнике по каноническому русскому названию. */
+  bgKey(name) {
+    if (name in (this.st?.bg ?? {}) || name in (this.st?.free?.bg ?? {}) || name in (this.st?.xp?.bg ?? {})) return name;
+    const hit = (Codex.backgrounds ?? []).find(b => matchBgName(b.name, name) || matchBgName(b.ru, name) || matchBgName(b.en, name));
+    if (hit) return hit.name;
+    const existing = [...Object.keys(this.st?.bg ?? {}), ...Object.keys(this.st?.free?.bg ?? {}), ...Object.keys(this.st?.xp?.bg ?? {})]
+      .find(x => matchBgName(x, name));
+    return existing ?? name;
+  }
   /** Без опыта — то, что видит шаг свободных пунктов. */
   valueBeforeXp(kind, k) {
-    const st = this.st;
-    const alloc = (kind === "attr" ? st.attr : kind === "abil" ? st.abil : kind === "disc" ? st.disc : kind === "bg" ? st.bg : st.virt)[k] ?? 0;
-    return this.base(kind, k) + alloc + (st.free[kind]?.[k] ?? 0);
+    const st = this.st, key = kind === "bg" ? this.bgKey(k) : k;
+    const alloc = (kind === "attr" ? st.attr : kind === "abil" ? st.abil : kind === "disc" ? st.disc : kind === "bg" ? st.bg : st.virt)[key] ?? 0;
+    return this.base(kind, key) + alloc + (st.free[kind]?.[key] ?? 0);
   }
-  value(kind, k) { return this.valueBeforeXp(kind, k) + (this.st.xp[kind]?.[k] ?? 0); }
+  value(kind, k) { const key = kind === "bg" ? this.bgKey(k) : k; return this.valueBeforeXp(kind, key) + (this.st.xp[kind]?.[key] ?? 0); }
 
   get moralityBase() {
     if (this.isWerewolf || this.isWraith) return 0;    // у Гару и призрака морали нет

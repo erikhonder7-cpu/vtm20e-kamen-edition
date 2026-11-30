@@ -33,7 +33,7 @@ export class VtMItem extends Item {
   _onCreate(data, options, userId) {
     super._onCreate(data, options, userId);
     if (userId !== game.user.id || this.type !== "flaw" || !this.actor?.isVampire) return;
-    const gen = { "Четырнадцатое поколение": 14, "Пятнадцатое поколение": 15 }[this.name];
+    const gen = { "Четырнадцатое поколение": 14, "Fourteenth Generation": 14, "Пятнадцатое поколение": 15, "Fifteenth Generation": 15 }[this.name];
     if (gen && this.actor.system.generation < gen) this.actor.update({ "system.generation": gen });
   }
 

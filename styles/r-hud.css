@@ -514,3 +514,241 @@ body.r-hud-on #chat-notifications > #chat-message { display: none !important; }
 #r-hud .rh-tb.is-warn { border-style: dashed; border-color: rgba(var(--h-acc-rgb), .7); }
 #r-hud .rh-tb.is-warn b { color: #e7a1a1; font-family: var(--h-caps); font-size: 11px; }
 #r-hud .rh-tb.is-full b, #r-hud .rh-tb.is-moved small { color: #e7a1a1; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Тёмные века (body.r-era-dark-ages): HUD «Герб» — обсидиан, золото/серебро
+   и геральдические щиты кланов и Орденов. Согласован с r-dark-ages.css,
+   r-dark-ages-werewolf.css и r-dark-ages-inquisitor.css.
+   ══════════════════════════════════════════════════════════════════════════ */
+body.r-era-dark-ages:not(.r-theme-light) #r-hud {
+  /* По умолчанию в Тёмных веках — стиль «Серебро и бордо» (как r-dark-ages-silver.css) */
+  --da-gold: #9cacc6;
+  --da-gold-l: #cbe0ff;
+  --da-gold-d: #5a6473;
+  --da-gold-rgb: 156, 172, 198;
+  --da-glass:
+    linear-gradient(168deg, rgba(255, 255, 255, .1) 0%, rgba(255, 255, 255, .025) 18%, transparent 18.6%),
+    linear-gradient(180deg, #0d0d10, #040406);
+  --h-bone: #e6dfd2;
+  --h-bone-b: #f5efe3;
+  --h-bone-2: #bdb6a8;
+  --h-muted: #8b8579;
+  --h-line: rgba(var(--da-gold-rgb), .32);
+  --h-blood: #702330;
+  --h-blood-l: #963f4e;
+  --h-blood-d: #3b1118;
+}
+
+/* Стиль «Золото и кровь» (если выбрана настройка daStyle = gold → body.r-da-gold) */
+body.r-era-dark-ages.r-da-gold:not(.r-theme-light) #r-hud {
+  --da-gold: #c9a45c;
+  --da-gold-l: #ecd49c;
+  --da-gold-d: #7d5e27;
+  --da-gold-rgb: 201, 164, 92;
+  --h-blood: #8a1222;
+  --h-blood-l: #d23447;
+  --h-blood-d: #2a030a;
+}
+
+/* Палитры Тёмных веков по линейкам */
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-vampire {
+  --da-gold: #9cacc6; --da-gold-l: #cbe0ff; --da-gold-d: #5a6473; --da-gold-rgb: 156, 172, 198;
+  --h-acc: #a54656; --h-acc-d: #702330; --h-acc-rgb: 165, 70, 86;
+}
+body.r-era-dark-ages.r-da-gold:not(.r-theme-light) #r-hud.rh-t-vampire {
+  --da-gold: #c9a45c; --da-gold-l: #ecd49c; --da-gold-d: #7d5e27; --da-gold-rgb: 201, 164, 92;
+  --h-acc: #d23447; --h-acc-d: #8a1222; --h-acc-rgb: 210, 52, 71;
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-werewolf {
+  --da-gold: #9cacc6; --da-gold-l: #c6dbfd; --da-gold-d: #5a6473; --da-gold-rgb: 156, 172, 198;
+  --h-acc: #599f88; --h-acc-d: #2a5345; --h-acc-rgb: 89, 159, 136;
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-hunter,
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.is-inquisitor {
+  --da-gold: #d6b162; --da-gold-l: #f3dfa8; --da-gold-d: #876321; --da-gold-rgb: 214, 177, 98;
+  --h-acc: #d6b162; --h-acc-d: #876321; --h-acc-rgb: 214, 177, 98;
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-ghoul {
+  --da-gold: #c7a268; --da-gold-l: #ebcfa0; --da-gold-d: #75582c; --da-gold-rgb: 199, 162, 104;
+  --h-acc: #c98f4b; --h-acc-d: #70491e; --h-acc-rgb: 201, 143, 75;
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-dhampir {
+  --da-gold: #c996ad; --da-gold-l: #ebd0dc; --da-gold-d: #73445a; --da-gold-rgb: 201, 150, 173;
+  --h-acc: #c45f92; --h-acc-d: #6e2350; --h-acc-rgb: 196, 95, 146;
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-mage {
+  --da-gold: #b8a4d6; --da-gold-l: #e0d3f5; --da-gold-d: #5c4880; --da-gold-rgb: 184, 164, 214;
+  --h-acc: #b093e6; --h-acc-d: #4a3a86; --h-acc-rgb: 176, 147, 230;
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-wraith {
+  --da-gold: #9aa6b5; --da-gold-l: #d2dbe6; --da-gold-d: #525c68; --da-gold-rgb: 154, 166, 181;
+  --h-acc: #c9d2dc; --h-acc-d: #5d646e; --h-acc-rgb: 201, 210, 220;
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-changeling {
+  --da-gold: #d9a0be; --da-gold-l: #f4d2e4; --da-gold-d: #7d4a66; --da-gold-rgb: 217, 160, 190;
+  --h-acc: #e586d2; --h-acc-d: #7f2775; --h-acc-rgb: 229, 134, 210;
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-demon {
+  --da-gold: #cf8a55; --da-gold-l: #f0be8e; --da-gold-d: #78421b; --da-gold-rgb: 207, 138, 85;
+  --h-acc: #e4793e; --h-acc-d: #8a3412; --h-acc-rgb: 228, 121, 62;
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-mortal {
+  --da-gold: #c2b391; --da-gold-l: #e6dac0; --da-gold-d: #6e634c; --da-gold-rgb: 194, 179, 145;
+  --h-acc: #cdbf9f; --h-acc-d: #6e6556; --h-acc-rgb: 205, 191, 159;
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud:is(.rh-t-creature, .rh-t-spirit) {
+  --da-gold: #8cb8af; --da-gold-l: #c4e6df; --da-gold-d: #446b64; --da-gold-rgb: 140, 184, 175;
+  --h-acc: #6cb8ad; --h-acc-d: #22605a; --h-acc-rgb: 108, 184, 173;
+}
+
+/* Крылья-знамёна: чёрный обсидиан с позолоченной/серебряной окантовкой */
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-banner polygon {
+  fill: rgba(8, 8, 10, .96);
+  stroke: #000;
+  stroke-width: 2.2;
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-banner polyline {
+  stroke: var(--da-gold);
+  stroke-opacity: .62;
+  stroke-width: 1.25;
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-lbl { color: var(--da-gold-l); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-lbl small { color: var(--h-muted); }
+
+/* Портрет: обсидиановая оправа с двойным металлическим кантом и угловыми заклёпками */
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-frame {
+  background: var(--da-glass);
+  border: 2px solid var(--da-gold);
+  box-shadow: 0 0 0 2px #000, 0 0 0 3px rgba(var(--da-gold-rgb), .38), 0 6px 0 rgba(0, 0, 0, .55);
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-frame > img { border-color: var(--da-gold-d); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-frame::before,
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-frame::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--da-gold-l);
+  border: 1px solid #000;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-frame::before { left: -4px; bottom: 8px; }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-frame::after { right: -4px; bottom: 8px; }
+
+/* Геральдический щит клана / Ордена по центру верхней грани портрета */
+#r-hud .rh-da-crest {
+  position: absolute;
+  left: 50%;
+  top: -15px;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 26px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .9));
+}
+#r-hud .rh-da-crest img {
+  width: 24px;
+  height: 26px;
+  object-fit: contain;
+  border: 0;
+  display: block;
+}
+
+/* Лента имени: обсидиановая пластина с позолоченной нитью сверху и снизу */
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-ribbon {
+  background: var(--da-glass);
+  box-shadow: inset 0 1px 0 var(--da-gold), inset 0 -1px 0 var(--da-gold-d), 0 3px 0 rgba(0, 0, 0, .6);
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-ribbon b { color: var(--h-bone-b); letter-spacing: .3px; }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-ribbon small { color: var(--da-gold-l); }
+
+/* Вкладки и печати-медальоны */
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-tabs a { color: var(--h-muted); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-tabs a:hover { color: var(--da-gold-l); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-tabs a.on {
+  color: var(--h-bone-b);
+  box-shadow: inset 0 -2px 0 var(--da-gold);
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-sep { color: var(--da-gold-d); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-knob {
+  background: var(--da-glass);
+  border-color: rgba(var(--da-gold-rgb), .58);
+  color: var(--da-gold-l);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px #000, 0 3px 0 rgba(0, 0, 0, .55);
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud a.rh-seal:hover .rh-knob {
+  border-color: var(--da-gold-l);
+  color: var(--h-bone-b);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 0 0 1px #000, 0 0 10px rgba(var(--da-gold-rgb), .55);
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-seal.is-on .rh-knob {
+  color: #0b0b0d;
+  border-color: var(--da-gold-l);
+  background: radial-gradient(circle at 50% 30%, var(--h-acc), var(--h-acc-d) 85%);
+  box-shadow: 0 0 0 1px #000, 0 0 12px rgba(var(--h-acc-rgb), .65);
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-knob > b.rh-knob-badge {
+  border-color: var(--da-gold-d);
+  background: linear-gradient(180deg, var(--h-acc-d), #12090b);
+  color: var(--h-bone-b);
+}
+
+/* Монеты брони и инициативы, полоса хода, попап и кнопка сворачивания */
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-coin {
+  background: var(--da-glass);
+  border-color: var(--da-gold);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 2px #000, 0 0 0 3px rgba(var(--da-gold-rgb), .35);
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-coin.is-turn {
+  border-color: var(--da-gold-l);
+  background: radial-gradient(circle at 50% 30%, var(--da-gold-l), var(--da-gold-d) 85%);
+  box-shadow: 0 0 0 2px #000, 0 0 0 3px var(--da-gold-l), 0 0 14px rgba(var(--da-gold-rgb), .75);
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-tb {
+  background: var(--da-glass);
+  border-color: rgba(var(--da-gold-rgb), .38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 2px 0 rgba(0, 0, 0, .5);
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-tb i { color: var(--da-gold); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-pop {
+  background: var(--da-glass);
+  border-color: rgba(var(--da-gold-rgb), .45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px #000, 0 10px 24px rgba(0, 0, 0, .85);
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-pop::before { width: 100%; height: 2px; left: 0; background: linear-gradient(90deg, transparent, var(--da-gold) 25%, var(--da-gold) 75%, transparent); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-pop header { border-bottom-color: rgba(var(--da-gold-rgb), .22); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-pop header > i { color: var(--da-gold-l); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-pop-row > i { border-color: rgba(var(--da-gold-rgb), .45); background: var(--da-glass); color: var(--da-gold-l); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-pop-row:hover { background: rgba(var(--da-gold-rgb), .14); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-hide {
+  background: var(--da-glass);
+  border-color: rgba(var(--da-gold-rgb), .52);
+  color: var(--da-gold-l);
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-show {
+  background: var(--da-glass);
+  border-color: #000;
+  border-top: 2px solid var(--da-gold);
+  color: var(--da-gold-l);
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .rh-show i { color: var(--h-acc); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .d { border-color: rgba(var(--da-gold-rgb), .32); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .b { border-color: rgba(var(--da-gold-rgb), .32); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud .hb { border-color: rgba(var(--da-gold-rgb), .35); }
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-vampire .d.on {
+  border-color: #a54656;
+  background: radial-gradient(circle at 38% 32%, #d88392 0 8%, #a54656 22%, #702330 58%, #3b1118 100%);
+}
+body.r-era-dark-ages.r-da-gold:not(.r-theme-light) #r-hud.rh-t-vampire .d.on {
+  border-color: #d23447;
+  background: radial-gradient(circle at 35% 28%, #ffd9dc 0 6%, #d23447 17%, #820f20 55%, #2a030a 100%);
+}
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-hunter .d.on.gold,
+body.r-era-dark-ages:not(.r-theme-light) #r-hud.is-inquisitor .d.on.gold {
+  border-color: #f3dfa8;
+  background: radial-gradient(circle at 35% 28%, #fff6d9 0 8%, #d6b162 24%, #876321 62%, #291c05 100%);
+}

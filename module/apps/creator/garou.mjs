@@ -127,7 +127,7 @@ export class GarouCreator {
       fera: f ? { label: lbl(f), en: f.en, sym: feraGlyph(f.key), facts: Object.entries(f.facts ?? {}).map(([k, v]) => ({ k, v })),
         dims: this.feraDims.map(d => ({ key: d.key, label: d.label, options: d.options.map(o => ({ key: o.key, label: lbl(o), active: o.key === w.sub[d.key],
           ...(() => { const stats = Object.entries(o.stats ?? {}).map(([k, n]) => `${loc(`VTM20.GarouCr.T.${k}`)} ${n}`).join(", ");
-            const text = (o.text ?? "").replace(/^(?:(?:Гнозис|Ярость|Воля)\s*\d+[,;.]?\s*)+/i, "");
+            const text = (o.text ?? "").replace(/^(?:(?:Гнозис|Ярость|Воля|Gnosis|Rage|Willpower)\s*\d+[,;.]?\s*)+/i, "");
             return { stats, text, tip: plain(o.text ?? "") }; })() })) })) } : null,
       deformities: this.isMetis ? (D.deformities ?? []).map(x => ({ key: x.key, label: lbl(x), selected: x.key === w.deform })) : null,
       deformText: (D.deformities ?? []).find(x => x.key === w.deform)?.text ?? "",

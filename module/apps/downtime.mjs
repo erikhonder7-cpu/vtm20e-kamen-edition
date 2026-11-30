@@ -5,6 +5,7 @@
 // бросок рассказчика ещё и дописывается в журнал ночей (настройку мира пишет только он).
 
 import { VTM20, SYSTEM_PATH } from "../config.mjs";
+import { matchBgName } from "../data/i18n-data.mjs";
 import { rollPool, odds, chancesView } from "../dice/roll.mjs";
 import { getClock, longDate, nightNumber, nightNote, setNightNote } from "./calendar.mjs";
 import { perkBonus } from "../ui/strategy.mjs";
@@ -26,7 +27,7 @@ const DOWNTIME_BACKGROUNDS = {
   mentor: { name: "ментор", attr: "manipulation", icon: "fa-user-graduate", goals: ["advice", "intercede"] }
 };
 
-const bgItem = (actor, name) => actor.items.find(i => i.type === "background" && i.name.trim().toLowerCase() === name);
+const bgItem = (actor, name) => actor.items.find(i => i.type === "background" && matchBgName(i.name, name));
 
 export function openDowntime(actor, key) {
   return new DowntimeDialog(actor, key).render({ force: true });

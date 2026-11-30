@@ -347,7 +347,7 @@ export async function renderCard(state, actor = null) {
  */
 function effectByTorment(html, extra) {
   if (extra.torment == null || !html) return {};
-  const m = /<p>\s*<strong>\s*Высокая Мука:\s*<\/strong>\s*/i.exec(html);
+  const m = /<p>\s*<strong>\s*(?:Высокая Мука|High Torment):\s*<\/strong>\s*/i.exec(html);
   if (!m) return {};
   const normal = html.slice(0, m.index), high = `<p>${html.slice(m.index + m[0].length)}`;
   return extra.tormentHigh ? { effect: high, effectLabel: t("Demon.EffectHighText") } : { effect: normal, effectLabel: t("Demon.EffectNormalText") };

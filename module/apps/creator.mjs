@@ -11,7 +11,7 @@
 // Значение черты = база + распределение + свободные пункты + опыт. Всё пишется в персонажа
 // разом в конце; до того лист показывает плашку «создайте по правилам».
 
-import { SYSTEM_PATH, VTM20 } from "../config.mjs";
+import { SYSTEM_ID, SYSTEM_PATH, VTM20 } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
 import { attachCombos } from "../ui/combo.mjs";
 import { RULES, mix } from "./creator/rules.mjs";
@@ -42,7 +42,7 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
     classes: ["vtm20", "r-dialog", "r-creator"],
     window: { title: "VTM20.Creator.Title", icon: "fa-solid fa-feather-pointed", resizable: true },
     position: { width: 1260, height: 880 },
-    actions: { ...ACTIONS, ...WRAITH_CR_ACTIONS, ...CHANGELING_CR_ACTIONS, ...INQUISITOR_CR_ACTIONS }
+    actions: { ...ACTIONS, ...WRAITH_CR_ACTIONS, ...CHANGELING_CR_ACTIONS, ...INQUISITOR_CR_ACTIONS, resetDraft: VtMCreator.#onResetDraft }
   };
 
   static PARTS = { body: { template: `${SYSTEM_PATH}/templates/apps/creator.hbs`, scrollable: [".r-cr-body"] } };
@@ -125,6 +125,97 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
         fera: s.werewolf?.fera || "", sub: {}, gifts: {}, extra: [], deform: "", renown: { glory: 0, honor: 0, wisdom: 0 }, beast: {} }
     };
     this.ui = { clanGroup: "clan", mfTab: "merit", mfCat: "all", mfSearch: "", open: new Set() };
+    this._defaultSt = foundry.utils.deepClone(this.st);
+    this._finished = false;
+    this._draftRestored = this._loadDraft();
+    this._saveFlagDebounced = foundry.utils.debounce(() => this._saveFlag(), 700);
+    this._onBeforeUnload = () => this._saveLocal();
+    window.addEventListener("beforeunload", this._onBeforeUnload);
+  }
+
+  get _draftStorageKey() { return `vtm20.creatorDraft.${this.actor?.uuid || this.actor?.id || "tmp"}`; }
+
+  _draftPayload() {
+    return {
+      v: 1, type: this.type, era: VTM20.isDarkAges() ? "darkAges" : "std",
+      step: this.step, ts: Date.now(),
+      st: foundry.utils.deepClone(this.st),
+      ui: { clanGroup: this.ui.clanGroup, mfTab: this.ui.mfTab, mfCat: this.ui.mfCat }
+    };
+  }
+
+  _saveLocal() {
+    if (this._finished || !this.actor) return;
+    try { localStorage.setItem(this._draftStorageKey, JSON.stringify(this._draftPayload())); } catch { /* quota / private mode */ }
+  }
+
+  async _saveFlag() {
+    if (this._finished || !this.actor?.isOwner) return;
+    try {
+      await this.actor.setFlag(SYSTEM_ID, "creatorDraft", this._draftPayload());
+    } catch { /* ignore transient disconnect */ }
+  }
+
+  saveDraft(immediate = false) {
+    if (this._finished) return;
+    this._saveLocal();
+    if (immediate) this._saveFlag();
+    else this._saveFlagDebounced?.();
+  }
+
+  async clearDraft() {
+    this._finished = true;
+    try { localStorage.removeItem(this._draftStorageKey); } catch { /* ignore */ }
+    if (this.actor?.isOwner && this.actor.getFlag(SYSTEM_ID, "creatorDraft")) {
+      try { await this.actor.unsetFlag(SYSTEM_ID, "creatorDraft"); } catch { /* ignore */ }
+    }
+  }
+
+  _loadDraft() {
+    let local = null;
+    try { const raw = localStorage.getItem(this._draftStorageKey); if (raw) local = JSON.parse(raw); } catch { /* ignore */ }
+    const flag = this.actor?.getFlag?.(SYSTEM_ID, "creatorDraft") ?? null;
+    const ok = d => d && typeof d === "object" && d.st && d.type === this.type;
+    const pick = ok(local) && ok(flag) ? ((local.ts ?? 0) >= (flag.ts ?? 0) ? local : flag) : ok(local) ? local : ok(flag) ? flag : null;
+    if (!pick) return false;
+    this.st = foundry.utils.mergeObject(this.st, pick.st, { inplace: false, insertKeys: true, insertValues: true });
+    if (pick.ui && typeof pick.ui === "object") {
+      if (pick.ui.clanGroup) this.ui.clanGroup = pick.ui.clanGroup;
+      if (pick.ui.mfTab) this.ui.mfTab = pick.ui.mfTab;
+      if (pick.ui.mfCat) this.ui.mfCat = pick.ui.mfCat;
+    }
+    const maxStep = Math.max(0, this.steps.length - 1);
+    this.step = Math.clamp(Number(pick.step) || 0, 0, maxStep);
+    return true;
+  }
+
+  _getHeaderControls() {
+    const controls = super._getHeaderControls();
+    controls.push({ icon: "fa-solid fa-rotate-left", label: "VTM20.Creator.ResetDraft", action: "resetDraft" });
+    return controls;
+  }
+
+  static async #onResetDraft() {
+    const yes = await foundry.applications.api.DialogV2.confirm({
+      window: { title: t("Creator.ResetDraft"), icon: "fa-solid fa-rotate-left" },
+      content: `<p>${t("Creator.ResetDraftConfirm")}</p>`,
+      rejectClose: false, modal: true
+    });
+    if (!yes) return;
+    try { localStorage.removeItem(this._draftStorageKey); } catch { /* ignore */ }
+    if (this.actor?.isOwner && this.actor.getFlag(SYSTEM_ID, "creatorDraft")) {
+      try { await this.actor.unsetFlag(SYSTEM_ID, "creatorDraft"); } catch { /* ignore */ }
+    }
+    this.st = foundry.utils.deepClone(this._defaultSt);
+    this.step = 0;
+    this.ui = { clanGroup: "clan", mfTab: "merit", mfCat: "all", mfSearch: "", open: new Set() };
+    this.render();
+  }
+
+  async close(options = {}) {
+    window.removeEventListener("beforeunload", this._onBeforeUnload);
+    if (!this._finished) this.saveDraft(true);
+    return super.close(options);
   }
 
   /* ── Шаги ──────────────────────────────────────────────────────────── */
@@ -160,6 +251,12 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
 
   _onRender(context, options) {
     super._onRender(context, options);
+    if (this._draftRestored) {
+      this._draftRestored = false;
+      ui.notifications.info(t("Creator.DraftRestored"));
+    } else {
+      this.saveDraft();
+    }
     this.element.classList.toggle("r-earthbound", this.isEarthbound);
     this.element.classList.toggle("r-type-hunter", this.type === "hunter");
     // новый шаг мастера проявляется (styles/r-apps.css, .r-step-in); щелчки внутри шага — без анимации
@@ -219,6 +316,16 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
       if (f === "clanOrigin") this.st.originDiscs = [];          // другой исходный клан — Дисциплины выбрать заново
       this.render();
     }));
+    // мгновенный бэкап в localStorage при вводе текста (без перерисовки, чтобы не терять фокус) — спасает даже при вылете
+    this.element.querySelectorAll("input[data-field], textarea[data-field]").forEach(el => {
+      if (el.type === "checkbox" || el.type === "radio" || el.type === "number") return;
+      el.addEventListener("input", () => {
+        const f = el.dataset.field;
+        if (!f || /^(x?)bm|^krAdd\./.test(f) || f === "extraDisc") return;
+        foundry.utils.setProperty(this.st, f, el.value);
+        this._saveLocal();
+      });
+    });
     const search = this.element.querySelector("[data-mf-search]");
     if (search) {
       search.addEventListener("input", foundry.utils.debounce(() => { this.ui.mfSearch = search.value; this._focusSearch = true; this.render(); }, 300));

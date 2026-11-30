@@ -4,6 +4,7 @@
 
 import { moonPhase } from "../apps/calendar.mjs";
 import { SYSTEM_ID } from "../config.mjs";
+import { localized } from "./i18n-data.mjs";
 
 const BASE_FAMILIES = {
   bratovich: { html: "<p>Самая звериная из семей, верных Цимисхам. Родовое гнездо — поместье в Польше, но большая часть семьи давно осела в глуши Северной Америки, с форпостами в Южной. Братовичи разводят адских псов и прочих тварей, охотятся на оборотней и иную нечисть, служат следопытами кочевым стаям Шабаша и похищают «невест» и «производителей» для продолжения рода.</p><p>Жестокость, каннибализм и вырождение для них обыденны. Сородичей Шабаша Братовичи почитают как «больших страшных дядюшек», а сами вампиры заезжают в их усадьбы лишь от безысходности — из брезгливости, а не из страха. Человечности в семье не знают: в ходу Пути Просветления, чаще всего Путь Дикого Сердца, а редкие книжники рода хранят древние кодексы, забытые даже вампирами.</p>",
@@ -75,7 +76,11 @@ const ALL_FAMILIES = { ...BASE_FAMILIES, ...DA_FAMILIES };
  * Ключ уже выбранной семьи читается и вне её эпохи, чтобы лист не терял семью.
  */
 export const REVENANT_FAMILIES = new Proxy(ALL_FAMILIES, {
-  get(t, k) { const f = t[k]; return typeof k === "string" && f && isDA() && DA_OVER[k] ? { ...f, ...DA_OVER[k] } : f; },
+  get(t, k) {
+    const f = t[k];
+    if (typeof k !== "string" || !f) return f;
+    return localized(isDA() && DA_OVER[k] ? { ...f, ...DA_OVER[k] } : f);
+  },
   ownKeys(t) { return Reflect.ownKeys(t).filter(k => !t[k]?.era || isDA()); },
   getOwnPropertyDescriptor(t, k) {
     if (!(k in t) || (t[k]?.era && !isDA())) return undefined;

@@ -3,6 +3,8 @@
 // в карточке справочника (module/ui/glossary.mjs). Формы слова перечислены явно: «Буря|Бури|Бурю…».
 // Линейка видит свои термины и общие вампирские для гулей и дампиров.
 
+import { isEn, getGlossaryEn } from "./i18n-data.mjs";
+
 const T = (forms, def) => ({ forms: forms.split("|"), def });
 
 const VAMPIRE = [
@@ -181,5 +183,10 @@ const EXTRA = {
 
 /** Термины линейки — в порядке длины (сначала «Земли Теней», потом «Тени»). */
 export function glossaryFor(line) {
+  if (isEn()) {
+    const g = getGlossaryEn();
+    const list = g?.[line] ?? [];
+    return [...list].sort((a, b) => Math.max(...b.forms.map(f => f.length)) - Math.max(...a.forms.map(f => f.length)));
+  }
   return [...(LINES[line] ?? []), ...(EXTRA[line] ?? [])].sort((a, b) => Math.max(...b.forms.map(f => f.length)) - Math.max(...a.forms.map(f => f.length)));
 }

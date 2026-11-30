@@ -83,11 +83,11 @@ export class VtMItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       thaum: s.thaum ? thaumOptions(item) : null,
       // строка «Источник: …» в конце описания уже показана отдельно (book ниже) — в тексте её не повторять
       // строка «Источник: …» в начале или в конце описания — уже есть отдельной строкой под полями
-      descriptionHTML: await enrich(String(s.description ?? "").replace(/^\s*<p>\s*<em>\s*Источник:[^<]*<\/em>\s*<\/p>|<p>\s*<em>\s*Источник:[^<]*<\/em>\s*<\/p>\s*$/g, "")),
+      descriptionHTML: await enrich(String(s.description ?? "").replace(/^\s*<p>\s*<em>\s*(?:Источник|Source):[^<]*<\/em>\s*<\/p>|<p>\s*<em>\s*(?:Источник|Source):[^<]*<\/em>\s*<\/p>\s*$/g, "")),
       disciplineName: discKey ? (discKey === "obtenebration" && item.type === "ritual" ? game.i18n.localize("VTM20.Sheet.AbyssMysticism") : Codex.disciplineLabel(discKey)) : "",
       roman: ROMAN[(s.level ?? s.value) - 1] ?? String(s.level ?? s.value ?? ""),
       // книга — из шапки описания справочника («… · Источник: V20 Rites of the Blood»), её в окне прячем
-      book: /Источник:\s*([^<·]+)/.exec(s.description ?? "")?.[1]?.trim() ?? "",
+      book: /(?:Источник|Source):\s*([^<·]+)/.exec(s.description ?? "")?.[1]?.trim() ?? "",
       pool: VtMItemSheet.poolLabel(s.roll)
     });
 

@@ -12,13 +12,15 @@
 // Пули и болты по вампиру наносят лёгкие повреждения, кроме выстрела в голову (V20, гл. 4) —
 // это учитывает бой, когда у атаки есть цель.
 
+import { localized } from "./i18n-data.mjs";
+
 const ERA_M = "1789 — холодное оружие", ERA_R = "1789 — стрелковое и метательное";
 const V20M = "Наше время — холодное (V20)", V20R = "Наше время — стрелковое (V20)";
 const VA = "M20 Victorian Age, гл. 8", DA = "V20 Dark Ages, гл. 12", CORE = "V20, гл. 4";
 const DAC = "V20 Dark Ages Companion, гл. 8", DA_M = "Тёмные века — холодное", DA_R = "Тёмные века — стрелковое и метательное";
 const p = text => `<p>${text}</p>`;
 
-export const WEAPON_PRESETS = [
+export const WEAPON_PRESETS = localized([
   // ── 1789: холодное ──────────────────────────────────────────────────────
   { group: ERA_M, name: "Шпага", kind: "melee", damage: 2, strength: true, damageType: "lethal", difficulty: 6, pierce: 2, concealment: "под плащом", source: VA,
     description: p("Смолл-сворд, оружие дворянина и дуэлянта. Колющий удар пробивает 2 точки брони; рубящий наносит только лёгкие повреждения.") },
@@ -135,10 +137,10 @@ export const WEAPON_PRESETS = [
   { group: V20R, name: "Тяжёлый пистолет", kind: "firearms", damage: 5, strength: false, damageType: "lethal", difficulty: 6, range: "25", rate: "3", clip: "13+1", concealment: "под курткой", source: CORE },
   { group: V20R, name: "Винтовка", kind: "firearms", damage: 8, strength: false, damageType: "lethal", difficulty: 6, range: "200", rate: "1", clip: "3+1", concealment: "нельзя", source: CORE },
   { group: V20R, name: "Дробовик", kind: "firearms", damage: 8, strength: false, damageType: "lethal", difficulty: 6, range: "20", rate: "1", clip: "5+1", concealment: "под плащом", source: CORE }
-];
+]);
 
 const ERA_A = "1789 — броня", V20A = "Наше время — броня (V20)", DA_A = "Тёмные века — доспехи";
-export const ARMOR_PRESETS = [
+export const ARMOR_PRESETS = localized([
   { group: ERA_A, name: "Плотная одежда (класс I)", rating: 1, penalty: 0, source: `${CORE}; ${DA}`, description: p("Сюртук из толстого сукна, кожаный жилет.") },
   { group: ERA_A, name: "Колет буйволовой кожи (класс II)", rating: 2, penalty: 1, source: `${CORE}; ${DA}`, description: p("Кожаный колет или стёганый поддоспешник.") },
   { group: ERA_A, name: "Нагрудник (класс III)", rating: 3, penalty: 1, source: `${CORE}; ${DA}`, description: p("Кираса без наспинника, как у офицеров и жандармов.") },
@@ -159,7 +161,7 @@ export const ARMOR_PRESETS = [
   { group: V20A, name: "Лёгкий бронежилет (класс III)", rating: 3, penalty: 1, source: CORE },
   { group: V20A, name: "Армейский бронежилет (класс IV)", rating: 4, penalty: 2, source: CORE },
   { group: V20A, name: "Тяжёлая полицейская броня (класс V)", rating: 5, penalty: 3, source: CORE }
-];
+]);
 
 // Готовое снаряжение (вкладка «Снаряжение»): что даёт в бросках — ориентир для рассказчика по общему правилу
 // инструментов: подходящий инструмент — обычная сложность, подручный — +1–2, без него задача может стать невозможной
@@ -167,7 +169,7 @@ export const ARMOR_PRESETS = [
 const G89 = "1789 — снаряжение", GNOW = "Наше время — снаряжение", GHUNT = "Охотник — снаряжение", GDA = "Тёмные века — снаряжение";
 const TOOLS = "общее правило инструментов", HTR = "Охотник: Расплата, прил. 2";
 const GHOLY = "Тёмные века — святые реликвии", HOLY = "V20 Dark Ages: Tome of Secrets, гл. 4";
-export const GEAR_PRESETS = [
+export const GEAR_PRESETS = localized([
   // ── 1789 ──
   { group: G89, name: "Масляный фонарь", quantity: 1, source: TOOLS, description: p("Свет на несколько шагов: снимает штрафы за темноту рядом. Открытый огонь — Сородичам страшно (проверка Ротшрека), разбитый фонарь поджигает.") },
   { group: G89, name: "Свечи и огниво", quantity: 6, source: TOOLS, description: p("Тусклый свет одной комнаты; огниво высекает огонь за ход, на ветру и в сырости — бросок Смекалки.") },
@@ -232,4 +234,4 @@ export const GEAR_PRESETS = [
   { group: GHUNT, name: "Запасные батарейки", quantity: 4, source: HTR, description: p("Фонарь не гаснет в самый неподходящий миг.") },
   { group: GHUNT, name: "Наличные", quantity: 1, source: HTR, description: p("Автобус, мотель, машина напрокат — без следа по карте.") },
   { group: GHUNT, name: "Святыня веры", quantity: 1, source: "Охотник: Расплата, прил. 2; Demon: The Fallen, гл. 9", description: p("Крест, звезда Давида, чётки. Наделённому сила не от неё; у смертного с Истинной верой — благословлённый предмет (см. «Вера против падших»).") }
-];
+]);

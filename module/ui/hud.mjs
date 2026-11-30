@@ -72,11 +72,11 @@ function mount() {
 
 /** Значок оружия по названию (у предметов один общий значок); иначе — по виду оружия. */
 const WEAPON_GLYPHS = [
-  [/когти|claws?/i, "fa-paw"], [/лук|арбалет/i, "fa-bow-arrow"], [/коса/i, "fa-scythe"], [/серп/i, "fa-sickle"],
-  [/нож|кинжал|стилет|бритв|скальпел/i, "fa-dagger"], [/меч|сабл|шпаг|рапир|клинок|палаш|катан/i, "fa-sword"],
-  [/топор|секир|алебард|тесак/i, "fa-axe"], [/молот|кувалд/i, "fa-hammer-war"], [/бит[аы]/i, "fa-baseball-bat"],
-  [/булав|дубин|палиц|кистен|моргенштерн/i, "fa-mace"], [/посох|шест|копь|пика|трост/i, "fa-staff"],
-  [/пистол|револьвер|ружь|мушкет|винтов|карабин|автомат|пулем|дробов|обрез/i, "fa-gun"], [/кастет|кулак/i, "fa-hand-back-fist"]
+  [/когти|claws?/i, "fa-paw"], [/лук|арбалет|bow|crossbow/i, "fa-bow-arrow"], [/коса|scythe/i, "fa-scythe"], [/серп|sickle/i, "fa-sickle"],
+  [/нож|кинжал|стилет|бритв|скальпел|knife|dagger|stiletto|razor|scalpel/i, "fa-dagger"], [/меч|сабл|шпаг|рапир|клинок|палаш|катан|sword|saber|sabre|rapier|blade|katana|foil/i, "fa-sword"],
+  [/топор|секир|алебард|тесак|axe|hatchet|halberd|cleaver/i, "fa-axe"], [/молот|кувалд|hammer|maul|sledge/i, "fa-hammer-war"], [/бит[аы]|bat\b/i, "fa-baseball-bat"],
+  [/булав|дубин|палиц|кистен|моргенштерн|mace|club|flail|morningstar|baton/i, "fa-mace"], [/посох|шест|копь|пика|трост|staff|spear|pike|lance|cane/i, "fa-staff"],
+  [/пистол|револьвер|ружь|мушкет|винтов|карабин|автомат|пулем|дробов|обрез|pistol|revolver|musket|rifle|carbine|shotgun|smg|gun/i, "fa-gun"], [/кастет|кулак|knuckle|brass|fist/i, "fa-hand-back-fist"]
 ];
 function weaponGlyph(w) {
   return WEAPON_GLYPHS.find(([re]) => re.test(w.name ?? ""))?.[1]
@@ -516,8 +516,10 @@ export function renderHud() {
     el.innerHTML = `<p class="rh-empty"><i class="fa-solid fa-user-slash"></i> ${esc(t(game.user.isGM ? "Hud.PickToken" : "Hud.NoCharacter"))}${hideBtn()}</p>`;
     fitFirst(el); return;
   }
-  const s = a.system, kind = kindOf(a);
+  const s = a.system, kind = kindOf(a), da = VTM20.isDarkAges(), inq = isInquisitor(a);
   el.classList.add(`rh-t-${kind}`);
+  if (da) el.classList.add("is-da");
+  if (inq) el.classList.add("is-inquisitor");
   applyMood(el, a);   // голод, раны, ярость — styles/r-mood.css
   if (kind === "mage") { const g = factionOf(a)?.group; if (g === "technocracy") el.classList.add("is-tech"); else if (g === "nephandi") el.classList.add("is-fallen"); }
   const tabs = tabsOf(a, kind), cur = tabs.find(x => x.key === tabOf.get(a.id)) ?? tabs[0];
@@ -547,6 +549,10 @@ export function renderHud() {
   const states = ["r-torpor", "r-staked", "r-frenzy", "r-rotschreck", "r-harano", "r-rapture"].filter(id => a.statuses?.has(id))
     .map(id => CONFIG.statusEffects.find(e => e.id === id)).filter(Boolean)
     .map(e => `<img src="${esc(e.img)}" data-tooltip="${esc(game.i18n.localize(e.name))}" alt="">`).join("");
+  // цветной геральдический щит Тёмных веков над портретом (клан V20 DA или Орден Инквизитора)
+  const daSym = da ? (inq ? Codex.orderSymbol(s.inquisitor?.order) : kind === "vampire" ? Codex.clanSymbol(s.clan) : null) : null;
+  const daCrestTip = inq ? (orderOf(s.inquisitor?.order)?.name ?? "") : kind === "vampire" ? (a.clanLabel ?? "") : "";
+  const daCrest = daSym?.color ? `<span class="rh-da-crest" data-tooltip="${esc(daCrestTip)}"><img src="${esc(daSym.src)}" alt=""></span>` : "";
   const wing = side => `<svg class="rh-banner" viewBox="0 0 340 76" preserveAspectRatio="none" aria-hidden="true"${side === "right" ? ` style="transform:scaleX(-1)"` : ""}>
       <polygon points="0,0 340,0 340,76 0,76 22,38"/><polyline points="340,5 9,5 28,38 9,71 340,71"/></svg>`;
   el.innerHTML = `
@@ -556,7 +562,7 @@ export function renderHud() {
     <div class="rh-crest${myTurn ? " is-turn" : ""}">
       <div class="rh-wing is-left">${wing("left")}<div class="rh-grid">${leftWing(s)}</div></div>
       <div class="rh-wing is-right">${wing("right")}<div class="rh-grid">${rightWing(a, kind)}</div></div>
-      <a class="rh-frame" data-act="sheet" data-tooltip="${esc(t("Hud.SheetTip"))}"><img src="${esc(a.img)}" alt="">${states ? `<span class="rh-states">${states}</span>` : ""}</a>
+      <a class="rh-frame" data-act="sheet" data-tooltip="${esc(t("Hud.SheetTip"))}"><img src="${esc(a.img)}" alt="">${states ? `<span class="rh-states">${states}</span>` : ""}${daCrest}</a>
       ${coins}${hideBtn()}
       <a class="rh-ribbon" data-act="sheet" data-tooltip="${esc(t("Hud.SheetTip"))}"><b>${esc(a.name)}</b><small>${esc(subtitleOf(a, kind))}</small></a>
     </div>`;
