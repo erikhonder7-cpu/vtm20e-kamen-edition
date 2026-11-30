@@ -24,7 +24,7 @@
     radial-gradient(ellipse 90% 45% at 50% -8%, rgba(90, 98, 110, .13), transparent 60%),
     radial-gradient(ellipse 80% 35% at 50% 108%, rgba(60, 66, 76, .14), transparent 65%),
     radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 2, .55) 100%),
-    url("../assets/ui/paper-dark.svg"),
+    url("../assets/ui/paper-dark.webp"),
     linear-gradient(180deg, #121315, #08090a);
 }
 
@@ -426,7 +426,7 @@
 /* ══ Спектр (Wraith 20, гл. 10; ui/themes.mjs → .r-wr-spectre): «Желчь Забвения» — смоляная чернота Мальстрёма и болезненная
    жёлто-зелёная желчь гнили вместо пепла и серебра; винно-красная Тень остаётся. Правила ниже выведены из темы призрака:
    серые тона заменены желчными (tools: перекраска по светлоте), насыщенные — как были. ══ */
-.vtm20.r-type-wraith.r-wr-spectre {--r-ink: #f2f7cf; --r-ink-2: #dde98a; --r-muted: #b1c341; --r-line: rgba(230, 240, 166, .1); --r-line-2: rgba(230, 240, 166, .2); --r-accent: #eaf3b2; --r-red-t: var(--r-accent); --r-blood: #a5b53e; --r-blood-l: #eaf3b2; --r-blood-d: #10110a; --r-dot-border: rgba(230, 240, 166, .3); --r-dot-fill: radial-gradient(circle at 38% 32%, #fbfdeb, #b6c747 55%, #222416); --r-gap-ring: #0b0b07; --r-card-bg: rgba(230, 240, 166, .025); --r-option-bg: #15160d; --r-bg: radial-gradient(ellipse 90% 45% at 50% -8%, rgba(131, 143, 57, .13), transparent 60%), radial-gradient(ellipse 80% 35% at 50% 108%, rgba(84, 90, 46, .14), transparent 65%), radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 2, .55) 100%), url("../assets/ui/paper-dark.svg"), linear-gradient(180deg, #17180f, #0b0b07); }
+.vtm20.r-type-wraith.r-wr-spectre {--r-ink: #f2f7cf; --r-ink-2: #dde98a; --r-muted: #b1c341; --r-line: rgba(230, 240, 166, .1); --r-line-2: rgba(230, 240, 166, .2); --r-accent: #eaf3b2; --r-red-t: var(--r-accent); --r-blood: #a5b53e; --r-blood-l: #eaf3b2; --r-blood-d: #10110a; --r-dot-border: rgba(230, 240, 166, .3); --r-dot-fill: radial-gradient(circle at 38% 32%, #fbfdeb, #b6c747 55%, #222416); --r-gap-ring: #0b0b07; --r-card-bg: rgba(230, 240, 166, .025); --r-option-bg: #15160d; --r-bg: radial-gradient(ellipse 90% 45% at 50% -8%, rgba(131, 143, 57, .13), transparent 60%), radial-gradient(ellipse 80% 35% at 50% 108%, rgba(84, 90, 46, .14), transparent 65%), radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 2, .55) 100%), url("../assets/ui/paper-dark.webp"), linear-gradient(180deg, #17180f, #0b0b07); }
 .vtm20.r-type-wraith.r-wr-spectre, .r-type-wraith.r-wr-spectre {--w-amber: #eaf3b2; --w-amber-l: #fbfdeb; --w-ash: #96a43c; --w-ash-d: #18190f; --w-steel: #c1d156; --w-steel-d: #1d1f12; }
 .vtm20.r-type-wraith.r-wr-spectre .r-rail {background: radial-gradient(ellipse 120% 40% at 50% 0%, rgba(131, 143, 57, .16), transparent 70%), radial-gradient(ellipse 140% 30% at 50% 100%, rgba(84, 90, 46, .12), transparent 70%), linear-gradient(180deg, #16170e, #0b0b07 60%, #0b0b07); border-right-color: #242616; }
 .vtm20.r-type-wraith.r-wr-spectre .r-rail::after {background: repeating-linear-gradient(180deg, rgba(234, 243, 178, .14) 0 2px, transparent 2px 8px); }

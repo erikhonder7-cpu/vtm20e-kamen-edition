@@ -16,7 +16,7 @@ body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light)) {
   --r-dot-fill: radial-gradient(circle at 38% 32%, #a54656, #702330 55%, #3b1118);
   --r-bg: radial-gradient(ellipse at 50% -10%, rgba(112, 35, 48, .1), transparent 55%),
     radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 0, .55) 100%),
-    url("../assets/ui/paper-dark.svg"),
+    url("../assets/ui/paper-dark.webp"),
     linear-gradient(180deg, #141416, #0c0c0e);
 }
 body:where(.r-era-dark-ages:not(.r-da-gold):not(.r-theme-light)).r-theme-light .vtm20 {

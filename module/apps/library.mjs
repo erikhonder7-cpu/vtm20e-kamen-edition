@@ -18,6 +18,7 @@ import { traitIcon, backgroundIcon } from "../data/icons.mjs";
 import { ritualFields } from "../data/ritual-text.mjs";
 import { investmentLimit, sealInvestment, pactDialog } from "./infernal.mjs";
 import { W as werewolfData, addGift, addRite, ownGift } from "./werewolf.mjs";
+import { smoothSet } from "../ui/smooth.mjs";
 import { edgeReasons, poolLabel, takeEdge, growth as hunterGrowth, edgeXp, isLost, H as hunterData } from "./hunter.mjs";
 import { PICKS } from "./library-picks.mjs";
 import { plainText } from "../data/text.mjs";
@@ -608,13 +609,13 @@ export class VtMLibrary extends HandlebarsApplicationMixin(ApplicationV2) {
       const open = this._folded.has(id);
       if (open && !onTitle) return;
       if (open) this._folded.delete(id); else this._folded.add(id);
-      card.classList.toggle("is-unfold", !open);
+      smoothSet(card, !open, on => card.classList.toggle("is-unfold", on));
     } else {
       if (!card.classList.contains("is-long")) return;
       const open = card.classList.contains("is-open");
       if (open && !onTitle) return;
       if (open) this._opened.delete(id); else this._opened.add(id);
-      card.classList.toggle("is-open", !open);
+      smoothSet(card, !open, on => card.classList.toggle("is-open", on));
     }
     this.#syncUnfoldChip();
   }

@@ -24,7 +24,7 @@
   background:
     radial-gradient(ellipse 90% 45% at 50% -8%, rgba(140, 28, 34, .13), transparent 60%),
     radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0, 0, 0, .55) 100%),
-    url("../assets/ui/paper-dark.svg"),
+    url("../assets/ui/paper-dark.webp"),
     linear-gradient(180deg, #17171a, #0b0b0d);
 }
 #r-citymap .rs-wrap { display: flex; flex-direction: column; height: 100%; padding: 14px 18px 60px; box-sizing: border-box; }

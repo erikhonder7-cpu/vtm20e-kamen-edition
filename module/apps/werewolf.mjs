@@ -15,6 +15,7 @@ export { fetishOf, fetishView, addFetish, removeFetish, attuneFetish, reconcileF
 import { kamiDeliriumImmune } from "./werewolf/kin.mjs";
 import { challengeRank, rankReady } from "./werewolf/challenge.mjs";
 import { GIFT_EFFECTS, GIFT_PASSIVE } from "../data/gift-effects.mjs";
+import { smoothToggleClass } from "../ui/smooth.mjs";
 export { kinfolkInfo, kamiPowerOf, kamiInfo, kamiAdd, kamiRemove, kamiUse, kamiDeliriumImmune, numenOf, kinAddNumen, kinRemoveNumen, kinNumenDots, kinUseNumen, kinAddGift, kinRemoveGift, kinUseGift } from "./werewolf/kin.mjs";
 export { GAUNTLET, stepSideways, SPIRIT_RANKS, charmOf, spiritTplOf, spiritTplGroups, applySpiritTpl, createSpirit, fetchInfo, bindFetch, burnFetch, spiritInfo, addCharm, removeCharm, spiritEssenceReset } from "./werewolf/spirits.mjs";
 export { fomorBreedOf, fomorPowerOf, fomorInfo, fomorBreed, fomorAdd, fomorRemove, fomorUse } from "./werewolf/fomori.mjs";
@@ -814,7 +815,7 @@ export async function primalUses(actor) {
       // длинное описание свёрнуто в три строки — щелчок раскрывает
       dlg.element.querySelectorAll(".r-pu-text").forEach(el => {
         el.classList.toggle("is-long", el.scrollHeight > el.clientHeight + 2);       // стрелка — только у свёрнутого длинного текста
-        el.addEventListener("click", () => el.classList.toggle("is-open"));
+        el.addEventListener("click", () => smoothToggleClass(el, "is-open"));
       });
     }
   });

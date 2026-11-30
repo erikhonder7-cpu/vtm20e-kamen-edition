@@ -23,7 +23,7 @@
     radial-gradient(ellipse 90% 45% at 50% -8%, rgba(120, 96, 210, .18), transparent 60%),
     radial-gradient(ellipse 70% 35% at 85% 105%, rgba(217, 181, 106, .07), transparent 65%),
     radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(3, 2, 10, .6) 100%),
-    url("../assets/ui/paper-dark.svg"),
+    url("../assets/ui/paper-dark.webp"),
     linear-gradient(180deg, #14102a, #090714);
 }
 body.r-theme-light .vtm20.r-type-mage {
@@ -35,7 +35,7 @@ body.r-theme-light .vtm20.r-type-mage {
   --r-bg:
     radial-gradient(ellipse 90% 45% at 50% -8%, rgba(90, 70, 170, .12), transparent 60%),
     radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(40, 28, 90, .18) 100%),
-    url("../assets/ui/paper.svg"),
+    url("../assets/ui/paper.webp"),
     linear-gradient(180deg, #efeaf8, #ddd4ee);
 }
 
@@ -392,7 +392,7 @@ body.r-theme-light .vtm20.r-type-mage.r-mage-tech { --r-ink: #10222b; --r-ink-2:
   --r-gap-ring: #0a0506; --r-card-bg: rgba(190, 70, 90, .035); --r-option-bg: #150a0d;
   --r-bg:
     radial-gradient(ellipse 60% 40% at 50% 108%, rgba(150, 30, 55, .2), transparent 62%),
-    url("../assets/ui/paper-dark.svg"),
+    url("../assets/ui/paper-dark.webp"),
     radial-gradient(ellipse 90% 45% at 50% -8%, rgba(110, 20, 40, .16), transparent 60%),
     radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(0, 0, 0, .7) 100%),
     linear-gradient(180deg, #120a0c, #060304);

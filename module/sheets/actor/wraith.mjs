@@ -2,6 +2,7 @@
 // Действия листа персонажа — призрак (apps/wraith.mjs): Арканои, Пафос, Страсти и Оковы, Тень, Катарсис, Испытания.
 // this — лист (ApplicationV2 зовёт обработчики со своим this).
 
+import { smoothSet } from "../../ui/smooth.mjs";
 import { rollArt, toggleArt, addRow, removeRow, rollPassion, rollFetter, rollDarkPassion, rollMemoriam, shadowDice, catharsis, harrowing,
   pathosHeal, spendPathos, newSession, gainAngst, setShroud, toggleHaunt } from "../../apps/wraith.mjs";
 import { openAtlas } from "../../apps/atlas.mjs";
@@ -30,7 +31,7 @@ function onWrFold(event, target) {
     fold[k] = !(fold[k] ?? true);
     arcFoldSave(this.actor.id, fold);
     const card = target.closest(".r-wr-arc");
-    card?.classList.toggle("is-shut", fold[k]); card?.classList.toggle("is-open", !fold[k]);
+    if (card) smoothSet(card, !fold[k], on => { card.classList.toggle("is-shut", !on); card.classList.toggle("is-open", on); });
     return card;
   }
   const to = target.dataset.to === "1";

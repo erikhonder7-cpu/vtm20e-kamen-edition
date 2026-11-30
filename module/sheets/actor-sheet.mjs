@@ -10,6 +10,7 @@ import { applyMood } from "../ui/mood.mjs";
 import { snapState, playChanges } from "../ui/pulse.mjs";
 import { morphPart } from "../ui/morph.mjs";
 import { foldVitals, layerActivePane } from "../ui/vitals-fold.mjs";
+import { smoothSet } from "../ui/smooth.mjs";
 import { WRAITH_ACTIONS, arcFold } from "./actor/wraith.mjs";
 import { CHANGELING_ACTIONS } from "./actor/changeling.mjs";
 import { THAUM_ACTIONS } from "./actor/thaum.mjs";
@@ -528,7 +529,7 @@ openStrategy: () => openStrategy(),
       name.dataset.rEdge = "1";
       name.addEventListener("click", () => {
         if (this._open.has(key)) this._open.delete(key); else this._open.add(key);
-        row.classList.toggle("is-open", this._open.has(key));
+        smoothSet(row, this._open.has(key), on => row.classList.toggle("is-open", on));
       });
     }
     // пустой раздел вкладки (заголовок без строк) — подсказка: чем его наполнить (кнопки в заголовке) или просто «пусто»
@@ -963,7 +964,8 @@ openStrategy: () => openStrategy(),
   static #onToggleRow(event, target) {
     const id = target.dataset.rowId;
     if (this._open.has(id)) this._open.delete(id); else this._open.add(id);
-    target.closest(".r-row-wrap")?.classList.toggle("is-open", this._open.has(id));
+    const wrap = target.closest(".r-row-wrap");
+    if (wrap) smoothSet(wrap, this._open.has(id), on => wrap.classList.toggle("is-open", on));
   }
 
   /** Бросок силы из справочника: пул и сложность разобраны из текста книги. */
@@ -980,7 +982,7 @@ openStrategy: () => openStrategy(),
       fold[k] = !(fold[k] ?? true);
       this.#sphereFoldSave(fold);
       const card = target.closest(".r-sphere");
-      card?.classList.toggle("is-shut", fold[k]); card?.classList.toggle("is-open", !fold[k]);
+      if (card) smoothSet(card, !fold[k], on => { card.classList.toggle("is-shut", !on); card.classList.toggle("is-open", on); });
       return card;
     }
     const to = target.dataset.to === "1"; for (const x of VTM20.mageSpheres) fold[x] = to;

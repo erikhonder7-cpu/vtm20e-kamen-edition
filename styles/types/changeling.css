@@ -24,7 +24,7 @@
     radial-gradient(ellipse 90% 45% at 50% -8%, rgba(47, 122, 87, .13), transparent 60%),
     radial-gradient(ellipse 80% 35% at 50% 108%, rgba(30, 77, 55, .14), transparent 65%),
     radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 2, .55) 100%),
-    url("../assets/ui/paper-dark.svg"),
+    url("../assets/ui/paper-dark.webp"),
     linear-gradient(180deg, #1b0c18, #0c060b);
 }
 
@@ -330,7 +330,7 @@
     radial-gradient(ellipse 90% 45% at 50% -8%, rgba(70, 105, 210, .16), transparent 60%),
     radial-gradient(ellipse 80% 35% at 50% 108%, rgba(40, 62, 140, .16), transparent 65%),
     radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 4, .58) 100%),
-    url("../assets/ui/paper-dark.svg"),
+    url("../assets/ui/paper-dark.webp"),
     linear-gradient(180deg, #0e1328, #060810);
 }
 .vtm20.r-type-changeling.r-cl-dark .r-rail, .vtm20.r-type-changeling.r-cl-dark .window-header, .vtm20.r-type-changeling.r-cl-dark .r-seal,

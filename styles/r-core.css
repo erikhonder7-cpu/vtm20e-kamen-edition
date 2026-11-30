@@ -74,7 +74,7 @@
   --r-bg:
     radial-gradient(ellipse at 50% -10%, rgba(140, 28, 34, .1), transparent 55%),
     radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 0, .55) 100%),
-    url("../assets/ui/paper-dark.svg"),
+    url("../assets/ui/paper-dark.webp"),
     linear-gradient(180deg, #141416, #0c0c0e);
   --r-head-bg: linear-gradient(180deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, 0));
   --r-panel-bg: rgba(0, 0, 0, .25);
@@ -100,7 +100,7 @@ body.r-theme-light .vtm20 {
   --r-card-bg: rgba(255, 255, 255, .3);
   --r-bg:
     radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(60, 40, 20, .22) 100%),
-    url("../assets/ui/paper.svg"),
+    url("../assets/ui/paper.webp"),
     #e9e2d2;
   --r-head-bg: none;
   --r-panel-bg: rgba(60, 45, 30, .06);
@@ -502,3 +502,17 @@ body.r-theme-light .vtm20 .r-sym { background: linear-gradient(170deg, #3a3029, 
 .r-notice .r-undo-row { margin-top: 5px; }
 .r-notice .r-undo-row button { width: auto; height: 22px; min-height: 0; padding: 0 9px; font-size: 11px; line-height: 20px; }
 .r-notice .r-undo-done { margin: 4px 0 0; color: #8f8778; font-size: 11px; font-style: italic; }
+
+
+/* ── Плавное раскрытие (module/ui/smooth.mjs; <details> — силами CSS) ─────────────────────────────────────────────────────
+   Карточки, раскрываемые классом, анимирует smooth.mjs; на время замера переходы внутри выключены (.r-smooth-measure).
+   <details>: содержимое раскрывается высотой до auto (interpolate-size; браузер без поддержки просто раскроет сразу). */
+.r-smooth-measure, .r-smooth-measure * { transition: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.vtm20, .chat-message, #r-hud) { interpolate-size: allow-keywords; }
+  :is(.vtm20, .chat-message, #r-hud) details::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size .22s cubic-bezier(.4, 0, .2, 1), content-visibility .22s allow-discrete;
+  }
+  :is(.vtm20, .chat-message, #r-hud) details[open]::details-content { block-size: auto; }
+}

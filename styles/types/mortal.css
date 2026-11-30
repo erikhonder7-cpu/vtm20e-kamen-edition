@@ -25,7 +25,7 @@
     radial-gradient(ellipse 90% 45% at 50% -8%, rgba(152, 153, 157, .13), transparent 60%),
     radial-gradient(ellipse 80% 35% at 50% 108%, rgba(121, 122, 126, .14), transparent 65%),
     radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 3, .55) 100%),
-    url("../assets/ui/paper-dark.svg"),   
+    url("../assets/ui/paper-dark.webp"),   
     linear-gradient(180deg, #131418, #090a0e);
 }
 body.r-theme-light .vtm20.r-type-mortal {
@@ -37,7 +37,7 @@ body.r-theme-light .vtm20.r-type-mortal {
   --r-bg:
     radial-gradient(ellipse 90% 45% at 50% -8%, rgba(91, 92, 96, .12), transparent 60%),
     radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(39, 40, 44, .2) 100%),
-    url("../assets/ui/paper.svg"),
+    url("../assets/ui/paper.webp"),
     linear-gradient(180deg, #e9eaee, #dbdce0);
 }
 .vtm20.r-type-mortal .r-rail {
