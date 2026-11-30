@@ -9,7 +9,7 @@ import { zuloOn } from "./zulo.mjs";
 import { bogatyrOn } from "./bogatyr.mjs";
 import { editionOf, baseEdition, editionOrder, editionSettings, editionOn, dupName } from "./editions.mjs";
 
-const FILES = ["disciplines", "clans", "rituals", "paths", "merits", "merits-ghouls", "vampire-only", "backgrounds", "backgrounds-ghouls", "archetypes", "assets", "derangements", "combos", "abilities", "demon", "demon-merits", "demon-backgrounds", "demon-hof", "demon-pg", "demon-earthbound", "demon-form", "investments", "pact-templates", "hunter", "dhampir", "werewolf", "mage", "wraith", "changeling", "thaum-artifacts", "sabbat-ritae", "clan-lore", "line-lore", "dark-ages"];
+const FILES = ["disciplines", "clans", "rituals", "paths", "merits", "merits-ghouls", "vampire-only", "backgrounds", "backgrounds-ghouls", "archetypes", "assets", "derangements", "combos", "abilities", "demon", "demon-merits", "demon-backgrounds", "demon-hof", "demon-pg", "demon-earthbound", "demon-form", "investments", "pact-templates", "hunter", "inquisitor", "dhampir", "werewolf", "mage", "wraith", "changeling", "thaum-artifacts", "sabbat-ritae", "clan-lore", "line-lore", "dark-ages"];
 
 /** Чей герб показывать линии крови, ветви или антитрибу, если своего нет. */
 const CLAN_SYMBOL_PARENT = {
@@ -138,8 +138,10 @@ export const Codex = {
     // черты и Дополнения демонов — своей линией (VTM20.traitLine) в самом конце, по той же причине
     this.merits = [...this.merits, ...(this["demon-merits"] ?? []).map(m => ({ ...m, line: "demon" }))];
     this.backgrounds = [...this.backgrounds, ...[...(this["demon-backgrounds"] ?? []), ...(this["demon-earthbound"]?.backgrounds ?? [])].map(b => ({ ...b, line: "demon" }))];
-    // Дополнения охотника (data/hunter.json) — линией «hunter», тоже в конце
-    this.backgrounds = [...this.backgrounds, ...(this.hunter?.backgrounds ?? []).map(b => ({ ...b, line: "hunter" }))];
+    // Дополнения охотника (data/hunter.json) — линией «hunter», тоже в конце; в Тёмных веках — Фоны и черты Инквизитора (data/inquisitor.json)
+    this.backgrounds = [...this.backgrounds, ...(this.hunter?.backgrounds ?? []).map(b => ({ ...b, line: "hunter", htrOnly: true }))];
+    this.backgrounds = [...this.backgrounds, ...(this.inquisitor?.backgrounds ?? []).map(b => ({ ...b, line: "hunter", era: "darkAges" }))];
+    this.merits = [...this.merits, ...(this.inquisitor?.merits ?? []).map(m => ({ ...m, line: "hunter", era: "darkAges" }))];
     // дампиры (data/dhampir.json, Accursed Heirs) — свои Дополнения и черты с пометкой dhampir: только дампиру, в конце
     this.backgrounds = [...this.backgrounds, ...(this.dhampir?.backgrounds ?? []).map(b => ({ ...b, dhampir: true }))];
     // Факты гулей и ревенантов (V20 Ghouls & Revenants, стр. 121–125: Домитор, Двойная жизнь, Старший в семье, Мажордом) — только гулю
@@ -238,10 +240,10 @@ export const Codex = {
   get houses() { return this.demon?.houses ?? []; },
   get factions() { return this.demon?.factions ?? []; },
 
-  /** Архетипы для Натуры и Маски: в Тёмных веках у вампира, гуля и смертного — список V20 Dark Ages (data/dark-ages.json). */
+  /** Архетипы для Натуры и Маски: в Тёмных веках у вампира, гуля, смертного и инквизитора — список V20 Dark Ages (data/dark-ages.json). */
   archetypesFor(type) {
     const da = this["dark-ages"]?.archetypes;
-    return VTM20.isDarkAges() && da?.length && ["vampire", "ghoul", "mortal"].includes(type) ? da : this.archetypes;
+    return VTM20.isDarkAges() && da?.length && ["vampire", "ghoul", "mortal", "hunter"].includes(type) ? da : this.archetypes;
   },
   clan(key) { return (VTM20.isDarkAges() && this.clanByKeyDA?.[key]) || this.clanByKey?.[key] || this.clanByKeyDA?.[key] || null; },
 
@@ -428,6 +430,11 @@ export const Codex = {
   _sym(rel) { return rel ? { src: foundry.utils.getRoute(`${SYSTEM_PATH}/${rel}`), lum: LUMINANCE.test(rel) } : null; },
   /** Герб Дома падших (assets/demon/house-<ключ>.png, tools/wiki_glyphs.mjs) — маска, цвет задаёт CSS. */
   houseSymbol(key) { return key && this.houses?.some(h => h.key === key) ? this._sym(`assets/demon/house-${key}.png`) : null; },
+  /** Герб Ордена Инквизитора Тёмных веков (assets/inquisitor/<ключ>.png) — цветной щит, как у кланов V20 DA. */
+  orderSymbol(key) {
+    const rel = this.assets?.inquisitorOrders?.[key];
+    return rel ? { ...this._sym(rel), color: true, cls: "r-crest" } : null;
+  },
   /** Знак клана. В Тёмных веках — цветной герб эпохи (assets/clans/da, tools/da_clan_symbols.mjs), если он есть у клана или родителя. */
   clanSymbol(key) {
     const c = this.assets?.clans ?? {}, da = VTM20.isDarkAges() ? this.assets?.clansDA ?? {} : {}, parent = CLAN_SYMBOL_PARENT[key];

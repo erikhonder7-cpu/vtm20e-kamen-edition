@@ -164,7 +164,7 @@ export function prepareHeader(sheet, ctx) {
   { const offs = actorOffices(a.id);
     ctx.courtOffice = offs[0] ?? null;
     ctx.courtMore = offs.length > 1 ? { n: offs.length - 1, tip: offs.slice(1).map(o => `${o.title}, ${o.seatName}`).join("<br>"), seat: offs[1].seat } : null; }
-  ctx.archetypes = Codex.archetypes.map(x => x.name);
+  ctx.archetypes = Codex.archetypesFor(a.type).map(x => x.name);
   // Способности эпох и сект (data/abilities.json) — подсказки для вторичных способностей по группам;
   // Тёмные века — с настройкой, Способности секты — персонажам этой секты
   const mySect = Codex.sectKey(s.details.sect);

@@ -20,6 +20,7 @@ import { rollPowerRef, powerByRef } from "../sheets/actor-sheet.mjs";
 import { effectTimer } from "../apps/timers.mjs";
 import { W as werewolfData, feraOf, changeForm, rageActions, regenerate, stepSideways, frenzyCheck, giftOf, riteOf, useGift, rollRite } from "../apps/werewolf.mjs";
 import { H as hunterData, secondSight, edgesView, useEdge } from "../apps/hunter.mjs";
+import { isInquisitor, INQ, orderOf, stageOf, isCallous, HIGHER_KEYS, useOrison, useEndowment, useHolyArt, useInqRitual, prayConviction, resistCheck } from "../apps/inquisitor.mjs";
 import { numenOf as sorcNumenOf, useNumen as sorcUseNumen, useRitual as sorcUseRitual } from "../apps/sorcerer.mjs";
 import { paradoxOf, castEffect, castRote, sphereName, aretePool, factionOf, mt, changeQuintessence, paradoxBacklash } from "../apps/mage.mjs";
 import { assumeForm } from "../apps/torment.mjs";
@@ -101,7 +102,10 @@ function subtitleOf(a, kind) {
       return [who, fera ? "" : lbl(D.auspices.find(x => x.key === w.auspice)), t("Hud.Rank", { n: w.rank })].filter(Boolean).join(" · ");
     }
     case "demon": { const h = Codex.house(s.house); return [h?.name ?? typeName, h?.visages?.[s.visage] ?? ""].filter(Boolean).join(" · "); }
-    case "hunter": { const c = hunterData().creeds.find(x => x.key === s.hunter?.creed); return c ? `${c.name} · ${c.who}` : typeName; }
+    case "hunter": {
+      if (isInquisitor(a)) { const o = orderOf(s.inquisitor?.order); return [o?.name ?? t("Inquisitor.TypeLabel"), stageOf(a).name].filter(Boolean).join(" · "); }
+      const c = hunterData().creeds.find(x => x.key === s.hunter?.creed); return c ? `${c.name} · ${c.who}` : typeName;
+    }
     case "mage": return factionOf(a)?.name ?? typeName;
     case "wraith": {
       const w = s.wraith, D = wraithData(), legion = D.legions?.find(x => x.key === w.legion)?.name ?? "";
@@ -155,8 +159,25 @@ function powerGroups(a, kind) {
     const rites = (w.rites ?? []).map(k => riteOf(k)).filter(Boolean);
     if (rites.length) out.push({ id: "rites", label: t("Werewolf.Rites"), icon: "fa-hands-praying", rows: rites.map(r => ({ name: r.name, level: r.level || 0, act: "rite", attrs: `data-key="${esc(r.key)}"` })) });
   }
-  // Грани охотника — по путям вероучений, как на листе
-  if (kind === "hunter") for (const g of edgesView(a)) if (g.edges.length)
+  // Охотник / Инквизитор: в Тёмных веках — Орисоны, Дарования, Святое Искусство и Обряды; иначе — Грани H:tR
+  if (kind === "hunter" && isInquisitor(a)) {
+    const D = INQ(), q = a.system.inquisitor ?? {};
+    const oris = (q.orisons ?? []).map(k => D.orisons.find(x => x.key === k)).filter(Boolean);
+    if (oris.length) out.push({ id: "inq:orisons", label: t("Inquisitor.Orisons"), icon: "fa-hands-praying",
+      rows: oris.map(o => ({ name: o.name, level: 0, act: "inqOrison", attrs: `data-key="${esc(o.key)}"` })) });
+    const ends = (q.endowments ?? []).map(k => D.endowments.find(x => x.key === k)).filter(Boolean);
+    const endRows = ends.flatMap(e => HIGHER_KEYS.filter(ak => (q[ak] ?? 0) >= 1 && e.aspects?.[ak]).map(ak => ({
+      name: `${e.name} · ${D.virtues?.[ak]?.name ?? ak}`, level: e.stage, act: "inqEndow", attrs: `data-key="${esc(e.key)}" data-aspect="${ak}"` })));
+    if (endRows.length) out.push({ id: "inq:endow", label: t("Inquisitor.Endowments"), icon: "fa-cross", rows: endRows });
+    for (const art of D.arts ?? []) {
+      const v = q.arts?.[art.key] ?? 0;
+      if (v > 0) out.push({ id: `inq:art:${art.key}`, label: art.name, icon: "fa-book-bible", lvl: v,
+        rows: art.levels.filter(l => l.level <= v).map(l => ({ name: l.name, level: l.level, act: "inqArt", attrs: `data-path="${esc(art.key)}" data-level="${l.level}"` })) });
+    }
+    const rits = (q.rituals ?? []).map(k => D.rituals.find(x => x.key === k)).filter(Boolean);
+    if (rits.length) out.push({ id: "inq:rituals", label: t("Inquisitor.Rituals"), icon: "fa-scroll",
+      rows: rits.map(r => ({ name: r.name, level: r.level, act: "inqRitual", attrs: `data-key="${esc(r.key)}"` })) });
+  } else if (kind === "hunter") for (const g of edgesView(a)) if (g.edges.length)
     out.push({ id: `e:${g.path}`, label: g.name, icon: "fa-eye", rows: g.edges.map(e => ({ name: e.name, level: e.level, act: "edge", attrs: `data-key="${esc(e.key)}"` })) });
   // Колдун: нумины — бросок Пути (Атрибут-проводник + Способность Пути) или феномена (Воля); ритуалы — тем же броском Пути
   if (a.system.sorcerer?.on) {
@@ -282,6 +303,11 @@ function rightWing(a, kind) {
   } else if (kind === "demon") {
     out.push(line(t("Demon.Faith"), [dots(s.faith?.permanent ?? 0, 10, "gold"), boxes(s.faith?.temporary ?? 0, 10, "gold")], `${s.faith?.temporary ?? 0}<small>/${s.faith?.permanent ?? 0}</small>`));
     out.push(line(t("Demon.Torment"), [dots(s.torment?.permanent ?? 0, 10, "torment"), boxes(s.torment?.temporary ?? 0, 10, "torment")], s.torment?.permanent ?? 0, { tip: t("Hud.TormentTip", { n: s.torment?.temporary ?? 0 }) }));
+  } else if (kind === "hunter" && isInquisitor(a)) {
+    const q = s.inquisitor ?? {}, cal = isCallous(a);
+    out.push(line(t("Inquisitor.Piety"), [dots(q.piety ?? 0, 10, "gold")], q.piety ?? 0, { tip: cal ? t("Inquisitor.CallousHint") : t("Inquisitor.PietyHint") }));
+    out.push(line(t("Inquisitor.Conviction"), [dots(q.conviction ?? 0, 10, cal ? "rage" : "amber")],
+      `${q.conviction ?? 0}${q.bank ? `<small> (+${q.bank})</small>` : ""}`, { tip: t("Inquisitor.ConvHint") }));
   } else if (kind === "hunter") {
     // у охотника нет Человечности — его мораль в Добродетелях: Милосердие, Прозрение, Рвение
     out.push(line(t("Hunter.Conviction"), [dots(s.hunter?.conviction ?? 0, 10, "amber")], s.hunter?.conviction ?? 0));
@@ -429,6 +455,10 @@ function tabsOf(a, kind) {
       tip: `${x.p.name} · ${x.pathName || x.d.name} ${x.p.level}` }) : "";
   }).filter(Boolean);
   const own = kind === "demon" ? [seal("apocalyptic", "fa-dragon", t("Hud.Visage"), { on: !!s.apocalyptic, tip: t(s.apocalyptic ? "Hud.ApocOn" : "Hud.ApocOff") })]
+    : kind === "hunter" && isInquisitor(a) ? [
+      seal("inqPray", "fa-hands-praying", t("Inquisitor.PrayBtn"), { tip: t("Inquisitor.PrayHint") }),
+      seal("inqResist", "fa-shield-halved", t("Inquisitor.ResistBtn"), { tip: t("Inquisitor.ResistHint") })
+    ]
     : kind === "hunter" ? [seal("sight", "fa-eye", t("Hud.Sight"), { tip: t("Hud.SightTip") })] : [];
   const fx = (a.powerEffects ?? []).map(x => {
     const tm = effectTimer(x.effect), tip = tm ? `${x.effect.name} · ${t(x.def.mode === "night" ? "Timer.ToDawn" : "Timer.Left")} ${tm.left}` : x.effect.name;
@@ -552,6 +582,12 @@ async function onClick(ev) {
     case "gift": pop = null; renderHud(); return useGift(a, el.dataset.key);
     case "rite": pop = null; renderHud(); return rollRite(a, el.dataset.key);
     case "edge": pop = null; renderHud(); return useEdge(a, el.dataset.key);
+    case "inqOrison": pop = null; renderHud(); return useOrison(a, el.dataset.key);
+    case "inqEndow": pop = null; renderHud(); return useEndowment(a, el.dataset.key, el.dataset.aspect);
+    case "inqArt": pop = null; renderHud(); return useHolyArt(a, el.dataset.path, Number(el.dataset.level));
+    case "inqRitual": pop = null; renderHud(); return useInqRitual(a, el.dataset.key);
+    case "inqPray": return prayConviction(a);
+    case "inqResist": return resistCheck(a);
     case "sphere": pop = null; renderHud(); return castEffect(a, { sphere: el.dataset.key });
     case "numen": pop = null; renderHud(); return sorcUseNumen(a, el.dataset.key);
     case "sorcRitual": pop = null; renderHud(); return sorcUseRitual(a, Number(el.dataset.i));

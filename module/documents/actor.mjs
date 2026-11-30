@@ -12,6 +12,7 @@ import { proposeFate } from "../apps/torpor.mjs";
 import { mobState, applyMobDamage } from "../apps/extras.mjs";
 import { getClock } from "../apps/calendar.mjs";
 import { hunterXpCost, startConviction } from "../apps/hunter.mjs";
+import { inqXpCost, isInquisitor, INQ } from "../apps/inquisitor.mjs";
 import { mageXpCost } from "../apps/mage.mjs";
 import { numenXpExtra } from "../apps/sorcerer.mjs";
 
@@ -188,10 +189,14 @@ export class VtMActor extends Actor {
     if (group === "attributes") return s.attributes[key]?.total ?? 0;
     if (group === "abilities") return s.abilities[key]?.value ?? 0;
     if (group === "secondary") return s.secondary[Number(key)]?.value ?? 0;
-    if (group === "virtues") return Math.min(s.virtues[key]?.value ?? 0, s.morality.value);   // пул Добродетели ≤ морали (06)
+    if (group === "virtues") return isInquisitor(this) ? (s.virtues[key]?.value ?? 0) : Math.min(s.virtues[key]?.value ?? 0, s.morality.value);   // пул Добродетели ≤ морали (06); у Инквизитора без отсечения
     if (group === "disciplines") return this.discipline(key);
     if (group === "willpower") return s.willpower.permanent;
     if (group === "hunter") return s.hunter?.[key] ?? 0;            // Добродетели охотника
+    if (group === "inquisitor") {
+      if (key === "arts") return s.inquisitor?.arts?.[path.split(".")[2]] ?? 0;
+      return s.inquisitor?.[key] ?? 0;
+    }
     if (group === "mage") return key === "arete" ? s.mage?.arete ?? 0 : s.mage?.spheres?.[key] ?? 0;   // Арете и Сферы мага
     if (group === "werewolf") return key === "rage" ? s.werewolf?.rage?.value ?? 0   // текущие Ярость и Гнозис; Гнозис — эффективный (клайв при себе)
       : key === "gnosis" ? Math.max(0, (s.werewolf?.gnosis?.value ?? 0) - (s.werewolf?.gnosis?.loss ?? 0)) : 0;
@@ -221,6 +226,12 @@ export class VtMActor extends Actor {
     if (group === "disciplines") return Codex.discipline(key)?.name ?? this.items.find(i => i.type === "discipline" && i.system.key === key)?.name ?? key;
     if (group === "willpower") return t("Willpower");
     if (group === "hunter") return Codex.hunter?.virtues?.[key] ?? key;
+    if (group === "inquisitor") {
+      if (key === "arts") return INQ().arts?.find(x => x.key === path.split(".")[2])?.name ?? key;
+      if (key === "piety") return t("Inquisitor.Piety");
+      if (key === "conviction") return t("Inquisitor.Conviction");
+      return INQ().virtues?.[key]?.name ?? key;
+    }
     if (group === "mage") return key === "arete" ? t("Mage.Arete") : Codex.mage?.spheres?.find(x => x.key === key)?.name ?? key;
     if (group === "werewolf") return t(`Werewolf.${key === "rage" ? "Rage" : "Gnosis"}`);
     if (group === "spirit") return t(`Werewolf.Spirit.${key}`);
@@ -878,6 +889,8 @@ export class VtMActor extends Actor {
       case "gift": return extra.level * (extra.own ? 3 : 5);
       // Охотник при росте за опыт (Players Guide, гл. 2): начальная Убеждённость и Добродетели охоты
       case "hunterConviction": case "hunterVirtue": case "lostVirtue": return hunterXpCost(this, kind, current, extra.key);
+      // Инквизитор (Dark Ages: Inquisitor, гл. 4): Благочестие и пути Святого Искусства
+      case "inqPiety": case "inqArt": return inqXpCost(this, kind, current, extra.key);
       // M20: новая Сфера 10, родовая × 7, прочая × 8; Арете × 8 (и Поиск — на совести рассказчика)
       case "mageArete": case "mageSphere": return mageXpCost(this, kind, current, extra.key);
       // колдун (M20 Sorcerer, гл. 3): новая нумина 7, нумина второго вида (Путь при феноменах и наоборот) 21, рост × 7
@@ -922,7 +935,7 @@ export class VtMActor extends Actor {
     const sorcKey = kind === "sorcNumen" ? path.split(".").pop() : null;   // нумины лежат списком — путь «…numina.<ключ>»
     const cur = kind === "hunterConviction" ? startConviction(this) : sorcKey ? (this.system.sorcerer.numina.find(n => n.key === sorcKey)?.dots ?? 0)
       : Number(foundry.utils.getProperty(doc._source, path) ?? 0);
-    const extra = sorcKey ? numenXpExtra(this, sorcKey) : kind === "hunterVirtue" || kind === "mageSphere" ? { key: path.split(".").pop() }
+    const extra = sorcKey ? numenXpExtra(this, sorcKey) : kind === "hunterVirtue" || kind === "mageSphere" || kind === "inqArt" ? { key: path.split(".").pop() }
       : kind === "arcanos" ? { key: path.includes(".arcanoi.") ? path.split(".")[3] : path.split(".").pop() }
       : doc !== this && doc.type === "discipline" ? { key: doc.system.key, inClan: doc.system.inClan || this.clanDisciplines.includes(doc.system.key) }
       : doc !== this && doc.type === "thaumPath" ? { primary: doc.system.primary, kraina: this.krainaPath(doc) }

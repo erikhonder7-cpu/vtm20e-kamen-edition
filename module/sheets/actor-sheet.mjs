@@ -31,6 +31,8 @@ import { realmView } from "../apps/realms.mjs";
 import { WEREWOLF_ACTIONS } from "./actor/werewolf.mjs";
 import { ghouledView, canGhoul } from "../apps/ghouled.mjs";
 import { HUNTER_ACTIONS } from "./actor/hunter.mjs";
+import { INQUISITOR_ACTIONS } from "./actor/inquisitor.mjs";
+import { isInquisitor, inquisitorInfo, blessingsView } from "../apps/inquisitor.mjs";
 import { DEMON_ACTIONS } from "./actor/demon.mjs";
 import { allowAnyway } from "../apps/rule-gate.mjs";
 import { sheetStrategy, openStrategy } from "../ui/strategy.mjs";
@@ -101,7 +103,7 @@ export class VtMActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     window: { resizable: true, contentClasses: ["r-sheet-content"] },
     form: { submitOnChange: true, closeOnSubmit: false },
     actions: {
-      ...MAGE_ACTIONS, ...WITCH_ACTIONS, ...FEALTY_ACTIONS, async openMartial() { const { openMartial } = await import("../apps/martial.mjs"); openMartial(this.actor); }, holyRelic(event, target) { const it = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId); return it && useRelic(this.actor, it); }, ...WEREWOLF_ACTIONS, ...HUNTER_ACTIONS, ...DEMON_ACTIONS, ...WRAITH_ACTIONS, ...CHANGELING_ACTIONS, ...THAUM_ACTIONS, ...SABBAT_ACTIONS,
+      ...MAGE_ACTIONS, ...WITCH_ACTIONS, ...FEALTY_ACTIONS, async openMartial() { const { openMartial } = await import("../apps/martial.mjs"); openMartial(this.actor); }, holyRelic(event, target) { const it = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId); return it && useRelic(this.actor, it); }, ...WEREWOLF_ACTIONS, ...HUNTER_ACTIONS, ...INQUISITOR_ACTIONS, ...DEMON_ACTIONS, ...WRAITH_ACTIONS, ...CHANGELING_ACTIONS, ...THAUM_ACTIONS, ...SABBAT_ACTIONS,
       setDots: { handler: VtMActorSheet.#onSetDots, buttons: [0, 2] },
       choosePower: VtMActorSheet.#onChoosePower,
       setHealth: { handler: VtMActorSheet.#onSetHealth, buttons: [0, 2] },
@@ -282,9 +284,10 @@ openStrategy: () => openStrategy(),
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
     if (!this.showVitae) delete parts.vitae;
-    if (this.actor.type === "mortal" || isLost(this.actor)) delete parts.disciplines;    // у Свидетеля Граней нет
-    // у охотника на месте Дисциплин — Грани
-    if (this.actor.type === "hunter" && parts.disciplines) parts.disciplines = { ...parts.disciplines, template: `${SYSTEM_PATH}/templates/actor/edges.hbs` };
+    if (this.actor.type === "mortal" || (this.actor.type === "hunter" && !isInquisitor(this.actor) && isLost(this.actor))) delete parts.disciplines;    // у Свидетеля Граней нет
+    // у Инквизитора в Тёмных веках — Благословения; у охотника H:tR — Грани
+    if (isInquisitor(this.actor) && parts.disciplines) parts.disciplines = { ...parts.disciplines, template: `${SYSTEM_PATH}/templates/actor/blessings.hbs` };
+    else if (this.actor.type === "hunter" && parts.disciplines) parts.disciplines = { ...parts.disciplines, template: `${SYSTEM_PATH}/templates/actor/edges.hbs` };
     // маг — вкладка «Сферы»: Сферы с рангами, фокус, ротэ
     if (this.actor.type === "mage" && parts.disciplines) parts.disciplines = { ...parts.disciplines, template: `${SYSTEM_PATH}/templates/actor/spheres.hbs` };
     // у призрака — Арканои, Страсти, Оковы и Тень
@@ -302,8 +305,9 @@ openStrategy: () => openStrategy(),
     const tabs = super._prepareTabs(group);
     if (!this.showVitae) delete tabs.vitae;
     else if (this.actor.system.ghouled?.kind === "revenant") Object.assign(tabs.vitae, { icon: "fa-solid fa-people-roof" });
-    if (this.actor.type === "mortal" || isLost(this.actor)) delete tabs.disciplines;
-    if (this.actor.type === "hunter" && tabs.disciplines) Object.assign(tabs.disciplines, { label: "VTM20.Hunter.Edges", icon: "fa-solid fa-eye" });
+    if (this.actor.type === "mortal" || (this.actor.type === "hunter" && !isInquisitor(this.actor) && isLost(this.actor))) delete tabs.disciplines;
+    if (isInquisitor(this.actor) && tabs.disciplines) Object.assign(tabs.disciplines, { label: "VTM20.Inquisitor.Blessings", icon: "fa-solid fa-cross" });
+    else if (this.actor.type === "hunter" && tabs.disciplines) Object.assign(tabs.disciplines, { label: "VTM20.Hunter.Edges", icon: "fa-solid fa-eye" });
     if (this.actor.type === "mage" && tabs.disciplines) Object.assign(tabs.disciplines, { label: "VTM20.Mage.Spheres", icon: isTechnocrat(this.actor) ? "fa-solid fa-atom" : "fa-solid fa-hat-wizard" });
     if (this.actor.type === "werewolf" && tabs.disciplines) Object.assign(tabs.disciplines, { label: "VTM20.Werewolf.Gifts", icon: "fa-solid fa-paw" });
     if (this.actor.type === "wraith" && tabs.disciplines) Object.assign(tabs.disciplines, { label: "VTM20.Wraith.Arcanoi", icon: "fa-solid fa-ghost" });
@@ -327,12 +331,12 @@ openStrategy: () => openStrategy(),
       nameSize: actor.name.length > 26 ? "is-xlong" : actor.name.length > 18 ? "is-long" : "",
       // охотник — смертный с Гранями: где лист смертного и охотника совпадают, работает isMortal
       diablerie: actor.type === "vampire" ? diablerieMark(actor) : null,
-      isVampire: actor.type === "vampire", darkAgesEra: VTM20.isDarkAges(), isGhoul: actor.type === "ghoul", isDhampir: actor.isDhampir, isMortal: ["mortal", "hunter", "mage"].includes(actor.type), isHunter: actor.type === "hunter", isMage: actor.type === "mage", isWerewolf: actor.type === "werewolf", isWraith: actor.type === "wraith", isChangeling: actor.type === "changeling", stratInfo: sheetStrategy(actor),
+      isVampire: actor.type === "vampire", darkAgesEra: VTM20.isDarkAges(), isInquisitor: isInquisitor(actor), isGhoul: actor.type === "ghoul", isDhampir: actor.isDhampir, isMortal: ["mortal", "hunter", "mage"].includes(actor.type), isHunter: actor.type === "hunter", isMage: actor.type === "mage", isWerewolf: actor.type === "werewolf", isWraith: actor.type === "wraith", isChangeling: actor.type === "changeling", stratInfo: sheetStrategy(actor),
       isCreature: actor.type === "creature", isSpiritType: actor.type === "spirit", isDemon: actor.type === "demon",
       hasBlood: actor.hasBlood,
       // Видимость жизни: включена ли и сколько стоит (8 − мораль; при 8+ бесплатно)
       lifelike: actor.type === "vampire" ? { on: !!actor.statuses?.has("r-lifelike"), cost: Math.max(0, 8 - (actor.system.morality?.value ?? 0)) } : null,
-      typeLabel: actor.type === "ghoul" && ["revenant", "dhampir", "bogatyr"].includes(actor.system.ghoulType) ? t(`GhoulType.${actor.system.ghoulType}`) : game.i18n.localize(`TYPES.Actor.${actor.type}`),
+      typeLabel: isInquisitor(actor) ? t("Inquisitor.TypeLabel") : actor.type === "ghoul" && ["revenant", "dhampir", "bogatyr"].includes(actor.system.ghoulType) ? t(`GhoulType.${actor.system.ghoulType}`) : game.i18n.localize(`TYPES.Actor.${actor.type}`),
       needsCreation: this.needsCreation,
       tabs: this._prepareTabs("primary")
     });
@@ -347,6 +351,11 @@ openStrategy: () => openStrategy(),
     // гуль или ревенант среди смертных (apps/ghouled.mjs): маг и оборотень — на своих вкладках, прочие — на Преимуществах
     if (canGhoul(actor) && !["mage", "werewolf"].includes(actor.type)) { ctx.ghouledHere = true; ctx.ghouled = ghouledView(actor, dots); }
     if (actor.type === "demon") prepareLores(this, ctx);
+    else if (isInquisitor(actor)) {
+      ctx.inqInfo = inquisitorInfo(actor, dots); ctx.inqBlessings = blessingsView(actor, dots); ctx.lineAtlas = true;
+      const osym = Codex.orderSymbol(actor.system.inquisitor?.order);
+      if (osym) ctx.sigil = { ...ctx.sigil, sym: osym, rail: osym.color ? osym : null, label: ctx.inqInfo.order?.name ?? "" };
+    }
     else if (actor.type === "hunter") { ctx.hunterInfo = hunterInfo(actor, dots); ctx.lineAtlas = true; ctx.edgePaths = edgesView(actor); ctx.hunterCall = callView(actor); }
     else if (actor.type === "mage") { ctx.mageInfo = mageInfo(actor, dots); ctx.mageView = spheresView(actor, dots); ctx.mageState = stateView(actor, dots); ctx.mageState.mind = await mindView(actor);
       const sg = mageSigil(actor);
@@ -829,7 +838,7 @@ openStrategy: () => openStrategy(),
   /** Справочник мага и оборотня — на своей фракции, роде или племени (apps/atlas.mjs). */
   static async #onLineAtlas() {
     const s = this.actor.system, { openAtlas } = await import("../apps/atlas.mjs");
-    if (this.actor.type === "hunter") return openAtlas("hunter", s.hunter?.creed);
+    if (this.actor.type === "hunter") return openAtlas("hunter", isInquisitor(this.actor) ? (s.inquisitor?.order ?? "") : s.hunter?.creed);
     if (this.actor.type === "wraith") return openAtlas("wraith", s.wraith?.guild);
     if (this.actor.type === "changeling") return openAtlas("changeling", s.changeling?.kith);
     // гуль и ревенант — справочник гулей (на семействе ревенанта), дампир — свой (на клане Предка)

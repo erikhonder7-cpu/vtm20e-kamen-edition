@@ -763,7 +763,20 @@ export class HunterData extends MortalData {
         sceneEdge: str(""), sceneLevel: int(0, 0, 10), sceneBlock: new BooleanField({ initial: false }),
         sessionBlock: new BooleanField({ initial: false }), sceneRisk: new BooleanField({ initial: false }),
         // Свидетель (кредо «bystander», Players Guide, гл. 1): свои Добродетели 1–5; день, когда Добродетель уже отдана за Убеждённость
-        bystander: new SchemaField({ courage: int(1, 0, 5), reason: int(1, 0, 5), selfControl: int(1, 0, 5) }), tradedOn: str("") })
+        bystander: new SchemaField({ courage: int(1, 0, 5), reason: int(1, 0, 5), selfControl: int(1, 0, 5) }), tradedOn: str("") }),
+      // Инквизитор (Dark Ages: Inquisitor): включается на том же типе актёра «hunter» при эпохе darkAges (apps/inquisitor.mjs)
+      inquisitor: new SchemaField({
+        order: str("knightsOfAcre"), primaryVirtue: str("zeal"), impulse: str(""),
+        orderBenefit: new BooleanField({ initial: false }),
+        piety: int(5, 0, 10), conviction: int(3, 0, 10), bank: int(0, 0, 99),
+        faith: int(0, 0, 5), wisdom: int(0, 0, 5), zeal: int(1, 0, 5),
+        orisons: new ArrayField(str()), endowments: new ArrayField(str()),
+        primaryArt: str(""),
+        arts: new SchemaField({ sophiaPatris: int(0, 0, 5), sedulitasFilius: int(0, 0, 5), boniSpiritus: int(0, 0, 5) }),
+        rituals: new ArrayField(str()), curses: new ArrayField(str()),
+        naturalArt: str(""), riskedScene: new BooleanField({ initial: false }),
+        prayerStreak: int(0, 0, 10), prayedDate: str(""), relicUsed: new BooleanField({ initial: false })
+      })
     };
   }
 }

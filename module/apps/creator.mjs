@@ -18,6 +18,7 @@ import { RULES, mix } from "./creator/rules.mjs";
 import { MageCreator } from "./creator/mage.mjs";
 import { GarouCreator } from "./creator/garou.mjs";
 import { HunterCreator } from "./creator/hunter.mjs";
+import { InquisitorCreator, INQUISITOR_CR_ACTIONS } from "./creator/inquisitor.mjs";
 import { SorcererCreator } from "./creator/sorcerer.mjs";
 import { WraithCreator, WRAITH_CR_ACTIONS } from "./creator/wraith.mjs";
 import { ChangelingCreator, CHANGELING_CR_ACTIONS } from "./creator/changeling.mjs";
@@ -41,7 +42,7 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
     classes: ["vtm20", "r-dialog", "r-creator"],
     window: { title: "VTM20.Creator.Title", icon: "fa-solid fa-feather-pointed", resizable: true },
     position: { width: 1260, height: 880 },
-    actions: { ...ACTIONS, ...WRAITH_CR_ACTIONS, ...CHANGELING_CR_ACTIONS }
+    actions: { ...ACTIONS, ...WRAITH_CR_ACTIONS, ...CHANGELING_CR_ACTIONS, ...INQUISITOR_CR_ACTIONS }
   };
 
   static PARTS = { body: { template: `${SYSTEM_PATH}/templates/apps/creator.hbs`, scrollable: [".r-cr-body"] } };
@@ -77,8 +78,15 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
       blood: null,
       // слуга: «Танец с Дьяволом» — хозяин (uuid демона), доля Веры хозяину (−1 — наибольшая), условия, дары словами и прибавками
       pact: { master: "", share: -1, terms: "", gifts: "", attr: {}, abil: {} },
-      // охотник: кредо и Грани (ключи «путь|уровень»)
+      // охотник: кредо и Грани (ключи «путь|уровень»); инквизитор Тёмных веков: орден, Орисон, Дарование, Святое Искусство, Проклятие
       creed: s.hunter?.creed || "defense", edges: [...(s.hunter?.edges ?? [])],
+      inq: {
+        order: s.inquisitor?.order || "knightsOfAcre", primaryVirtue: s.inquisitor?.primaryVirtue || "faith",
+        impulse: s.inquisitor?.impulse || "", orderBenefit: !!s.inquisitor?.orderBenefit,
+        orison: s.inquisitor?.orisons?.[0] || "", endowment: s.inquisitor?.endowments?.[0] || "",
+        curse: s.inquisitor?.curses?.[0] || "", redArt: s.inquisitor?.primaryArt || "boniSpiritus",
+        redRitual: s.inquisitor?.rituals?.[0] || "", freeArts: {}
+      },
       // дампир (Accursed Heirs): концепция, клан Предка, Кровные права (ключ → точки)
       dhConcept: s.dhampir?.concept ?? "", dhSwap: false, antecedent: s.dhampir?.antecedent ?? "", antecedentClan: s.dhampir?.antecedentClan ?? "",
       bloodrights: { ...(s.dhampir?.bloodrights ?? {}) },
@@ -135,6 +143,7 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
     s.push("advantages");
     if (this.isWraith) s.push("passions");                  // Страсти и Оковы — по 10 очков
     if (this.isHunter && !this.isLost) s.push("edges");     // Грани — на очки Добродетелей охоты; у Свидетеля Граней нет
+    if (this.isInquisitor) s.push("blessings");             // Орисон, Дарование/Святое Искусство и Проклятие Инквизитора
     if (this.isDhampir) s.push("bloodrights");              // Кровные права дампира (Accursed Heirs, гл. 4)
     if (!this.isWraith) s.push("merits");                   // у призраков Wraith 20 достоинств и недостатков нет
     s.push("freebies");
@@ -152,6 +161,7 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
   _onRender(context, options) {
     super._onRender(context, options);
     this.element.classList.toggle("r-earthbound", this.isEarthbound);
+    this.element.classList.toggle("r-type-hunter", this.type === "hunter");
     // новый шаг мастера проявляется (styles/r-apps.css, .r-step-in); щелчки внутри шага — без анимации
     const body = this.element.querySelector(".r-cr-body");
     if (body && this._shownStep !== undefined && this._shownStep !== this.step) {
@@ -228,4 +238,4 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
 }
 
 // линейки: геттеры и куски контекста мага, Гару и Фера, охотника и дампира
-for (const Part of [CalcCreator, ContextCreator, WriteCreator, MageCreator, GarouCreator, HunterCreator, SorcererCreator, WraithCreator, ChangelingCreator]) mix(VtMCreator, Part);
+for (const Part of [CalcCreator, ContextCreator, WriteCreator, MageCreator, GarouCreator, HunterCreator, InquisitorCreator, SorcererCreator, WraithCreator, ChangelingCreator]) mix(VtMCreator, Part);

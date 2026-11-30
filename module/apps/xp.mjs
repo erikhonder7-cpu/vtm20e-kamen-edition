@@ -8,6 +8,7 @@ import { trainingOf, trainingView, planTraining, dropTraining, finishTraining, t
 import { numenOf as sorcNumenOf, numenXpExtra as sorcExtra } from "./sorcerer.mjs";
 import { VTM20, SYSTEM_PATH } from "../config.mjs";
 import { growth, startConviction, VIRTUE_KEYS, LOST_KEYS, isLost, H as hunterData } from "./hunter.mjs";
+import { isInquisitor, INQ, ART_KEYS } from "./inquisitor.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const t = (k, d) => d ? game.i18n.format(`VTM20.${k}`, d) : game.i18n.localize(`VTM20.${k}`);
@@ -85,7 +86,7 @@ class XpWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       if (lores.length) groups.push({ key: "lore", icon: "fa-fire-flame-curved", label: loc("VTM20.Demon.Lores"), rows: lores.map(i =>
         row(`i:${i.id}:system.value:lore`, i.name, i.system.value, 5, "lore", { key: i.system.key })) });
     }
-    const hunter = a.type === "hunter", lost = hunter && isLost(a), hxp = hunter && !lost && growth() === "xp", garou = a.type === "werewolf", mage = a.type === "mage", wraith = a.type === "wraith", changeling = a.type === "changeling";
+    const inq = isInquisitor(a), hunter = a.type === "hunter" && !inq, lost = hunter && isLost(a), hxp = hunter && !lost && growth() === "xp", garou = a.type === "werewolf", mage = a.type === "mage", wraith = a.type === "wraith", changeling = a.type === "changeling";
     // Маг: Арете и девять Сфер (родовая дешевле); Добродетелей и Человечности у магов нет
     // Колдун (M20 Sorcerer, гл. 3): точки нумин за опыт; новая нумина — на листе, первая её точка — здесь (7, вторичный вид — 21)
     if (s.sorcerer?.on && s.sorcerer.numina.length) groups.push({ key: "sorc", icon: "fa-hand-sparkles", label: loc("VTM20.Sorcerer.Numina"),
@@ -120,6 +121,11 @@ class XpWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       groups.push({ key: "virt", icon: "fa-moon", label: loc("VTM20.Werewolf.Garou"), rows: [
         row("a:system.werewolf.rage.permanent:rage", loc("VTM20.Werewolf.Rage"), s.werewolf.rage.permanent, 10, "rage"),
         row("a:system.werewolf.gnosis.permanent:gnosis", loc("VTM20.Werewolf.Gnosis"), s.werewolf.gnosis.permanent, 10, "gnosis")] });
+    } else if (inq) {
+      groups.push({ key: "virt", icon: "fa-scale-balanced", label: loc("VTM20.Sheet.Virtues"), rows: ["conscience", "selfControl", "courage"].map(k =>
+        row(`a:system.virtues.${k}.value:virtue`, a.traitLabel(`virtues.${k}`), s.virtues[k].value, 5, "virtue")) });
+      groups.push({ key: "disc", icon: "fa-book-bible", label: loc("VTM20.Inquisitor.HolyArt"), rows: ART_KEYS.map(k =>
+        row(`a:system.inquisitor.arts.${k}:inqArt`, INQ().arts?.find(x => x.key === k)?.name ?? k, s.inquisitor?.arts?.[k] ?? 0, 5, "inqArt", { key: k })) });
     } else if (!hunter) {
       groups.push({ key: "virt", icon: "fa-scale-balanced", label: loc("VTM20.Sheet.Virtues"), rows: ["conscience", "selfControl", "courage"].map(k =>
         row(`a:system.virtues.${k}.value:virtue`, a.traitLabel(`virtues.${k}`), s.virtues[k].value, 5, "virtue")) });
@@ -133,6 +139,7 @@ class XpWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     groups.push({ key: "other", icon: "fa-shield-heart", label: loc("VTM20.Sheet.Other"), rows: [
       a.type === "demon" ? row("a:system.faith.permanent:faith", loc("VTM20.Demon.Faith"), s.faith.permanent, 10, "faith")
         : changeling ? row("a:system.changeling.glamour.permanent:glamour", loc("VTM20.Changeling.Glamour"), s.changeling.glamour.permanent, 10, "glamour")
+        : inq ? row("a:system.inquisitor.piety:inqPiety", loc("VTM20.Inquisitor.Piety"), s.inquisitor?.piety ?? 0, 10, "inqPiety")
         : garou || mage || wraith ? null
         : hunter ? (hxp ? row("a:system.hunter.start:hunterConviction", t("Hunter.StartConviction"), startConviction(a), 10, "hunterConviction") : null)
         : row("a:system.morality.value:morality", a.traitLabel("morality.value"), s.morality.value, 10, "morality"),

@@ -21,6 +21,9 @@ export const RULES = {
   // по кредо (слот morality, 1 за точку, не выше 8), Воля 3; Добродетели свободными пунктами не покупаются
   hunter: { attr: [6, 4, 3], abil: [11, 7, 4], disc: 0, bg: 5, virt: 3, free: 21,
     cost: { attr: 5, abil: 2, disc: 0, bg: 1, virt: 0, morality: 1, will: 1 } },
+  // Инквизитор (Dark Ages: Inquisitor, гл. 4): 6/4/3, 11/7/4, Фоны 5, базовые Добродетели 7 (+1 Высшая), Благочестие (слот morality, 1 за точку), Воля 1, 21 свободный
+  inquisitor: { attr: [6, 4, 3], abil: [11, 7, 4], disc: 0, bg: 5, virt: 7, free: 21,
+    cost: { attr: 5, abil: 2, disc: 0, bg: 1, virt: 2, morality: 1, will: 1 } },
   // Слуга падшего (Damned and Deceived, гл. 4): Добродетели падших по точке и ещё 3, Вера слуги 1 (слот morality, 7 за точку), 15 свободных
   thrall: { attr: [6, 4, 3], abil: [11, 7, 4], disc: 0, bg: 5, virt: 3, free: 15,
     cost: { attr: 5, abil: 2, disc: 0, bg: 1, virt: 2, morality: 7, will: 1 } },
@@ -74,7 +77,7 @@ export const CAMARILLA_BANNED = ["chimerstry", "melpominee", "mytherceria", "nec
 export const STEP_HINTS = {
   concept: "ConceptHint", clan: "ClanHint", house: "HouseHint", garou: "GarouHint", mage: "MageHint", gifts: "GiftsHint", attributes: "AttrHintShort", abilities: "AbilHintShort",
   wraith: "WraithHint", passions: "PassionsHint", shadow: "ShadowHint", changeling: "ChangelingHint",
-  disciplines: "DiscHint", advantages: "AdvHint", edges: "EdgesHint", bloodrights: "BloodrightsHint", merits: "MeritHint", freebies: "FreeHint", xp: "XpHint", pact: "PactHint", summary: "FinishHint"
+  disciplines: "DiscHint", advantages: "AdvHint", edges: "EdgesHint", blessings: "BlessingsHint", bloodrights: "BloodrightsHint", merits: "MeritHint", freebies: "FreeHint", xp: "XpHint", pact: "PactHint", summary: "FinishHint"
 };
 /** Сколько Даров у рода Фера на старте, если не три (W20 Changing Breeds: Мокол — аспект и общий, Рокеа — общий и аугурии). */
 export const FERA_START_GIFTS = { mokole: 2, rokea: 2 };

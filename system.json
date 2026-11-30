@@ -97,6 +97,9 @@
     },
     {
       "src": "styles/r-dark-ages-werewolf.css"
+    },
+    {
+      "src": "styles/r-dark-ages-inquisitor.css"
     }
   ],
   "languages": [

@@ -1,0 +1,136 @@
+{{!-- II. Благословения Инквизитора (Dark Ages: Inquisitor, гл. 5): Орисоны, Дарования (3 аспекта), Святое Искусство и Обряды, Проклятия. --}}
+<section class="tab r-pane r-disciplines r-edges r-blessings {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+
+  {{!-- 1. Орисоны --}}
+  <h2 class="r-h2"><span>{{localize "VTM20.Inquisitor.Orisons"}}</span>
+    <span class="r-h2-tools">
+      {{#if editable}}<a class="r-h2-btn" data-action="library" data-kind="inqOrison" data-tooltip="{{localize 'VTM20.Library.Open'}}"><i class="fa-solid fa-book-skull"></i> <span class="r-h2-lbl">{{localize "VTM20.Library.Open"}}</span></a>{{/if}}
+      <a class="r-h2-btn is-plain" data-action="openRules" data-tooltip="{{localize 'VTM20.Inquisitor.RulesHint'}}"><i class="fa-solid fa-book-open-reader"></i></a>
+    </span>
+  </h2>
+  {{#if inqBlessings.orisons.length}}
+  <ul class="r-edge-list r-inq-list">
+    {{#each inqBlessings.orisons}}
+    <li class="r-edge">
+      <span class="r-edge-lvl"><i class="fa-solid fa-hands-praying"></i></span>
+      <span class="r-edge-main"><b>{{name}}</b> <small>{{virtueName}} · {{pool}}{{#if conviction}} · {{localize "VTM20.Inquisitor.CostShort" n=conviction}}{{/if}}</small>
+        <span class="r-edge-text">{{text}}</span></span>
+      {{#if @root.editable}}<a class="r-vc-btn" data-action="inqOrisonUse" data-key="{{key}}" data-tooltip="{{localize 'VTM20.Inquisitor.UseHint'}}"><i class="fa-solid {{#if roll}}fa-dice-d10{{else}}fa-hand-sparkles{{/if}}"></i></a>
+      <a class="r-icon-btn is-danger" data-action="inqOrisonDel" data-key="{{key}}" data-tooltip="{{localize 'VTM20.Sheet.Delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+    </li>
+    {{/each}}
+  </ul>
+  {{else}}<p class="r-empty">{{localize "VTM20.Inquisitor.NoOrisons"}}</p>{{/if}}
+
+  {{!-- 2. Дарования (по категориям, у каждого 3 аспекта: Вера / Мудрость / Рвение) --}}
+  <h2 class="r-h2"><span>{{localize "VTM20.Inquisitor.Endowments"}}</span>
+    <span class="r-h2-tools">
+      {{#if editable}}<a class="r-h2-btn" data-action="library" data-kind="inqEndowment" data-tooltip="{{localize 'VTM20.Library.Open'}}"><i class="fa-solid fa-book-skull"></i> <span class="r-h2-lbl">{{localize "VTM20.Library.Open"}}</span></a>{{/if}}
+    </span>
+  </h2>
+  {{#if inqBlessings.hasEndowments}}
+  <div class="r-edge-paths">
+    {{#each inqBlessings.endowmentCats}}
+    <article class="r-edge-path">
+      <header class="r-edge-head">
+        <span class="r-edge-sigil"><i class="fa-solid fa-cross"></i></span>
+        <span class="r-edge-title"><b>{{name}}</b></span>
+      </header>
+      <ul class="r-edge-list">
+        {{#each list}}
+        <li class="r-edge r-inq-endow">
+          <div class="r-inq-endow-top">
+            <span class="r-edge-lvl">{{rRoman stage}}</span>
+            <span class="r-edge-main"><b>{{name}}</b> <small>{{stageLabel}}</small><span class="r-edge-text">{{text}}</span></span>
+            {{#if @root.editable}}<a class="r-icon-btn is-danger" data-action="inqEndowDel" data-key="{{key}}" data-tooltip="{{localize 'VTM20.Sheet.Delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+          </div>
+          <div class="r-inq-aspects">
+            {{#each aspects}}
+            <div class="r-inq-aspect {{#unless unlocked}}is-locked{{/unless}}">
+              <span class="r-inq-asp-tag">{{label}}</span>
+              <span class="r-inq-asp-body"><small>{{pool}}{{#if conviction}} · {{localize "VTM20.Inquisitor.CostShort" n=conviction}}{{/if}}</small><span>{{text}}</span></span>
+              {{#if @root.editable}}{{#if unlocked}}<a class="r-vc-btn" data-action="inqEndowUse" data-key="{{../key}}" data-aspect="{{key}}" data-tooltip="{{localize 'VTM20.Inquisitor.UseAspect' v=label}}"><i class="fa-solid {{#if hasRoll}}fa-dice-d10{{else}}fa-hand-sparkles{{/if}}"></i></a>{{else}}<span class="r-inq-lock" data-tooltip="{{localize 'VTM20.Inquisitor.NeedHigher' v=label}}"><i class="fa-solid fa-lock"></i></span>{{/if}}{{/if}}
+            </div>
+            {{/each}}
+          </div>
+        </li>
+        {{/each}}
+      </ul>
+    </article>
+    {{/each}}
+  </div>
+  {{else}}<p class="r-empty">{{localize "VTM20.Inquisitor.NoEndowments"}}</p>{{/if}}
+
+  {{!-- 3. Святое Искусство и Торжественные обряды --}}
+  <h2 class="r-h2"><span>{{localize "VTM20.Inquisitor.HolyArt"}}</span>
+    <span class="r-h2-tools">
+      {{#if editable}}<a class="r-h2-btn" data-action="library" data-kind="inqRitual" data-tooltip="{{localize 'VTM20.Inquisitor.AddRitual'}}"><i class="fa-solid fa-scroll"></i> <span class="r-h2-lbl">{{localize "VTM20.Inquisitor.Rituals"}}</span></a>{{/if}}
+    </span>
+  </h2>
+  <div class="r-inq-arts">
+    {{#each inqBlessings.arts}}
+    <article class="r-edge-path r-inq-art {{#if primary}}is-primary{{/if}}">
+      <header class="r-edge-head">
+        <span class="r-edge-sigil"><i class="fa-solid fa-book-bible"></i></span>
+        <span class="r-edge-title">
+          <b>{{name}}</b> <small>{{ru}}{{#if primary}} · {{localize "VTM20.Inquisitor.PrimaryArt"}}{{/if}}</small>
+          <em class="r-inq-pool-hint">{{poolHint}}</em>
+        </span>
+        {{#if @root.editable}}
+        {{#unless primary}}<a class="r-icon-btn" data-action="inqArtPrimary" data-path="{{key}}" data-tooltip="{{localize 'VTM20.Inquisitor.SetPrimaryArt'}}"><i class="fa-regular fa-star"></i></a>{{/unless}}
+        {{/if}}
+        {{> rDots dots=dots cls="is-small"}}
+      </header>
+      {{#if value}}
+      <ul class="r-edge-list">
+        {{#each levels}}{{#if unlocked}}
+        <li class="r-edge">
+          <span class="r-edge-lvl">{{rRoman level}}</span>
+          <span class="r-edge-main"><b>{{name}}</b> <small>{{#if diff}}{{localize "VTM20.Inquisitor.Diff" n=diff}}{{else}}{{localize "VTM20.Inquisitor.Passive"}}{{/if}}{{#if conviction}} · {{localize "VTM20.Inquisitor.CostShort" n=conviction}}{{/if}}</small>
+            <span class="r-edge-text">{{text}}</span></span>
+          {{#if @root.editable}}<a class="r-vc-btn" data-action="inqArtUse" data-path="{{../key}}" data-level="{{level}}" data-tooltip="{{localize 'VTM20.Inquisitor.UseHint'}}"><i class="fa-solid {{#if diff}}fa-dice-d10{{else}}fa-hand-sparkles{{/if}}"></i></a>{{/if}}
+        </li>
+        {{/if}}{{/each}}
+      </ul>
+      {{/if}}
+    </article>
+    {{/each}}
+  </div>
+
+  {{#if inqBlessings.rituals.length}}
+  <h3 class="r-h3">{{localize "VTM20.Inquisitor.RitualsTitle"}}</h3>
+  <ul class="r-edge-list r-inq-list">
+    {{#each inqBlessings.rituals}}
+    <li class="r-edge {{#unless canCast}}is-locked{{/unless}}">
+      <span class="r-edge-lvl">{{rRoman level}}</span>
+      <span class="r-edge-main"><b>{{name}}</b> <small>{{time}} · {{localize "VTM20.Inquisitor.Diff" n=diff}}{{#if conviction}} · {{localize "VTM20.Inquisitor.CostShort" n=conviction}}{{/if}}</small>
+        <span class="r-edge-text">{{text}}</span></span>
+      {{#if @root.editable}}<a class="r-vc-btn" data-action="inqRitualUse" data-key="{{key}}" data-tooltip="{{localize 'VTM20.Inquisitor.UseHint'}}"><i class="fa-solid fa-dice-d10"></i></a>
+      <a class="r-icon-btn is-danger" data-action="inqRitualDel" data-key="{{key}}" data-tooltip="{{localize 'VTM20.Sheet.Delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  {{!-- 4. Проклятия и порог Коцита --}}
+  <h2 class="r-h2"><span>{{localize "VTM20.Inquisitor.Curses"}}</span>
+    <span class="r-h2-tools">
+      <span class="r-h2-total {{#if inqBlessings.cocytus}}is-warn{{/if}}" data-tooltip="{{localize 'VTM20.Inquisitor.CurseThresholdHint'}}">{{inqBlessings.curseStages}} / {{inqBlessings.curseThreshold}}</span>
+      {{#if editable}}<a class="r-h2-btn" data-action="inqCurseRoll" data-tooltip="{{localize 'VTM20.Inquisitor.CurseRollHint'}}"><i class="fa-solid fa-bolt"></i></a>
+      <a class="r-h2-btn" data-action="library" data-kind="inqCurse" data-tooltip="{{localize 'VTM20.Library.Open'}}"><i class="fa-solid fa-book-skull"></i> <span class="r-h2-lbl">{{localize "VTM20.Library.Open"}}</span></a>{{/if}}
+    </span>
+  </h2>
+  {{#if inqBlessings.cocytus}}<p class="r-note r-edge-fifth"><i class="fa-solid fa-fire-flame-curved"></i> {{localize "VTM20.Inquisitor.CocytusBanner"}}</p>{{/if}}
+  {{#if inqBlessings.curses.length}}
+  <ul class="r-edge-list r-inq-list is-curses">
+    {{#each inqBlessings.curses}}
+    <li class="r-edge is-curse">
+      <span class="r-edge-lvl">{{rRoman stage}}</span>
+      <span class="r-edge-main"><b>{{name}}</b> <small>{{catName}} · {{stageLabel}}</small><span class="r-edge-text">{{text}}</span></span>
+      {{#if @root.editable}}<a class="r-icon-btn is-danger" data-action="inqCurseDel" data-key="{{key}}" data-tooltip="{{localize 'VTM20.Sheet.Delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+    </li>
+    {{/each}}
+  </ul>
+  {{else}}<p class="r-empty">{{localize "VTM20.Inquisitor.NoCurses"}}</p>{{/if}}
+
+</section>

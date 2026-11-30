@@ -69,6 +69,11 @@ export class WriteCreator {
       if (m === "fomor" && fb?.willpower) sys.willpower = { permanent: Math.max(sys.willpower.permanent, fb.willpower), temporary: Math.max(sys.willpower.permanent, fb.willpower) };
       if (m === "kami") sys.willpower = { permanent: Math.max(sys.willpower.permanent, ks.willpower), temporary: Math.max(sys.willpower.permanent, ks.willpower) };
     }
+    // Инквизитор (Dark Ages: Inquisitor): базовые Добродетели остаются в sys.virtues, мораль — Благочестие в sys.inquisitor
+    if (this.isInquisitor) {
+      delete sys.morality;
+      sys.inquisitor = this.inqWrite();
+    }
     // Охотник: кредо, Добродетели охоты, Убеждённость, Грани; Человечности и Добродетелей V20 нет
     if (this.isHunter) {
       delete sys.morality; delete sys.virtues;
@@ -173,7 +178,7 @@ export class WriteCreator {
     }
     const bgLine = this.isThrall ? "demon" : VTM20.traitLine(this.type);       // слуга — факты биографии из книги падших
     const bgDone = new Set();                           // одноимённые (охотничий и анархов «Арсенал») — один раз, своя линия первой
-    const bgList = Codex.backgrounds.filter(b => (!b.dhampir || this.isDhampir) && ((b.line ?? "") === bgLine || (this.isHunter && VTM20.backgroundAllowed(b, "hunter"))) && !(this.isLost && b.noBystander))
+    const bgList = Codex.backgrounds.filter(b => (!b.dhampir || this.isDhampir) && ((b.line ?? "") === bgLine || ((this.isHunter || this.isInquisitor) && VTM20.backgroundAllowed(b, "hunter"))) && !(this.isLost && b.noBystander))
       .sort((x, y) => ((y.line ?? "") === bgLine) - ((x.line ?? "") === bgLine));
     for (const b of bgList) {   // одноимённые у демонов — своя линия
       if (bgDone.has(b.name)) continue;

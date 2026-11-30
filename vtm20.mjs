@@ -59,6 +59,7 @@ import { registerPossession } from "./module/apps/possession.mjs";
 import { registerCult } from "./module/apps/cult.mjs";
 import { registerExorcist } from "./module/apps/exorcist.mjs";
 import { registerHunter } from "./module/apps/hunter.mjs";
+import { registerInquisitor } from "./module/apps/inquisitor.mjs";
 import { registerCoterie, openCoterie } from "./module/apps/coterie.mjs";
 import { registerChronicle, openChronicle } from "./module/apps/chronicle.mjs";
 import { registerNewSession, newSessionAll } from "./module/apps/new-session.mjs";
@@ -110,7 +111,7 @@ Hooks.once("init", () => {
     vampire: { bar: ["health", "blood", "willpower"], value: ["morality.value", "generation"] },
     ghoul:   { bar: ["health", "blood", "willpower"], value: ["morality.value"] },
     mortal:  { bar: ["health", "willpower"], value: ["morality.value"] },
-    hunter:  { bar: ["health", "willpower"], value: ["hunter.conviction"] },
+    hunter:  { bar: ["health", "willpower"], value: ["hunter.conviction", "inquisitor.piety", "inquisitor.conviction"] },
     mage:    { bar: ["health", "willpower"], value: ["mage.arete", "mage.quintessence", "mage.paradox"] },
     werewolf: { bar: ["health", "willpower", "werewolf.rage", "werewolf.gnosis"], value: ["werewolf.rank"] },
     demon:   { bar: ["health", "willpower", "faith"], value: ["torment.permanent"] },
@@ -199,6 +200,7 @@ Hooks.once("init", () => {
   registerCult();
   registerExorcist();
   registerHunter();
+  registerInquisitor();
   registerCoterie();
   registerChronicle();
   registerHandouts();

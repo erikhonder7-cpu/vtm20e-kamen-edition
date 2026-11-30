@@ -14,6 +14,7 @@ import { dreadDice, frenzyDiff, mindDiff, centered, painless } from "../apps/tar
 import { revenantDiff } from "../data/revenants.mjs";
 import { noBotchFor, lykeianDiff } from "../apps/lykeian.mjs";
 import { talismanMods } from "../data/talisman.mjs";
+import { isInquisitor, isCallous, HIGHER_KEYS, ART_KEYS } from "../apps/inquisitor.mjs";
 import { getClock, nightPhase } from "../apps/calendar.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -74,7 +75,9 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     // Добродетели и мораль — по линейке: Человечность и Добродетели V20 есть у Сородичей, гулей и смертных;
     // у Гару — Ярость и Гнозис, у охотника — свои Добродетели, у падшего — Добродетели без Человечности (мораль — Мука)
     const trio = (path, keys) => keys.map(k => opt(`${path}.${k}`, a.traitLabel(`${path}.${k}`), a.traitValue(`${path}.${k}`)));
+    const inq = isInquisitor(a);
     const inner = a.type === "werewolf" ? { label: loc("VTM20.Werewolf.RageGnosis"), options: trio("werewolf", ["rage", "gnosis"]) }
+      : inq ? { label: loc("VTM20.Sheet.Virtues"), options: [...trio("virtues", ["conscience", "selfControl", "courage"]), ...trio("inquisitor", HIGHER_KEYS)] }
       : a.type === "hunter" ? { label: loc("VTM20.Sheet.Virtues"), options: trio("hunter", ["mercy", "vision", "zeal"]) }
       : ["wraith", "changeling"].includes(a.type) ? null
       : { label: loc("VTM20.Sheet.Virtues"), options: trio("virtues", ["conscience", "selfControl", "courage"]) };
@@ -84,6 +87,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
       ...(inner ? [inner] : []),
       { label: loc("VTM20.Sheet.Other"), options: [
         opt("willpower.permanent", t("Willpower"), s.willpower.permanent),
+        ...(inq ? [opt("inquisitor.piety", a.traitLabel("inquisitor.piety"), s.inquisitor?.piety ?? 0)] : []),
         ...(humane ? [opt("morality.value", a.traitLabel("morality.value"), s.morality.value)] : [])
       ] }
     ];
@@ -92,6 +96,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
         label: loc(VTM20.abilityGroups[g].label),
         options: keys.map(k => opt(`abilities.${k}`, loc(VTM20.abilities[k].label), s.abilities[k].value))
       })),
+      ...(inq ? [{ label: loc("VTM20.Inquisitor.HolyArt"), options: ART_KEYS.map(k => opt(`inquisitor.arts.${k}`, a.traitLabel(`inquisitor.arts.${k}`), s.inquisitor?.arts?.[k] ?? 0)) }] : []),
       { label: loc("VTM20.Sheet.Secondary"), options: s.secondary.map((x, i) => opt(`secondary.${i}`, x.name || "—", x.value)) },
       { label: loc("VTM20.Sheet.Disciplines"), options: a.items.filter(i => i.type === "discipline").map(i => opt(`disciplines.${i.system.key}`, i.name, i.system.value)) }
     ].filter(g => g.options.length);
@@ -240,6 +245,8 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
       ...revenantDiff(a, { attrs, traits: [v.trait1, v.trait2], kind: this.cfg.kind, social, power: !!this.cfg.extra?.power }),
       // Недуги ликийца (apps/lykeian.mjs): паника без Воли, соперник маиевтика
       ...lykeianDiff(a),
+      // Инквизитор в Чёрствости: +2 к сложности всех проверок с Эмпатией (Dark Ages: Inquisitor, гл. 4)
+      ...(isInquisitor(a) && isCallous(a) && [v.trait1, v.trait2].includes("abilities.empathy") ? [{ label: t("Inquisitor.CallousEmpathy"), value: 2 }] : []),
       ...tal.diff.map(d => ({ label: t("Artifact.TalismanGuard", { name: d.label }), value: d.value }))];
     const selectedTargets = [...(game.user.targets ?? [])];
     const earthTarget = selectedTargets.length === 1 ? selectedTargets[0]?.actor : null;

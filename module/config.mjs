@@ -66,6 +66,9 @@ VTM20.abilities = {
   cosmology:    { group: "knowledges", only: "mage" }, esoterica: { group: "knowledges", only: "mage" },
   // Wraith 20 (гл. 4): Уклонение — Талант, Бюрократия — Знание (только у призраков)
   dodge:        { group: "talents", only: "wraith" }, bureaucracy: { group: "knowledges", only: "wraith" },
+  // Dark Ages: Inquisitor (гл. 4): Допрос и Пытка — Навыки инквизитора в Тёмных веках
+  interrogation: { group: "skills", era: "darkAges", only: "hunter" },
+  torture:      { group: "skills", era: "darkAges", only: "hunter" },
   // C20 (гл. 3): Кеннинг — Талант (фэйское чутьё на Гламур), Гремайр — Знание (предания фэйри); Шестого чувства и Оккультизма нет
   kenning:      { group: "talents", only: "changeling" }, gremayre: { group: "knowledges", only: "changeling" }
 };
@@ -339,5 +342,7 @@ VTM20.ghoulKindredBackgrounds = ["Herd"];
 /** Доступен ли факт биографии персонажу этого типа. */
 // охотник — и общие факты смертных (линия ""), и свои (линия «hunter»), но не сектантские
 // Факты гулей и ревенантов (Ghouls & Revenants: Домитор, Двойная жизнь, Старший в семье, Мажордом) — только гулю
-VTM20.backgroundAllowed = (b, type) => (!b?.ghoul || type === "ghoul") && ((b?.line ?? "") === VTM20.traitLine(type) || (type === "hunter" && !b?.line && !b?.sect && !b?.sabbat))
+VTM20.backgroundAllowed = (b, type) => (!b?.ghoul || type === "ghoul")
+  && !(b?.htrOnly && VTM20.isDarkAges())
+  && ((b?.line ?? "") === VTM20.traitLine(type) || (type === "hunter" && !b?.line && !b?.sect && !b?.sabbat))
   && (type === "vampire" || !!b?.line || !VTM20.kindredOnlyBackgrounds.includes(b?.en) || (type === "ghoul" && VTM20.ghoulKindredBackgrounds.includes(b?.en)));

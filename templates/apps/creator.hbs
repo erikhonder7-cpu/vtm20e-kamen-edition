@@ -99,7 +99,7 @@
         {{#if dhWeakness}}<div class="r-cr-note"><i class="fa-solid fa-droplet"></i> <b>{{localize "VTM20.Dhampir.WeaknessOf"}}:</b> {{dhWeakness}}</div>{{/if}}
       </div>
       <div>
-        {{#unless (or isDemon isMortal isHunter isWerewolf)}}
+        {{#unless (or isDemon isMortal isHunter isInquisitor isWerewolf)}}
         <h3 class="r-h3">{{tierTitle}}</h3>
         <div class="r-cr-tiles is-tiers">
           {{#each tiers}}
@@ -108,7 +108,7 @@
           </a>
           {{/each}}
         </div>
-        {{else}}<h3 class="r-h3">{{localize "VTM20.Sheet.Experience"}}</h3><p class="r-note r-explain">{{#if (or isMortal isHunter isWerewolf)}}{{localize "VTM20.Creator.XpMortal"}}{{else}}{{localize "VTM20.Creator.XpDemon"}}{{/if}}</p>{{/unless}}
+        {{else}}<h3 class="r-h3">{{localize "VTM20.Sheet.Experience"}}</h3><p class="r-note r-explain">{{#if (or isMortal isHunter isInquisitor isWerewolf)}}{{localize "VTM20.Creator.XpMortal"}}{{else}}{{localize "VTM20.Creator.XpDemon"}}{{/if}}</p>{{/unless}}
         <label class="r-cr-xpinput">{{localize "VTM20.Creator.XpCustom"}} <input type="number" data-field="xpTotal" value="{{st.xpTotal}}" min="0" step="5"></label>
         {{#if isHunter}}<label class="r-cr-xpinput">{{localize "VTM20.Creator.HunterExtra"}} <input type="number" data-field="hunterExtra" value="{{st.hunterExtra}}" min="0" max="6"></label>
         <p class="r-note r-explain">{{localize "VTM20.Creator.HunterExtraHint"}}</p>{{/if}}
@@ -184,6 +184,29 @@
         </div>
         {{/unless}}
         {{/if}}
+    {{#if isInquisitor}}
+    {{!-- Тёмные века: Инквизитор — выбор Ордена с официальным гербом, главной Высшей Добродетели (Дом Мурнау) и Импульса --}}
+    <h3 class="r-h3">{{localize "VTM20.Inquisitor.Order"}}</h3>
+    <div class="r-cr-tiles r-cr-creeds">
+      {{#each inqOrders}}
+      <a class="r-cr-tile {{#if active}}is-active{{/if}}" data-action="inqOrder" data-order="{{key}}" data-tooltip="{{benefit}} {{flaw}}">
+        {{#if sym}}<span class="r-cr-medal">{{rSym sym}}</span>{{/if}}
+        <b>{{name}} <small>· {{motto}}</small></b><span>{{text}}</span><em>{{virtueName}} · {{blessingName}} · {{curseName}}</em>
+      </a>
+      {{/each}}
+    </div>
+    {{#if inqCanPickVirtue}}
+    <h3 class="r-h3">{{localize "VTM20.Inquisitor.PrimaryVirtue"}}</h3>
+    <div class="r-cr-seltiles">
+      {{#each inqHigherOpts}}<a class="r-cr-opt {{#if active}}is-active{{/if}}" data-action="inqVirtue" data-key="{{key}}">{{name}}</a>{{/each}}
+    </div>
+    {{/if}}
+    <div class="r-fields">
+      <label class="r-f is-wide"><span>{{localize "VTM20.Inquisitor.Impulse"}}</span>
+        <select data-field="inq.impulse" data-list><option value="">—</option>{{#each inqImpulses}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{name}} ({{nature}}) — {{text}}</option>{{/each}}</select>
+      </label>
+    </div>
+    {{/if}}
     {{#if isHunter}}
     {{!-- Кредо (Hunter: The Reckoning, гл. 3): основная Добродетель, начальная Убеждённость, путь Граней --}}
     <h3 class="r-h3">{{localize "VTM20.Hunter.Creed"}}</h3>
@@ -794,9 +817,69 @@
           <span class="r-dots">{{#each dots}}<a class="r-dot r-cr-dot is-{{state}}" data-action="dot" data-kind="{{kind}}" data-key="{{key}}" data-n="{{n}}"></a>{{/each}}</span>
         </div>
         {{/each}}
-        <p class="r-note r-explain">{{#if isLost}}{{localize "VTM20.Creator.VirtueHintLost"}}{{else if isHunter}}{{localize "VTM20.Creator.VirtueHintHunter"}}{{else}}{{localize "VTM20.Creator.VirtueHint"}}{{/if}}</p>
+        <p class="r-note r-explain">{{#if isInquisitor}}{{inqAdvNote}}{{else if isLost}}{{localize "VTM20.Creator.VirtueHintLost"}}{{else if isHunter}}{{localize "VTM20.Creator.VirtueHintHunter"}}{{else}}{{localize "VTM20.Creator.VirtueHint"}}{{/if}}</p>
       </div>
       {{/if}}
+    </div>
+    {{/if}}
+
+    {{!-- VI½. Благословения Инквизитора (Dark Ages: Inquisitor): Орисон + Дарование/Святое Искусство и Проклятие ИЛИ Преимущество ордена --}}
+    {{#if is_blessings}}
+    <div class="r-cr-edges">
+      <div class="r-cr-edgepath is-primary">
+        <h3 class="r-h3">{{localize "VTM20.Inquisitor.Cr.PickOrison"}}</h3>
+        {{#each inqBless.orisons}}
+        <p class="r-note"><b>{{label}}</b></p>
+        {{#each list}}
+        <a class="r-cr-edge {{#if active}}is-on{{/if}}" data-action="inqOrison" data-key="{{key}}" data-tooltip="{{text}}">
+          <b>{{name}}</b>{{#if active}}<i class="fa-solid fa-check"></i>{{/if}}
+        </a>
+        {{/each}}
+        {{/each}}
+      </div>
+      <div class="r-cr-edgepath">
+        <h3 class="r-h3">{{localize "VTM20.Inquisitor.Cr.OrderChoice"}} <small>· {{inqBless.order.name}}</small></h3>
+        <div class="r-cr-seltiles">
+          <a class="r-cr-opt {{#unless inqBless.orderBenefit}}is-active{{/unless}}" data-action="inqBenefit" data-val="0">{{#if inqBless.isRed}}{{localize "VTM20.Inquisitor.Cr.ChoiceRed"}}{{else}}{{localize "VTM20.Inquisitor.Cr.ChoiceEndow"}}{{/if}}</a>
+          <a class="r-cr-opt {{#if inqBless.orderBenefit}}is-active{{/if}}" data-action="inqBenefit" data-val="1">{{localize "VTM20.Inquisitor.OrderBenefit"}}</a>
+        </div>
+        {{#if inqBless.orderBenefit}}
+        <p class="r-note">{{inqBless.order.benefit}}</p>
+        <p class="r-note">{{inqBless.order.flaw}}</p>
+        {{else}}
+        {{#if inqBless.isRed}}
+        <p class="r-note"><b>{{localize "VTM20.Inquisitor.Cr.PickRedArt"}}</b></p>
+        {{#each inqBless.redArts}}
+        <a class="r-cr-edge {{#if active}}is-on{{/if}}" data-action="inqRedArt" data-key="{{key}}" data-tooltip="{{text}}">
+          <b>{{name}}</b> <small>{{ru}}</small>{{#if active}}<i class="fa-solid fa-check"></i>{{/if}}
+        </a>
+        {{/each}}
+        <p class="r-note"><b>{{localize "VTM20.Inquisitor.Cr.PickRedRitual"}}</b></p>
+        {{#each inqBless.redRituals}}
+        <a class="r-cr-edge {{#if active}}is-on{{/if}}" data-action="inqRedRitual" data-key="{{key}}" data-tooltip="{{text}}">
+          <span class="r-cr-edge-lvl">I</span><b>{{name}}</b>{{#if active}}<i class="fa-solid fa-check"></i>{{/if}}
+        </a>
+        {{/each}}
+        {{else}}
+        <p class="r-note"><b>{{localize "VTM20.Inquisitor.Cr.PickEndowment"}}</b></p>
+        {{#each inqBless.endowments}}
+        <a class="r-cr-edge {{#if active}}is-on{{/if}}" data-action="inqEndowment" data-key="{{key}}" data-tooltip="{{aspectHint}}">
+          <span class="r-cr-edge-lvl">I</span><b>{{name}}</b>{{#if active}}<i class="fa-solid fa-check"></i>{{/if}}
+        </a>
+        {{/each}}
+        {{/if}}
+        {{#if inqBless.pure}}
+        <p class="r-note"><i class="fa-solid fa-sun"></i> {{localize "VTM20.Inquisitor.Cr.PureActive"}}</p>
+        {{else}}
+        <p class="r-note"><b>{{localize "VTM20.Inquisitor.Cr.PickCurse"}}</b></p>
+        {{#each inqBless.curses}}
+        <a class="r-cr-edge {{#if active}}is-on{{/if}}" data-action="inqCurse" data-key="{{key}}" data-tooltip="{{text}}">
+          <span class="r-cr-edge-lvl">I</span><b>{{name}}</b>{{#if active}}<i class="fa-solid fa-check"></i>{{/if}}
+        </a>
+        {{/each}}
+        {{/if}}
+        {{/if}}
+      </div>
     </div>
     {{/if}}
 
@@ -1054,6 +1137,19 @@
         {{/each}}
       </div>
       {{/each}}
+      {{!-- Инквизитор: пути Святого Искусства за свободные пункты (5 за точку) --}}
+      {{#if isInquisitor}}
+      <div class="r-cr-free-group"><h3 class="r-h3">{{localize "VTM20.Inquisitor.HolyArt"}} <small class="r-cr-price">{{localize "VTM20.Creator.PerDot" n=5}}</small></h3>
+        {{#each inqFreeArts}}
+        <div class="r-trait-main {{#if added}}has-add{{/if}}">
+          <span class="r-trait-label">{{name}}{{#if primary}} ★{{/if}}</span><span class="r-leader"></span><b class="r-cr-val">{{value}}</b>
+          <a class="r-step" data-action="inqFreeArt" data-key="{{key}}" data-d="-1">−</a>
+          <a class="r-step" data-action="inqFreeArt" data-key="{{key}}" data-d="1" data-tooltip="5">+</a>
+          <span class="r-cr-added">{{#if added}}+{{added}}{{/if}}</span>
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
       {{!-- Тёмные века: пути магии крови (4 за точку) и ритуалы (по уровню) — не выше рейтинга Дисциплины --}}
       {{#each bloodMagic}}
       <div class="r-cr-free-group"><h3 class="r-h3">{{name}} <small class="r-cr-price">{{#if xp}}{{#if ritualsHere}}{{localize "VTM20.Creator.BmPriceXp" n=rating}}{{else}}{{localize "VTM20.Creator.BmPriceXpV20" n=rating}}{{/if}}{{else}}{{localize "VTM20.Creator.BmPrice" n=rating}}{{/if}}</small></h3>
@@ -1168,13 +1264,15 @@
     <div class="r-cr-sumhead">
       {{#if clanSym}}<span class="r-cr-sumsym">{{rSym clanSym}}</span>{{/if}}
       {{#if isDemon}}<span class="r-cr-sumsym"><img src="systems/vtm20e-kamen-edition/assets/ui/fallen-sigil.svg" alt=""></span>{{/if}}
+      {{#if isInquisitor}}{{#if inqOrderSym}}<span class="r-cr-sumsym">{{rSym inqOrderSym}}</span>{{/if}}{{/if}}
       {{#if isHunter}}<span class="r-cr-sumsym"><img src="systems/vtm20e-kamen-edition/assets/ui/hunter-sigil.svg" alt=""></span>{{/if}}
       {{#if isWerewolf}}<span class="r-cr-sumsym"><img src="systems/vtm20e-kamen-edition/assets/ui/werewolf-sigil.svg" alt=""></span>{{/if}}
       {{#if isWraith}}{{#if patent.sym}}<span class="r-cr-sumsym">{{rSym patent.sym "r-wrg"}}</span>{{/if}}{{/if}}
-      <div><div class="r-cr-sumname">{{st.name}}</div><div class="r-kicker">{{typeLabel}}{{#if isEarthbound}} · {{localize "VTM20.Creator.Earthbound"}}{{/if}}{{#if isHunter}}{{#if creed}} · {{creed.name}} · {{creed.who}}{{/if}}{{/if}}{{#if garouLine}} · {{garouLine}}{{/if}}{{#if isDemon}} · {{houseName}}{{#if visageName}} · {{visageName}}{{/if}}{{#if factionName}} · {{factionName}}{{/if}}{{/if}}{{#if st.concept}} · {{st.concept}}{{/if}}{{#unless isDemon}}{{#if st.sect}} · {{st.sect}}{{/if}}{{/unless}}</div></div>
+      <div><div class="r-cr-sumname">{{st.name}}</div><div class="r-kicker">{{typeLabel}}{{#if isInquisitor}} · {{inqOrderName}} · {{inqHigherName}}{{/if}}{{#if isEarthbound}} · {{localize "VTM20.Creator.Earthbound"}}{{/if}}{{#if isHunter}}{{#if creed}} · {{creed.name}} · {{creed.who}}{{/if}}{{/if}}{{#if garouLine}} · {{garouLine}}{{/if}}{{#if isDemon}} · {{houseName}}{{#if visageName}} · {{visageName}}{{/if}}{{#if factionName}} · {{factionName}}{{/if}}{{/if}}{{#if st.concept}} · {{st.concept}}{{/if}}{{#unless isDemon}}{{#if st.sect}} · {{st.sect}}{{/if}}{{/unless}}</div></div>
     </div>
     <div class="r-cr-summary">
       <div class="r-cr-sum-item"><span>{{pathName}}</span><b>{{morality}}</b></div>
+      {{#if isInquisitor}}<div class="r-cr-sum-item"><span>{{localize "VTM20.Inquisitor.Conviction"}}</span><b>{{inqConviction}}</b></div>{{/if}}
       <div class="r-cr-sum-item"><span>{{localize "VTM20.Willpower"}}</span><b>{{willpower}}</b></div>
       {{#if isWerewolf}}<div class="r-cr-sum-item"><span>{{localize "VTM20.Werewolf.Gnosis"}}</span><b>{{gnosis}}</b></div>{{/if}}
       {{#if isDemon}}<div class="r-cr-sum-item"><span>{{localize "VTM20.Demon.Torment"}}</span><b>{{torment}}</b></div>{{/if}}
@@ -1188,6 +1286,7 @@
     <div class="r-cr-sumgrid">
       {{#each summary.attrs}}<div><h4 class="r-h4">{{label}}</h4>{{#each list}}<div class="r-cr-sumrow"><span>{{label}}</span><b>{{value}}</b></div>{{/each}}</div>{{/each}}
       {{#each summary.abils}}<div><h4 class="r-h4">{{label}}</h4>{{#each list}}<div class="r-cr-sumrow"><span>{{label}}</span><b>{{value}}</b></div>{{else}}<div class="r-note">—</div>{{/each}}</div>{{/each}}
+      {{#if isInquisitor}}<div><h4 class="r-h4">{{localize "VTM20.Inquisitor.Blessings"}}</h4>{{#each summary.inqBlessings}}<div class="r-cr-sumrow {{#if isCurse}}is-flaw{{/if}}"><span>{{label}}</span><b>{{kind}}</b></div>{{else}}<div class="r-note">—</div>{{/each}}</div>{{/if}}
       {{#if isHunter}}{{#unless isLost}}<div><h4 class="r-h4">{{localize "VTM20.Hunter.Edges"}}</h4>{{#each summary.edges}}<div class="r-cr-sumrow"><span>{{name}}</span><b>{{rRoman level}}</b></div>{{else}}<div class="r-note">—</div>{{/each}}</div>{{/unless}}{{/if}}
       {{#if isWerewolf}}<div><h4 class="r-h4">{{localize "VTM20.GarouCr.Gifts"}}</h4>{{#each summary.gifts}}<div class="r-cr-sumrow"><span>{{rName this}}</span><b>{{rRoman level}}</b></div>{{else}}<div class="r-note">—</div>{{/each}}</div>{{else}}
       <div><h4 class="r-h4">{{discLabel}}</h4>{{#each summary.discs}}<div class="r-cr-sumrow"><span>{{rName this}}</span><b>{{value}}</b></div>{{else}}<div class="r-note">—</div>{{/each}}</div>{{/if}}

@@ -35,6 +35,8 @@ export class CalcCreator {
     if (this.isThrall) return RULES.thrall;
     // колдун (M20 Sorcerer, гл. 3): 5 точек нумин, Путь за свободные пункты — 7
     if (this.isSorcerer) return { ...this.baseRules, disc: 5, cost: { ...this.baseRules.cost, disc: 7 } };
+    // Инквизитор (Dark Ages: Inquisitor, гл. 4): 6/4/3, 11/7/4, Фоны 5, базовые Добродетели 7, 21 свободный
+    if (this.isInquisitor) return RULES.inquisitor;
     // Свидетель: 7 точек Добродетелей (1–5), свободными — по 2; Убеждённость 10 не покупается
     if (this.isLost) return { ...this.baseRules, virt: 7, cost: { ...this.baseRules.cost, virt: 2, morality: 0 } };
     // опытный охотник (Players Guide, гл. 2): рассказчик даёт 3–6 очков Добродетелей сверх трёх
@@ -82,8 +84,10 @@ export class CalcCreator {
   get isEarthbound() { return this.type === "demon" && !!this.st?.earthbound; }
   /** Смертный создаётся слугой падшего (переключатель на шаге концепции). */
   get isThrall() { return this.type === "mortal" && !!this.st?.thrall; }
+  /** Инквизитор (Dark Ages: Inquisitor — тип hunter в эпохе darkAges). */
+  get isInquisitor() { return this.type === "hunter" && VTM20.isDarkAges(); }
   /** Охотник (Hunter: The Reckoning). */
-  get isHunter() { return this.type === "hunter"; }
+  get isHunter() { return this.type === "hunter" && !this.isInquisitor; }
   /** Дампир (Accursed Heirs: Dhampirs) — гуль с типом «dhampir» (выбирается в шапке листа). */
   get isDhampir() { return this.type === "ghoul" && (this.st?.ghoulType ?? this.actor.system.ghoulType) === "dhampir"; }
   /** Ревенант (V20, гл. 7): семейные Дисциплины — «клановые», Добродетелей 5. */
@@ -258,6 +262,7 @@ export class CalcCreator {
     if (this.isChangeling) return Math.min(this.clMoralityCap, this.clGlamourBase + this.st.free.morality);                   // у подменыша — Гламур
     if (this.isDemon) return Math.min(10, (this.isEarthbound ? 4 : DEMON_FAITH) + this.st.free.morality);   // у падшего — Вера
     if (this.isThrall) return Math.min(5, 1 + this.st.free.morality);                                        // у слуги — Вера слуги
+    if (this.isInquisitor) return Math.min(10, this.value("virt", "conscience") + this.value("virt", "selfControl") + this.st.free.morality);
     if (this.isLost) return 10;                                                                              // у Свидетеля — 10, рассудок
     if (this.isHunter) return Math.min(8, (this.creedData?.conviction ?? 3) + this.st.free.morality);         // у охотника — Убеждённость
     // Добродетели — с опытом мастера: стартовый опыт («Возраст в Крови») тратится при создании и считается его частью
@@ -268,6 +273,7 @@ export class CalcCreator {
   get morality() { return Math.min(this.isThrall || this.isHsienCr ? 5 : 10, this.moralityBase + this.st.xp.morality); }
   get willpowerBase() {
     // у падшего Воля — сумма двух высших Добродетелей (гл. 6), у охотника — 3, у прочих — Смелость
+    if (this.isInquisitor) return Math.min(10, this.value("virt", "courage") + (this.inqPrimaryVirtue === "zeal" ? 1 : 0) + this.st.free.will);
     if (this.isHunter) return Math.min(10, 3 + this.st.free.will);
     if (this.isMage) return Math.min(10, (mageData().creation?.willpower ?? 5) + this.st.free.will);
     if (this.isChangeling) return Math.min(10, this.clWillBase + this.st.free.will);              // Воля 4 и поправка ступени (C20, гл. 3)
@@ -296,6 +302,7 @@ export class CalcCreator {
       + (this.isWerewolf ? f.rage * c.rage + f.gnosis * c.gnosis + this.st.ww.extra.length * c.gift : 0)
       + (this.isMage ? (f.quint ?? 0) * c.quint + this.mageResCost : 0)
       + (this.isWraith ? (f.pathos ?? 0) * c.pathos + this.sum(f.pas ?? {}) * c.pas + this.sum(f.fet ?? {}) * c.fet + this.risenDiscSpent : 0)
+      + this.inqFreeArtSpent
       + this.bloodMagicFreeCost;
   }
   /**
@@ -325,6 +332,7 @@ export class CalcCreator {
     for (let i = 0; i < n; i++) {
       const c = from + i;
       // охотник при росте за опыт (Players Guide, гл. 2): основная Добродетель — новое × 3, прочие — × 5, начальная Убеждённость — × 5
+      if (this.isInquisitor && kind === "morality") { total += Math.max(1, c); continue; } // Благочестие: ТР × 1
       if (this.isLost && kind === "virt") { total += Math.max(1, c) * 2; continue; }       // Свидетель: текущее × 2
       if (this.isHunter && (kind === "virt" || kind === "morality")) {
         total += kind === "virt" ? (c + 1) * (HUNTER_SLOTS[k] === this.creedData?.virtue ? 3 : 5) : (c + 1) * 5;
@@ -427,6 +435,7 @@ export class CalcCreator {
       case "summary": return !this.problems(rem).length;
       case "pact": return !!this.st.pact.master && this.giftUsed <= this.giftPoints;
       case "edges": return this.st.edges.every(k => !this.edgeIssues(k).length);
+      case "blessings": return this.inqBlessingsOk();
       default: return true;
     }
   }
@@ -462,6 +471,7 @@ export class CalcCreator {
     if (this.isDemon && !this.st.visage) out.push(t("Creator.NeedVisage"));
     if (this.isEarthbound && this.value("bg", "Поклонение") > 0 && this.value("bg", "Культ") < 1) out.push(t("Creator.WorshipNeedsCult"));
     if (this.isThrall && !this.st.pact.master) out.push(t("Creator.PactNoMaster"));
+    if (this.isInquisitor) out.push(...this.inqIssues);
     if (this.isLost) {
       for (const [slot, k] of Object.entries(LOST_SLOTS)) if (this.value("virt", slot) < 1)
         out.push(t("Creator.LostVirtueMin", { v: hunterData().bystander?.virtues?.[k] ?? k }));

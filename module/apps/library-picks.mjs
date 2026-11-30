@@ -35,6 +35,7 @@ import { S as SORC, addNumen, numenXpExtra } from "./sorcerer.mjs";
 import { M as MAGE, isFallen } from "./mage.mjs";
 import { VTM20, SYSTEM_ID } from "../config.mjs";
 import { pathBlockers, roadBlockers } from "./path-shift.mjs";
+import { INQ, orderOf, takeInqOrison, takeInqEndowment, takeInqRitual, takeInqCurse, HIGHER_KEYS } from "./inquisitor.mjs";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 const loc = k => game.i18n.localize(k);
@@ -644,6 +645,73 @@ const mageFaction = fieldPick({
   has: (a, r) => a?.system?.mage?.faction === r.key
 });
 
+/* ── Инквизитор (Dark Ages: Inquisitor) ───────────────────────────────── */
+
+const inqOrison = {
+  entries(a) {
+    const D = INQ(), own = new Set(a?.system?.inquisitor?.orisons ?? []);
+    const VO = { conscience: 0, selfControl: 1, courage: 2 };
+    return (D.orisons ?? []).map(o => ({
+      id: o.key, name: o.name, en: o.en, text: o.html || para(o.text), long: true,
+      group: o.virtue, groupName: loc(VTM20.virtues[o.virtue]?.label ?? o.virtue), groupOrder: VO[o.virtue] ?? 9,
+      has: own.has(o.key),
+      tags: [{ label: `10 ${loc("VTM20.Inquisitor.ConvShort")}` }, o.conviction ? { label: loc("VTM20.Inquisitor.CostShort").replace("{n}", o.conviction) } : null].filter(Boolean)
+    }));
+  },
+  take: (a, id) => kindOf(a, "hunter") ? takeInqOrison(a, id) : null
+};
+
+const inqEndowment = {
+  levelChips: true,
+  entries(a) {
+    const D = INQ(), q = a?.system?.inquisitor ?? {}, own = new Set(q.endowments ?? []);
+    const pref = orderOf(q.order)?.blessing ?? "";
+    const cats = Object.keys(D.blessingCategories ?? {});
+    return (D.endowments ?? []).map(e => {
+      const cost = e.stage === 1 ? 15 : e.stage === 2 ? 25 : 35;
+      const aspHtml = HIGHER_KEYS.map(ak => e.aspects?.[ak] ? `<p><b>${esc(D.virtues?.[ak]?.name ?? ak)}:</b> ${esc(e.aspects[ak].text)}</p>` : "").join("");
+      return {
+        id: e.key, name: e.name, en: e.en, text: `${para(e.text)}${aspHtml}`, long: true,
+        group: e.category, groupName: D.blessingCategories?.[e.category]?.name ?? e.category,
+        groupOrder: e.category === pref ? 0 : 1 + cats.indexOf(e.category),
+        ...levelOf(e.stage), has: own.has(e.key),
+        tags: [{ label: e.stageLabel }, { label: `${cost} ${loc("VTM20.Inquisitor.ConvShort")}` }]
+      };
+    });
+  },
+  take: (a, id) => kindOf(a, "hunter") ? takeInqEndowment(a, id) : null
+};
+
+const inqRitual = {
+  levelChips: true,
+  entries(a) {
+    const D = INQ(), own = new Set(a?.system?.inquisitor?.rituals ?? []);
+    return (D.rituals ?? []).map(r => ({
+      id: r.key, name: r.name, en: r.en, text: r.html || para(r.text), long: true,
+      ...levelOf(r.level), has: own.has(r.key),
+      tags: [{ label: r.time }, { label: loc("VTM20.Inquisitor.Diff").replace("{n}", r.diff) }]
+    }));
+  },
+  take: (a, id) => kindOf(a, "hunter") ? takeInqRitual(a, id) : null
+};
+
+const inqCurse = {
+  levelChips: true,
+  entries(a) {
+    const D = INQ(), q = a?.system?.inquisitor ?? {}, own = new Set(q.curses ?? []);
+    const pref = orderOf(q.order)?.curse ?? "";
+    const cats = Object.keys(D.curseCategories ?? {});
+    return (D.curses ?? []).map(c => ({
+      id: c.key, name: c.name, en: c.en, text: c.html || para(c.text), long: true,
+      group: c.category, groupName: D.curseCategories?.[c.category]?.name ?? c.category,
+      groupOrder: c.category === pref ? 0 : 1 + cats.indexOf(c.category),
+      ...levelOf(c.stage), has: own.has(c.key),
+      tags: [{ label: c.stageLabel, red: true }]
+    }));
+  },
+  take: (a, id) => kindOf(a, "hunter") ? takeInqCurse(a, id) : null
+};
+
 /** Виды записей по ключу (data-kind кнопки библиотеки на листе). */
 export const PICKS = {
   fetish, scar, deform, kinGift, numen, kamiPower, fomorPower, charm, spiritTpl,
@@ -651,6 +719,7 @@ export const PICKS = {
   art, rede, cantrip,
   bloodright,
   sorcPath: sorcNumen("paths"), sorcPsychic: sorcNumen("psychic"),
+  inqOrison, inqEndowment, inqRitual, inqCurse,
   lore, rote, moralPath, archetype, legacy, wrOrder, mageFaction,
   weapon: equip("weapon", WEAPON_PRESETS), armor: equip("armor", ARMOR_PRESETS), gear: equip("gear", GEAR_PRESETS)
 };

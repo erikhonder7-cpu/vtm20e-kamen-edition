@@ -562,5 +562,12 @@
   "bonsam": "assets/clans/da/bonsam.png",
   "impundulu": "assets/clans/da/impundulu.png",
   "ramanga": "assets/clans/da/ramanga.png"
+ },
+ "inquisitorOrders": {
+  "knightsOfAcre": "assets/inquisitor/knightsOfAcre.png",
+  "redOrder": "assets/inquisitor/redOrder.png",
+  "oculiDei": "assets/inquisitor/oculiDei.png",
+  "houseMurnau": "assets/inquisitor/houseMurnau.png",
+  "sistersOfStJohn": "assets/inquisitor/sistersOfStJohn.png"
  }
 }

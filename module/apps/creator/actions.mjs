@@ -360,7 +360,7 @@ function bump(mode, event, target) {
     if (d > 0 && (kind === "yin" ? this.clYin >= 5 : this.clWeaving >= 10)) return;
     bag[kind] = Math.max(0, (bag[kind] ?? 0) + d);
   } else if (kind === "morality" || kind === "will") {
-    const cap = this.isHsienCr ? 5 : this.isMage ? (mode === "xp" ? 10 : mageData().creation?.areteMax ?? 3) : this.isHunter ? (mode === "xp" ? 10 : 8) : this.st.path === "humanity" || this.isDaRoad || mode === "xp" ? 10 : 5;
+    const cap = this.isHsienCr ? 5 : this.isMage ? (mode === "xp" ? 10 : mageData().creation?.areteMax ?? 3) : this.isInquisitor ? 10 : this.isHunter ? (mode === "xp" ? 10 : 8) : this.st.path === "humanity" || this.isDaRoad || mode === "xp" ? 10 : 5;
     if (d > 0 && (kind === "will" ? this.willpower >= 10 : this.morality >= cap)) return;
     bag[kind] = Math.max(0, bag[kind] + d);
   } else {

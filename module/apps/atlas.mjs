@@ -9,13 +9,14 @@
 //   дампир    — правила, концепции, Права крови по уровням, ритуалы Каплемантии, кровь кланов, Фоны, Достоинства и Недостатки
 // Данные — data/mage.json и data/werewolf.json (пересказ справочника), своей механики тут нет.
 
-import { SYSTEM_PATH } from "../config.mjs";
+import { SYSTEM_PATH, VTM20 } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
 import { applyGlossary } from "../ui/glossary.mjs";
 import { cardTools } from "../ui/atlas-links.mjs";
 import { M, mageGlyphSrc, subLabel, factionGlyph } from "./mage.mjs";
 import { W, wwGlyphSrc } from "./werewolf.mjs";
 import { H } from "./hunter.mjs";
+import { INQ, HIGHER_KEYS } from "./inquisitor.mjs";
 import { W as WR, arcSym, legionSym } from "./wraith.mjs";
 import { C as CL } from "./changeling.mjs";
 import * as CLG from "./changeling.mjs";
@@ -147,8 +148,51 @@ function wolfGroups() {
   ].filter(g => g.items.length);
 }
 
+function inquisitorGroups() {
+  const D = INQ();
+  const V = D.virtues ?? {}, BC = D.blessingCategories ?? {}, CC = D.curseCategories ?? {};
+  return [
+    { key: "orders", label: loc("Inquisitor.Atlas.Orders"), items: (D.orders ?? []).map(o => ({
+      key: `order:${o.key}`, name: o.name, sub: o.en, sym: Codex.orderSymbol(o.key) ?? undefined, icon: o.icon || "fa-cross",
+      card: () => ({
+        kicker: `${loc("Inquisitor.Order")} · ${o.motto}`, text: p(o.text),
+        facts: [
+          fact(loc("Inquisitor.PrimaryVirtue"), o.virtue === "any" ? loc("Inquisitor.AnyVirtue") : V[o.virtue]?.name),
+          fact(loc("Inquisitor.Blessings"), o.blessing === "holyArt" ? loc("Inquisitor.HolyArt") : BC[o.blessing]?.name),
+          fact(loc("Inquisitor.Curses"), CC[o.curse]?.name),
+          fact(loc("Inquisitor.BenefitLabel"), o.benefit),
+          fact(loc("Inquisitor.FlawLabel"), o.flaw)
+        ].filter(Boolean)
+      })
+    })) },
+    { key: "virtues", label: loc("Inquisitor.Atlas.Virtues"), items: HIGHER_KEYS.map(k => {
+      const v = V[k] ?? {};
+      return { key: `virtue:${k}`, name: v.name ?? k, sub: `${v.baseName ?? ""} · ${v.en ?? ""}`, icon: "fa-sun",
+        card: () => ({ kicker: loc("Inquisitor.HigherVirtue"), text: p(v.text),
+          facts: [fact(loc("Inquisitor.ResistBtn"), v.resist), fact(loc("Inquisitor.Atlas.Ranks"), (v.ranks ?? []).join(" → "))].filter(Boolean) }) };
+    }) },
+    { key: "arts", label: loc("Inquisitor.HolyArt"), items: (D.arts ?? []).map(a => ({
+      key: `art:${a.key}`, name: a.name, sub: a.ru, icon: "fa-book-bible",
+      card: () => ({ kicker: loc("Inquisitor.HolyArt"), text: p(a.text),
+        sections: [{ title: a.name, n: a.levels.length, rows: a.levels.map(l => ({ lvl: ROMAN[l.level], name: l.name, em: l.diff ? `${loc("Atlas.Diff")} ${l.diff}` : loc("Inquisitor.Passive"), html: l.html })) }] })
+    })) },
+    { key: "rituals", label: loc("Inquisitor.Rituals"), items: (D.rituals ?? []).map(r => ({
+      key: `ritual:${r.key}`, name: r.name, sub: `${ROMAN[r.level]} · ${r.time}`, icon: "fa-scroll",
+      card: () => ({ kicker: `${loc("Inquisitor.Ritual")} · ${ROMAN[r.level]}`, text: r.html,
+        facts: [fact(loc("Atlas.Diff"), r.diff), fact(loc("Inquisitor.Atlas.Time"), r.time)].filter(Boolean) })
+    })) },
+    { key: "sins", label: loc("Inquisitor.Piety"), items: [{
+      key: "sins:piety", name: loc("Inquisitor.Atlas.SinsTitle"), sub: "10 → 1", icon: "fa-scale-balanced",
+      card: () => ({ kicker: loc("Inquisitor.Piety"),
+        sections: [{ title: loc("Inquisitor.Atlas.SinsTitle"), n: (D.pietySins ?? []).length,
+          rows: (D.pietySins ?? []).map(s => ({ lvl: s.rating, name: s.sin, html: p(s.reason) })) }] })
+    }] }
+  ].filter(g => g.items.length);
+}
+
 /* ── Охотник ─────────────────────────────────────────────────────────── */
 function hunterGroups() {
+  if (VTM20.isDarkAges()) return inquisitorGroups();
   const D = H(), V = D.virtues ?? {}, VICON = { mercy: "fa-hand-holding-heart", vision: "fa-eye", zeal: "fa-fire-flame-simple" };
   const edges = path => (D.edges ?? []).filter(e => e.path === path).sort((a, b) => a.level - b.level);
   const edgeRow = e => ({ lvl: ROMAN[e.level] ?? e.level, name: e.name, em: e.conviction ? `${loc("Hunter.Conviction")} ${e.conviction}` : "", html: p(e.text) });
@@ -367,7 +411,8 @@ class LineAtlas extends HandlebarsApplicationMixin(ApplicationV2) {
 
   constructor(line, key) {
     const L = LINES[line];
-    super({ id: `r-atlas-${line}`, classes: [L.theme], window: { title: L.title, icon: L.icon } });
+    const inq = line === "hunter" && VTM20.isDarkAges();
+    super({ id: `r-atlas-${line}`, classes: [L.theme], window: { title: inq ? "VTM20.Inquisitor.Atlas.Title" : L.title, icon: inq ? "fa-solid fa-cross" : L.icon } });
     this.line = line;
     this.groups = L.groups();
     this.v = { group: this.groups[0]?.key ?? "", key: "", q: "" };
