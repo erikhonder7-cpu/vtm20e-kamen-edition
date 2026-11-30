@@ -127,6 +127,7 @@ async function rollTurnInitiative(combat, { onlyMissing = false } = {}) {
 
 /** Окно заявки: вид действия, сколько действий, что именно. */
 export async function openDeclare(actor, combat = game.combat) {
+  if (!combat) return null;
   if (!actor?.isOwner) return ui.notifications.warn(game.i18n.format("VTM20.Notify.NotOwner", { name: actor?.name ?? "" }));
   const prev = declarationOf(actor, combat);
   const kinds = Object.keys(DECLARE);

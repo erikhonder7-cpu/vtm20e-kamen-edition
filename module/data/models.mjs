@@ -277,7 +277,7 @@ export class GhoulData extends BaseActorData {
     const ad = this.addiction ?? {};
     if (this.ghoulType !== "dhampir" && !bog) {
       if (ad.excess > 0 && !ad.spoiled) this.blood.max += ad.excess;
-      if (ad.excess > 0 && this.attributes?.dexterity) { this.attributes.dexterity.total += 1; this.attributes.dexterity.fx = (this.attributes.dexterity.fx ?? 0) + 1; }
+      if (ad.excess > 0 && this.attributes?.dexterity) { this.attributes.dexterity.total += 1; this.attributes.dexterity.fx = (this.attributes.dexterity.fx ?? 0) + 1; this.initiative += 1; }
       // изъян крови Носферату: Внешность −1, но не ниже 1 (книга: −1…−2 — меньшее, правило системы)
       const ap = this.attributes?.appearance;
       if (ad.taint === "nosferatu" && ap && ap.total > 1) { ap.total -= 1; ap.fx = (ap.fx ?? 0) - 1; }
@@ -450,9 +450,17 @@ export class DemonData extends BaseActorData {
     this.morality.path = "humanity";
     super.prepareDerivedData();
     this.traitMax = 5;
-    // Апокалиптическая форма (data/form.mjs): прибавки к Характеристикам, инициатива, без штрафов за раны
+    this.faith.value = this.faith.temporary;
+    this.faith.max = this.faith.permanent;
+    // Апокалиптическая форма (data/form.mjs): прибавки к Характеристикам, доп. уровни здоровья, инициатива, без штрафов за раны
     const f = this.formFx = formMods(this.parent);
     for (const [k, v] of Object.entries(f.attr)) if (this.attributes[k]) { this.attributes[k].total += v; this.attributes[k].form = v; }
+    if (f.health > 0) {
+      this.health.extra = (this.health.extra ?? 0) + f.health;
+      this.health.max = this.health.levels + this.health.extra;
+      const dmg = this.health.bashing + this.health.lethal + this.health.aggravated;
+      this.health.value = Math.max(0, this.health.max - dmg);
+    }
     if (f.noWoundPenalty) { this.initiative -= this.health.penalty; this.health.penalty = 0; }
     this.initiative += (f.attr.dexterity ?? 0) + (f.attr.wits ?? 0) + f.init;
   }
@@ -827,10 +835,12 @@ export class WerewolfData extends MortalData {
     super.prepareDerivedData();
     // форма: поправки к итогу Атрибутов (Внешность в Криносе — 0); породная форма — без поправок
     const f = this.formData;
+    const dex0 = this.attributes.dexterity?.total ?? 0, wits0 = this.attributes.wits?.total ?? 0;
     for (const [k, v] of Object.entries(f?.mods ?? {})) if (this.attributes[k]) {
       this.attributes[k].form = v; this.attributes[k].total = Math.max(0, this.attributes[k].total + v);
     }
     for (const [k, v] of Object.entries(f?.set ?? {})) if (this.attributes[k]) { this.attributes[k].form = "set"; this.attributes[k].total = v; }
+    this.initiative += (this.attributes.dexterity?.total ?? 0) - dex0 + (this.attributes.wits?.total ?? 0) - wits0;
     // естественное оружие формы — тем же путём, что у демонов (combat.mjs, «f:N»); породная форма Хомида/Лупуса слабее к урону
     this.formFx = { attr: {}, soak: 0, init: 0, health: 0, diff: {}, dice: {}, list: [],
       weapons: Object.entries(f?.natural ?? {}).map(([k, type]) => ({ ...VTM20.garouNatural[k], key: k, type,

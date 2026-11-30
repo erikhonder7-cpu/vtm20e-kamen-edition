@@ -441,7 +441,7 @@ export class CalcCreator {
     if (rem.virt) msg(t("Sheet.Virtues"), rem.virt);
     if (rem.free) msg(t("Creator.Freebies"), rem.free);
     if (rem.xp < 0) msg(t("Sheet.Experience"), rem.xp);
-    if (this.st.path !== "humanity" && !this.isDaRoad && this.willpower < 5) out.push(t("Creator.PathWill"));
+    if (this.type === "vampire" && this.st.path !== "humanity" && !this.isDaRoad && this.willpower < 5) out.push(t("Creator.PathWill"));
     for (const k of Object.keys({ ...this.st.disc, ...this.st.free.disc, ...this.st.xp.disc }))
       if (this.bannedDisc(k) && this.value("disc", k) > this.base("disc", k)) out.push(t("Creator.SectBanned", { name: Codex.disciplineLabel(k) }));
     if (this.type === "vampire" && !this.clanChoiceDone) out.push(t(this.clanData.choice.includes("original") ? "Creator.NeedOrigin" : "Creator.NeedChoice"));

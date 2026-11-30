@@ -12,7 +12,7 @@
       {{#if units.length}}
       <div class="r-cur-units">
         <span class="r-cur-th">{{localize "VTM20.Money.Cfg.Coin"}}</span><span class="r-cur-th">{{localize "VTM20.Money.Cfg.Short"}}</span>
-        <span class="r-cur-th">{{localize "VTM20.Money.Cfg.Metal"}}</span><span class="r-cur-th" data-tooltip="{{localize 'VTM20.Money.Cfg.ValueHint'}}">{{localize "VTM20.Money.Cfg.Value"}}</span><span></span>
+        <span class="r-cur-th">{{localize "VTM20.Money.Cfg.MetalCol"}}</span><span class="r-cur-th" data-tooltip="{{localize 'VTM20.Money.Cfg.ValueHint'}}">{{localize "VTM20.Money.Cfg.Value"}}</span><span></span>
         {{#each units}}
         <input type="text" name="{{../key}}.{{key}}.name" value="{{name}}" placeholder="{{localize 'VTM20.Money.Cfg.CoinPh'}}" maxlength="30">
         <input type="text" name="{{../key}}.{{key}}.short" value="{{short}}" placeholder="{{localize 'VTM20.Money.Cfg.ShortPh'}}" maxlength="8">

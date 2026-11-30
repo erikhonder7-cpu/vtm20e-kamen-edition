@@ -106,8 +106,10 @@ export async function powerHit(message, state, evaluated) {
   const title = power.name || power.path || "";
   const notes = [`<i class="fa-solid fa-crosshairs"></i> ${esc(t("Combat.DamageTo", { name: target.name }))}`];
   switch (cp.kind) {
-    case "flame":
-      return postFixedDamage(actor, target, { amount: cp.dmg[lvl - 1], type: "aggravated", soakDiff: cp.soak[lvl - 1], fire: true, title });
+    case "flame": {
+      const idx = Math.clamp(lvl - 1, 0, cp.dmg.length - 1);
+      return postFixedDamage(actor, target, { amount: cp.dmg[idx], type: "aggravated", soakDiff: cp.soak[idx], fire: true, title });
+    }
     case "perSuccess":
       return postFixedDamage(actor, target, { amount: evaluated.successes * (cp.mult ?? 1), type: cp.type, soakDiff: cp.soakDiff ?? 6, title, boil: !!cp.boil,
         heart: !!cp.heart && evaluated.successes >= cp.heart, drain: (cp.drainPer ?? 0) * evaluated.successes });
@@ -116,11 +118,13 @@ export async function powerHit(message, state, evaluated) {
     case "pool":
       return rollDamage({ actor, pool: cp.pool, damageType: cp.type, title, target: target.uuid, soakDiff: cp.soakDiff ?? 6, notes, supernatural: true, pierce: cp.pierce ?? 0 });
     case "strike": {
+      if (!actor) return;
       const pot = actor.discipline("potence"), auto = actor.physicalAuto("strength");
       const pool = actor.system.attributes.strength.total + (auto ? 0 : pot) + Math.max(0, evaluated.successes - 1);
       return rollDamage({ actor, pool, auto, damageType: "bashing", title, target: target.uuid, notes, supernatural: true });
     }
     case "spit": {
+      if (!actor) return;
       // до всего запаса: сверх предела поколения за ход трата спросит сама (spendBlood → allowAnyway)
       const max = actor.system.blood?.value ?? 0;
       if (max < 1) return ui.notifications.warn(t("Notify.NoBlood", { name: actor.name }));

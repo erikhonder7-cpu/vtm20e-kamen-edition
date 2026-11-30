@@ -24,6 +24,7 @@ export async function continueExtended(message) {
   return rollPool({
     actor, title: st.title, subtitle: st.subtitle, pool: st.pool, difficulty: st.difficulty + (st.extraNeeded ?? 0),
     specialty: st.specialty, specialtyName: st.specialtyName, breakdown: st.breakdown, kind: st.kind,
+    auto: st.auto ?? 0, spareOnes: st.spareOnes ?? 0, noBotch: !!st.noBotch,
     extra: { ...st.extra, extended: { need: ext.need, prev: ext.total, step: ext.step } }
   });
 }

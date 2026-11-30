@@ -6049,6 +6049,7 @@
         "DropCur": "Remove currency (purses holding it keep the sum)",
         "Coin": "Coin",
         "Short": "Short",
+        "MetalCol": "Metal",
         "Metal": {
           "gold": "gold",
           "silver": "silver",

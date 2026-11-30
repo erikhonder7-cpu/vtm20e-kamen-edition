@@ -153,7 +153,7 @@ export function registerCelerity() {
   // Игроки не могут менять флаг Combat. Они списывают действие на своём Actor,
   // а клиент Рассказчика синхронизирует остаток и переводит очередь.
   Hooks.on("updateActor", async actor => {
-    if (!game.user.isGM) return;
+    if (!game.users.activeGM?.isSelf) return;
     const combat = game.combat, phase = phaseOf(combat), entry = phase?.queue?.[phase.index];
     if (!phase?.active || entry?.actorUuid !== actor.uuid) return;
     const flag = actor.getFlag(SYSTEM_ID, "celerity");
@@ -167,7 +167,7 @@ export function registerCelerity() {
   });
   Hooks.on("updateCombat", async combat => {
     const phase = phaseOf(combat);
-    if (phase && !phase.active && phase.resumeRound != null && combat.round >= phase.resumeRound) {
+    if (game.users.activeGM?.isSelf && phase && !phase.active && phase.resumeRound != null && combat.round >= phase.resumeRound) {
       await combat.unsetFlag(SYSTEM_ID, "celerityPhase");
     }
     ui.combat?.render();

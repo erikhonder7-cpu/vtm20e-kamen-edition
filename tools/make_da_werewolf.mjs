@@ -49,9 +49,16 @@ const { out, rules } = await p.evaluate(css => {
         // браузер раскладывает на составные с пустыми значениями — по одному свойству такое не собрать, обсидиан терялся
         const lines = [];
         let d = 0, cur = "";
-        const push = () => { const s = cur.trim(); cur = ""; if (s) lines.push(`  ${conv(s)};`); };
+        const push = () => {
+          const s = cur.trim(); cur = "";
+          if (!s || /:\s*$/.test(s)) return; // браузер раскладывает border с var() в пустые border-top-color:; — не пишем мусор
+          lines.push(`  ${conv(s)};`);
+        };
         for (const ch of r.style.cssText) { if (ch === "(") d++; if (ch === ")") d--; if (ch === ";" && !d) push(); else cur += ch; }
         push();
+        if (lines.some(l => l.includes("border-bottom-color:")) && !lines.some(l => /^\s*border:\s/.test(l)) && r.selectorText.includes(".r-vcard")) {
+          lines.unshift("  border: 1px solid var(--da-rim);");
+        }
         if (lines.length) { text += `${s} {\n${lines.join("\n")}\n}\n`; rules++; }
       } else if (r.cssRules) {
         const inner = walk(r.cssRules);

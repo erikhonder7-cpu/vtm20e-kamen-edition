@@ -38,8 +38,8 @@ export class VtMActor extends Actor {
     if (upd.img && this.type === "coterie" && data.system?.kind) upd.img = KIND_IMG(data.system.kind);
     if (this.type === "coterie" || this.type === "domain") { this.updateSource(upd); return; }
     const proto = {
-      "prototypeToken.bar1.attribute": "health",
-      "prototypeToken.bar2.attribute": this.type === "werewolf" ? "werewolf.rage" : this.type === "wraith" ? "wraith.pathos" : this.type === "changeling" ? "changeling.glamour" : ["mortal", "demon", "hunter", "mage"].includes(this.type) ? "willpower" : "blood",
+      "prototypeToken.bar1.attribute": this.type === "spirit" ? "spirit.essence" : "health",
+      "prototypeToken.bar2.attribute": this.type === "spirit" ? "spirit.rage" : this.type === "werewolf" ? "werewolf.rage" : this.type === "wraith" ? "wraith.pathos" : this.type === "changeling" ? "changeling.glamour" : ["mortal", "demon", "hunter", "mage"].includes(this.type) ? "willpower" : "blood",
       "prototypeToken.displayBars": CONST.TOKEN_DISPLAY_MODES.OWNER_HOVER,
       "prototypeToken.displayName": CONST.TOKEN_DISPLAY_MODES.OWNER_HOVER
     };
@@ -655,11 +655,11 @@ export class VtMActor extends Actor {
    */
   async faithHeal(type = null) {
     if (this.type !== "demon") return;
-    const h = this.system.health, f = this.system.faith;
+    const h = this.system.health, f = this.system.faith, rel = this.system.earthbound ? (this.system.reliquary?.faith ?? 0) : 0;
     type ??= h.bashing > 0 ? "bashing" : h.lethal > 0 ? "lethal" : null;
     if (!type) { ui.notifications.info(t(h.aggravated > 0 ? "Demon.NoHealAgg" : "Notify.NothingToHeal")); return; }
-    if (f.temporary < 1) { ui.notifications.warn(t("Demon.NoFaith")); return; }
-    await this.update({ "system.faith.temporary": f.temporary - 1 });
+    if (rel < 1 && f.temporary < 1) { ui.notifications.warn(t("Demon.NoFaith")); return; }
+    await this.update(rel >= 1 ? { "system.reliquary.faith": rel - 1 } : { "system.faith.temporary": f.temporary - 1 });
     await this.healDamage(type, type === "bashing" ? h.bashing : 1);
     this.#notice(`<i class="fa-solid fa-fire-flame-curved"></i> ${t(type === "bashing" ? "Demon.HealedBashing" : "Demon.HealedLethal")}`);
   }
@@ -774,8 +774,13 @@ export class VtMActor extends Actor {
     const { disc, power: p, level: lvl } = powerOfKey(Codex, power);
     const name = `${p?.name ?? power}${variant ? ` · ${t(`Fx.Variant.${variant}`)}` : ""}`;
     const cost = blood ?? (Array.isArray(def.cost?.blood) ? def.cost.blood[0] : (def.cost?.blood ?? 0));
+    const willCost = Number(def.cost?.willpower) || 0;
+    if (willCost) {
+      if (this.system.fx?.noWill) { ui.notifications.warn(t("Fx.NoWill")); return null; }
+      if ((this.system.willpower?.temporary ?? 0) < willCost) { ui.notifications.warn(t("Notify.NoWillpower")); return null; }
+    }
     if (cost && !(await this.spendBlood(cost))) return null;
-    if (def.cost?.willpower && !(await this.spendWillpower(def.cost.willpower))) return null;
+    if (willCost && !(await this.spendWillpower(willCost))) return null;
     // «на час» и «до рассвета» — срок по часам хроники (apps/timers.mjs).
     // Превращения занимают 1–3 собственных хода в бою; вне боя становятся готовыми сразу.
     const now = getClock(), until = untilFor(def.mode, { hours: hours ?? (Number(def.hours) || 1), now });
@@ -793,7 +798,7 @@ export class VtMActor extends Actor {
     // только когда обработчик ходов переведёт ActiveEffect в ready=true.
     if (ready) await this.createPowerWeapons(effect);
     const price = [cost && `<i class="fa-solid fa-droplet"></i>${cost}`, def.cost?.willpower && `<i class="fa-solid fa-star"></i>${def.cost.willpower}`].filter(Boolean).join(" ");
-    this.#notice(`<i class="fa-solid fa-wand-sparkles"></i> ${t("Fx.On", { name })}${price ? ` <span class="r-muted">${price}</span>` : ""}`);
+    this.#notice(`<i class="fa-solid fa-wand-sparkles"></i> ${t("Fx.On", { name: foundry.utils.escapeHTML(name) })}${price ? ` <span class="r-muted">${price}</span>` : ""}`);
     return effect;
   }
 
@@ -833,9 +838,10 @@ export class VtMActor extends Actor {
 
   /** Цена следующей точки (01, 07). null — опытом не покупается. */
   xpCost(kind, current, extra = {}) {
-    const X = VTM20.xp, ghoul = this.type === "ghoul";
+    const X = VTM20.xp, ghoul = this.type === "ghoul" || (!!this.system.ghouled?.on && !this.isVampire);
+    const cur1 = Math.max(1, current);
     switch (kind) {
-      case "attribute": return this.system.wraith?.spectre?.on ? current * 3 : X.attribute(current);   // Спектр (Wraith 20, гл. 10): Атрибут × 3
+      case "attribute": return this.system.wraith?.spectre?.on ? cur1 * 3 : X.attribute(cur1);   // Спектр (Wraith 20, гл. 10): Атрибут × 3
       case "ability": return current === 0 ? X.newAbility : X.ability(current);
       case "discipline": {
         if (current === 0) return ghoul ? 20 : X.newDiscipline;
@@ -846,14 +852,14 @@ export class VtMActor extends Actor {
       }
       // краины V20 DA за опыт не покупаются: их точки — точки Колдовства (Codex.krainaRule)
       case "path": return extra.kraina ? null : current === 0 ? (ghoul ? 20 : X.newPath) : (extra.primary ? null : (ghoul ? current * 15 : X.secondaryPath(current)));
-      case "virtue": return X.virtue(current);
+      case "virtue": return X.virtue(cur1);
       // Закостенелый образ (хоумрул «форма зуло», data/zulo.mjs): Путь Метаморфоз — на 2 опыта дороже
-      case "morality": return X.morality(current) + (this.system.morality?.path === "metamorphosis" && zuloOn() && this.hasTrait(ZULO_MERITS.ossified) ? 2 : 0);
-      case "willpower": return this.type === "changeling" ? current * 2 : X.willpower(current);   // C20: Воля × 2
+      case "morality": return X.morality(cur1) + (this.system.morality?.path === "metamorphosis" && zuloOn() && this.hasTrait(ZULO_MERITS.ossified) ? 2 : 0);
+      case "willpower": return this.type === "changeling" ? cur1 * 2 : X.willpower(cur1);   // C20: Воля × 2
       // подменыш (C20, гл. 3): новое Искусство 7, далее × 4; новое Царство 5, далее × 3; Гламур × 3
       case "art": return current >= 5 ? null : current === 0 ? 7 : current * 4;
       case "realm": return current >= 5 ? null : current === 0 ? 5 : current * 3;
-      case "glamour": return current >= 10 ? null : current * 3;
+      case "glamour": return current >= 10 ? null : cur1 * 3;
       // Demon: The Fallen, гл. 6: новое Знание 7 (чужого Дома и Тёмное — 10), Знание × 5, Вера × 7.
       // Привязанные к Земле (Earthbound, гл. 3): новое 6 (чужого Дома 8), Знание × 4, Вера × 6
       case "lore": {
@@ -862,8 +868,8 @@ export class VtMActor extends Actor {
         const near = (Codex.house(this.system.house)?.lores ?? []).includes(extra.key) || (L && !L.house && (!L.dark || eb));
         return eb ? (near ? 6 : 8) : (near ? 7 : 10);
       }
-      case "faith": return current * (this.system.earthbound ? 6 : 7);
-      case "urge": return current * 2;                    // Потребность Привязанного (Earthbound, гл. 3)
+      case "faith": return cur1 * (this.system.earthbound ? 6 : 7);
+      case "urge": return cur1 * 2;                    // Потребность Привязанного (Earthbound, гл. 3)
       // Кровное право дампира (Accursed Heirs, гл. 4): новое — 7, далее текущее × 5, не выше 3
       case "bloodright": return current >= 3 ? null : current === 0 ? 7 : current * 5;
       // Оборотень (W20, гл. 3): Ярость — текущее, Гнозис — текущее × 2 (с нуля — как 1), Дар — уровень × 3 своего списка, × 5 чужого
@@ -939,7 +945,7 @@ export class VtMActor extends Actor {
     if (xp.available < cost) { ui.notifications.warn(t("Notify.NoXp", { cost, have: xp.available })); return null; }
     label ??= doc.name;
     if (confirm && !(await foundry.applications.api.DialogV2.confirm({
-      window: { title: t("Xp.BuyTitle") }, content: `<p>${t("Xp.BuyConfirm", { label, from: cur, to: cur + 1, cost })}</p>`
+      window: { title: t("Xp.BuyTitle") }, content: `<p>${t("Xp.BuyConfirm", { label: foundry.utils.escapeHTML(label), from: cur, to: cur + 1, cost })}</p>`
     }))) return null;
     // начальная Убеждённость растёт вместе со шкалой
     if (sorcKey) await this.update({ "system.sorcerer.numina": this.system.sorcerer.numina.map(n => ({ ...n, ...(n.key === sorcKey ? { dots: cur + 1 } : {}) })) });
@@ -978,6 +984,7 @@ export class VtMActor extends Actor {
 export async function undoDamage(message) {
   const u = message.getFlag(SYSTEM_ID, "undoDamage");
   if (!u || message.getFlag(SYSTEM_ID, "undone")) return;
+  if (!message.isOwner && !game.user.isGM) return ui.notifications.warn(t("Notify.NotOwner", { name: "" }));
   const actor = await fromUuid(u.actor);
   if (!actor?.isOwner) return ui.notifications.warn(t("Notify.NotOwner", { name: actor?.name ?? "" }));
   await actor.update({ "system.health": u.health });

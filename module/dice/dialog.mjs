@@ -76,11 +76,12 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const trio = (path, keys) => keys.map(k => opt(`${path}.${k}`, a.traitLabel(`${path}.${k}`), a.traitValue(`${path}.${k}`)));
     const inner = a.type === "werewolf" ? { label: loc("VTM20.Werewolf.RageGnosis"), options: trio("werewolf", ["rage", "gnosis"]) }
       : a.type === "hunter" ? { label: loc("VTM20.Sheet.Virtues"), options: trio("hunter", ["mercy", "vision", "zeal"]) }
+      : ["wraith", "changeling"].includes(a.type) ? null
       : { label: loc("VTM20.Sheet.Virtues"), options: trio("virtues", ["conscience", "selfControl", "courage"]) };
-    const humane = !["werewolf", "demon", "hunter"].includes(a.type);
+    const humane = !["werewolf", "demon", "hunter", "wraith", "changeling"].includes(a.type);
     const groups1 = [
       { label: loc("VTM20.Sheet.Attributes"), options: Object.keys(VTM20.attributes).map(k => opt(`attributes.${k}`, loc(VTM20.attributes[k].label), s.attributes[k].total)) },
-      inner,
+      ...(inner ? [inner] : []),
       { label: loc("VTM20.Sheet.Other"), options: [
         opt("willpower.permanent", t("Willpower"), s.willpower.permanent),
         ...(humane ? [opt("morality.value", a.traitLabel("morality.value"), s.morality.value)] : [])
@@ -160,7 +161,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const wp = a.system.health.penalty;
     if (wp && v.wounds && !centered(a) && !painless(a)) { pool += wp; bd.push({ label: t("Roll.Wounds"), value: wp }); }
     const arm = a.armor.penalty;
-    if (arm && attr === "dexterity") { pool -= arm; bd.push({ label: t("Roll.ArmorPenalty"), value: -arm }); }
+    if (arm && selectedAttrs.includes("dexterity")) { pool -= arm; bd.push({ label: t("Roll.ArmorPenalty"), value: -arm }); }
     // Изъяны: яркий свет у Сетитов −1 кубик; Цимисхи без родной земли — пул вдвое за каждый день (02)
     if (v.light) { pool -= 1; bd.push({ label: t("Roll.BrightLight"), value: -1 }); }
     const soil = a.system.soilDays ?? 0;
@@ -263,10 +264,10 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
       .concat(meritSit.map(m => ({ label: m.label, key: m.key, value: m.value, dice: !!m.dice, kind: "merit", on: m.on, hint: m.hint })));
     for (const d of diffSit) if (d.on && d.dice && d.kind !== "merit") { pool += d.value; bd.push({ label: d.label, value: d.value }); }
     const diffShift = diffAuto.filter(d => !d.dice).reduce((s, d) => s + d.value, 0) + diffSit.filter(d => d.on && !d.dice).reduce((s, d) => s + d.value, 0);
-    const effDifficulty = Math.clamp(v.difficulty + diffShift, 2, 10);
+    const effDifficulty = Math.max(2, v.difficulty + diffShift);
     return { pool: Math.max(0, pool), breakdown: bd, specialtyName: specs.join(", "), specialtyEligible: specs.length > 0,
       physicalBonus: phys || auto, physicalDisplay: Math.max(Number(phys) || 0, Number(potentialAuto) || 0),
-      physicalPotentialAuto: Number(potentialAuto) || 0, attr, phys: Number(phys) || 0, diffAuto, diffSit, effDifficulty, auto: Number(auto) || 0 };
+      physicalPotentialAuto: Number(potentialAuto) || 0, attr, physAttr, phys: Number(phys) || 0, diffAuto, diffSit, effDifficulty, auto: Number(auto) || 0 };
   }
 
   /** Итоговый пул. Фиксированный пул остаётся базовым, но принимает явные модификаторы окна и пассивные физические кости. */
@@ -274,7 +275,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const v = this.values, cfg = this.cfg;
     if (cfg.pool == null) return c.pool;
     return Math.max(0, cfg.pool + v.bonus + this.#overdraw() + this.#pools().reduce((s, p) => s + p.value, 0)
-      + (v.wounds ? this.actor.system.health.penalty : 0)
+      + (v.wounds && !centered(this.actor) && !painless(this.actor) ? this.actor.system.health.penalty : 0)
       + (v.physical ? c.phys : 0));
   }
 
@@ -343,7 +344,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     // Шансы: тот же пул, что уйдёт в бросок (фиксированный пул сил — со своими модификаторами)
     const pool = this.#rollPool(c);
     const specialty = v.specialty && c.specialtyEligible;
-    const o = odds({ pool, difficulty: c.effDifficulty, specialty, willpower: v.willpower && !this.cfg.noWillpower,
+    const o = odds({ pool, difficulty: c.effDifficulty, extraNeeded: Math.max(0, c.effDifficulty - 10), specialty, willpower: v.willpower && !this.cfg.noWillpower,
       auto: c.auto });
     const chances = chancesView(o);
     return {
@@ -371,7 +372,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
       lightBane: VTM20.lightBane.includes(this.actor.system.clan),
       dayCapAvail: this.dayCapAvailable, dayCapN: this.actor.system.morality?.value ?? 0,
       horridAvail: this.horridAvailable,
-      physicalLabel: c.physicalPotentialAuto > 0 ? t("Roll.AutoSuccess") : c.physicalBonus ? Codex.disciplineLabel(c.attr === "strength" ? "potence" : "celerity") : "",
+      physicalLabel: c.physicalPotentialAuto > 0 ? t("Roll.AutoSuccess") : c.physicalBonus ? Codex.disciplineLabel(c.physAttr === "strength" ? "potence" : "celerity") : "",
       physicalAuto: c.auto > 0,
       messageModes: Object.entries(CONFIG.ChatMessage.modes ?? {}).map(([k, m]) => ({ value: k, label: game.i18n.localize(m.label ?? k), selected: k === v.messageMode }))
     };
@@ -431,7 +432,11 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const od = this.#overdraw();
     const pool = this.#rollPool(c);
     const title = cfg.title || c.breakdown.slice(0, 2).map(x => x.label).join(" + ") || t("Roll.Title");
-    // Цена силы: кровь и воля списываются до броска (V20, гл. 4)
+    // Цена силы: заранее проверяем Волю, чтобы не списать кровь впустую при нехватке Воли (V20, гл. 4)
+    if (v.payWill && cfg.willpowerCost) {
+      if (this.actor.system.fx?.noWill) return ui.notifications.warn(t("Fx.NoWill"));
+      if ((this.actor.system.willpower?.temporary ?? 0) < 1) return ui.notifications.warn(t("Notify.NoWillpower"));
+    }
     const notes = [];
     if (v.payBlood && cfg.bloodCost > 0 && this.actor.hasBlood) {
       if (!(await this.actor.spendBlood(cfg.bloodCost))) return;
@@ -455,7 +460,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
       pool, difficulty: c.effDifficulty, specialty: v.specialty && c.specialtyEligible, specialtyName: c.specialtyName,
       willpower: v.willpower && !cfg.noWillpower, willpowerPaid,
       breakdown: cfg.pool != null
-        ? [...(cfg.breakdown ?? []), ...(v.physical && c.phys ? [{ label: Codex.disciplineLabel(c.attr === "strength" ? "potence" : "celerity"), value: c.phys }] : []), ...(v.physical && c.auto ? [{ label: t("Roll.AutoSuccess"), value: c.auto }] : [])]
+        ? [...(cfg.breakdown ?? []), ...(v.physical && c.phys ? [{ label: Codex.disciplineLabel(c.physAttr === "strength" ? "potence" : "celerity"), value: c.phys }] : []), ...(v.physical && c.auto ? [{ label: t("Roll.AutoSuccess"), value: c.auto }] : [])]
         : c.breakdown,
       kind: cfg.kind ?? "check", messageMode: v.messageMode, whisperAlso: cfg.whisperAlso, auto: c.auto,
       // без провала: Облик ликийца, Лебединая дева, богган (apps/lykeian.mjs)

@@ -541,10 +541,17 @@ openStrategy: () => openStrategy(),
     applyMood(this.element, this.actor);   // голод, раны, ярость — styles/r-mood.css
     playChanges(this.element, this._rPulse); this._rPulse = null;   // капля гаснет, клетка вспыхивает, точка проявляется
     this.#restoreScroll();
-    // AppV2 заменяет только перерисованные части: убираем ворота после создания и лист — до него
+    // AppV2 заменяет только перерисованные части: убираем ворота после создания, лист — до него, и снятые вкладки
     const gated = this.needsCreation;
-    const stale = gated ? Object.keys(this.constructor.PARTS).filter(p => !["header", "gate"].includes(p)) : ["gate"];
+    const stale = gated ? Object.keys(this.constructor.PARTS).filter(p => !["header", "gate"].includes(p)) : [
+      "gate",
+      ...(!this.showVitae ? ["vitae"] : []),
+      ...(this.actor.type === "mortal" || isLost(this.actor) ? ["disciplines"] : [])
+    ];
     for (const part of stale) this.element.querySelector(`[data-application-part="${part}"]`)?.remove();
+    if (!gated && context.tabs && this.tabGroups.primary && !(this.tabGroups.primary in context.tabs)) {
+      this.changeTab("traits", "primary");
+    }
     this.element.classList.toggle("is-gated", gated);
     // Подвал: ночные часы обновляются раз в 20 секунд, без перерисовки листа
     if (this._footTick) clearInterval(this._footTick);
@@ -677,10 +684,10 @@ openStrategy: () => openStrategy(),
     }
     // призрак: Страсти, Оковы, Тёмные Страсти и Шипы — списки строк с полями ввода
     const wr = data.system?.wraith;
-    for (const path of ["passions", "fetters", "consorts", "shadow.darkPassions", "shadow.thorns"]) {
+    for (const path of ["passions", "fetters", "consorts", "shadow.darkPassions", "shadow.thorns", "spectre.psyche.passions"]) {
       const v = wr ? foundry.utils.getProperty(wr, path) : null;
       if (v && !Array.isArray(v)) {
-        const arr = foundry.utils.deepClone(foundry.utils.getProperty(src.wraith, path));
+        const arr = foundry.utils.deepClone(foundry.utils.getProperty(src.wraith, path) ?? []);
         for (const [i, row] of Object.entries(v)) arr[Number(i)] = foundry.utils.mergeObject(arr[Number(i)] ?? {}, row);
         foundry.utils.setProperty(wr, path, arr);
       }
@@ -1067,7 +1074,7 @@ openStrategy: () => openStrategy(),
     const item = VtMActorSheet.#itemOf.call(this, target);
     if (!item) return;
     const ok = await foundry.applications.api.DialogV2.confirm({
-      window: { title: t("Confirm.DeleteTitle") }, content: `<p>${t("Confirm.Delete", { name: item.name })}</p>`
+      window: { title: t("Confirm.DeleteTitle") }, content: `<p>${t("Confirm.Delete", { name: foundry.utils.escapeHTML(item.name ?? "") })}</p>`
     });
     if (ok) await item.delete();
   }

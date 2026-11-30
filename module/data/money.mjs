@@ -262,7 +262,7 @@ export async function openMoney(actor) {
   const lsd = !!allCurrencies()[cur]?.lsd, units = unitsOf(cur);
   const rate = assignatRate();
   const opts = Object.entries(allCurrencies())
-    .map(([k, c]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${game.i18n.localize(c.label)}</option>`).join("");
+    .map(([k, c]) => `<option value="${esc(k)}" ${k === cur ? "selected" : ""}>${esc(game.i18n.localize(c.label))}</option>`).join("");
   const view = moneyView(actor);
   const have = coinsOf(m);
   // Сейчас в кошельке — монетами, как на листе (ливры, су, денье) или одной суммой
@@ -363,8 +363,12 @@ export async function openMoney(actor) {
   }
   if (coin < 0 || paper < 0) return ui.notifications.warn(L("NotEnough"));
   if (coin !== m.amount) {
-    if (lsd) Object.assign(update, coinUpdate(add(have, toLsd(coin - m.amount))));
-    else update["system.money.amount"] = roundMoney(coin, res.currency);
+    if (lsd) {
+      const delta = coin - m.amount;
+      const next = delta >= 0 ? add(have, toLsd(delta)) : payCoins(have, Math.round(-delta * 240));
+      if (!next) return ui.notifications.warn(L("NotEnough"));
+      Object.assign(update, coinUpdate(next));
+    } else update["system.money.amount"] = roundMoney(coin, res.currency);
   }
   if (paper !== (m.paper ?? 0)) update["system.money.paper"] = Math.round(paper);
   if (Object.keys(update).length) await actor.update(update);

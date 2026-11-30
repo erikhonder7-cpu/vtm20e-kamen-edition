@@ -18,7 +18,7 @@ import { openHazard } from "../apps/hazard.mjs";
 import { openHunt } from "../apps/night.mjs";
 import { rollPowerRef, powerByRef } from "../sheets/actor-sheet.mjs";
 import { effectTimer } from "../apps/timers.mjs";
-import { W as werewolfData, feraOf, changeForm, rageActions, regenerate, stepSideways, frenzyCheck, giftOf, useGift, rollRite } from "../apps/werewolf.mjs";
+import { W as werewolfData, feraOf, changeForm, rageActions, regenerate, stepSideways, frenzyCheck, giftOf, riteOf, useGift, rollRite } from "../apps/werewolf.mjs";
 import { H as hunterData, secondSight, edgesView, useEdge } from "../apps/hunter.mjs";
 import { numenOf as sorcNumenOf, useNumen as sorcUseNumen, useRitual as sorcUseRitual } from "../apps/sorcerer.mjs";
 import { paradoxOf, castEffect, castRote, sphereName, aretePool, factionOf, mt, changeQuintessence, paradoxBacklash } from "../apps/mage.mjs";
@@ -729,8 +729,9 @@ export function registerHud() {
     name: "VTM20.Hud.ToggleKey", editable: [{ key: "KeyH" }],
     onDown: () => { if (!enabled()) return false; toggleHud(); return true; }
   });
-  Hooks.once("ready", () => {
+  Hooks.once("ready", async () => {
     if (!enabled()) return;
+    await Codex.load({ texts: false });
     renderHud();
     Hooks.on("collapseSidebar", () => setTimeout(fitHud, 350));
     window.addEventListener("resize", () => requestAnimationFrame(fitHud));

@@ -307,7 +307,7 @@ export function effectMods(actor) {
   for (const { effect, def } of activePowerEffects(actor)) {
     // Превращения, которые ещё идут в бою, видны на листе, но пока не дают механических бонусов.
     if (effect.flags?.[SYSTEM_ID]?.ready === false) { m.list.push(effect); continue; }
-    for (const [k, v] of Object.entries(def.attr ?? {})) m.attr[k] = (m.attr[k] ?? 0) + v;
+    if (def.attr && typeof def.attr === "object") for (const [k, v] of Object.entries(def.attr)) m.attr[k] = (m.attr[k] ?? 0) + v;
     Object.assign(m.set, def.set ?? {});
     for (const [k, v] of Object.entries(def.diff ?? {})) {
       m.diff[k] ??= [];

@@ -98,8 +98,10 @@ export const Codex = {
     if (!this.ready) {
       this._loading ??= Promise.all(FILES.map(async f => {
         const res = await fetch(`${SYSTEM_PATH}/data/${f}.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status} loading data/${f}.json`);
         this[f] = await res.json();
-      })).then(() => { this.ready = true; this._index(); return this; });
+      })).then(() => { this.ready = true; this._index(); return this; })
+        .catch(e => { this._loading = null; throw e; });
       await this._loading;
     }
     if (texts) await this.loadTexts();
@@ -111,14 +113,17 @@ export const Codex = {
     if (this.textsReady) return this;
     this._texts ??= (async () => {
       await this.load({ texts: false });
-      const [d, r] = await Promise.all(["disciplines", "rituals"].map(async f =>
-        (await fetch(`${SYSTEM_PATH}/data/${f}-text.json`)).json()));
+      const [d, r] = await Promise.all(["disciplines", "rituals"].map(async f => {
+        const res = await fetch(`${SYSTEM_PATH}/data/${f}-text.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status} loading data/${f}-text.json`);
+        return res.json();
+      }));
       mergeTexts("disciplines", this.disciplines, d);
       mergeTexts("rituals", this.rituals, r);
       this._daThaum();                    // тексты вернули прежние карточки путей Тауматургии V20 DA — снова заменить
       this.textsReady = true;
       return this;
-    })();
+    })().catch(e => { this._texts = null; throw e; });
     return this._texts;
   },
 
@@ -377,8 +382,9 @@ export const Codex = {
   /** Видимые записи с редакциями: из каждой группы повторов — одна, из самой старшей включённой редакции. */
   _edVisible() {
     const base = baseEdition(), cfg = editionSettings(), alg = this.livingGodsOn();
+    if (this._edSet && this._edBase === base && this._edAlg === alg && this._edCfg === cfg) return this._edSet;
     const stamp = `${base}|${alg}|${JSON.stringify(cfg)}`;
-    if (stamp === this._edStamp) return this._edSet;
+    if (stamp === this._edStamp) { this._edBase = base; this._edAlg = alg; this._edCfg = cfg; return this._edSet; }
     const order = editionOrder(base);
     const rank = (cat, e) => e === "alg" ? (alg && base === "v20da" ? 0.5 : Infinity) : editionOn(cat, e, base, cfg) ? order.indexOf(e) : Infinity;
     const set = new Set();
@@ -391,7 +397,7 @@ export const Codex = {
       }
       if (best) set.add(best);
     }
-    this._edStamp = stamp; this._edSet = set;
+    this._edStamp = stamp; this._edSet = set; this._edBase = base; this._edAlg = alg; this._edCfg = cfg;
     return set;
   },
 
@@ -480,12 +486,12 @@ export const Codex = {
   powersUpTo(key, level) {
     const d = this.disciplines[key];
     if (!d) return [];
-    return d.powers.filter(p => p.level <= level && this.visible(p));
+    return (d.powers ?? []).filter(p => p.level <= level && this.visible(p));
   },
 
   /** Путь магии крови по имени внутри Дисциплины. */
   bloodPath(disc, name) {
-    return this.disciplines[disc]?.paths.find(p => p.name === name || p.aliases?.includes(name)) ?? null;
+    return this.disciplines[disc]?.paths?.find(p => p.name === name || p.aliases?.includes(name)) ?? null;
   },
 
   /** Кланы по группам для выпадающего списка. */

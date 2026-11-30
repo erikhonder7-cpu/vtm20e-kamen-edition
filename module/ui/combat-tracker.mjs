@@ -67,6 +67,7 @@ export function registerCombatTracker() {
       }
       const icons = STATES.filter(s => st.has(s.id)).map(s => `<i class="fa-solid ${s.icon} r-ct-state" data-tooltip="${t(`Status.${s.id.slice(2)}`)}"></i>`).join("");
       line.innerHTML = parts.join("") + icons;
+      li.querySelector(".r-ct-line")?.remove();
       li.querySelector(".token-name")?.append(line);
     }
   });

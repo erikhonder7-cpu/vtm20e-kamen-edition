@@ -139,10 +139,11 @@ function whoOf(o) {
 /** Подробно о занимающем должность — для карточки персонажа на доске: Статус, домен, заметка ведущего;
  *  происхождение (сир, секта, образ, возраст) — тем, кому лист открыт хотя бы для наблюдения. */
 export function officeDetail(seatId, officeId) {
-  const s = readSeats().seats[seatId];
-  const o = s && allOffices(s).find(x => x.id === officeId);
+  const s = readSeats().seats[seatId], gm = game.user.isGM;
+  if (!s || (!s.enabled && !gm)) return null;
+  const o = allOffices(s).find(x => x.id === officeId);
   if (!o) return null;
-  const a = o.actorId ? game.actors.get(o.actorId) : null, gm = game.user.isGM;
+  const a = o.actorId ? game.actors.get(o.actorId) : null;
   const see = !!a && (gm || a.testUserPermission(game.user, "OBSERVER"));
   const d = a?.system.details ?? {};
   const spots = citySpots(), dom = o.domain ? [...spots.zones, ...spots.markers].find(x => x.kind === o.domain.kind && x.id === o.domain.id) : null;
@@ -152,9 +153,8 @@ export function officeDetail(seatId, officeId) {
 }
 /** Сводка поселения для досок модулей (Русь: роспись дворов и грамота поселения): разделы с должностями, вассалы. */
 export function seatSummary(id) {
-  const all = readSeats(), s = all.seats[id];
-  if (!s) return null;
-  const gm = game.user.isGM;
+  const all = readSeats(), s = all.seats[id], gm = game.user.isGM;
+  if (!s || (!s.enabled && !gm)) return null;
   return {
     id: s.id, name: seatName(s), rule: s.rule || "prince", ruleLabel: ruleLabel(s), head: headOf(s), headWho: whoOf(headGroupOf(s).offices[0]), main: headGroupOf(s).id,
     liege: all.seats[s.liege] && (all.seats[s.liege].enabled || gm) ? { id: s.liege, name: seatName(all.seats[s.liege]) } : null,
@@ -200,7 +200,8 @@ export async function addSeat(name) {
 
 /** Строка о дворе для карточки места на карте. */
 export function courtLine(s) {
-  const all = readSeats().seats, liege = all[s.liege];
+  const all = readSeats().seats, gm = game.user.isGM, rawLiege = all[s.liege];
+  const liege = rawLiege && (rawLiege.enabled || gm) ? rawLiege : null;
   const head = headOf(s);
   return [ruleLabel(s) + (head ? `: ${head}` : ""), liege ? t(`Court.Rel.${s.relation || "vassal"}Of`, { name: seatName(liege) }) : ""].filter(Boolean).join(" · ");
 }
@@ -250,7 +251,7 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
     };
     // поселения слева: выбранное, форма власти, глава, зависимость
     const seats = visible.map(s => ({ id: s.id, name: seatName(s), active: s.id === this.seat, off: !s.enabled,
-      rule: ruleLabel(s), head: headOf(s), liege: all.seats[s.liege] ? seatName(all.seats[s.liege]) : "",
+      rule: ruleLabel(s), head: headOf(s), liege: all.seats[s.liege] && (all.seats[s.liege].enabled || gm) ? seatName(all.seats[s.liege]) : "",
       icon: s.relation === "vassal" && s.liege ? "fa-chess-pawn" : s.rule === "council" ? "fa-users" : s.rule === "free" ? "fa-flag" : "fa-crown" }));
     if (!c) return { gm, empty: true, seats };
     // разделы — своя структура поселения, по порядку; главный помечен короной
@@ -278,7 +279,7 @@ class Court extends HandlebarsApplicationMixin(ApplicationV2) {
         rules: RULES.filter(r => !da || !["sabbat", "anarch"].includes(r)).map(r => ({ value: r, label: t(`Court.Rule.${r}`), selected: (c.rule || "prince") === r })),
         ruleLabel: ruleLabel(c), customRule: c.rule === "custom", ruleName: c.ruleName ?? "",
         lieges: Object.values(all.seats).filter(s => s.id !== c.id && (s.enabled || gm)).map(s => ({ value: s.id, label: seatName(s), selected: c.liege === s.id })),
-        liegeLabel: all.seats[c.liege] ? seatName(all.seats[c.liege]) : "",
+        liegeLabel: all.seats[c.liege] && (all.seats[c.liege].enabled || gm) ? seatName(all.seats[c.liege]) : "",
         relations: RELATIONS.map(r => ({ value: r, label: t(`Court.Rel.${r}`), selected: (c.relation || "vassal") === r })),
         relLabel: t(`Court.Rel.${c.relation || "vassal"}`), vassals
       },

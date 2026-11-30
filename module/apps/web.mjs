@@ -241,10 +241,17 @@ class ChronicleWeb extends HandlebarsApplicationMixin(ApplicationV2) {
       this.#pos[drag.key] = toSvg(ev);
       root.querySelector(".r-web-stage").innerHTML = this.#svg();
     };
-    const up = async () => {
+    const stopDrag = () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
-      const d = drag; drag = null;
+      window.removeEventListener("pointercancel", cancel);
+      drag = null;
+    };
+    const cancel = () => stopDrag();
+    const up = async () => {
+      const d = drag;
+      stopDrag();
+      if (!d) return;
       if (d.moved) { this.#pos[d.key] = { x: Math.round(this.#pos[d.key].x), y: Math.round(this.#pos[d.key].y) }; await this.#saveLayout(); return; }
       const twice = last.key === d.key && Date.now() - last.at < 400;
       last = { key: d.key, at: Date.now() };
@@ -252,6 +259,7 @@ class ChronicleWeb extends HandlebarsApplicationMixin(ApplicationV2) {
       this.selected = this.selected === d.key ? null : d.key;
       this.render();
     };
+    this._stopDrag = stopDrag;
     root.addEventListener("pointerdown", ev => {
       const g = ev.target.closest(".r-web-n");
       if (!g || ev.button !== 0 || drag) return;
@@ -259,11 +267,13 @@ class ChronicleWeb extends HandlebarsApplicationMixin(ApplicationV2) {
       drag = { key: g.dataset.node, moved: false, start: { x: ev.clientX, y: ev.clientY } };
       window.addEventListener("pointermove", move);
       window.addEventListener("pointerup", up);
+      window.addEventListener("pointercancel", cancel);
     });
     this.hook = Hooks.on("updateActor", () => this.render());
   }
 
   async close(options) {
+    this._stopDrag?.();
     Hooks.off("updateActor", this.hook);
     return super.close(options);
   }

@@ -603,10 +603,12 @@ export async function regainGnosis(actor) {
   if (pick === "hunt") return done(perm);
   if (pick === "deal") return done(cur + 1);
   const meditate = pick === "meditate";
-  if (meditate) await actor.setFlag(game.system.id, "meditation", { week, night, days: (sameWeek ? med.days ?? 0 : 0) + 1 });
   return RollDialog.prompt(actor, { title: t(meditate ? "GnosisMeditate" : "GnosisStory"), trait1: meditate ? "attributes.wits" : "attributes.charisma",
     trait2: "abilities.enigmas", difficulty: meditate ? diff : 6, diffNote: t(meditate ? "GnosisMeditateNote" : "GnosisStoryNote"),
-    onRolled: async r => { const s = r?.successes ?? 0; if (s > 0) await done(cur + s, meditate ? t("GnosisHours", { n: Math.min(s, perm - cur) }) : ""); } });
+    onRolled: async r => {
+      if (meditate) await actor.setFlag(game.system.id, "meditation", { week, night, days: (sameWeek ? med.days ?? 0 : 0) + 1 });
+      const s = r?.successes ?? 0; if (s > 0) await done(cur + s, meditate ? t("GnosisHours", { n: Math.min(s, perm - cur) }) : "");
+    } });
 }
 
 /**

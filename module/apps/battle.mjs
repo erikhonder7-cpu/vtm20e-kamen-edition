@@ -78,8 +78,8 @@ class BattleApp extends HandlebarsApplicationMixin(ApplicationV2) {
       this._dropBound = this.element;
       this.element.addEventListener("dragover", ev => ev.preventDefault());
       this.element.addEventListener("drop", async ev => {
-        const data = TextEditor.getDragEventData?.(ev) ?? JSON.parse(ev.dataTransfer.getData("text/plain") || "{}");
-        if (data.type !== "Actor") return;
+        const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(ev);
+        if (data?.type !== "Actor" || !data.uuid) return;
         const b = state(); if (!b.fighters.some(f => f.uuid === data.uuid)) b.fighters.push({ uuid: data.uuid, spent: {} }); save(b);
       });
     }

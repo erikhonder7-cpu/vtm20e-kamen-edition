@@ -11,9 +11,12 @@ import { linkifyPage } from "./atlas-links.mjs";
 /** Страницы журнала появляются и при перелистывании, и при прокрутке — каждой новой странице: ссылки на карточки, потом подсказки. */
 async function glossPages(el, line) {
   for (const page of el.querySelectorAll(".journal-page-content")) {
-    if (page.dataset.rGloss) continue;
-    await linkifyPage(page, line);
-    applyGlossary(page, line, ".journal-page-content");
+    if (page.dataset.rGloss || page.dataset.rGlossing) continue;
+    page.dataset.rGlossing = "1";
+    try {
+      await linkifyPage(page, line);
+      applyGlossary(page, line, ".journal-page-content");
+    } finally { delete page.dataset.rGlossing; }
   }
 }
 
@@ -40,5 +43,9 @@ export function registerJournalSkin() {
       el._rGlossObs = new MutationObserver(() => glossPages(el, line));
       el._rGlossObs.observe(el, { childList: true, subtree: true });
     }
+  });
+  Hooks.on("closeJournalEntrySheet", app => {
+    const el = app.element;
+    if (el?._rGlossObs) { el._rGlossObs.disconnect(); el._rGlossObs = null; }
   });
 }

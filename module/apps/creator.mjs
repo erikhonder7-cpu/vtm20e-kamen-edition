@@ -58,7 +58,7 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
       sire: s.details.sire, sect: s.details.sect || "", sectKey: Codex.sectKey(s.details.sect),
       clan: s.clan ?? "brujah", clanChoice: s.clanChoice ?? "", weaknessNote: s.weaknessNote ?? "",
       clanOrigin: s.clanOrigin ?? "", originDiscs: [...(s.originDisciplines ?? [])],
-      domitor: s.domitor ?? "", path: VTM20.isDarkAges() && Codex.path?.("dorogaChelovechnosti") ? "dorogaChelovechnosti" : "humanity",
+      domitor: s.domitor ?? "", path: actor.type === "vampire" && VTM20.isDarkAges() && Codex.path?.("dorogaChelovechnosti") ? "dorogaChelovechnosti" : "humanity",
       // вид гуля (V20, гл. 7): вассал, независимый, ревенант (семья), дампир (Accursed Heirs) — выбирается в мастере
       ghoulType: s.ghoulType || "vassal", family: s.family || "",
       // донор гуля (V20, гл. 7): клан домитора задаёт «клановые» Дисциплины вассала, поколение — предел уровня Дисциплины

@@ -133,7 +133,11 @@ function drip() {
 function applyLook() {
   document.body.classList.toggle("r-pause-drop", enabled());
   if (enabled() && game.paused) show();
-  else document.getElementById(ID)?.remove();
+  else {
+    clearInterval(ticker); ticker = null;
+    clearTimeout(leaving); leaving = null;
+    document.getElementById(ID)?.remove();
+  }
 }
 
 export function registerPause() {

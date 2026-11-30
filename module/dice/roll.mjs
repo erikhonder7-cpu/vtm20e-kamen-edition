@@ -40,17 +40,22 @@ function tormentSplit(values, difficulty, torment) {
   const low = left.filter(v => v <= torment).length;
   return { low, high: left.length - low };
 }
-/** Доля бросков, где сработает высокая Мука по errata (перебором, для окна броска). */
+const TORMENT_ODDS_CACHE = new Map();
+/** Доля бросков, где сработает высокая Мука по errata (с кэшем по параметрам, для окна броска). */
 export function tormentOdds(pool, difficulty, torment, n = 4000) {
   pool = Math.max(0, Math.min(40, Math.floor(pool)));
   if (!pool) return 0;
+  const key = `${pool}|${difficulty}|${torment}|${n}`;
+  if (TORMENT_ODDS_CACHE.has(key)) return TORMENT_ODDS_CACHE.get(key);
   let hit = 0;
   for (let i = 0; i < n; i++) {
     const v = Array.from({ length: pool }, () => 1 + Math.floor(Math.random() * 10));
     const s = tormentSplit(v, difficulty, torment);
     if (s.low > s.high) hit++;
   }
-  return hit / n;
+  const res = hit / n;
+  TORMENT_ODDS_CACHE.set(key, res);
+  return res;
 }
 
 export function evaluate(values, { difficulty = 6, specialty = false, willpower = false, extraNeeded = 0, noBotch = false, auto = 0, cursed = false, lose = 0, spareOnes = 0 } = {}) {
@@ -78,11 +83,12 @@ export function evaluate(values, { difficulty = 6, specialty = false, willpower 
  * успех воли и автоуспехи не отменяются; провал — ни одного успеха на кубах и хотя бы одна единица.
  * @returns {{success:number, failure:number, botch:number, mean:number}|null} доли 0…1 и среднее число успехов
  */
-export function odds({ pool = 0, difficulty = 6, specialty = false, willpower = false, auto = 0, noBotch = false } = {}) {
+export function odds({ pool = 0, difficulty = 6, specialty = false, willpower = false, auto = 0, extraNeeded = 0, noBotch = false } = {}) {
   const diff = Math.clamp(difficulty, 2, 10);
   const n = Math.max(0, Math.min(40, Math.floor(pool)));
   const sure = (willpower ? 1 : 0) + (auto || 0);
-  if (!n) return { success: sure ? 1 : 0, failure: sure ? 0 : 1, botch: 0, mean: sure };
+  const need = Math.max(0, Math.floor(extraNeeded || 0));
+  if (!n) { const net = Math.max(0, sure - need); return { success: net ? 1 : 0, failure: net ? 0 : 1, botch: 0, mean: net }; }
   const pOne = .1, pTen = .1, pHit = (10 - diff) / 10, pMiss = 1 - pOne - pTen - pHit;   // 10 — всегда успех
   const tenVal = specialty ? 2 : 1;
   // состояние: «успехи на кубах|единицы|был ли хоть один успех»
@@ -102,7 +108,7 @@ export function odds({ pool = 0, difficulty = 6, specialty = false, willpower = 
   const out = { success: 0, failure: 0, botch: 0, mean: 0 };
   for (const [k, p] of st) {
     const [r, o, h] = k.split("|").map(Number);
-    const net = Math.max(0, r - o) + sure;
+    const net = Math.max(0, Math.max(0, r - o) + sure - need);
     out.mean += p * net;
     if (net > 0) out.success += p;
     else if (!noBotch && !h && o > 0 && !sure) out.botch += p;
@@ -382,8 +388,9 @@ export async function soakAndApply(target, amount, damageType, { soak = true, fa
     return 0;
   }
   // Туманная форма неуязвима для обычного физического урона; силы и сверхъестественные эффекты проходят.
+  const targetName = foundry.utils.escapeHTML(target.name ?? "");
   if ((target.system.fx?.mistForm || target.system.fx?.shadowForm) && !supernatural && !fire && !sun) {
-    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: target }), content: `<div class="r-notice">${t("Fx.MistPhysicalImmune", { name: target.name })}</div>` });
+    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: target }), content: `<div class="r-notice">${t("Fx.MistPhysicalImmune", { name: targetName })}</div>` });
     return 0;
   }
   // Огненные/солнечные пулы уменьшаются на одну кость в rollDamage; фиксированные уровни опасностей отмечаются в окне как ручная поправка.
@@ -398,9 +405,9 @@ export async function soakAndApply(target, amount, damageType, { soak = true, fa
     damageType = "bashing";
     ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: target }), content: `<div class="r-notice"><i class="fa-solid fa-gun"></i> ${t("Combat.BulletBashing")}</div>` });
   }
-  // Смертному огонь, клыки и когти наносят тяжёлые повреждения, а не губительные (04)
-  const tough = target.isVampire || target.type === "werewolf" || (["creature", "spirit"].includes(target.type) && target.system.supernatural);
-  if (damageType === "aggravated" && !tough) {
+  // Смертному огонь, клыки и когти наносят тяжёлые повреждения, а не губительные (04); сверхъестественные виды получают губительные
+  const isMortalBody = ["mortal", "hunter", "mage"].includes(target.type) || (target.type === "creature" && !target.system.supernatural);
+  if (damageType === "aggravated" && isMortalBody) {
     damageType = "lethal";
     ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: target }), content: `<div class="r-notice"><i class="fa-solid fa-person"></i> ${t("Combat.MortalAggravated")}</div>` });
   }
@@ -426,20 +433,20 @@ export async function soakAndApply(target, amount, damageType, { soak = true, fa
   }
   if (damageType === "bashing" && target.isVampire) left = Math.floor(left / 2);
   // ошеломление: повреждений больше Выносливости (у сверхъестественных — +2)
-  const stunAt = target.system.attributes.stamina.total + (target.hasBlood ? 2 : 0);
+  const stunAt = target.system.attributes.stamina.total + (target.hasBlood || !isMortalBody ? 2 : 0);
   if (left > 0) await target.applyDamage(left, damageType);
   else ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: target }), content: `<div class="r-notice"><i class="fa-solid fa-shield"></i> ${t("Notify.NoDamage")}</div>` });
   // Слияние с камнем: одна атака на 3+ тяжёлых (и тяжелее) выбрасывает Горгулью из камня
   if (target.system.fx?.stoneMeld && left >= 3 && damageType !== "bashing") {
     const fx = target.powerEffects?.find(e => e.def?.stoneMeld);
     if (fx) await target.endPower(fx.effect, { quiet: true });
-    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: target }), content: `<div class="r-notice is-warn"><i class="fa-solid fa-cubes-stacked"></i> ${t("TP.StoneEject", { name: target.name })}</div>` });
+    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: target }), content: `<div class="r-notice is-warn"><i class="fa-solid fa-cubes-stacked"></i> ${t("TP.StoneEject", { name: targetName })}</div>` });
   }
   // огонь и солнце по вампиру — предложить проверку Ротшрека (V20, таблица раздражителей: жжёт огонь 8, прямое солнце 9)
   if ((fire || sun) && target.isVampire && left > 0 && !target.statuses?.has("r-rotschreck")) {
     const { selfCheck } = await import("../apps/target-powers.mjs");
     const n = sun ? 9 : 8;
-    await selfCheck(target, "rotschreck", n, t(sun ? "Combat.FearSun" : "Combat.FearFire", { name: target.name, n }));
+    await selfCheck(target, "rotschreck", n, t(sun ? "Combat.FearSun" : "Combat.FearFire", { name: targetName, n }));
   }
   if (left > stunAt) {
     ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: target }), content: `<div class="r-notice is-warn"><i class="fa-solid fa-star"></i> ${t("Notify.Stunned")}</div>` });
@@ -499,9 +506,9 @@ async function onLoseWill(message, state, permanent) {
   const w = actor.system.willpower;
   if (permanent) await actor.update({ "system.willpower.permanent": Math.max(0, w.permanent - 1), "system.willpower.temporary": Math.min(w.temporary, Math.max(0, w.permanent - 1)) });
   else if (!(await actor.spendWillpower(1))) return;
-  await message.setFlag(SYSTEM_ID, "roll", { ...state, extra: { ...(state.extra ?? {}), willLost: true } });
-  await message.update({ content: await renderCard({ ...state, extra: { ...(state.extra ?? {}), willLost: true } }, actor) });
-  ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="r-notice is-warn"><i class="fa-solid fa-star"></i> ${t(permanent ? "Magic.LostWillPermanent" : "Magic.LostWill", { name: actor.name })}</div>` });
+  const next = { ...state, extra: { ...(state.extra ?? {}), willLost: true } };
+  if (message.isOwner) await message.update({ [`flags.${SYSTEM_ID}.roll`]: next, content: await renderCard(next, actor) });
+  ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="r-notice is-warn"><i class="fa-solid fa-star"></i> ${t(permanent ? "Magic.LostWillPermanent" : "Magic.LostWill", { name: foundry.utils.escapeHTML(actor.name ?? "") })}</div>` });
 }
 
 /** «Наложить» состояние после проваленной проверки: бешенство, Ротшрек или Безумие страсти — на лист, карточка помечается. */
@@ -510,8 +517,8 @@ async function onSuccumb(message, state) {
   if (!actor?.isOwner) return ui.notifications.warn(t("Notify.NotOwner", { name: actor?.name ?? "" }));
   const id = `r-${state.kind}`, extra = { ...(state.extra ?? {}), succumbed: true };
   if (!actor.statuses?.has(id)) await actor.toggleStatusEffect?.(id, { active: true });
-  await message.setFlag(SYSTEM_ID, "roll", { ...state, extra });
-  await message.update({ content: await renderCard({ ...state, extra }, actor) });
+  const next = { ...state, extra };
+  if (message.isOwner) await message.update({ [`flags.${SYSTEM_ID}.roll`]: next, content: await renderCard(next, actor) });
 }
 
 async function onDamage(message, state) {

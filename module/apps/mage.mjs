@@ -384,6 +384,7 @@ export async function mageCardAction(message, action) {
     return null;
   }
   if (x.burned) return null;
+  if (!message.isOwner && !game.user.isGM) return ui.notifications.warn(game.i18n.localize("VTM20.Notify.GMOnly"));
   if (!a.isOwner) return ui.notifications.warn(game.i18n.format("VTM20.Notify.NotOwner", { name: a.name }));
   const { evaluate } = await import("../dice/roll.mjs");
   const burn = burnOf(evaluate(state.values, state).successes ?? 0);

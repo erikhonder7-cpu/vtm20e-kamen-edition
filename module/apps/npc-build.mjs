@@ -326,7 +326,7 @@ const BUILD = {
     const domGen = ctx.power.tier >= 4 ? 6 : ctx.power.tier >= 3 ? 7 : 10, cap = domGen >= 8 ? 1 : domGen === 7 ? 2 : 3;
     const list = type === "vassal" ? ["potence", ...clanDisciplines(clan)] : ["potence", "fortitude", "celerity", "auspex", "presence", "obfuscate", "dominate", "animalism"];
     const d = discs(list, ctx.role, 1, cap, Math.max(0, ctx.power.add.power), cap, { potence: 1 });
-    const sys = { ...baseSystem(ctx, c, { type: "ghoul" }), ghoulType: type, domitorClan: type === "vassal" ? Codex.clanName(clan) : "", domitorGeneration: domGen, blood: { value: 1 + Math.floor(Math.random() * 2), max: 2 } };
+    const sys = { ...baseSystem(ctx, c, { type: "ghoul" }), ghoulType: type, domitorClan: type === "vassal" ? clan : "", domitorGeneration: domGen, blood: { value: 1 + Math.floor(Math.random() * 2), max: 2 } };
     return { actor: "ghoul", img: "ghoul", system: sys, items: [...discItems(d), ...bgItems(c)], c, powers: discView(d), powersLabel: t("NpcGen.Disciplines"),
       traits: [[t("Humanity"), sys.morality.value], [t("Willpower"), sys.willpower.permanent], [t("NpcGen.BloodPool"), `${sys.blood.value}/2`]],
       tags: [loc(`VTM20.GhoulType.${type}`), type === "vassal" ? Codex.clanName(clan) : ""].filter(Boolean) };
@@ -738,7 +738,8 @@ function wraithNpc(ctx, p, mode) {
     while (left > 0) { const r = pick(out); if (r.value < 5) { r.value++; left--; } } return out; };
   const why = pickN(WR_WHY, 3);
   const passions = rows(3, mode === "spectre" ? 10 : (D.creation?.passions ?? 10), i => ({ text: why[i][0], emotion: why[i][1], value: 1 }));
-  const fetters = mode === "spectre" && !["mortwight", "doppelganger"].includes(p.caste) ? [] : rows(3, 10, i => ({ text: pickN(WR_FETTERS, 3)[i], value: 1, resolved: false }));
+  const fet = pickN(WR_FETTERS, 3);
+  const fetters = mode === "spectre" && !["mortwight", "doppelganger"].includes(p.caste) ? [] : rows(3, 10, i => ({ text: fet[i], value: 1, resolved: false }));
   const memoriam = c.bgs[(D.backgrounds ?? []).find(b => b.en === "Memoriam")?.name] ?? 0;
   const angstRoll = Math.min(will, Math.max(1, Array.from({ length: will }, () => Math.ceil(Math.random() * 10)).filter(v => v >= 6).length));
   const arch = pick(D.shadowArchetypes ?? [{ name: "" }]);

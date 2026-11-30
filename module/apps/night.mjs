@@ -135,14 +135,14 @@ class HuntDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const selfC = a.traitValue("virtues.selfControl");
     const hungry = a.hasBlood && a.system.blood.value < 7 - selfC;
     return rollPool({
-      actor: a, title: t("Hunt.Title", { name: "" }).replace(/:\s*$/, ""), subtitle: `${this.place ? `${this.place.name} · ` : ""}${t(`Hunt.Ground.${v.ground}`)} · ${t(`Hunt.Method.${v.method}`)}`,
+      actor: a, title: t("Hunt.Title", { name: "" }).replace(/:\s*$/, ""), subtitle: `${this.place ? `${this.place.name} · ` : ""}${huntGroundLabel(v.ground)} · ${huntMethodLabel(v.method)}`,
       pool: c.pool, difficulty: c.diff, breakdown: c.bd, kind: "hunt", messageMode: v.messageMode, extra: { method: v.method, hungry },
       notes: [
-        ...(this.place ? [`<i class="fa-solid fa-map-location-dot"></i> ${t("Hunt.PlaceNote", { name: this.place.name })}`] : []),
-        ...(this.domainState === "foreign" ? [`<i class="fa-solid fa-crown"></i> ${t("Hunt.ForeignNote", { owner: this.place.owner.name })}`] : []),
+        ...(this.place ? [`<i class="fa-solid fa-map-location-dot"></i> ${t("Hunt.PlaceNote", { name: foundry.utils.escapeHTML(this.place.name ?? "") })}`] : []),
+        ...(this.domainState === "foreign" && this.place?.owner?.name ? [`<i class="fa-solid fa-crown"></i> ${t("Hunt.ForeignNote", { owner: foundry.utils.escapeHTML(this.place.owner.name) })}`] : []),
         ...(this.place?.masq ? [`<i class="fa-solid fa-mask"></i> ${t("Hunt.MasqNote", { n: this.place.masq })}`] : []),
         ...(hungry ? [`<i class="fa-solid fa-face-angry"></i> ${t("Hunt.Hungry", { n: 7 - selfC })}`] : []),
-        ...(a.system.clan === "ventrue" && a.system.weaknessNote ? [`<i class="fa-solid fa-wine-glass"></i> ${t("Hunt.Ventrue", { taste: a.system.weaknessNote })}`] : []),
+        ...(a.system.clan === "ventrue" && a.system.weaknessNote ? [`<i class="fa-solid fa-wine-glass"></i> ${t("Hunt.Ventrue", { taste: foundry.utils.escapeHTML(a.system.weaknessNote) })}`] : []),
         ...(a.system.clan === "giovanni" ? [`<i class="fa-solid fa-skull"></i> ${t("Hunt.Giovanni")}`] : [])
       ]
     });

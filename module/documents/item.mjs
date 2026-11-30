@@ -89,10 +89,10 @@ export class VtMItem extends Item {
       for (const o of this.actor.items.filter(i => i.type === "thaumPath" && i.id !== this.id && i.system.discipline === this.system.discipline && i.system.primary))
         o.update({ "system.primary": false });
     }
-    // основной путь подняли сами — Дисциплина за ним (пока путь не достиг 5)
+    // основной путь подняли сами — Дисциплина за ним (пока Дисциплина не выше 5)
     if (this.system.primary && foundry.utils.hasProperty(changed, "system.value") && !this.#kraina()) {
       const disc = this.actor.items.find(i => i.type === "discipline" && i.system.key === this.system.discipline);
-      if (disc && this.system.value < 5 && disc.system.value !== this.system.value) disc.update({ "system.value": this.system.value });
+      if (disc && disc.system.value <= 5 && disc.system.value !== this.system.value) disc.update({ "system.value": this.system.value });
     }
   }
 

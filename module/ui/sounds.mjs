@@ -158,8 +158,8 @@ export function registerSounds() {
     if (!ready) return;
     const blood = foundry.utils.getProperty(changes, "system.blood.value");
     if (typeof blood === "number" && blood < (actor.system.blood?.value ?? 0)) playSound("blood");
-    const will = foundry.utils.getProperty(changes, "system.willpower.value");
-    if (typeof will === "number" && will < (actor.system.willpower?.value ?? 0)) playSound("will");
+    const will = foundry.utils.getProperty(changes, "system.willpower.temporary");
+    if (typeof will === "number" && will < (actor.system.willpower?.temporary ?? 0)) playSound("will");
     const h = foundry.utils.getProperty(changes, "system.health"), cur = actor.system.health;
     if (h && cur) {
       const next = { bashing: h.bashing ?? cur.bashing ?? 0, lethal: h.lethal ?? cur.lethal ?? 0, aggravated: h.aggravated ?? cur.aggravated ?? 0 };

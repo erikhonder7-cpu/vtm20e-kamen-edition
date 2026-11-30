@@ -167,10 +167,14 @@ export const city = () => S.state.cities[S.state.current] ?? Object.values(S.sta
 const mine = () => (S.privates[city().id] ??= []);
 const preset = () => S.presets[city().preset];
 function save({ world = game.user.isGM, own = true } = {}) {
+  S.dirtyWorld ||= !!world;
+  S.dirtyOwn ||= !!own;
   clearTimeout(S.saveTimer);
   S.saveTimer = setTimeout(async () => {
-    if (world && game.user.isGM) { S.echo = JSON.stringify(S.state); await game.settings.set(SYSTEM_ID, "cityMap", S.state); }
-    if (own) await game.user.setFlag(SYSTEM_ID, "cityMarks", S.privates);
+    const w = S.dirtyWorld, o = S.dirtyOwn;
+    S.dirtyWorld = false; S.dirtyOwn = false;
+    if (w && game.user.isGM) { S.echo = JSON.stringify(S.state); await game.settings.set(SYSTEM_ID, "cityMap", S.state); }
+    if (o) await game.user.setFlag(SYSTEM_ID, "cityMarks", S.privates);
   }, 250);
 }
 
@@ -1308,13 +1312,18 @@ export function registerCityMap() {
     drawChars();
     if (!document.activeElement?.closest?.(`#${ID} .rc-body`)) drawBody();
   });
-  // Домен-актёр появился, сменил хозяина или зону, удалён — цвет зоны и карточка (план 1)
-  const domainChanged = actor => {
+  // Домен или персонаж появился/удалён — обновить зоны, фишки и список
+  const actorListChanged = actor => {
+    if (!S.map) return;
+    if (actor.type === "domain") drawOverlay();
+    else drawChars();
+    if (!document.activeElement?.closest?.(`#${ID} .rc-body`)) drawBody();
+  };
+  Hooks.on("createActor", actorListChanged);
+  Hooks.on("updateActor", actor => {
     if (!S.map || actor.type !== "domain") return;
     drawOverlay();
     if (!document.activeElement?.closest?.(`#${ID} .rc-body`)) drawBody();
-  };
-  Hooks.on("createActor", domainChanged);
-  Hooks.on("updateActor", domainChanged);
-  Hooks.on("deleteActor", domainChanged);
+  });
+  Hooks.on("deleteActor", actorListChanged);
 }

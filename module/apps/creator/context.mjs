@@ -87,7 +87,7 @@ export class ContextCreator {
     if (this.rules.virt) add(t("Sheet.Virtues"), rem.virt, this.rules.virt, "advantages");
     if (this.isWerewolf) { const slots = this.giftSlots; add(loc("VTM20.GarouCr.Gifts"), slots.filter(s => !st.ww.gifts[s.key]).length, slots.length, "gifts"); }
     add(t("Creator.Freebies"), rem.free, this.freeTotal, "freebies");
-    if (st.xpTotal) add(t("Sheet.Experience"), rem.xp, st.xpTotal, "freebies");
+    if (st.xpTotal) add(t("Sheet.Experience"), rem.xp, st.xpTotal, "xp");
     const gen = this.type === "vampire" ? VTM20.baseGeneration() - Math.min(5, this.value("bg", "Поколение")) : null;
     ctx.patent = {
       img: this.actor.img, name: st.name, concept: st.concept, sect: st.sect, sectSym: Codex.sectSymbol(st.sect),
@@ -370,7 +370,7 @@ export class ContextCreator {
         kind, key: k, label, group, value,
         added: mode === "free" ? (scalar(kind) ? st.free[kind] ?? 0 : st.free[kind]?.[k] ?? 0)
           : (scalar(kind) ? st.xp[kind] : st.xp[kind]?.[k] ?? 0),
-        price: mode === "free" ? cost[kind] : this.xpCostOf(kind, k, value, 1)
+        price: mode === "free" ? (kind === "bg" ? cost[kind] * this.bgWeight(k) : cost[kind]) : this.xpCostOf(kind, k, value, 1)
       });
       const list = [
         ...ctx.attrGroups.flatMap(g => g.list.filter(x => !x.locked).map(x => row("attr", x.key, x.label, t("Creator.Step.attributes"), x.value))),
@@ -482,13 +482,13 @@ export class ContextCreator {
           ...w.shadow.thorns.map(x => ({ label: (wraithData().thorns ?? []).find(t2 => t2.key === x.key)?.name ?? x.key, value: x.n }))];
       }
       ctx.clanSym = this.type === "vampire" ? Codex.clanSymbol(st.clan) : null;
-      ctx.pathName = this.isChangeling ? this.clMoralityLabel : this.isMage ? loc("VTM20.Mage.Arete") : this.isDemon ? t("Demon.Faith") : this.isThrall ? t("Creator.ThrallFaith") : this.isHunter ? t("Hunter.Conviction") : this.pathData?.name;
+      if (!this.isWraith) ctx.pathName = this.isChangeling ? this.clMoralityLabel : this.isMage ? loc("VTM20.Mage.Arete") : this.isDemon ? t("Demon.Faith") : this.isThrall ? t("Creator.ThrallFaith") : this.isHunter ? t("Hunter.Conviction") : this.pathData?.name;
       if (this.isHunter) ctx.summary.edges = st.edges.map(k => hunterData().edges.find(e => e.key === k)).filter(Boolean)
         .sort((a, b) => a.path.localeCompare(b.path) || a.level - b.level);
       if (this.isDemon) Object.assign(ctx, { torment: this.isEarthbound ? 10 : this.houseData?.torment ?? 3, houseName: this.houseData?.name ?? "",
         visageName: this.houseData?.visages?.[st.visage] ?? "", factionName: Codex.faction(st.faction)?.name ?? "" });
       // Привязанный: Потребности вместо Добродетелей, реликварий
-      ctx.virtLabel = this.isEarthbound ? t("Demon.Urges") : this.isHunter && !this.isLost ? t("Creator.HunterVirtues") : loc("VTM20.Sheet.Virtues");
+      if (!this.isWraith) ctx.virtLabel = this.isEarthbound ? t("Demon.Urges") : this.isHunter && !this.isLost ? t("Creator.HunterVirtues") : loc("VTM20.Sheet.Virtues");
       // Маг: вместо Добродетелей — фокус и то, с чем он начинает
       if (this.isMage) {
         const g = st.mg;

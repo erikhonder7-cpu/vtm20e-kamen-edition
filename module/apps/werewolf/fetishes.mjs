@@ -118,9 +118,12 @@ export async function craftFetish(actor, key) {
     ok: { label: t("CraftGo"), icon: "fa-solid fa-hand-sparkles", callback: (ev, btn) => Math.clamp(Number(btn.form.elements.n.value) || 0, 0, max) }
   });
   if (n == null) return;
-  if (n > 0) await actor.update(talen ? { "system.werewolf.gnosis.value": gn.value - n }
-    : { "system.werewolf.gnosis.permanent": gn.permanent - n, "system.werewolf.gnosis.value": Math.min(gn.value, gn.permanent - n) });
   const done = async r => {
+    if (n > 0) {
+      const curGn = actor.system.werewolf.gnosis;
+      await actor.update(talen ? { "system.werewolf.gnosis.value": Math.max(0, curGn.value - n) }
+        : { "system.werewolf.gnosis.permanent": Math.max(0, curGn.permanent - n), "system.werewolf.gnosis.value": Math.min(curGn.value, Math.max(0, curGn.permanent - n)) });
+    }
     if (!((r?.successes ?? 0) > 0)) return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="r-notice r-type-werewolf"><i class="fa-solid fa-ghost"></i> ${t("CraftFail", { name: esc(f.name) })}</div>` });
     const list = foundry.utils.deepClone(actor.system.werewolf.fetishes ?? []), have = list.find(x => x.key === key);
     if (have && talen) have.n += 1; else if (!have) list.push({ key, attuned: !talen, n: 1 }); else have.attuned = true;
@@ -128,7 +131,7 @@ export async function craftFetish(actor, key) {
     return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="r-notice r-type-werewolf"><i class="fa-solid fa-gem"></i> ${t("CraftDone", { name: esc(actor.name), item: esc(f.name) })}</div>` });
   };
   return talen
-    ? RollDialog.prompt(actor, { title: t("CraftTitle", { name: f.name }), trait1: "willpower", difficulty: Math.max(2, f.gnosis - n), diffNote: t("CraftTalenNote"), onRolled: done })
+    ? RollDialog.prompt(actor, { title: t("CraftTitle", { name: f.name }), trait1: "willpower.permanent", difficulty: Math.max(2, f.gnosis - n), diffNote: t("CraftTalenNote"), onRolled: done })
     : RollDialog.prompt(actor, { title: t("CraftTitle", { name: f.name }), trait1: "attributes.wits", trait2: "abilities.rituals", difficulty: Math.max(3, 10 - 2 * n),
         diffNote: t("CraftFetishNote"), onRolled: done });
 }

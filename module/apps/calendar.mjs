@@ -641,7 +641,7 @@ export class NightCalendar extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onToSunrise() {
     const ms = getClock();
     let { sunrise } = sunTimes(ms);
-    if (sunrise <= ms) sunrise = sunTimes(ms + MS_DAY).sunrise;
+    if (sunrise - 15 * MS_MIN <= ms) sunrise = sunTimes(ms + MS_DAY).sunrise;
     await (NightCalendar.smooth && sunrise - ms < MS_DAY ? glideTo(sunrise - 15 * MS_MIN) : setClock(sunrise - 15 * MS_MIN)); this.render();
   }
   static async #onSceneStart() { await setSceneStart(getClock()); this.render(); }

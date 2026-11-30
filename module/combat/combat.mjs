@@ -66,13 +66,20 @@ export function weaponsOf(actor) {
 /* ── Счёт защит за ход ────────────────────────────────────────────────── */
 
 const defenseLog = new Map();
-/** Номер защиты этого персонажа в текущем ходу боя (1 — первая). */
-function nextDefense(actor) {
+function defenseKey() {
   const c = game.combat;
-  const key = c ? `${c.id}:${c.round}` : `free:${Math.floor(Date.now() / 30000)}`;
-  const rec = defenseLog.get(actor.id);
+  return c ? `${c.id}:${c.round}` : `free:${Math.floor(Date.now() / 30000)}`;
+}
+/** Номер следующей защиты этого персонажа в текущем ходу боя (1 — первая), без записи. */
+function peekDefense(actor) {
+  const key = defenseKey(), rec = defenseLog.get(actor.uuid);
+  return rec?.key === key ? rec.n + 1 : 1;
+}
+/** Зафиксировать выполненную защиту в текущем ходу боя. */
+function recordDefense(actor) {
+  const key = defenseKey(), rec = defenseLog.get(actor.uuid);
   const n = rec?.key === key ? rec.n + 1 : 1;
-  defenseLog.set(actor.id, { key, n });
+  defenseLog.set(actor.uuid, { key, n });
   return n;
 }
 
@@ -103,10 +110,11 @@ export function crowdAround(actor) {
 /** Защита: уклонение, блок или парирование. Каждая следующая за ход — −1 куб (04). */
 export function openDefense(actor, kind = "dodge", { onRolled = null, subtitle = null, celerityAction = false } = {}) {
   const d = DEFENSES[kind] ?? DEFENSES.dodge;
-  const n = nextDefense(actor);
+  const n = peekDefense(actor);
   const crowd = crowdAround(actor);
   return RollDialog.prompt(actor, {
-    onRolled, ...(crowd ? { difficulty: 6 + crowd } : {}),
+    onRolled: (...args) => { recordDefense(actor); return onRolled?.(...args); },
+    ...(crowd ? { difficulty: 6 + crowd } : {}),
     title: t(`Combat.Defense.${kind}`), subtitle: subtitle ?? t("Combat.DefenseSub"),
     trait1: `attributes.${d.attr}`, trait2: `abilities.${d.ability}`,
     // Танец ветра (Путь Марса 3): уклоняться от любого числа атак без штрафа
@@ -444,7 +452,7 @@ export class AttackDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const dazed = foe?.effects?.filter(e => e.flags?.[SYSTEM_ID]?.mind === "bardo|Paradox").map(e => e.id) ?? [];
     if (dazed.length && foe.isOwner) await foe.deleteEmbeddedDocuments("ActiveEffect", dazed);
     // яд кобры смертелен для смертных (V20, Серпентис 4) — исход решает рассказчик
-    if (c.cobra && foe && ["mortal", "ghoul", "hunter"].includes(foe.type)) notes.push(t("Combat.CobraVenom", { name: foe.name }));
+    if (c.cobra && foe && ["mortal", "ghoul", "hunter"].includes(foe.type)) notes.push(t("Combat.CobraVenom", { name: foundry.utils.escapeHTML(foe.name ?? "") }));
     if (c.pierce) notes.push(t("Combat.PierceNote", { n: c.pierce }));
     const head = ["small", "tiny"].includes(v.aim);
     const link = { weaponName: c.name, target: foe?.uuid ?? null, targetName: foe?.name ?? "", pierce: c.pierce, bullet: c.bullet, head, ranged: c.ranged,

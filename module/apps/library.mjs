@@ -533,7 +533,7 @@ export class VtMLibrary extends HandlebarsApplicationMixin(ApplicationV2) {
       if (ok) shown++;
     }
     for (const head of this.element.querySelectorAll("[data-group-head]")) {
-      head.hidden = !this.element.querySelector(`[data-entry][data-group="${head.dataset.groupHead}"]:not([hidden])`);
+      head.hidden = !this.element.querySelector(`[data-entry][data-group="${CSS.escape(head.dataset.groupHead ?? "")}"]:not([hidden])`);
     }
     // Черта между доступным и недоступным — если видны обе части
     const cards = [...this.element.querySelectorAll("[data-entry]:not([hidden]):not([data-group])")];
@@ -542,6 +542,7 @@ export class VtMLibrary extends HandlebarsApplicationMixin(ApplicationV2) {
     if (empty) empty.hidden = shown > 0;
     const count = this.element.querySelector("[data-count]");
     if (count) count.textContent = String(shown);
+    this.#syncUnfoldChip();
   }
 
   static #onSetFilter(event, target) {
@@ -633,9 +634,9 @@ export class VtMLibrary extends HandlebarsApplicationMixin(ApplicationV2) {
     const chip = this.element?.querySelector(".r-lib-unfold");
     if (!chip) return;
     const cls = this.compact ? "is-unfold" : "is-open";
-    const pool = this.compact ? this.element.querySelectorAll(".r-lib-card") : this.element.querySelectorAll(".r-lib-card.is-long");
+    const pool = [...this.element.querySelectorAll(this.compact ? ".r-lib-card" : ".r-lib-card.is-long")].filter(c => !c.hidden);
     chip.hidden = !pool.length;
-    const any = [...pool].some(c => c.classList.contains(cls));
+    const any = pool.some(c => c.classList.contains(cls));
     chip.classList.toggle("is-active", any);
     chip.querySelector("span").textContent = game.i18n.localize(`VTM20.Library.${any ? "FoldAll" : "UnfoldAll"}`);
     chip.querySelector("i").className = `fa-solid ${any ? "fa-down-left-and-up-right-to-center" : "fa-up-right-and-down-left-from-center"}`;

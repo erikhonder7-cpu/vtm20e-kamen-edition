@@ -58,7 +58,7 @@ class SeptWindow extends ApplicationV2 {
     this.element.addEventListener("change", ev => {
       const f = ev.target.dataset.f;
       if (!f || !game.user.isGM) return;
-      const v = ev.target.type === "number" ? Number(ev.target.value) : ev.target.value;
+      const v = ev.target.type === "number" || f === "caern.rating" ? Number(ev.target.value) : ev.target.value;
       return this.#edit(s => {
         if (f.startsWith("pos.")) { s.positions ??= {}; if (v) s.positions[f.slice(4)] = v; else delete s.positions[f.slice(4)]; }
         else foundry.utils.setProperty(s, f, v);
@@ -84,7 +84,7 @@ class SeptWindow extends ApplicationV2 {
     if (!s) return `<div class="r-sept">${side}<main><div class="r-sept-empty"><span class="r-wh-sigil">${wwGlyph("glyph-caern")}</span>
       <b>${t("Title")}</b><p>${t(gm ? "EmptyGM" : "EmptyPlayer")}</p></div></main></div>`;
     const members = (s.members ?? []).map(id => game.actors.get(id)).filter(Boolean);
-    const rating = s.caern?.rating ?? 1, ct = d.caerns.find(c => c.key === s.caern?.type);
+    const rating = Number(s.caern?.rating) || 1, ct = d.caerns.find(c => c.key === s.caern?.type);
     const dis = gm ? "" : "disabled";
     const totems = Codex.werewolf?.totems ?? [], tot = totems.find(x => x.key === s.totem);
     // Положение в септе — точками, как черты на листе (щелчок по последней — на точку меньше)

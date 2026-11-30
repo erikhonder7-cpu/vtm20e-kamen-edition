@@ -39,7 +39,7 @@ const ZOOM_MIN = 0.6, ZOOM_MAX = 4;
 
 export function registerStrategy() {
   game.settings.register(SYSTEM_ID, "strategy", { scope: "world", config: false, type: Object, default: {}, onChange: () => { renderBoard(); ST.host?.drawOverlay?.(); } });
-  Hooks.on("updateActor", (a, ch) => { if (ST.mode !== "map" && foundry.utils.hasProperty(ch, `flags.${SYSTEM_ID}.${FLAG}`)) renderBoard(); });
+  Hooks.on("updateActor", (a, ch) => { if (ST.mode !== "map" && (foundry.utils.hasProperty(ch, `flags.${SYSTEM_ID}.${FLAG}`) || foundry.utils.hasProperty(ch, `flags.${SYSTEM_ID}.${PROJ}`))) renderBoard(); });
   registerCityExtension({
     boards: [{ order: 10, attach, drawModes, renderBoard, mode: () => ST.mode, setMode }],
     // печати влияния над кварталами, к которым привязаны сектора (кнопка в «Слоях»)
@@ -185,8 +185,8 @@ function attach(root, api) {
       const v = viewOf(), u = 1 / Math.min(svg.clientWidth / v.w, svg.clientHeight / v.h);   // единиц соты в пикселе (preserveAspectRatio meet)
       ST.zoom.cx = start.cx - dx * u; ST.zoom.cy = start.cy - dy * u; applyView(svg);
     };
-    const up = () => { map.classList.remove("is-drag"); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
-    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+    const up = () => { map.classList.remove("is-drag"); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); };
+    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
   });
   b.addEventListener("click", ev => { if (ST.dragged && ev.target.closest?.(".rs-map")) { ev.stopImmediatePropagation(); ev.preventDefault(); ST.dragged = false; } }, true);
   drawModes();
@@ -240,7 +240,7 @@ function renderBoard() {
   const ae = document.activeElement;
   if (b.contains(ae) && ae.matches("textarea, input[type=text]")) return;
   const now = strat(), gm = game.user.isGM;
-  if (!now.sectors.length) { b.innerHTML = `<div class="rs-wrap">${head(now)}${emptyView(now)}</div>`; return; }
+  if (!now.sectors.length || !visibleSectors(now).length) { b.innerHTML = `<div class="rs-wrap">${head(now)}${emptyView(now)}</div>`; return; }
   // история: сота после выбранного хода — только смотреть
   const snap = ST.hist != null && now.reports.find(r => r.n === ST.hist);
   const s = snap ? { ...now, tokens: snap.tokens ?? {}, sectors: snap.sectors ?? now.sectors } : now;
@@ -396,7 +396,11 @@ async function onChange(ev) {
     return renderBoard();
   }
   if (!game.user.isGM) return;
-  if (el.matches("[data-rs-addowner]") && el.value) return save({ tokens: { ...s.tokens, [ST.sel]: { ...(s.tokens[ST.sel] ?? {}), [el.value]: Math.max(1, s.tokens[ST.sel]?.[el.value] ?? 0) } } });
+  if (el.matches("[data-rs-addowner]") && el.value) {
+    const cur = s.tokens[ST.sel] ?? {}, sum = Object.values(cur).reduce((a, b) => a + b, 0);
+    if ((cur[el.value] ?? 0) === 0 && sum >= MAX) { ui.notifications.warn(S("SectorFull", { max: MAX })); return renderBoard(); }
+    return save({ tokens: { ...s.tokens, [ST.sel]: { ...cur, [el.value]: Math.max(1, cur[el.value] ?? 0) } } });
+  }
   if (el.matches("[data-rs-label]")) return save({ turn: { ...s.turn, label: el.value } });
   if (el.dataset.rsShift) return save({ turn: { ...s.turn, shift: { ...(s.turn.shift ?? { n: 0, unit: "months" }), [el.dataset.rsShift]: el.dataset.rsShift === "n" ? Math.max(0, Number(el.value) || 0) : el.value } } });
   if (el.dataset.mod) { const k = el.closest("[data-key]").dataset.key; return save({ mods: { ...s.mods, [k]: { ...(s.mods[k] ?? {}), [el.dataset.mod]: Number(el.value) || 0 } } }); }

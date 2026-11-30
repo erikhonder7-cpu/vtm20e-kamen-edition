@@ -113,12 +113,17 @@ Hooks.once("init", () => {
     hunter:  { bar: ["health", "willpower"], value: ["hunter.conviction"] },
     mage:    { bar: ["health", "willpower"], value: ["mage.arete", "mage.quintessence", "mage.paradox"] },
     werewolf: { bar: ["health", "willpower", "werewolf.rage", "werewolf.gnosis"], value: ["werewolf.rank"] },
-    creature: { bar: ["health", "blood", "willpower"], value: [] }
+    demon:   { bar: ["health", "willpower", "faith"], value: ["torment.permanent"] },
+    wraith:  { bar: ["health", "willpower", "wraith.pathos"], value: ["wraith.shadow.angst"] },
+    changeling: { bar: ["health", "willpower", "changeling.glamour"], value: ["changeling.banality.permanent"] },
+    creature: { bar: ["health", "blood", "willpower"], value: [] },
+    spirit:  { bar: ["spirit.essence", "spirit.rage", "spirit.gnosis"], value: ["spirit.willpower"] }
   };
-  CONFIG.Actor.typeIcons = { vampire: "fa-solid fa-droplet", ghoul: "fa-solid fa-hand-holding-droplet", mortal: "fa-solid fa-user", creature: "fa-solid fa-paw", hunter: "fa-solid fa-crosshairs", mage: "fa-solid fa-hat-wizard", werewolf: "fa-solid fa-moon",
+  CONFIG.Actor.typeIcons = { vampire: "fa-solid fa-droplet", ghoul: "fa-solid fa-hand-holding-droplet", mortal: "fa-solid fa-user", creature: "fa-solid fa-paw", spirit: "fa-solid fa-ghost", demon: "fa-solid fa-fire-flame-curved", hunter: "fa-solid fa-crosshairs", mage: "fa-solid fa-hat-wizard", werewolf: "fa-solid fa-moon", wraith: "fa-solid fa-skull", changeling: "fa-solid fa-wand-sparkles",
     coterie: "fa-solid fa-people-roof", domain: "fa-solid fa-city" };
   CONFIG.Item.typeIcons = {
     discipline: "fa-solid fa-eye", thaumPath: "fa-solid fa-book-skull", ritual: "fa-solid fa-pentagram", power: "fa-solid fa-hand-sparkles",
+    lore: "fa-solid fa-fire", lorePower: "fa-solid fa-fire-flame-curved", demonRitual: "fa-solid fa-scroll", relic: "fa-solid fa-gem", investment: "fa-solid fa-handshake-slash", wonder: "fa-solid fa-star",
     background: "fa-solid fa-landmark", merit: "fa-solid fa-plus", flaw: "fa-solid fa-minus",
     derangement: "fa-solid fa-brain", weapon: "fa-solid fa-khanda", armor: "fa-solid fa-shield-halved", gear: "fa-solid fa-briefcase"
   };
@@ -273,22 +278,6 @@ Hooks.on("renderPlayers", (app, html) => {
 
 Hooks.once("ready", async () => {
   migrateEditions();          // «Контент из Dark Ages» → «Редакции и источники» (один раз, рассказчик)
-  // шаблоны листов, предметов, броска — заранее, в простое после загрузки, по одному за раз. Handlebars компилирует шаблон
-  // при первом вызове, а не при загрузке: без этого первое открытие листа за сессию стоило около полусекунды подвисания
-  const warmQueue = [
-    "header", "tabs", "gate", "vitals", "traits", "foot", "disciplines", "advantages", "gear", "bio", "effects", "vitae",
-    "edges", "spheres", "arcanoi", "arts", "gifts", "lores", "parts/dots", "parts/disciplines-body", "parts/power"
-  ].map(n => `${SYSTEM_PATH}/templates/actor/${n}.hbs`).concat([
-    "chat/roll-card", "dice/roll-dialog", "item/item-sheet", "item/discipline", "item/power", "item/weapon", "item/background", "item/trait"
-  ].map(n => `${SYSTEM_PATH}/templates/${n}.hbs`));
-  const idle = globalThis.requestIdleCallback ?? (f => setTimeout(() => f({ timeRemaining: () => 10 }), 300));
-  const warmStep = async deadline => {
-    if (deadline.timeRemaining() > 8 && warmQueue.length) {
-      try { const fn = await foundry.applications.handlebars.getTemplate(warmQueue.shift()); try { fn({}); } catch { /* пустые данные — компиляция уже случилась */ } } catch { /* нет файла — пропускаем */ }
-    }
-    if (warmQueue.length) idle(warmStep, { timeout: 4000 });
-  };
-  idle(warmStep, { timeout: 4000 });
   // объём капель крови на листе и в худе: общий градиент, на него ссылается CSS (fill: url(#r-gloss-blood))
   if (!document.getElementById("r-gloss-blood")) document.body.insertAdjacentHTML("beforeend",
     `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="r-gloss-blood" x1=".15" y1="0" x2=".85" y2="1">`
@@ -323,7 +312,7 @@ Hooks.once("ready", async () => {
   }
   // старт ждёт только оглавление справочника; тексты сил и ритуалов (~2,5 млн знаков) догружаются фоном
   await Codex.load({ texts: false });
-  Codex.loadTexts();
+  Codex.loadTexts().catch(e => console.error("VTM20 | догрузка текстов справочника:", e));
   // черты апокалиптической формы считаются по справочнику — пересчитать падших в форме, загруженных до него
   for (const a of game.actors.filter(x => x.type === "demon" && x.system.apocalyptic)) a.reset();
   // и Фера и метисы с уродствами: поправки их форм и уродств тоже из справочника
@@ -454,6 +443,7 @@ async function keepParis() {
 async function migrateWorld() {
   if (!game.user.isGM) return;
   const done = game.settings.get(SYSTEM_ID, "migrated") || "0.0.0";
+  if (!foundry.utils.isNewerVersion(game.system.version, done)) return;
   let changed = false;
   // 0.2.0: «клановость» Дисциплин считается на лету — снять сохранённые флаги
   if (foundry.utils.isNewerVersion("0.2.0", done)) {
@@ -539,12 +529,12 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
     const r = message.rolls[0], die = r.dice?.[0]?.results?.[0]?.result ?? "", mod = r.total - (Number(die) || 0);
     const actor = ChatMessage.getSpeakerActor(message.speaker);
     const box = html.querySelector(".message-content");
-    if (box) box.innerHTML = `<div class="r-roll-card r-init-card"><header class="r-card-head">${actor?.img ? `<img class="r-card-img" src="${actor.img}" alt="">` : ""}<div class="r-card-titles"><span class="r-card-title">${game.i18n.localize("VTM20.Sheet.Initiative")}</span><span class="r-card-sub">${foundry.utils.escapeHTML(message.speaker.alias ?? actor?.name ?? "")}</span></div><span class="r-card-pool"><b>${r.total}</b></span></header><div class="r-dice-tray"><span class="r-die is-hit"><span>${die}</span></span><span>+ ${mod}</span></div></div>`;
+    if (box) box.innerHTML = `<div class="r-roll-card r-init-card"><header class="r-card-head">${actor?.img ? `<img class="r-card-img" src="${foundry.utils.escapeHTML(actor.img)}" alt="">` : ""}<div class="r-card-titles"><span class="r-card-title">${game.i18n.localize("VTM20.Sheet.Initiative")}</span><span class="r-card-sub">${foundry.utils.escapeHTML(message.speaker.alias ?? actor?.name ?? "")}</span></div><span class="r-card-pool"><b>${r.total}</b></span></header><div class="r-dice-tray"><span class="r-die is-hit"><span>${die}</span></span><span>+ ${mod}</span></div></div>`;
     html.querySelector(".flavor-text")?.remove();
   }
-  // Броски, карточки атаки и итога, урон силы без броска, командная работа — у всех есть кнопки
+  // Броски, карточки атаки и итога, урон силы без броска, командная работа, деградация — у всех есть кнопки
   const f = message.flags?.[SYSTEM_ID] ?? {};
-  if (!(f.roll || f.combat || f.combatResult || f.fixedDamage || f.team || f.checkPrompt || f.undoDamage)) return;
+  if (!(f.roll || f.combat || f.combatResult || f.fixedDamage || f.team || f.checkPrompt || f.undoDamage || f.degeneration)) return;
   html.addEventListener("click", onChatCardClick);
 });
 
@@ -598,7 +588,8 @@ function registerSettings() {
   });
   // Деньги: валюта хроники и курс ассигната (% номинала, задаёт рассказчик)
   // валюты мира, заведённые рассказчиком в окне кошелька (module/data/money.mjs): [{ key, label, symbol }]
-  game.settings.register(SYSTEM_ID, "customCurrencies", { scope: "world", config: false, type: Array, default: [] });
+  game.settings.register(SYSTEM_ID, "customCurrencies", { scope: "world", config: false, type: Array, default: [],
+    onChange: () => { for (const app of foundry.applications.instances.values()) if (app.document instanceof Actor && app.rendered) app.render(); } });
   // «Валюты мира»: свои валюты хроники и их монеты с разменом (module/apps/currency-config.mjs)
   game.settings.registerMenu(SYSTEM_ID, "currenciesMenu", {
     name: "VTM20.Money.Cfg.Title", label: "VTM20.Money.Cfg.Open", hint: "VTM20.Money.Cfg.Hint",
