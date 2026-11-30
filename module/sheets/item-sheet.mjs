@@ -8,6 +8,7 @@ import { ghostOptions } from "../apps/relics.mjs";
 import { thaumOptions } from "../apps/thaum-workshop.mjs";
 import { Codex } from "../data/codex.mjs";
 import { describeMeritMod } from "../data/merit-mods.mjs";
+import { fadeOut, layerWindow } from "../ui/win-fade.mjs";
 import { openAttack } from "../combat/combat.mjs";
 import { hasParts } from "../data/ritual-text.mjs";
 import { refreshItem, refreshable } from "../apps/codex-refresh.mjs";
@@ -22,6 +23,10 @@ const TEMPLATES = { ritual: "ritual", power: "power", discipline: "discipline", 
 const RELIC_KINDS = ["enhanced", "enchanted", "demonic", "ancient", "unique"];
 
 export class VtMItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
+  /** Закрытие — затуханием, без сжатия рамки (ui/win-fade.mjs); окно — своим слоем в простое после показа. */
+  async close(options) { return super.close(await fadeOut(this, options)); }
+  _onFirstRender(context, options) { super._onFirstRender?.(context, options); layerWindow(this.element); }
+
   /** Заголовок окна — имя предмета: вид уже в строке над именем (как у листа персонажа). */
   get title() { return this.item.name; }
   static DEFAULT_OPTIONS = {

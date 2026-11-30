@@ -12,6 +12,7 @@ import { citySpots, showSpotOnMap } from "../ui/citymap.mjs";
 import { domainOwner } from "../apps/domain.mjs";
 import { domainSway, domainEventTrend } from "../ui/strategy.mjs";
 import { circleCard, bondCrucible, breakCrucible, HAUNT_POOL } from "../apps/circle.mjs";
+import { fadeOut, layerWindow } from "../ui/win-fade.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -70,8 +71,12 @@ class GroupSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   };
   get title() { const k = this.actor.system.kind; return `${k && !["coterie", "sabbat"].includes(k) ? t(`Group.Kind.${k}`) : loc(`TYPES.Actor.${this.actor.type}`)}: ${this.actor.name}`; }
 
+  /** Закрытие — затуханием, без сжатия рамки (ui/win-fade.mjs). */
+  async close(options) { return super.close(await fadeOut(this, options)); }
+
   _onRender(context, options) {
     super._onRender(context, options);
+    layerWindow(this.element);
     // после закрытия окна Foundry создаёт элемент заново — привязываем к каждому новому элементу, а не один раз на лист
     const el = this.element;
     if (this._dropBound === el) return;

@@ -516,3 +516,7 @@ body.r-theme-light .vtm20 .r-sym { background: linear-gradient(170deg, #3a3029, 
   }
   :is(.vtm20, .chat-message, #r-hud) details[open]::details-content { block-size: auto; }
 }
+
+/* Окно системы — своим слоем (module/ui/win-fade.mjs): закрытие — затухание слоя без перерисовки фона; только opacity —
+   transform сделал бы окно опорой для position: fixed внутри */
+.application.r-win-layer { will-change: opacity; }

@@ -10,6 +10,7 @@ import { applyMood } from "../ui/mood.mjs";
 import { snapState, playChanges } from "../ui/pulse.mjs";
 import { morphPart } from "../ui/morph.mjs";
 import { foldVitals, layerActivePane } from "../ui/vitals-fold.mjs";
+import { fadeOut, layerWindow } from "../ui/win-fade.mjs";
 import { smoothSet } from "../ui/smooth.mjs";
 import { WRAITH_ACTIONS, arcFold } from "./actor/wraith.mjs";
 import { CHANGELING_ACTIONS } from "./actor/changeling.mjs";
@@ -652,6 +653,7 @@ openStrategy: () => openStrategy(),
     }
     this.#warmPanes();
     layerActivePane(this.element);
+    layerWindow(this.element);
   }
 
   /** Скрытые вкладки — заранее, в простое браузера, по шагу за раз и только пока игрок ничего не делает:
@@ -698,7 +700,7 @@ openStrategy: () => openStrategy(),
 
   async close(options) {
     if (this._footTick) { clearInterval(this._footTick); this._footTick = null; }
-    return super.close(options);
+    return super.close(await fadeOut(this, options));      // затухание вместо сжатия рамки (ui/win-fade.mjs)
   }
 
   /** Массивы (вторичные способности, узы, журнал опыта) из формы приходят объектами — собираем обратно. */
