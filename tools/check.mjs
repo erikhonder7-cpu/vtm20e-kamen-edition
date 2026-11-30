@@ -152,6 +152,8 @@ console.log("Данные: JSON читаются");
   // черты магов (tools/mage_data.py) и уровни Арканоев призраков (tools/wraith_data.py) — тот же вид
   for (const m of read("mage.json").merits) { n++; look(`mage.json: ${m.name}`, m.html); }
   for (const a of read("wraith.json").arcanoi) for (const l of a.levels) { n++; look(`wraith.json: ${a.name} ${l.level} ${l.name}`, l.html); }
+  // Дары оборотней (tools/werewolf_text.py): W20 и Тёмных веков
+  { const ww = read("werewolf.json"); for (const g of [...ww.gifts, ...(ww.darkAges?.newGifts ?? [])]) { n++; look(`werewolf.json: ${g.name}`, g.text); } }
   const show = a => a.slice(0, 5).join("; ") + (a.length > 5 ? ` … и ещё ${a.length - 5}` : "");
   ok(!bad.noSections.length, `без разделов «Описание»/«Система» (${bad.noSections.length}): ${show(bad.noSections)}`);
   ok(!bad.service.length, `служебные пометки справочника в тексте (${bad.service.length}): ${show(bad.service)}`);

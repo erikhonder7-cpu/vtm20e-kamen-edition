@@ -328,15 +328,15 @@ body.r-theme-light .vtm20 {
 .vtm20 .r-power-body blockquote { margin: 4px 0; padding: 4px 10px; border-left: 2px solid var(--r-blood); font-style: italic; color: var(--r-ink-2); }
 
 /* Разделы силы и черты: «Описание» и «Система» — печатный заголовок с линией до края */
-:is(.vtm20 .r-power-body, .vtm20 .r-wr-art-text, .vtm20 .r-item-text, .vtm20 .r-editor, .r-item-card .r-card-body, .r-card-effect .r-card-body) h4.r-sec {
+:is(.vtm20 .r-power-body, .vtm20 .r-wr-art-text, .vtm20 .r-item-text, .vtm20 .r-editor, .vtm20 .r-edge-text, .vtm20 .r-at-row-text, .r-item-card .r-card-body, .r-card-effect .r-card-body) h4.r-sec {
   display: flex; align-items: center; gap: 8px; margin: 12px 0 5px; padding: 0;
   font-family: var(--r-caps); font-weight: 400; font-size: 11.5px; letter-spacing: 2.2px; text-transform: uppercase;
   color: var(--r-accent); border: 0; background: none; line-height: 1.2;
 }
-:is(.vtm20 .r-power-body, .vtm20 .r-wr-art-text, .vtm20 .r-item-text, .vtm20 .r-editor, .r-item-card .r-card-body, .r-card-effect .r-card-body) h4.r-sec::after {
+:is(.vtm20 .r-power-body, .vtm20 .r-wr-art-text, .vtm20 .r-item-text, .vtm20 .r-editor, .vtm20 .r-edge-text, .vtm20 .r-at-row-text, .r-item-card .r-card-body, .r-card-effect .r-card-body) h4.r-sec::after {
   content: ""; flex: 1; height: 1px; background: linear-gradient(to right, var(--r-line-2), transparent);
 }
-:is(.vtm20 .r-power-body, .vtm20 .r-wr-art-text, .vtm20 .r-item-text, .vtm20 .r-editor, .r-item-card .r-card-body, .r-card-effect .r-card-body) h4.r-sec:first-child { margin-top: 2px; }
+:is(.vtm20 .r-power-body, .vtm20 .r-wr-art-text, .vtm20 .r-item-text, .vtm20 .r-editor, .vtm20 .r-edge-text, .vtm20 .r-at-row-text, .r-item-card .r-card-body, .r-card-effect .r-card-body) h4.r-sec:first-child { margin-top: 2px; }
 
 /* ── Диалоги ──────────────────────────────────────────────────────────── */
 
@@ -372,6 +372,9 @@ body.r-theme-light .vtm20 .r-sym { background: linear-gradient(170deg, #3a3029, 
 /* Шапка описаний ритуалов и комбинированных Дисциплин (data/*.json, tools/polish.py) */
 .vtm20 .r-ritual-meta, .r-item-card .r-ritual-meta, .journal-page-content .r-ritual-meta { margin: 0 0 8px; padding: 3px 0 3px 9px; border-left: 2px solid var(--r-blood, #8c1c22); font-size: 12.5px; line-height: 1.45; color: var(--r-muted, #7d766a); }
 .vtm20 .r-ritual-meta strong, .r-item-card .r-ritual-meta strong, .journal-page-content .r-ritual-meta strong { color: var(--r-ink, #d8cfbf); font-weight: 600; }
+/* Дары Гару: «Кто учит» — строкой в конце «Описания» (tools/werewolf_text.py) */
+.vtm20 .r-gift-teach, .r-item-card .r-gift-teach, .journal-page-content .r-gift-teach { margin: 4px 0 0; font-size: 12.5px; font-style: italic; color: var(--r-muted, #7d766a); }
+.vtm20 .r-gift-teach strong, .r-item-card .r-gift-teach strong, .journal-page-content .r-gift-teach strong { font-style: normal; font-weight: 600; color: var(--r-ink-2, #bdb8b1); }
 
 /* Свой выпадающий список подсказок (module/ui/combo.mjs) вместо браузерного <datalist> */
 .vtm20 input[data-combo] {

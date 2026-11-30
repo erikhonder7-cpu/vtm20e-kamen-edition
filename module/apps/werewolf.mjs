@@ -418,10 +418,15 @@ async function startGift(actor, g, def, n) {
 }
 
 /** Ритуал: Смекалка + Ритуалы (или пул из текста), сложность по цели. */
+/** Стандартный бросок по виду ритуала (W20, гл. 4, таблица; тексты — tools/werewolf_text.py → STD_ROLL): у ритуалов смерти
+ *  сложность 8 − Ранг почитаемого, у сезонных — 8 − уровень каэрна (здесь — их обычные 7). */
+const RITE_ROLL = { accord: ["charisma", 7], caern: ["wits", 7], death: ["charisma", 7], mystic: ["wits", 7], punishment: ["charisma", 7],
+  renown: ["charisma", 6], seasonal: ["stamina", 7], minor: ["wits", 7] };
 export function rollRite(actor, key) {
   const r = riteOf(key);
   if (!r) return null;
-  const p = r.roll ?? { trait1: "attributes.wits", trait2: "abilities.rituals", difficulty: 7 };
+  const [attr, diff] = RITE_ROLL[r.kind] ?? ["wits", 7];
+  const p = r.roll ?? { trait1: `attributes.${attr}`, trait2: "abilities.rituals", difficulty: diff };
   return RollDialog.prompt(actor, { title: r.name, trait1: p.trait1, trait2: p.trait2, difficulty: p.difficulty || 7, diffNote: t("DiffByTargetNote"), effect: r.text ?? "",
     extra: { ww: { kind: "rite", level: r.level ?? 0, kindName: r.kindName ?? "" } } });
 }

@@ -546,7 +546,7 @@ BUILDERS["werewolf-gifts"] = function () {
     const cost = Object.entries(g.cost ?? {}).map(([k, n]) => `${n} ${{ rage: "Ярости", gnosis: "Гнозиса", willpower: "Воли" }[k] ?? k}`).join(", ");
     p.add({ name: g.name, type: "power", folder: [...where(g), `Уровень ${roman[g.level] ?? g.level}`], key: `werewolf-gift:${g.key}`, img: WW_GLYPH(glyphOf(g)),
       flags: wwItem("gift", g.key),
-      system: { level: g.level, roll: wwRoll(g.roll), description: `<p><em>${[g.en, from(g), cost && `Цена: ${cost}`, g.teacher && `Учит: ${g.teacher}`].filter(Boolean).join(" · ")}</em></p>${g.text ?? ""}<p><small>${g.source ?? "W20"}</small></p>` } });
+      system: { level: g.level, roll: wwRoll(g.roll), description: `<p><em>${[g.en, from(g), cost && `Цена: ${cost}`, !/r-gift-teach/.test(g.text ?? "") && g.teacher && `Учит: ${g.teacher}`].filter(Boolean).join(" · ")}</em></p>${g.text ?? ""}<p><small>${g.source ?? "W20"}</small></p>` } });
   }
   // Тёмные века (Dark Ages: Werewolf, data/werewolf.json → darkAges): новые Дары эпохи — своей папкой, по спискам эпохи
   const da = w.darkAges;
@@ -557,7 +557,7 @@ BUILDERS["werewolf-gifts"] = function () {
       const lists = g.groups.map(daName).filter(Boolean).join(" · ");
       p.add({ name: g.name, type: "power", folder: ["Тёмные века", daName(g.groups[0]) ?? "Прочие", `Уровень ${roman[g.level] ?? g.level}`], key: `werewolf-gift:${g.key}`,
         img: WW_GLYPH(glyphOf(g)), flags: wwItem("gift", g.key),
-        system: { level: g.level, roll: wwRoll(g.roll), description: `<p><em>${[g.en, lists, cost && `Цена: ${cost}`, g.teacher && `Учит: ${g.teacher}`].filter(Boolean).join(" · ")}</em></p>${g.text ?? ""}<p><small>${g.source}</small></p>` } });
+        system: { level: g.level, roll: wwRoll(g.roll), description: `<p><em>${[g.en, lists, cost && `Цена: ${cost}`, !/r-gift-teach/.test(g.text ?? "") && g.teacher && `Учит: ${g.teacher}`].filter(Boolean).join(" · ")}</em></p>${g.text ?? ""}<p><small>${g.source}</small></p>` } });
     }
   }
   return p;
@@ -567,12 +567,13 @@ BUILDERS["werewolf-rites"] = function () {
   for (const r of w.rites)
     p.add({ name: r.name, type: "power", folder: r.kindName || "Прочие", key: `werewolf-rite:${r.key}`, img: WW_GLYPH("glyph-rite"), flags: wwItem("rite", r.key),
       system: { level: r.level ?? 0, roll: wwRoll(r.roll ?? { trait1: "attributes.wits", trait2: "abilities.rituals", difficulty: 7 }),
-        description: `<p><em>${[r.en, r.kindName, r.level ? `Уровень ${r.level}` : "Малый ритуал"].filter(Boolean).join(" · ")}</em></p>${r.text ?? ""}` } });
+        description: /r-ritual-meta/.test(r.text ?? "") ? `<p><em>${r.en}</em></p>${r.text}`
+          : `<p><em>${[r.en, r.kindName, r.level ? `Уровень ${r.level}` : "Малый ритуал"].filter(Boolean).join(" · ")}</em></p>${r.text ?? ""}` } });
   // Тёмные века: новые ритуалы эпохи — своей папкой
   for (const r of w.darkAges?.newRites ?? [])
     p.add({ name: r.name, type: "power", folder: ["Тёмные века", r.kindName || "Прочие"], key: `werewolf-rite:${r.key}`, img: WW_GLYPH("glyph-rite"), flags: wwItem("rite", r.key),
       system: { level: r.level ?? 0, roll: wwRoll(r.roll ?? { trait1: "attributes.wits", trait2: "abilities.rituals", difficulty: 7 }),
-        description: `<p><em>${[r.en, r.kindName, r.level ? `Уровень ${r.level}` : "Малый ритуал"].filter(Boolean).join(" · ")}</em></p>${r.text ?? ""}<p><small>${r.source}</small></p>` } });
+        description: `<p><em>${r.en}</em></p>${r.text ?? ""}` } });
   return p;
 };
 BUILDERS["werewolf-fetishes"] = function () {

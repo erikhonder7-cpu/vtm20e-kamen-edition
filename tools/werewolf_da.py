@@ -180,6 +180,8 @@ if __name__ == "__main__":
         data = json.load(f)
     core = [g for g in data["gifts"] if g.get("era") != "darkAges"]
     data["darkAges"] = build(core, data["rites"], data["tribes"])
+    import werewolf_text   # «Описание / Система» Даров и разделы ритуалов (tools/sources/werewolf/texts.json)
+    print(werewolf_text.apply(data))
     with open(W.OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     d = data["darkAges"]

@@ -1901,6 +1901,8 @@ def build():
             "deformities": parse_deformities(), "numina": parse_numina(), "kami": parse_kami(), "spirits": parse_spirit_templates(charms), "fetchRites": parse_fetch_rites(tribes), "primalUses": parse_primal_uses(), "fomori": parse_fomori()}
     import werewolf_da   # Тёмные века (DA_Werewolf): племена, стартовые Дары, Дары и ритуалы эпохи — блок darkAges
     data["darkAges"] = werewolf_da.build(gifts, rites, tribes)
+    import werewolf_text   # «Описание / Система» Даров и разделы ритуалов, как у вампиров (tools/sources/werewolf/texts.json)
+    werewolf_text.apply(data)
     fill_en(data)
     # описания Чар, сил фомори и Ками показываются отдельным абзацем — с заглавной буквы
     cap = lambda t: re.sub(r"^(\s*(?:<[^>]+>\s*)*)([а-яё])", lambda m: m.group(1) + m.group(2).upper(), t, count=1)

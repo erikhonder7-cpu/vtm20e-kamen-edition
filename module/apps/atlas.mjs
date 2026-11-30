@@ -108,8 +108,9 @@ function mageGroups() {
 function wolfGroups() {
   const D = W(), wg = n => ({ src: wwGlyphSrc(n) });
   const gift = k => (D.gifts ?? []).find(g => g.key === k);
-  // кто учит — отдельной подписью над механикой (поле teacher, tools/werewolf_data.py: split_teacher)
-  const teach = g => (g.teacher ? `<p class="r-at-teach"><i class="fa-solid fa-feather-pointed" inert></i>${loc("Atlas.Teaches")}: ${esc(g.teacher)}</p>` : "") + (g.text ?? "");
+  // кто учит — отдельной подписью над механикой (поле teacher), если текст Дара ещё не разложен на «Описание / Система»
+  // (tools/werewolf_text.py кладёт «Кто учит» в «Описание» — второй раз не показываем)
+  const teach = g => (g.teacher && !/r-gift-teach/.test(g.text ?? "") ? `<p class="r-at-teach"><i class="fa-solid fa-feather-pointed" inert></i>${loc("Atlas.Teaches")}: ${esc(g.teacher)}</p>` : "") + (g.text ?? "");
   const giftRow = g => ({ lvl: ROMAN[g.level] ?? g.level, name: g.name, em: [g.en, rollText(g.roll), costText(g.cost)].filter(Boolean).join(" · "), html: teach(g) });
   const start = keys => ({ start: true, title: loc("Atlas.StartGifts"), rows: (keys ?? []).map(gift).filter(Boolean).map(giftRow) });
   const own = (kind, key) => {
