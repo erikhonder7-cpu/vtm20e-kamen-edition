@@ -306,12 +306,14 @@ Hooks.once("ready", async () => {
       await game.settings.set(SYSTEM_ID, "tokenLinkAll", true);
     } catch (e) { console.warn("VTM20 | связь жетонов", e); }
   }
-  // старт ждёт только оглавление справочника; тексты сил и ритуалов (~4,7 МБ) догружаются фоном — в простое через пару
-  // секунд после входа, а не посреди загрузки мира (разбор JSON такого размера занимает основной поток). Кому они нужны
-  // раньше (библиотека, эффект силы), тот сам ждёт Codex.loadTexts()
-  await Codex.load({ texts: false });
-  setTimeout(() => (window.requestIdleCallback ?? (f => setTimeout(f, 0)))(() =>
-    Codex.loadTexts().catch(e => console.error("VTM20 | догрузка текстов справочника:", e)), { timeout: 4000 }), 2500);
+  // старт ждёт только оглавление справочника и линии, которые в мире есть (Codex.worldLines: в мире одних вампиров — без
+  // оборотней, магов, призраков… ~4,7 МБ данных). Остальные линии и тексты сил и ритуалов (~4,7 МБ) догружаются фоном — в
+  // простое через пару секунд после входа, а не посреди загрузки мира (разбор JSON такого размера занимает основной поток).
+  // Кому они нужны раньше (лист, библиотека, мастер создания, эффект силы), тот сам ждёт Codex.load() / Codex.loadTexts()
+  await Codex.load({ texts: false, lines: Codex.worldLines() });
+  const idle = f => setTimeout(() => (window.requestIdleCallback ?? (g => setTimeout(g, 0)))(f, { timeout: 4000 }), 2500);
+  idle(() => Codex.load({ texts: false }).catch(e => console.error("VTM20 | догрузка линий справочника:", e))
+    .finally(() => idle(() => Codex.loadTexts().catch(e => console.error("VTM20 | догрузка текстов справочника:", e)))));
   // черты апокалиптической формы считаются по справочнику — пересчитать падших в форме, загруженных до него
   for (const a of game.actors.filter(x => x.type === "demon" && x.system.apocalyptic)) a.reset();
   // и Фера и метисы с уродствами: поправки их форм и уродств тоже из справочника

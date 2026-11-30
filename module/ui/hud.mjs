@@ -773,7 +773,7 @@ export function registerHud() {
   });
   Hooks.once("ready", async () => {
     if (!enabled()) return;
-    await Codex.load({ texts: false });
+    await Codex.load({ texts: false, lines: Codex.worldLines() });   // прочие линии догружаются после старта (vtm20.mjs)
     renderHud();
     Hooks.on("collapseSidebar", () => setTimeout(fitHud, 350));
     window.addEventListener("resize", () => requestAnimationFrame(fitHud));

@@ -10,7 +10,21 @@ import { zuloOn } from "./zulo.mjs";
 import { bogatyrOn } from "./bogatyr.mjs";
 import { editionOf, baseEdition, editionOrder, editionSettings, editionOn, dupName } from "./editions.mjs";
 
-const FILES = ["disciplines", "clans", "rituals", "paths", "merits", "merits-ghouls", "vampire-only", "backgrounds", "backgrounds-ghouls", "archetypes", "assets", "derangements", "combos", "abilities", "demon", "demon-merits", "demon-backgrounds", "demon-hof", "demon-pg", "demon-earthbound", "demon-form", "investments", "pact-templates", "hunter", "inquisitor", "dhampir", "werewolf", "mage", "wraith", "changeling", "thaum-artifacts", "sabbat-ritae", "clan-lore", "line-lore", "dark-ages"];
+/** Ядро справочника — нужно всем (вампиры, гули, смертные, Тёмные века). */
+const CORE_FILES = ["disciplines", "clans", "rituals", "paths", "merits", "merits-ghouls", "vampire-only", "backgrounds", "backgrounds-ghouls", "archetypes", "assets", "derangements", "combos", "abilities", "thaum-artifacts", "sabbat-ritae", "clan-lore", "line-lore", "dark-ages"];
+/** Справочники линий (~4,7 МБ, из них оборотни — 1,6 МБ): до входа в мир грузятся только линии, которые в мире есть
+ *  (Codex.worldLines), остальные — в простое после старта; окна, которым нужен весь справочник, ждут Codex.load(). */
+const LINE_FILES = {
+  werewolf: ["werewolf"], mage: ["mage"], wraith: ["wraith"], changeling: ["changeling"],
+  demon: ["demon", "demon-merits", "demon-backgrounds", "demon-hof", "demon-pg", "demon-earthbound", "demon-form", "investments", "pact-templates"],
+  hunter: ["hunter", "inquisitor"], dhampir: ["dhampir"]
+};
+const ALL_LINES = Object.keys(LINE_FILES);
+const ALL_FILES_N = CORE_FILES.length + Object.values(LINE_FILES).flat().length;
+/** Какой линии нужен персонаж (по типу, виду группы и т. п.). */
+const LINE_OF_TYPE = { werewolf: "werewolf", spirit: "werewolf", mage: "mage", wraith: "wraith", changeling: "changeling", demon: "demon", hunter: "hunter" };
+const LINE_OF_GROUP = { pack: "werewolf", cabal: "mage", circle: "wraith", motley: "changeling", cell: "hunter" };
+const LINE_OF_ITEM = { lore: "demon", demonRitual: "demon", relic: "demon", investment: "demon", lorePower: "demon", wonder: "mage" };
 
 /** Чей герб показывать линии крови, ветви или антитрибу, если своего нет. */
 const CLAN_SYMBOL_PARENT = {
@@ -87,35 +101,64 @@ export const Codex = {
   ready: false,
   textsReady: false,
   disciplines: {}, clans: [], rituals: {}, paths: [], merits: [], backgrounds: [], archetypes: [], derangements: [], combos: [], abilities: [],
-  _loading: null,
   _texts: null,
 
   /**
-   * Загрузить один раз; повторные вызовы ждут ту же загрузку. По умолчанию — вместе с текстами Дисциплин и ритуалов
-   * (окна, которые их показывают, так и вызывают). { texts: false } — только оглавление: так ждёт старт мира,
-   * а тексты догружаются следом фоном (loadTexts).
+   * Загрузить один раз; повторные вызовы ждут ту же загрузку. По умолчанию — весь справочник вместе с текстами Дисциплин
+   * и ритуалов (окна, которые их показывают, так и вызывают). { texts: false } — без текстов; { lines: [...] } — ядро и только
+   * эти линии (старт мира ждёт линии, которые в мире есть, — Codex.worldLines; остальные догружаются следом).
+   * Догруженная линия встраивается в общие списки заново (_index пересобирает их из исходных).
    */
-  async load({ texts = true } = {}) {
-    if (!this.ready) {
-      this._loading ??= Promise.all([
-        ...FILES.map(async f => { this[f] = await fetchData(f); }),
-        ...(isEn() ? [
-          fetchEnMap("module-strings").then(m => { setModEnMap(m); }),
-          fetchEnMap("glossary").then(g => { setGlossaryEn(g); })
-        ] : [])
-      ]).then(() => { this.ready = true; this._index(); return this; })
-        .catch(e => { this._loading = null; throw e; });
-      await this._loading;
-    }
+  async load({ texts = true, lines = ALL_LINES } = {}) {
+    if (this._indexed === ALL_FILES_N && (!texts || this.textsReady)) return this;   // всё уже в памяти (лист зовёт на каждой перерисовке)
+    const files = [...CORE_FILES, ...lines.flatMap(l => LINE_FILES[l] ?? [])];
+    if (isEn()) this._en ??= Promise.all([
+      fetchEnMap("module-strings").then(m => { setModEnMap(m); }),
+      fetchEnMap("glossary").then(g => { setGlossaryEn(g); })
+    ]).catch(e => { this._en = null; throw e; });
+    await Promise.all([this._en, ...files.map(f => this._fetch(f))]);
+    if (this._got.size !== this._indexed) { this._indexed = this._got.size; this._index(); this.ready = true; }
     if (texts) await this.loadTexts();
     return this;
+  },
+
+  /** Все ли линии уже в памяти. */
+  get allLines() { return ALL_LINES.every(l => LINE_FILES[l].every(f => this._got.has(f))); },
+
+  /** Файл справочника — одна загрузка на файл, повторные вызовы ждут её же. */
+  _fetched: new Map(),
+  _got: new Set(),
+  _indexed: -1,
+  _fetch(f) {
+    let p = this._fetched.get(f);
+    if (!p) {
+      p = fetchData(f).then(d => { this[f] = d; this._got.add(f); }).catch(e => { this._fetched.delete(f); throw e; });
+      this._fetched.set(f, p);
+    }
+    return p;
+  },
+
+  /** Линии, которые есть в мире: по типам персонажей, видам групп, гулям-дампирам и предметам линий (персонажей и мира). */
+  worldLines() {
+    const out = new Set();
+    const item = i => { const l = LINE_OF_ITEM[i.type]; if (l) out.add(l); };
+    for (const a of globalThis.game?.actors ?? []) {
+      const s = a.system ?? {};
+      if (LINE_OF_TYPE[a.type]) out.add(LINE_OF_TYPE[a.type]);
+      if (a.type === "creature" && s.spirit?.on) out.add("werewolf");
+      if (a.type === "coterie" && LINE_OF_GROUP[s.kind]) out.add(LINE_OF_GROUP[s.kind]);
+      if (s.ghoulType === "dhampir" || s.ghouled?.kind === "dhampir") out.add("dhampir");
+      for (const i of a.items ?? []) item(i);
+    }
+    for (const i of globalThis.game?.items ?? []) item(i);
+    return [...out];
   },
 
   /** Тексты сил, путей, правил и ритуалов (data/<имя>-text.json, module/data/text-split.mjs) — в оглавление на месте. */
   async loadTexts() {
     if (this.textsReady) return this;
     this._texts ??= (async () => {
-      await this.load({ texts: false });
+      await this.load({ texts: false, lines: [] });       // текстам нужно только ядро
       const [d, r] = await Promise.all(["disciplines", "rituals"].map(f => fetchData(`${f}-text`)));
       mergeTexts("disciplines", this.disciplines, d);
       mergeTexts("rituals", this.rituals, r);
@@ -129,6 +172,9 @@ export const Codex = {
   _index() {
     // формы Фера нужны модели актёра (formData) — даём справочник без импорта, чтобы не завязывать модели на него
     if (globalThis.game) game.vtm20Codex = this;
+    // общие списки собираются из исходных (ядро) и линий; догрузили линию — собираем заново, без повторов
+    const orig = (this._orig ??= { merits: this.merits, backgrounds: this.backgrounds, archetypes: this.archetypes });
+    this.merits = orig.merits; this.backgrounds = orig.backgrounds; this.archetypes = orig.archetypes;
     // общие черты «только вампирам» (data/vampire-only.json, правило системы): гулю, смертному, охотнику и дампиру не видны
     const vOnly = new Set((this["vampire-only"]?.traits ?? []).map(x => `${x.kind}:${x.ru ?? x.name}`));
     for (const m of this.merits) if (vOnly.has(`${m.kind}:${m.ru ?? m.name}`) && !m.clan) m.vampire = true;
@@ -393,7 +439,7 @@ export const Codex = {
       (groups.get(r._dk) ?? groups.set(r._dk, []).get(r._dk)).push(r);
     }
     this._edGroups = groups;
-    this._edStamp = null;
+    this._edStamp = null; this._edSet = null;
   },
 
   /** Видимые записи с редакциями: из каждой группы повторов — одна, из самой старшей включённой редакции. */
