@@ -421,6 +421,8 @@ async function openNow() {
     root.classList.add("open");
     root.querySelector(".rc-slats").classList.remove("shut");
     S.raf ??= requestAnimationFrame(frame);
+    // штора доехала — сцену под картой можно не рисовать
+    setTimeout(() => { if (root.classList.contains("open")) sceneSleep(true); }, SLIDE);
   } catch (e) {
     console.error("VTM20 | карта города:", e);
     ui.notifications.error(L("LoadError"));
@@ -428,10 +430,27 @@ async function openNow() {
   setTimeout(() => { S.busy = false; S.map?.resize(); }, SLIDE);
 }
 
+/**
+ * Сцена Foundry под картой хроники не видна, но PIXI рисует её каждый кадр. Без видеокарты (приложение Foundry на
+ * слабой или отключённой графике) это съедало всё время: прокрутка «Двора» и карта дёргались (замер: покой 3 с —
+ * 2959 → 682 мс работы, прокрутка — 14231 → 253 мс). Пока карта открыта, тикер сцены стоит, холст спрятан.
+ */
+function sceneSleep(on) {
+  const ticker = canvas?.app?.ticker, board = document.getElementById("board");
+  if (on) {
+    if (ticker?.started) { ticker.stop(); S.sceneSlept = true; }
+    board?.style.setProperty("visibility", "hidden");
+  } else {
+    if (S.sceneSlept) { canvas?.app?.ticker?.start(); S.sceneSlept = false; }
+    board?.style.removeProperty("visibility");
+  }
+}
+
 export function closeCity() {
   const root = document.getElementById(ID);
   if (!root || S.busy) return;
   S.busy = true;
+  sceneSleep(false);
   root.querySelector(".rc-slats").classList.add("shut");
   root.classList.remove("open");
   S.draft = []; drawDraft();
@@ -1294,6 +1313,8 @@ export function registerCityMap() {
     scope: "world", config: true, type: Boolean, default: true, requiresReload: true
   });
   Hooks.once("ready", () => { if (game.settings.get(SYSTEM_ID, "cityMapEnabled")) mount(); });
+  // Сцену сменили, пока карта открыта, — новая сцена тоже не рисуется под картой
+  Hooks.on("canvasReady", () => { if (document.getElementById(ID)?.classList.contains("open")) { S.sceneSlept = false; sceneSleep(true); } });
   // Часы сменили ход — перерисовать панель часов, планировщик (время прибытия) и фишки.
   Hooks.on("updateSetting", s => {
     if (!S.map || s.key !== `${SYSTEM_ID}.clock`) return;
