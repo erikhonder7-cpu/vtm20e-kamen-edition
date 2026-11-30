@@ -6,6 +6,7 @@
     <a class="r-chip r-lib-avail {{#if avail}}is-active{{/if}}" data-action="setFilter" data-key="avail">
       <i class="fa-solid fa-lock-open"></i> {{localize "VTM20.Library.Filter.Available"}} <b>{{availCount}}</b></a>
     <a class="r-chip r-lib-compact {{#if compact}}is-active{{/if}}" data-action="toggleCompact" data-tooltip="{{localize 'VTM20.Library.CompactHint'}}"><i class="fa-solid fa-list"></i> {{localize "VTM20.Library.Compact"}}</a>
+    <a class="r-chip r-lib-unfold" data-action="unfoldAll" data-tooltip="{{localize 'VTM20.Library.UnfoldAllHint'}}"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> <span>{{localize "VTM20.Library.UnfoldAll"}}</span></a>
     <span class="r-lib-count"><b data-count>{{total}}</b> / {{total}}</span>
   </header>
   {{#if (or chips costChips levelChips srcChips)}}
@@ -27,8 +28,8 @@
     {{#if groupHead}}<h3 class="r-lib-ghead" data-group-head="{{group}}"><span>{{groupName}}</span></h3>{{/if}}
     <article class="r-lib-card {{#if has}}is-owned{{/if}} {{#unless canTake}}is-locked{{/unless}} {{#if flaw}}is-flaw{{/if}} {{#if long}}is-long{{/if}} {{#if inClan}}is-clan{{/if}}"
              data-entry="{{id}}" data-search="{{search}}" data-levels="{{levels}}" data-cat="{{cat}}" data-scope="{{scope}}" data-src="{{src}}" {{#if dup}}data-dup="1"{{/if}}
-             data-can="{{#if canTake}}1{{else}}0{{/if}}" {{#if group}}data-group="{{group}}"{{/if}}>
-      <header class="r-lib-title" data-action="fold">
+             data-can="{{#if canTake}}1{{else}}0{{/if}}" {{#if group}}data-group="{{group}}"{{/if}} data-action="fold">
+      <header class="r-lib-title">
         {{#if sym}}<span class="r-lib-sym"><span class="r-sym{{#if sym.lum}} is-lum{{/if}}{{#if sym.color}} is-color{{/if}}{{#if sym.cls}} {{sym.cls}}{{/if}}" style="--sym:url('{{sym.src}}')"></span></span>{{/if}}
         {{#if roman}}<span class="r-lib-lvl">{{roman}}</span>{{/if}}
         {{#if cost}}<span class="r-lib-cost">{{cost}}</span>{{/if}}
@@ -42,7 +43,7 @@
         </span>
         {{/if}}{{/unless}}{{/if}}
       </header>
-      {{#if text}}<div class="r-lib-text r-power-body" {{#if long}}data-action="expand"{{/if}}>{{{text}}}</div>{{/if}}
+      {{#if text}}<div class="r-lib-text r-power-body">{{{text}}}</div>{{/if}}
       {{#if powerRows}}
       <ol class="r-lib-powers">{{#each powerRows}}{{#unless elder}}<li {{#if wide}}class="is-wide"{{/if}}><span class="r-lib-plvl">{{roman}}</span><span class="r-lib-pnames">{{#each items}}<a data-action="peek" data-ref="{{ref}}">{{rName this}}{{#if mark}}<small class="r-lib-pmark">{{mark}}</small>{{/if}}</a>{{/each}}</span></li>{{/unless}}{{/each}}</ol>
       {{#if elderCount}}<details class="r-lib-elder"><summary><i class="fa-solid fa-crown"></i> {{localize "VTM20.Library.ElderPowers" n=elderCount}}</summary>

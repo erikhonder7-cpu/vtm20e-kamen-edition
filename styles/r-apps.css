@@ -505,6 +505,14 @@ body.r-theme-light .vtm20 .r-lib-card.is-long .r-lib-text::after { background: l
 .vtm20 .r-lib .r-lib-peek { padding: 8px 10px; }
 .vtm20 .r-lib-title .r-lib-acts { margin-left: 6px; }
 .vtm20 .r-lib-card:not(.is-long) .r-lib-text { cursor: default; }
+/* карточка раскрывается по щелчку: свёрнутая — щелчок в любом месте, раскрытая сворачивается по заголовку; знак-стрелка в конце заголовка */
+.vtm20 .r-lib.is-compact .r-lib-card:not(.is-unfold), .vtm20 .r-lib:not(.is-compact) .r-lib-card.is-long:not(.is-open) { cursor: pointer; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold .r-lib-title, .vtm20 .r-lib:not(.is-compact) .r-lib-card.is-long.is-open .r-lib-title { cursor: pointer; }
+.vtm20 :is(.r-lib.is-compact .r-lib-card, .r-lib:not(.is-compact) .r-lib-card.is-long) .r-lib-title::after {
+  content: "\f078"; flex: 0 0 auto; order: 99; margin-left: 2px; font-family: "Font Awesome 7 Pro", "Font Awesome 6 Pro", "Font Awesome 7 Free", "Font Awesome 6 Free"; font-weight: 900; font-size: 9px; color: var(--r-muted); opacity: .8; transition: transform .15s ease;
+}
+.vtm20 :is(.r-lib.is-compact .r-lib-card.is-unfold, .r-lib:not(.is-compact) .r-lib-card.is-long.is-open) .r-lib-title::after { transform: rotate(180deg); color: var(--r-accent); }
+.vtm20 .r-lib-unfold[hidden] { display: none; }
 /* в строке заголовка — сдержанная кнопка, кровью заливается только под курсором */
 .vtm20 .r-lib-title .r-btn.is-accent { background: transparent; color: var(--r-accent); border-color: rgba(196, 71, 76, .5); }
 .vtm20 .r-lib-title .r-btn.is-accent:hover, .vtm20 .r-lib-title .r-lib-var:hover { color: #f1e9da; background: var(--r-blood); border-color: var(--r-blood-l); }

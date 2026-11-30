@@ -155,10 +155,10 @@ export class VtMLibrary extends HandlebarsApplicationMixin(ApplicationV2) {
       take: VtMLibrary.#onTake,
       buy: VtMLibrary.#onBuy,
       peek: VtMLibrary.#onPeek,
-      expand: VtMLibrary.#onExpand,
       fold: VtMLibrary.#onFold,
       setFilter: VtMLibrary.#onSetFilter,
       toggleCompact: VtMLibrary.#onToggleCompact,
+      unfoldAll: VtMLibrary.#onUnfoldAll,
       pickAct: VtMLibrary.#onPickAct
     }
   };
@@ -513,6 +513,8 @@ export class VtMLibrary extends HandlebarsApplicationMixin(ApplicationV2) {
     const input = this.element.querySelector("[data-search]");
     input?.addEventListener("input", () => { this.search = norm(input.value.trim()); this.#applyFilter(); });
     for (const id of this._folded) this.element.querySelector(`[data-entry="${CSS.escape(id)}"]`)?.classList.add("is-unfold");
+    for (const id of this._opened) this.element.querySelector(`[data-entry="${CSS.escape(id)}"]`)?.classList.add("is-open");
+    this.#syncUnfoldChip();
     this.#applyFilter();
   }
 
@@ -560,6 +562,7 @@ export class VtMLibrary extends HandlebarsApplicationMixin(ApplicationV2) {
     try { localStorage.setItem("vtm20.library.compact", this.compact ? "1" : "0"); } catch {}
     this.element.querySelector(".r-lib")?.classList.toggle("is-compact", this.compact);
     target.classList.toggle("is-active", this.compact);
+    this.#syncUnfoldChip();
   }
 
   /** Текст силы — под списком сил карточки, по запросу (полный справочник в DOM не кладём). */
@@ -587,19 +590,55 @@ export class VtMLibrary extends HandlebarsApplicationMixin(ApplicationV2) {
     box.hidden = false;
   }
 
-  static #onExpand(event, target) {
-    target.closest("[data-entry]")?.classList.toggle("is-open");
+  /**
+   * Карточка целиком — по щелчку. «Кратко»: свёрнутая (только название) раскрывается с текстом, силами и путями;
+   * в обычном виде длинная карточка (текст под маской) раскрывается во всю длину. Свёрнутую раскрывает щелчок в любом
+   * месте карточки, раскрытую сворачивает только щелчок по заголовку — чтобы она не схлопывалась, пока текст читают или
+   * выделяют. Кнопки и ссылки внутри работают как обычно. Раскрытые переживают перерисовку (_folded, _opened).
+   */
+  _folded = new Set();
+  _opened = new Set();
+  static #onFold(event, target) {
+    const card = target.closest("[data-entry]"), id = card?.dataset.entry;
+    if (!id || event.target.closest("a, button, input, select, textarea, summary, label")) return;
+    if (window.getSelection?.()?.toString()) return;                 // выделяют текст — не трогаем
+    const onTitle = !!event.target.closest(".r-lib-title");
+    if (this.compact) {
+      const open = this._folded.has(id);
+      if (open && !onTitle) return;
+      if (open) this._folded.delete(id); else this._folded.add(id);
+      card.classList.toggle("is-unfold", !open);
+    } else {
+      if (!card.classList.contains("is-long")) return;
+      const open = card.classList.contains("is-open");
+      if (open && !onTitle) return;
+      if (open) this._opened.delete(id); else this._opened.add(id);
+      card.classList.toggle("is-open", !open);
+    }
+    this.#syncUnfoldChip();
   }
 
-  /** «Кратко»: щелчок по заголовку карточки раскрывает её целиком (текст, силы, пути), повторный — сворачивает.
-   *  Раскрытые переживают перерисовку (_folded). В обычном виде заголовок ничего не делает. */
-  _folded = new Set();
-  static #onFold(event, target) {
-    if (!this.compact) return;
-    const card = target.closest("[data-entry]"), id = card?.dataset.entry;
-    if (!id) return;
-    if (this._folded.has(id)) this._folded.delete(id); else this._folded.add(id);
-    card.classList.toggle("is-unfold", this._folded.has(id));
+  /** «Развернуть все» / «Свернуть все»: все видимые (прошедшие фильтр) карточки разом. */
+  static #onUnfoldAll() {
+    const cards = [...this.element.querySelectorAll(".r-lib-card[data-entry]")].filter(c => !c.hidden && c.offsetParent !== null);
+    const set = this.compact ? this._folded : this._opened, cls = this.compact ? "is-unfold" : "is-open";
+    const pool = this.compact ? cards : cards.filter(c => c.classList.contains("is-long"));
+    const open = !pool.some(c => c.classList.contains(cls));
+    for (const c of pool) { c.classList.toggle(cls, open); if (open) set.add(c.dataset.entry); else set.delete(c.dataset.entry); }
+    this.#syncUnfoldChip();
+  }
+
+  /** Подпись кнопки: есть раскрытые — «Свернуть все», иначе «Развернуть все»; в обычном виде без длинных карточек — скрыта. */
+  #syncUnfoldChip() {
+    const chip = this.element?.querySelector(".r-lib-unfold");
+    if (!chip) return;
+    const cls = this.compact ? "is-unfold" : "is-open";
+    const pool = this.compact ? this.element.querySelectorAll(".r-lib-card") : this.element.querySelectorAll(".r-lib-card.is-long");
+    chip.hidden = !pool.length;
+    const any = [...pool].some(c => c.classList.contains(cls));
+    chip.classList.toggle("is-active", any);
+    chip.querySelector("span").textContent = game.i18n.localize(`VTM20.Library.${any ? "FoldAll" : "UnfoldAll"}`);
+    chip.querySelector("i").className = `fa-solid ${any ? "fa-down-left-and-up-right-to-center" : "fa-up-right-and-down-left-from-center"}`;
   }
 
   /* ── Взять и купить ──────────────────────────────────────────────────── */
