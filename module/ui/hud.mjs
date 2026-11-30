@@ -152,7 +152,7 @@ function powerGroups(a, kind) {
   if (kind === "werewolf") {
     const w = a.system.werewolf, gifts = (w.gifts ?? []).map(giftOf).filter(Boolean).sort((x, y) => x.level - y.level || x.name.localeCompare(y.name, "ru"));
     if (gifts.length) out.push({ id: "gifts", label: t("Werewolf.Gifts"), icon: "fa-paw", rows: gifts.map(g => ({ name: g.name, level: g.level, act: "gift", attrs: `data-key="${esc(g.key)}"` })) });
-    const rites = (w.rites ?? []).map(k => werewolfData().rites.find(r => r.key === k)).filter(Boolean);
+    const rites = (w.rites ?? []).map(k => riteOf(k)).filter(Boolean);
     if (rites.length) out.push({ id: "rites", label: t("Werewolf.Rites"), icon: "fa-hands-praying", rows: rites.map(r => ({ name: r.name, level: r.level || 0, act: "rite", attrs: `data-key="${esc(r.key)}"` })) });
   }
   // Грани охотника — по путям вероучений, как на листе

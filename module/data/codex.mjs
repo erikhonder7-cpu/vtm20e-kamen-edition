@@ -61,6 +61,27 @@ const SECT_KEYS = [
   [/независим|independ/i, "independent"], [/автарх|autark/i, "autarkis"]
 ];
 
+/**
+ * Оборотни Тёмных веков (Dark Ages: Werewolf) поверх данных W20: породы и аугурии со стартовыми Дарами эпохи, племена эпохи,
+ * Дары — только из списков эпохи (группы пород, аугурий и племён — по DA:W; у Фера, изгоев и Танцоров Чёрной Спирали — как в W20)
+ * плюс новые Дары эпохи; ритуалы — известные в эпохе. Механика общих Даров и ритуалов — W20 (правило системы).
+ */
+function werewolfDarkAges(W) {
+  const D = W?.darkAges;
+  if (!D) return null;
+  const CORE = new Set(["breed", "auspice", "tribe"]), keep = x => !CORE.has(x.kind) || x.key === "blackSpiralDancers";
+  const over = (list, extra) => { const by = Object.fromEntries((extra ?? []).map(x => [x.key, x])); return list.map(x => ({ ...x, ...(by[x.key] ?? {}) })); };
+  const gifts = [];
+  for (const g of W.gifts ?? []) {
+    const groups = [...(D.gifts?.[g.key] ?? []), ...g.groups.filter(keep)];
+    if (groups.length) gifts.push({ ...g, groups });
+  }
+  const rites = new Set(D.rites ?? []);
+  return { ...W, breeds: over(W.breeds ?? [], D.breeds), auspices: over(W.auspices ?? [], D.auspices), tribes: D.tribes ?? W.tribes,
+    gifts: [...gifts, ...(D.newGifts ?? [])].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name)),
+    rites: [...(W.rites ?? []).filter(r => rites.has(r.key)), ...(D.newRites ?? [])], era: "darkAges" };
+}
+
 export const Codex = {
   ready: false,
   textsReady: false,
@@ -122,6 +143,13 @@ export const Codex = {
     // оборотни (data/werewolf.json, W20): свои Достоинства, недостатки и Факты — линией «werewolf», в конце
     this.merits = [...this.merits, ...(this.werewolf?.merits ?? []).map(m => ({ ...m, line: "werewolf" }))];
     this.backgrounds = [...this.backgrounds, ...(this.werewolf?.backgrounds ?? []).map(b => ({ ...b, line: "werewolf" }))];
+    // оборотни Тёмных веков (data/werewolf.json → darkAges, tools/werewolf_da.py): в этой эпохе Codex.werewolf — свой вид данных
+    // (десять племён, стартовые Дары, Дары и ритуалы эпохи); полные данные W20 — в werewolfW20 (по ним giftOf/riteOf находят
+    // и Дары, которых в эпохе нет, — у прежних персонажей они не теряются). Повторная загрузка — как у кланов: присваивание в сеттер
+    if (!Object.getOwnPropertyDescriptor(this, "werewolf")?.get) this.werewolfW20 = this.werewolf;
+    this.werewolfDA = werewolfDarkAges(this.werewolfW20);
+    Object.defineProperty(this, "werewolf", { configurable: true, enumerable: true,
+      get() { return VTM20.isDarkAges() && this.werewolfDA ? this.werewolfDA : this.werewolfW20; }, set(v) { this.werewolfW20 = v; } });
     // маги (data/mage.json, M20): свои Достоинства, недостатки и Факты — линией «mage», в конце
     this.merits = [...this.merits, ...(this.mage?.merits ?? []).map(m => ({ ...m, line: "mage" }))];
     this.backgrounds = [...this.backgrounds, ...(this.mage?.backgrounds ?? []).map(b => ({ ...b, line: "mage" }))];

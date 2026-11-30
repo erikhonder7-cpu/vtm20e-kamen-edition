@@ -68,6 +68,26 @@ export class GarouCreator {
   get giftIssues() {
     return this.giftSlots.some(s => !this.st.ww.gifts[s.key]) ? [loc(this.feraData ? "VTM20.GarouCr.NeedFeraGifts" : "VTM20.GarouCr.NeedGifts")] : [];
   }
+  /**
+   * Ограничения племени и породы, которые можно проверить (Dark Ages: Werewolf, гл. 2; данные — bgRules и abilBan в
+   * data/werewolf.json → darkAges): запрет Факта, наименьшее число точек, Факт вдвое дороже; Способности лупуса — только за бонусные очки.
+   */
+  get garouBgRules() { return this.feraData ? {} : this.garouTribe?.bgRules ?? {}; }
+  bgWeight(name) { return this.isWerewolf && this.garouBgRules.double?.includes(name) ? 2 : 1; }
+  /** Точки Фактов с ценой: у Хранителей Людей Чистая кровь и Предки — по две. */
+  bgPoints(o) { return Object.entries(o ?? {}).reduce((n, [k, v]) => n + (v || 0) * this.bgWeight(k), 0); }
+  get garouRuleIssues() {
+    if (!this.isWerewolf || this.feraData) return [];
+    const r = this.garouBgRules, tribe = this.garouTribe?.name ?? "", out = [];
+    for (const k of r.ban ?? []) if (this.value("bg", k) > 0) out.push(t("GarouCr.BgBanned", { tribe, name: k }));
+    for (const [k, n] of Object.entries(r.min ?? {})) if (this.value("bg", k) < n) out.push(t("GarouCr.BgMin", { tribe, name: k, n }));
+    return out;
+  }
+  get garouAbilIssues() {
+    if (!this.isWerewolf || this.feraData) return [];
+    const ban = this.garouBreed?.abilBan ?? [];
+    return ban.filter(k => (this.st.abil[k] ?? 0) > 0).map(k => t("GarouCr.AbilBanned", { breed: this.garouBreed.name, name: game.i18n.localize(`VTM20.Abil.${k}`) }));
+  }
   get renownIssues() { return !this.renownFixed && RENOWN.reduce((n, k) => n + this.st.ww.renown[k], 0) !== 3 ? [loc("VTM20.GarouCr.NeedRenown")] : []; }
   /** Сбросить Дары, которых нет в новых ячейках (после смены породы, аугурии, племени или выбора у Фера). */
   fixGiftSlots() {

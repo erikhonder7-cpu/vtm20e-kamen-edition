@@ -291,7 +291,7 @@ export class CalcCreator {
   get meritPoints() { return this.st.merits.reduce((s, m) => s + (Number(m.cost) || 0), 0); }
   get freeSpent() {
     const c = this.rules.cost, f = this.st.free;
-    return this.sum(f.attr) * c.attr + this.sum(f.abil) * c.abil + (this.isChangeling ? this.clDiscFreeCost + this.clExtraFree : this.sum(f.disc) * c.disc) + this.sum(f.bg) * c.bg
+    return this.sum(f.attr) * c.attr + this.sum(f.abil) * c.abil + (this.isChangeling ? this.clDiscFreeCost + this.clExtraFree : this.sum(f.disc) * c.disc) + this.bgPoints(f.bg) * c.bg
       + this.sum(f.virt) * c.virt + f.morality * c.morality + f.will * c.will + this.bloodrightExtra * 5
       + (this.isWerewolf ? f.rage * c.rage + f.gnosis * c.gnosis + this.st.ww.extra.length * c.gift : 0)
       + (this.isMage ? (f.quint ?? 0) * c.quint + this.mageResCost : 0)
@@ -399,7 +399,7 @@ export class CalcCreator {
     return {
       attr: Object.fromEntries(Object.keys(VTM20.attributeGroups).map(g => [g, this.attrLimit(g) - this.sum(st.attr, k => this.attrGroupOf(k) === g)])),
       abil: Object.fromEntries(Object.keys(VTM20.abilityGroups).map(g => [g, this.abilLimit(g) - this.sum(st.abil, k => VTM20.abilities[k]?.group === g)])),
-      disc: this.rules.disc - this.sum(st.disc), bg: this.rules.bg - this.sum(st.bg), virt: this.rules.virt - this.sum(st.virt),
+      disc: this.rules.disc - this.sum(st.disc), bg: this.rules.bg - this.bgPoints(st.bg), virt: this.rules.virt - this.sum(st.virt),
       free: this.freeLeft, xp: this.xpLeft
     };
   }
@@ -417,10 +417,10 @@ export class CalcCreator {
       case "shadow": return !this.shadowIssues.length;
       case "gifts": return !this.giftIssues.length;
       case "attributes": return Object.values(rem.attr).every(v => v === 0);
-      case "abilities": return Object.values(rem.abil).every(v => v === 0);
+      case "abilities": return Object.values(rem.abil).every(v => v === 0) && !this.garouAbilIssues.length;
       case "disciplines": return rem.disc === 0 && !(this.isMage && this.sphereIssues.length) && !(this.isWraith && this.arcanoiIssues.length) && !(this.isChangeling && this.clArtIssues.length);
       case "bloodrights": return this.bloodrightDots >= this.bloodrightBase;
-      case "advantages": return rem.bg === 0 && rem.virt === 0 && (!this.isWerewolf || !this.renownIssues.length);
+      case "advantages": return rem.bg === 0 && rem.virt === 0 && (!this.isWerewolf || !this.renownIssues.length && !this.garouRuleIssues.length);
       case "freebies": return rem.free === 0;
       case "xp": return rem.xp >= 0;
       // итог отмечен, только когда записывать уже можно — нечего распределять и нет ошибок
@@ -472,7 +472,7 @@ export class CalcCreator {
       for (const k of this.st.edges) for (const why of this.edgeIssues(k)) out.push(`${H.edges.find(x => x.key === k)?.name ?? k}: ${why}`);
     }
     if (this.isThrall && this.giftUsed > this.giftPoints) out.push(t("Creator.PactOver", { n: this.giftUsed - this.giftPoints }));
-    if (this.isWerewolf) out.push(...this.garouIssues, ...this.giftIssues, ...this.renownIssues);
+    if (this.isWerewolf) out.push(...this.garouIssues, ...this.giftIssues, ...this.renownIssues, ...this.garouRuleIssues, ...this.garouAbilIssues);
     if (this.isMage) out.push(...this.mageIssues, ...this.sphereIssues);
     if (this.isWraith) out.push(...this.wraithAllIssues);
     if (this.isChangeling) out.push(...this.clIssues, ...this.clArtIssues);

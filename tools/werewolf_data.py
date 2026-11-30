@@ -75,7 +75,7 @@ XP = {"attribute": "текущее × 4", "ability": "текущее × 2", "new
 TRAITS = {
     "Сила": "attributes.strength", "Ловкость": "attributes.dexterity", "Выносливость": "attributes.stamina", "Стойкость": "attributes.stamina",
     "Обаяние": "attributes.charisma", "Харизма": "attributes.charisma", "Манипуляция": "attributes.manipulation", "Манипулирование": "attributes.manipulation",
-    "Внешность": "attributes.appearance", "Восприятие": "attributes.perception", "Интеллект": "attributes.intelligence",
+    "Внешность": "attributes.appearance", "Привлекательность": "attributes.appearance", "Восприятие": "attributes.perception", "Интеллект": "attributes.intelligence",
     "Сообразительность": "attributes.wits", "Смекалка": "attributes.wits",
     "Бдительность": "abilities.alertness", "Атлетика": "abilities.athletics", "Драка": "abilities.brawl", "Эмпатия": "abilities.empathy",
     "Выражение": "abilities.expression", "Запугивание": "abilities.intimidation", "Лидерство": "abilities.leadership",
@@ -86,6 +86,9 @@ TRAITS = {
     "Компьютеры": "abilities.computer", "Загадки": "abilities.enigmas", "Расследование": "abilities.investigation", "Право": "abilities.law",
     "Медицина": "abilities.medicine", "Оккультизм": "abilities.occult", "Ритуалы": "abilities.rituals", "Наука": "abilities.science",
     "Ярость": "werewolf.rage", "Гнозис": "werewolf.gnosis",
+    # V20 Dark Ages (Дары Тёмных веков, DA_Werewolf)
+    "Лук": "abilities.archery", "Верховая езда": "abilities.ride", "Ловкость рук": "abilities.legerdemain", "Торговля": "abilities.commerce",
+    "Житейская мудрость": "abilities.hearthWisdom", "Сенешальство": "abilities.seneschal", "Богословие": "abilities.theology", "Политика": "abilities.politics",
 }
 
 NAME = re.compile(r"^- \*\*(.+?) \(([^()]+(?:\([^()]*\)[^()]*)?)\)\*\*\s*(?:—|–|-)?\s*(.*)$")
@@ -1896,6 +1899,8 @@ def build():
             "merits": merits_dedupe.dedupe(core_merits + s_merits)[0],   # повторы черты из разных книг — один вариант (tools/merits_dedupe.py)
             "backgrounds": parse_backgrounds(), "fetishes": core_fetishes + s_fetishes, "charms": charms, "kinGifts": parse_kin_gifts(tribes), "totems": parse_totems() + cw_totems, "renownAwards": parse_renown_awards(), "scars": parse_scars(), "sept": parse_sept(), "umbra": parse_umbra(), "fera": fera,
             "deformities": parse_deformities(), "numina": parse_numina(), "kami": parse_kami(), "spirits": parse_spirit_templates(charms), "fetchRites": parse_fetch_rites(tribes), "primalUses": parse_primal_uses(), "fomori": parse_fomori()}
+    import werewolf_da   # Тёмные века (DA_Werewolf): племена, стартовые Дары, Дары и ритуалы эпохи — блок darkAges
+    data["darkAges"] = werewolf_da.build(gifts, rites, tribes)
     fill_en(data)
     # описания Чар, сил фомори и Ками показываются отдельным абзацем — с заглавной буквы
     cap = lambda t: re.sub(r"^(\s*(?:<[^>]+>\s*)*)([а-яё])", lambda m: m.group(1) + m.group(2).upper(), t, count=1)

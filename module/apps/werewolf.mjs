@@ -22,8 +22,10 @@ export { fomorBreedOf, fomorPowerOf, fomorInfo, fomorBreed, fomorAdd, fomorRemov
 export const t = (k, d) => d ? game.i18n.format(`VTM20.Werewolf.${k}`, d) : game.i18n.localize(`VTM20.Werewolf.${k}`);
 export const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 export const W = () => Codex.werewolf ?? { breeds: [], auspices: [], tribes: [], forms: [], gifts: [], rites: [], rank: {}, rankNames: [] };
-export const giftOf = key => W().gifts.find(g => g.key === key) ?? null;
-export const riteOf = key => W().rites.find(r => r.key === key) ?? null;
+// в Тёмных веках W() — данные эпохи; Дар или ритуал другой эпохи (персонаж из другой хроники, перенос из компендия) — из полных данных W20 или эпохи
+const findIn = (list, key) => list?.find(x => x.key === key);
+export const giftOf = key => findIn(W().gifts, key) ?? findIn(Codex.werewolfW20?.gifts, key) ?? findIn(Codex.werewolfDA?.gifts, key) ?? null;
+export const riteOf = key => findIn(W().rites, key) ?? findIn(Codex.werewolfW20?.rites, key) ?? findIn(Codex.werewolfDA?.rites, key) ?? null;
 const byKey = (list, key) => list.find(x => x.key === key) ?? null;
 const ORDER = ["homid", "glabro", "crinos", "hispo", "lupus"];
 

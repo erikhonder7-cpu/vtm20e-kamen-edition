@@ -32757,5 +32757,2603 @@
     ]
    }
   ]
+ },
+ "darkAges": {
+  "source": "Dark Ages: Werewolf",
+  "breeds": [
+   {
+    "key": "homid",
+    "startGifts": [
+     "master-of-fire",
+     "persuasion",
+     "smell-of-man"
+    ],
+    "abilBan": [],
+    "notes": "Любые Способности на старте. В человеческом облике держит серебро <strong>без штрафа</strong>."
+   },
+   {
+    "key": "metis",
+    "startGifts": [
+     "create-element",
+     "sense-wyrm",
+     "shed"
+    ],
+    "abilBan": [],
+    "notes": "Рождён в <strong>Криносе</strong>, бесплоден. Обязательно <strong>хотя бы одно уродство</strong>."
+   },
+   {
+    "key": "lupus",
+    "startGifts": [
+     "hare-s-leap",
+     "heightened-senses",
+     "ley-lines"
+    ],
+    "abilBan": [
+     "etiquette",
+     "law",
+     "medicine",
+     "politics"
+    ],
+    "notes": "<strong>Нельзя</strong> брать на начальные точки (только за бонусные очки): Этикет; Право, Медицину, Политику (в книге ещё Лингвистика и Наука — в Тёмных веках их нет)."
+   }
+  ],
+  "auspices": [
+   {
+    "key": "ragabash",
+    "renown": null,
+    "renownText": "3 в любом сочетании",
+    "startGifts": [
+     "blur-of-the-milky-eye",
+     "scent-of-running-water",
+     "snow-running"
+    ]
+   },
+   {
+    "key": "theurge",
+    "renown": [
+     0,
+     0,
+     3
+    ],
+    "renownText": "3 Мудрости",
+    "startGifts": [
+     "mother-s-touch",
+     "sense-wyrm",
+     "spirit-speech"
+    ]
+   },
+   {
+    "key": "philodox",
+    "renown": [
+     0,
+     3,
+     0
+    ],
+    "renownText": "3 Чести",
+    "startGifts": [
+     "resist-pain",
+     "scent-of-the-true-form",
+     "truth-of-gaia"
+    ]
+   },
+   {
+    "key": "galliard",
+    "renown": [
+     2,
+     0,
+     1
+    ],
+    "renownText": "2 Славы, 1 Мудрости",
+    "startGifts": [
+     "beast-speech",
+     "call-of-the-wyld",
+     "waking-dream"
+    ]
+   },
+   {
+    "key": "ahroun",
+    "renown": [
+     3,
+     0,
+     0
+    ],
+    "renownText": "3 Славы (в W20 — 2 Славы и 1 Чести)",
+    "startGifts": [
+     "falling-touch",
+     "inspiration",
+     "razor-claws"
+    ]
+   }
+  ],
+  "tribes": [
+   {
+    "key": "blackFuries",
+    "name": "Чёрные Фурии",
+    "en": "Black Furies",
+    "willpower": 3,
+    "totem": "Пегас",
+    "backgrounds": "без ограничений",
+    "startGifts": [
+     "breath-of-the-wyld",
+     "man-s-skin",
+     "sense-wyrm"
+    ],
+    "about": "Свирепые воительницы Средиземноморья.",
+    "icon": "fa-horse",
+    "bgRules": {}
+   },
+   {
+    "key": "boneGnawers",
+    "name": "Костегрызы",
+    "en": "Bone Gnawers",
+    "willpower": 4,
+    "totem": "Крыса",
+    "backgrounds": "<strong>нельзя</strong> Чистую кровь и Ресурсы",
+    "startGifts": [
+     "cookery",
+     "resist-toxin",
+     "scent-of-the-honeycomb"
+    ],
+    "about": "Выживальщики, что таятся в людских отбросах: ремесленники, пахари, солдаты, лазутчики.",
+    "icon": "fa-bone",
+    "bgRules": {
+     "ban": [
+      "Чистая кровь",
+      "Ресурсы"
+     ]
+    }
+   },
+   {
+    "key": "childrenOfGaia",
+    "name": "Дети Геи",
+    "en": "Children of Gaia",
+    "willpower": 3,
+    "totem": "Единорог",
+    "backgrounds": "без ограничений",
+    "startGifts": [
+     "eve-s-blessing",
+     "mother-s-touch",
+     "resist-pain"
+    ],
+    "about": "Миротворцы среди Гару.",
+    "icon": "fa-unicorn",
+    "bgRules": {}
+   },
+   {
+    "key": "getOfFenris",
+    "name": "Фенрир",
+    "en": "Fenrir",
+    "willpower": 3,
+    "totem": "Великий Фенрис",
+    "backgrounds": "<strong>нельзя</strong> Связи",
+    "startGifts": [
+     "hunter-s-harmony",
+     "resist-pain",
+     "visage-of-fenris"
+    ],
+    "about": "Воющие воители морозного Севера.",
+    "icon": "fa-teeth",
+    "bgRules": {
+     "ban": [
+      "Связи"
+     ]
+    }
+   },
+   {
+    "key": "fianna",
+    "name": "Фианна",
+    "en": "Fianna",
+    "willpower": 3,
+    "totem": "Олень",
+    "backgrounds": "без ограничений",
+    "startGifts": [
+     "distract-the-fool",
+     "faerie-light",
+     "resist-toxin"
+    ],
+    "about": "Барды и гуляки Британских островов, давние друзья фей.",
+    "icon": "fa-deer",
+    "bgRules": {}
+   },
+   {
+    "key": "redTalons",
+    "name": "Красные Когти",
+    "en": "Red Talons",
+    "willpower": 3,
+    "totem": "Грифон",
+    "backgrounds": "<strong>нельзя</strong> Ресурсы, Союзников, людские Связи и людскую Родню",
+    "startGifts": [
+     "beast-speech",
+     "prey-s-cry",
+     "wolf-at-the-door"
+    ],
+    "about": "Племя одних лупусов, ненавидящее людей.",
+    "icon": "fa-claw-marks",
+    "bgRules": {
+     "ban": [
+      "Ресурсы",
+      "Союзники"
+     ]
+    }
+   },
+   {
+    "key": "shadowLords",
+    "name": "Владыки Теней",
+    "en": "Shadow Lords",
+    "willpower": 3,
+    "totem": "Дедушка Гром",
+    "backgrounds": "<strong>нельзя</strong> Союзников и Наставника",
+    "startGifts": [
+     "aura-of-confidence",
+     "fatal-flaw",
+     "seizing-the-edge"
+    ],
+    "about": "Интриганы Восточной Европы.",
+    "icon": "fa-cloud-bolt",
+    "bgRules": {
+     "ban": [
+      "Союзники",
+      "Наставник"
+     ]
+    }
+   },
+   {
+    "key": "silentStriders",
+    "name": "Молчаливые Странники",
+    "en": "Silent Striders",
+    "willpower": 3,
+    "totem": "Сова",
+    "backgrounds": "<strong>нельзя</strong> Предков и Ресурсы",
+    "startGifts": [
+     "heavens-guidance",
+     "sense-wyrm",
+     "speed-of-thought"
+    ],
+    "about": "Скитальцы, изгнанные из родного Египта.",
+    "icon": "fa-owl",
+    "bgRules": {
+     "ban": [
+      "Предки",
+      "Ресурсы"
+     ]
+    }
+   },
+   {
+    "key": "silverFangs",
+    "name": "Серебряные Клыки",
+    "en": "Silver Fangs",
+    "willpower": 3,
+    "totem": "Сокол",
+    "backgrounds": "<strong>обязательно ≥3 точки Чистой крови</strong>",
+    "startGifts": [
+     "eye-of-the-falcon",
+     "lambent-flame",
+     "sense-wyrm"
+    ],
+    "about": "Правящее племя; держат власть на Руси.",
+    "icon": "fa-crown",
+    "bgRules": {
+     "min": {
+      "Чистая кровь": 3
+     }
+    }
+   },
+   {
+    "key": "wardersOfMen",
+    "name": "Хранители Людей",
+    "en": "Warders of Men",
+    "willpower": 3,
+    "totem": "Таракан",
+    "backgrounds": "Чистая кровь и Предки — <strong>вдвое дороже</strong>",
+    "startGifts": [
+     "artisan-s-command",
+     "gift-of-salt",
+     "persuasion"
+    ],
+    "about": "Городские волки, что помогают людям идти вперёд; предки Стеклоходов.",
+    "icon": "fa-chess-rook",
+    "bgRules": {
+     "double": [
+      "Чистая кровь",
+      "Предки"
+     ]
+    }
+   },
+   {
+    "key": "blackSpiralDancers",
+    "name": "Танцоры Чёрной Спирали",
+    "en": "Black Spiral Dancers",
+    "willpower": 3,
+    "totem": "Козодой",
+    "backgrounds": "почти любые; <strong>Чистая кровь</strong> — только все 5 точек сразу (отголосок Белых Выл)",
+    "startGifts": [
+     "bsd-bane-protector",
+     "resist-pain",
+     "resist-toxin",
+     "nagah-chute-chervya",
+     "shroud"
+    ],
+    "icon": "fa-hurricane",
+    "wyrm": true
+   }
+  ],
+  "gifts": {
+   "master-of-fire": [
+    {
+     "kind": "breed",
+     "key": "homid"
+    }
+   ],
+   "persuasion": [
+    {
+     "kind": "breed",
+     "key": "homid"
+    },
+    {
+     "kind": "tribe",
+     "key": "wardersOfMen"
+    }
+   ],
+   "smell-of-man": [
+    {
+     "kind": "breed",
+     "key": "homid"
+    }
+   ],
+   "speech-of-the-world": [
+    {
+     "kind": "breed",
+     "key": "homid"
+    }
+   ],
+   "staredown": [
+    {
+     "kind": "breed",
+     "key": "homid"
+    }
+   ],
+   "calm-the-savage-beast": [
+    {
+     "kind": "breed",
+     "key": "homid"
+    }
+   ],
+   "reshape-object": [
+    {
+     "kind": "breed",
+     "key": "homid"
+    },
+    {
+     "kind": "tribe",
+     "key": "wardersOfMen"
+    }
+   ],
+   "bury-the-wolf": [
+    {
+     "kind": "breed",
+     "key": "homid"
+    }
+   ],
+   "spirit-ward": [
+    {
+     "kind": "breed",
+     "key": "homid"
+    }
+   ],
+   "assimilation": [
+    {
+     "kind": "breed",
+     "key": "homid"
+    }
+   ],
+   "create-element": [
+    {
+     "kind": "breed",
+     "key": "metis"
+    }
+   ],
+   "sense-wyrm": [
+    {
+     "kind": "breed",
+     "key": "metis"
+    },
+    {
+     "kind": "auspice",
+     "key": "theurge"
+    },
+    {
+     "kind": "tribe",
+     "key": "blackFuries"
+    },
+    {
+     "kind": "tribe",
+     "key": "silentStriders"
+    },
+    {
+     "kind": "tribe",
+     "key": "silverFangs"
+    }
+   ],
+   "shed": [
+    {
+     "kind": "breed",
+     "key": "metis"
+    }
+   ],
+   "curse-of-hatred": [
+    {
+     "kind": "breed",
+     "key": "metis"
+    }
+   ],
+   "sense-silver": [
+    {
+     "kind": "breed",
+     "key": "metis"
+    }
+   ],
+   "eyes-of-the-cat": [
+    {
+     "kind": "breed",
+     "key": "metis"
+    }
+   ],
+   "mental-speech": [
+    {
+     "kind": "breed",
+     "key": "metis"
+    }
+   ],
+   "gift-of-the-porcupine": [
+    {
+     "kind": "breed",
+     "key": "metis"
+    }
+   ],
+   "wither-limb": [
+    {
+     "kind": "breed",
+     "key": "metis"
+    }
+   ],
+   "madness": [
+    {
+     "kind": "breed",
+     "key": "metis"
+    }
+   ],
+   "totem-gift": [
+    {
+     "kind": "breed",
+     "key": "metis"
+    }
+   ],
+   "hare-s-leap": [
+    {
+     "kind": "breed",
+     "key": "lupus"
+    }
+   ],
+   "heightened-senses": [
+    {
+     "kind": "breed",
+     "key": "lupus"
+    }
+   ],
+   "ley-lines": [
+    {
+     "kind": "breed",
+     "key": "lupus"
+    }
+   ],
+   "scent-of-sight": [
+    {
+     "kind": "breed",
+     "key": "lupus"
+    }
+   ],
+   "sense-the-unnatural": [
+    {
+     "kind": "breed",
+     "key": "lupus"
+    }
+   ],
+   "name-the-spirit": [
+    {
+     "kind": "breed",
+     "key": "lupus"
+    }
+   ],
+   "beast-life": [
+    {
+     "kind": "breed",
+     "key": "lupus"
+    },
+    {
+     "kind": "tribe",
+     "key": "childrenOfGaia"
+    }
+   ],
+   "gnaw": [
+    {
+     "kind": "breed",
+     "key": "lupus"
+    }
+   ],
+   "elemental-gift": [
+    {
+     "kind": "breed",
+     "key": "lupus"
+    }
+   ],
+   "song-of-the-great-beast": [
+    {
+     "kind": "breed",
+     "key": "lupus"
+    }
+   ],
+   "blur-of-the-milky-eye": [
+    {
+     "kind": "auspice",
+     "key": "ragabash"
+    }
+   ],
+   "scent-of-running-water": [
+    {
+     "kind": "auspice",
+     "key": "ragabash"
+    }
+   ],
+   "blissful-ignorance": [
+    {
+     "kind": "auspice",
+     "key": "ragabash"
+    }
+   ],
+   "open-moon-bridge": [
+    {
+     "kind": "auspice",
+     "key": "ragabash"
+    }
+   ],
+   "luna-s-blessing": [
+    {
+     "kind": "auspice",
+     "key": "ragabash"
+    }
+   ],
+   "thieving-talons-of-the-magpie": [
+    {
+     "kind": "auspice",
+     "key": "ragabash"
+    }
+   ],
+   "mother-s-touch": [
+    {
+     "kind": "auspice",
+     "key": "theurge"
+    },
+    {
+     "kind": "tribe",
+     "key": "childrenOfGaia"
+    }
+   ],
+   "spirit-speech": [
+    {
+     "kind": "auspice",
+     "key": "theurge"
+    }
+   ],
+   "command-spirit": [
+    {
+     "kind": "auspice",
+     "key": "theurge"
+    }
+   ],
+   "sight-from-beyond": [
+    {
+     "kind": "auspice",
+     "key": "theurge"
+    },
+    {
+     "kind": "tribe",
+     "key": "redTalons"
+    }
+   ],
+   "pulse-of-the-invisible": [
+    {
+     "kind": "auspice",
+     "key": "theurge"
+    }
+   ],
+   "grasp-the-beyond": [
+    {
+     "kind": "auspice",
+     "key": "theurge"
+    }
+   ],
+   "malleable-spirit": [
+    {
+     "kind": "auspice",
+     "key": "theurge"
+    }
+   ],
+   "resist-pain": [
+    {
+     "kind": "auspice",
+     "key": "philodox"
+    },
+    {
+     "kind": "tribe",
+     "key": "childrenOfGaia"
+    },
+    {
+     "kind": "tribe",
+     "key": "getOfFenris"
+    }
+   ],
+   "scent-of-the-true-form": [
+    {
+     "kind": "auspice",
+     "key": "philodox"
+    }
+   ],
+   "truth-of-gaia": [
+    {
+     "kind": "auspice",
+     "key": "philodox"
+    }
+   ],
+   "call-to-duty": [
+    {
+     "kind": "auspice",
+     "key": "philodox"
+    }
+   ],
+   "strength-of-purpose": [
+    {
+     "kind": "auspice",
+     "key": "philodox"
+    }
+   ],
+   "roll-over": [
+    {
+     "kind": "auspice",
+     "key": "philodox"
+    }
+   ],
+   "scent-of-beyond": [
+    {
+     "kind": "auspice",
+     "key": "philodox"
+    }
+   ],
+   "geas": [
+    {
+     "kind": "auspice",
+     "key": "philodox"
+    }
+   ],
+   "beast-speech": [
+    {
+     "kind": "auspice",
+     "key": "galliard"
+    },
+    {
+     "kind": "tribe",
+     "key": "redTalons"
+    }
+   ],
+   "call-of-the-wyld": [
+    {
+     "kind": "auspice",
+     "key": "galliard"
+    }
+   ],
+   "call-of-the-wyrm": [
+    {
+     "kind": "auspice",
+     "key": "galliard"
+    }
+   ],
+   "distractions": [
+    {
+     "kind": "auspice",
+     "key": "galliard"
+    }
+   ],
+   "song-of-rage": [
+    {
+     "kind": "auspice",
+     "key": "galliard"
+    }
+   ],
+   "shadows-by-the-firelight": [
+    {
+     "kind": "auspice",
+     "key": "galliard"
+    }
+   ],
+   "falling-touch": [
+    {
+     "kind": "auspice",
+     "key": "ahroun"
+    }
+   ],
+   "inspiration": [
+    {
+     "kind": "auspice",
+     "key": "ahroun"
+    }
+   ],
+   "razor-claws": [
+    {
+     "kind": "auspice",
+     "key": "ahroun"
+    }
+   ],
+   "spirit-of-the-fray": [
+    {
+     "kind": "auspice",
+     "key": "ahroun"
+    }
+   ],
+   "true-fear": [
+    {
+     "kind": "auspice",
+     "key": "ahroun"
+    }
+   ],
+   "heart-of-fury": [
+    {
+     "kind": "auspice",
+     "key": "ahroun"
+    }
+   ],
+   "silver-claws": [
+    {
+     "kind": "auspice",
+     "key": "ahroun"
+    }
+   ],
+   "full-moon-s-light": [
+    {
+     "kind": "auspice",
+     "key": "ahroun"
+    }
+   ],
+   "stoking-fury-s-furnace": [
+    {
+     "kind": "auspice",
+     "key": "ahroun"
+    }
+   ],
+   "kiss-of-helios": [
+    {
+     "kind": "auspice",
+     "key": "ahroun"
+    }
+   ],
+   "strength-of-will": [
+    {
+     "kind": "auspice",
+     "key": "ahroun"
+    }
+   ],
+   "breath-of-the-wyld": [
+    {
+     "kind": "tribe",
+     "key": "blackFuries"
+    }
+   ],
+   "man-s-skin": [
+    {
+     "kind": "tribe",
+     "key": "blackFuries"
+    }
+   ],
+   "curse-of-aeolus": [
+    {
+     "kind": "tribe",
+     "key": "blackFuries"
+    }
+   ],
+   "coup-de-grace": [
+    {
+     "kind": "tribe",
+     "key": "blackFuries"
+    }
+   ],
+   "body-wrack": [
+    {
+     "kind": "tribe",
+     "key": "blackFuries"
+    }
+   ],
+   "wyld-warp": [
+    {
+     "kind": "tribe",
+     "key": "blackFuries"
+    }
+   ],
+   "resist-toxin": [
+    {
+     "kind": "tribe",
+     "key": "boneGnawers"
+    },
+    {
+     "kind": "tribe",
+     "key": "fianna"
+    }
+   ],
+   "call-the-rust": [
+    {
+     "kind": "tribe",
+     "key": "boneGnawers"
+    }
+   ],
+   "blink": [
+    {
+     "kind": "tribe",
+     "key": "boneGnawers"
+    }
+   ],
+   "survivor": [
+    {
+     "kind": "tribe",
+     "key": "boneGnawers"
+    }
+   ],
+   "grandmother-s-touch": [
+    {
+     "kind": "tribe",
+     "key": "childrenOfGaia"
+    }
+   ],
+   "luna-s-armor": [
+    {
+     "kind": "tribe",
+     "key": "childrenOfGaia"
+    },
+    {
+     "kind": "tribe",
+     "key": "shadowLords"
+    },
+    {
+     "kind": "tribe",
+     "key": "silverFangs"
+    }
+   ],
+   "dazzle": [
+    {
+     "kind": "tribe",
+     "key": "childrenOfGaia"
+    }
+   ],
+   "spirit-friend": [
+    {
+     "kind": "tribe",
+     "key": "childrenOfGaia"
+    }
+   ],
+   "halo-of-the-sun": [
+    {
+     "kind": "tribe",
+     "key": "childrenOfGaia"
+    }
+   ],
+   "the-living-wood": [
+    {
+     "kind": "tribe",
+     "key": "childrenOfGaia"
+    }
+   ],
+   "visage-of-fenris": [
+    {
+     "kind": "tribe",
+     "key": "getOfFenris"
+    }
+   ],
+   "halt-the-coward-s-flight": [
+    {
+     "kind": "tribe",
+     "key": "getOfFenris"
+    }
+   ],
+   "might-of-thor": [
+    {
+     "kind": "tribe",
+     "key": "getOfFenris"
+    }
+   ],
+   "redirect-pain": [
+    {
+     "kind": "tribe",
+     "key": "getOfFenris"
+    }
+   ],
+   "horde-of-valhalla": [
+    {
+     "kind": "tribe",
+     "key": "getOfFenris"
+    }
+   ],
+   "faerie-light": [
+    {
+     "kind": "tribe",
+     "key": "fianna"
+    }
+   ],
+   "howl-of-the-banshee": [
+    {
+     "kind": "tribe",
+     "key": "fianna"
+    }
+   ],
+   "balor-s-gaze": [
+    {
+     "kind": "tribe",
+     "key": "fianna"
+    }
+   ],
+   "fog-on-the-moor": [
+    {
+     "kind": "tribe",
+     "key": "fianna"
+    }
+   ],
+   "gift-of-the-spriggan": [
+    {
+     "kind": "tribe",
+     "key": "fianna"
+    }
+   ],
+   "wolf-at-the-door": [
+    {
+     "kind": "tribe",
+     "key": "redTalons"
+    }
+   ],
+   "beastmind": [
+    {
+     "kind": "tribe",
+     "key": "redTalons"
+    }
+   ],
+   "trackless-waste": [
+    {
+     "kind": "tribe",
+     "key": "redTalons"
+    }
+   ],
+   "quicksand": [
+    {
+     "kind": "tribe",
+     "key": "redTalons"
+    }
+   ],
+   "gorge": [
+    {
+     "kind": "tribe",
+     "key": "redTalons"
+    }
+   ],
+   "gaia-s-vengeance": [
+    {
+     "kind": "tribe",
+     "key": "redTalons"
+    }
+   ],
+   "aura-of-confidence": [
+    {
+     "kind": "tribe",
+     "key": "shadowLords"
+    }
+   ],
+   "fatal-flaw": [
+    {
+     "kind": "tribe",
+     "key": "shadowLords"
+    }
+   ],
+   "seizing-the-edge": [
+    {
+     "kind": "tribe",
+     "key": "shadowLords"
+    }
+   ],
+   "clap-of-thunder": [
+    {
+     "kind": "tribe",
+     "key": "shadowLords"
+    }
+   ],
+   "shadow-cutting": [
+    {
+     "kind": "tribe",
+     "key": "shadowLords"
+    }
+   ],
+   "strength-of-the-dominator": [
+    {
+     "kind": "tribe",
+     "key": "shadowLords"
+    }
+   ],
+   "shadow-pack": [
+    {
+     "kind": "tribe",
+     "key": "shadowLords"
+    }
+   ],
+   "obedience": [
+    {
+     "kind": "tribe",
+     "key": "shadowLords"
+    }
+   ],
+   "heavens-guidance": [
+    {
+     "kind": "tribe",
+     "key": "silentStriders"
+    }
+   ],
+   "speed-of-thought": [
+    {
+     "kind": "tribe",
+     "key": "silentStriders"
+    }
+   ],
+   "messenger-s-fortitude": [
+    {
+     "kind": "tribe",
+     "key": "silentStriders"
+    }
+   ],
+   "great-leap": [
+    {
+     "kind": "tribe",
+     "key": "silentStriders"
+    }
+   ],
+   "dam-the-heartflood": [
+    {
+     "kind": "tribe",
+     "key": "silentStriders"
+    }
+   ],
+   "speed-beyond-thought": [
+    {
+     "kind": "tribe",
+     "key": "silentStriders"
+    }
+   ],
+   "gate-of-the-moon": [
+    {
+     "kind": "tribe",
+     "key": "silentStriders"
+    }
+   ],
+   "reach-the-umbra": [
+    {
+     "kind": "tribe",
+     "key": "silentStriders"
+    }
+   ],
+   "eye-of-the-falcon": [
+    {
+     "kind": "tribe",
+     "key": "silverFangs"
+    }
+   ],
+   "lambent-flame": [
+    {
+     "kind": "tribe",
+     "key": "silverFangs"
+    }
+   ],
+   "empathy": [
+    {
+     "kind": "tribe",
+     "key": "silverFangs"
+    }
+   ],
+   "wrath-of-gaia": [
+    {
+     "kind": "tribe",
+     "key": "silverFangs"
+    }
+   ],
+   "sidestep-death": [
+    {
+     "kind": "tribe",
+     "key": "silverFangs"
+    }
+   ],
+   "luna-s-avenger": [
+    {
+     "kind": "tribe",
+     "key": "silverFangs"
+    }
+   ],
+   "paws-of-the-newborn-cub": [
+    {
+     "kind": "tribe",
+     "key": "silverFangs"
+    }
+   ],
+   "attunement": [
+    {
+     "kind": "tribe",
+     "key": "wardersOfMen"
+    }
+   ],
+   "doppelganger": [
+    {
+     "kind": "tribe",
+     "key": "wardersOfMen"
+    }
+   ]
+  },
+  "newGifts": [
+   {
+    "key": "snow-running",
+    "name": "Бег по снегу",
+    "en": "Snow Running",
+    "level": 1,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "ragabash"
+     }
+    ],
+    "teacher": "Дух белого зайца",
+    "roll": null,
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p><strong>1 Гнозис</strong>, на целый день: Гару бежит по льду и снегу как по твёрдой земле и <strong>не оставляет следов</strong>. По запаху выследить можно, если нет ещё и Дара «Запах бегущей воды».</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "eve-s-blessing",
+    "name": "Благословение Евы",
+    "en": "Eve's Blessing",
+    "level": 1,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "childrenOfGaia"
+     }
+    ],
+    "teacher": "Дух коровы",
+    "roll": null,
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Роды в Тёмные века опасны; Дар бережёт мать и дитя. <strong>1 Гнозис</strong>, руки на чрево: неделю мать и ребёнок считаются имеющими <strong>+1 Выносливость</strong> — чтобы выносить, пережить роды, противостоять болезни и заразе. Действует и на волчиц (одна трата — на весь помёт). Заодно Гару узнаёт, сколько родится детей.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "gift-of-salt",
+    "name": "Дар соли",
+    "en": "Gift of Salt",
+    "level": 1,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "wardersOfMen"
+     }
+    ],
+    "teacher": "Дух соли",
+    "roll": {
+     "trait1": "attributes.intelligence",
+     "trait2": "abilities.medicine",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Сохраняет еду свежей — для себя (чуткий нос не терпит гнили) и для здоровья Родни; только всё чуть отдаёт солью. <strong>1 Гнозис за каждые 20 фунтов</strong>, <strong>Интеллект + Медицина</strong> или Интеллект + Житейская мудрость (сложность 6): свежо и без червей <strong>месяц за успех</strong>.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "scent-of-the-honeycomb",
+    "name": "Запах медовых сот",
+    "en": "Scent of the Honeycomb",
+    "level": 1,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "boneGnawers"
+     }
+    ],
+    "teacher": "Воздушные элементали",
+    "roll": {
+     "trait1": "attributes.wits",
+     "trait2": "abilities.subterfuge",
+     "difficulty": 6,
+     "byTarget": false
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Цель источает сладкий аромат и липкую испарину — на неё слетаются мошка, саранча, пчёлы, мухи: мешают видеть, жалят, сводят с ума шумом, о делах с людьми и речи нет (точный эффект — на усмотрение рассказчика). <strong>1 Гнозис</strong>, <strong>Смекалка + Хитрость</strong> (сложность 6): <strong>1 час за успех</strong>, запах и липкий налёт всё это время не смываются.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "prey-s-cry",
+    "name": "Крик добычи",
+    "en": "Prey's Cry",
+    "level": 1,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "redTalons"
+     }
+    ],
+    "teacher": "Дух пересмешника",
+    "roll": {
+     "trait1": "attributes.wits",
+     "trait2": "abilities.expression",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Голос, что заманивает путника в пасть: предсмертный визг кролика, зов вепря, девичий крик о помощи. <strong>1 Гнозис</strong>, <strong>Смекалка + Выражение</strong>: зверь — сложность <strong>5</strong>, человеческая мольба — <strong>7</strong>, до <strong>9</strong> за сложное подражание («голос, как у их попа»). Успех — смертные и звери верят, что кричит именно тот, вплоть до «благородного выговора» или «непорочной девицы».</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "hunter-s-harmony",
+    "name": "Лад охотника",
+    "en": "Hunter's Harmony",
+    "level": 1,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "getOfFenris"
+     }
+    ],
+    "teacher": "Дух волка",
+    "roll": {
+     "trait1": "attributes.charisma",
+     "trait2": "abilities.primalUrge",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {},
+    "text": "<p>Мысли стае на расстоянии без слов. <strong>Обаяние + Первобытный инстинкт</strong>: чем больше успехов, тем сложнее весть (1 — «впереди опасность», 3 — «засада Серебряных Клыков в 30 шагах»). Принимают только члены стаи, кого выберет Гару; слов они не слышат и ответить не могут.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "distract-the-fool",
+    "name": "Отвлечь дурня",
+    "en": "Distract the Fool",
+    "level": 1,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "fianna"
+     }
+    ],
+    "teacher": "Дух лиса",
+    "roll": {
+     "trait1": "attributes.manipulation",
+     "trait2": "abilities.expression",
+     "difficulty": 7,
+     "byTarget": false
+    },
+    "cost": {},
+    "text": "<p>Фианна показывает пальцем и кричит о диве — все слышащие (кроме стаи и союзников) таращатся туда. <strong>Манипуляция + Выражение</strong> (сложность 7): <strong>1 раунд за успех</strong>. При нападении или иной срочности отвлечённый тут же приходит в себя.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "artisan-s-command",
+    "name": "Повеление мастеровому",
+    "en": "Artisan's Command",
+    "level": 1,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "wardersOfMen"
+     }
+    ],
+    "teacher": "Любой дух рукотворных вещей",
+    "roll": {
+     "trait1": "attributes.manipulation",
+     "trait2": "abilities.crafts",
+     "difficulty": 7,
+     "byTarget": false
+    },
+    "cost": {
+     "willpower": 1
+    },
+    "text": "<p>Говоря с духами механизмов, Гару управляет ими издали — спустит арбалет, отодвинет засов, поднимет ворот на расстоянии полёта стрелы. <strong>1 Воля</strong>, <strong>Манипуляция + Ремесло</strong> (сложность 7): власть на сцену.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "cookery",
+    "name": "Стряпня",
+    "en": "Cookery",
+    "level": 1,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "boneGnawers"
+     }
+    ],
+    "teacher": "Дух енота",
+    "roll": {
+     "trait1": "attributes.wits",
+     "trait2": "abilities.survival",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {},
+    "text": "<p>Кора, мох, кости, даже кожа, помешанные в котелке с водой, становятся мерзкой на вкус, но съедобной похлёбкой; нужны котелок и ложка или черпак. <strong>Смекалка + Выживание</strong>: сложность <strong>6</strong> — несъедобное, но безвредное; до <strong>10</strong> — горячие угли или ржавое железо.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "waking-dream",
+    "name": "Явь-сон",
+    "en": "Waking Dream",
+    "level": 1,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "galliard"
+     }
+    ],
+    "teacher": "Химерлинг",
+    "roll": {
+     "trait1": "attributes.manipulation",
+     "trait2": "abilities.empathy",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {
+     "willpower": 1
+    },
+    "text": "<p>Нить из ткани снов связывает умы — по ней говорят. <strong>1 Воля за каждого</strong> разумного участника; бросок <strong>Манипуляция + Эмпатия</strong> (сложность — Воля цели) только для несогласных. Участники общаются как во сне — даже нападая, вреда не причиняют; телом действовать могут со штрафом <strong>−2</strong>. Кончается, когда все захотят, когда втянуть несогласного не вышло или кто-то выйдет из поля зрения.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "cornered-rat",
+    "name": "Загнанная крыса",
+    "en": "Cornered Rat",
+    "level": 2,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "boneGnawers"
+     }
+    ],
+    "teacher": "Дух крысы или барсука",
+    "roll": {
+     "trait1": "werewolf.rage",
+     "trait2": "",
+     "difficulty": 8,
+     "byTarget": false
+    },
+    "cost": {
+     "rage": 1
+    },
+    "text": "<p>Загнанный в угол Гару обращает Ярость в удар. <strong>1 Ярость</strong>, бросок <strong>Ярости</strong> (сложность 8): <strong>+1 кубик к Драке за успех</strong> до конца боя; Гару <strong>сразу впадает в бешенство берсерка</strong>.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "plague-visage",
+    "name": "Лик чумы",
+    "en": "Plague Visage",
+    "level": 2,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "boneGnawers"
+     }
+    ],
+    "teacher": "Дух крысы",
+    "roll": {
+     "trait1": "attributes.manipulation",
+     "trait2": "abilities.medicine",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {},
+    "text": "<p>Морок страшной болезни на лице (проказа, оспа или выдуманная хворь) отпугивает самых стойких; годится и для милостыни от монаха, и чтобы затеряться среди прокажённых. <strong>Манипуляция + Медицина</strong>, на сцену. Люди, видящие морок, бросают <strong>Волю</strong> (сложность 8) или в отвращении отшатываются; сверхъестественные существа, не подверженные болезням, — сложность <strong>6</strong>.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "mask-the-predator",
+    "name": "Маска хищника",
+    "en": "Mask the Predator",
+    "level": 2,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "wardersOfMen"
+     }
+    ],
+    "teacher": "Дух любого домашнего животного",
+    "roll": {
+     "trait1": "attributes.charisma",
+     "trait2": "abilities.animalKen",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {},
+    "text": "<p>Гару прячет свою Ярость: можно ездить верхом и работать с собаками, как обычный человек. <strong>Обаяние + Обращение с животными</strong>: успех — до конца сцены звери видят в нём человека (и нападут, только почуяв угрозу). На людей и Проклятие не влияет.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "warrior-s-draught",
+    "name": "Питьё воина",
+    "en": "Warrior's Draught",
+    "level": 2,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "fianna"
+     }
+    ],
+    "teacher": "Дух вепря",
+    "roll": null,
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Капля крови Гару в кружке вина, пива, эля или мёда — и напиток гонит выпившего в бешенство. <strong>1 Гнозис</strong> при смешивании; зелье сильно <strong>сутки</strong>. Выпивший впадает в <strong>бешенство берсерка</strong> и на его время получает <strong>+1 Сила</strong> и <strong>+1 Выносливость</strong>.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "summon-talisman",
+    "name": "Призыв талисмана",
+    "en": "Summon Talisman",
+    "level": 2,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "silentStriders"
+     }
+    ],
+    "teacher": "Дух хомяка-собирателя",
+    "roll": null,
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Посвящённый Ритуалом посвящения талисмана ручной предмет исчезает, где бы ни был (даже из чужих рук), и появляется в руке Гару. <strong>1 Гнозис</strong>, сосредоточение — к концу хода.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "sense-guilt",
+    "name": "Чутьё вины",
+    "en": "Sense Guilt",
+    "level": 2,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "getOfFenris"
+     }
+    ],
+    "teacher": "Дух-слуга Фенриса",
+    "roll": {
+     "trait1": "attributes.perception",
+     "trait2": "abilities.empathy",
+     "difficulty": 8,
+     "byTarget": false
+    },
+    "cost": {},
+    "text": "<p>Глядя в глаза, Гару чует, гложет ли цель вина за давний проступок. <strong>Восприятие + Эмпатия</strong> (сложность 8): <strong>1 успех</strong> — смутное чувство вины, <strong>5</strong> — подробности конкретного проступка. Ревнивому или нечестному Фенриру легко злоупотребить — таких сторонятся.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "sense-of-the-prey",
+    "name": "Чутьё добычи",
+    "en": "Sense of the Prey",
+    "level": 2,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "ragabash"
+     },
+     {
+      "kind": "tribe",
+      "key": "blackFuries"
+     }
+    ],
+    "teacher": "Дух волка",
+    "roll": {
+     "trait1": "attributes.perception",
+     "trait2": "abilities.enigmas",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {},
+    "text": "<p>Зная о добыче хоть что-то (часть имени, грубое описание), Гару безошибочно идёт по её следу так быстро, как может двигаться, — в мире и в Умбре. Броска нет, пока цель не прячется нарочно (просто «залечь» не хватает). Если прячется — <strong>Восприятие + Загадки</strong> (сложность — Смекалка + Скрытность цели; у духа — его Гнозис).</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "fleet-footed",
+    "name": "Быстроногий",
+    "en": "Fleet Footed",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "silentStriders"
+     }
+    ],
+    "teacher": "Воздушные элементали",
+    "roll": {
+     "trait1": "attributes.dexterity",
+     "trait2": "abilities.athletics",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {
+     "rage": 1
+    },
+    "text": "<p>Странник уворачивается от стрел и других быстрых снарядов. <strong>1 Ярость</strong>, <strong>Ловкость + Атлетика</strong> (сложность 6; в книге — Уклонение): каждый успех — автоматически увернуться от <strong>1 снаряда</strong>. Против рукопашных ударов не действует.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "woadling",
+    "name": "Вайдовый воин",
+    "en": "Woadling",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "fianna"
+     }
+    ],
+    "teacher": "Кто учит, в книге не сказано",
+    "roll": {
+     "trait1": "attributes.dexterity",
+     "trait2": "abilities.occult",
+     "difficulty": 6,
+     "byTarget": false
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Кельты перед битвой расписывают тело вайдой; у Фианны рисунки оживают в полный рост и донимают врага. <strong>Ловкость + Оккультизм</strong> (сложность 6) — нарисовать, <strong>1 фигура за успех</strong>. В бою — <strong>1 Гнозис за фигуру</strong> и бросок <strong>Гнозиса</strong> (сложность 6): фигура пляшет вокруг выбранного врага, ранить не может, но за каждый успех <strong>−1 кубик</strong> к его атаке и защите (прочность и урон не трогает). Исчезают в конце сцены.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "eye-of-the-asp",
+    "name": "Глаз аспида",
+    "en": "Eye of the Asp",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "galliard"
+     }
+    ],
+    "teacher": "Дух ядовитой змеи",
+    "roll": {
+     "trait1": "attributes.appearance",
+     "trait2": "abilities.enigmas",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {},
+    "text": "<p>Пронзительный взгляд приманивает врага на расстояние удара. <strong>Привлекательность + Загадки</strong> (сложность — Воля жертвы): <strong>3 успеха</strong> — подходит вплотную, меньше — лишь двинулся навстречу. Неудача — раскусил и до конца сцены не поддастся.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "warrior-s-eye",
+    "name": "Глаз воина",
+    "en": "Warrior's Eye",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "philodox"
+     }
+    ],
+    "teacher": "Духи ветра",
+    "roll": {
+     "trait1": "attributes.perception",
+     "trait2": "abilities.brawl",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {},
+    "text": "<p>Чутьё на слабости чужой манеры боя. Полный ход Гару смотрит, как цель дерётся, затем <strong>Восприятие + Драка</strong> или Восприятие + Фехтование — по оружию цели (сложность 8). Каждый успех — <strong>+1 кубик</strong> к атаке или урону против неё; распределить раз и навсегда (например, 3 к атаке и 1 к урону). На одного врага — раз в сцену, до конца сцены.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "devil-s-child",
+    "name": "Дитя дьявола",
+    "en": "Devil's Child",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "breed",
+      "key": "lupus"
+     }
+    ],
+    "teacher": "Дух волка",
+    "roll": {
+     "trait1": "attributes.manipulation",
+     "trait2": "abilities.primalUrge",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Волк — «дьяволово отродье», и лупус пользуется этим страхом: свирепый рык. Только в <strong>Лупусе</strong>, полный ход. <strong>Манипуляция + Первобытный инстинкт</strong> (сложность — Воля противника, у толпы — наибольшая Воля): успех — на всех видящих его людей действует полный <strong>Бред</strong>. За <strong>1 Гнозис</strong> — действует и на сверхъестественных существ (магов, вампиров).</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/magic/nature/wolf-paw-glow-large-teal-blue.webp"
+   },
+   {
+    "key": "friend-in-need",
+    "name": "Друг в беде",
+    "en": "Friend in Need",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "boneGnawers"
+     }
+    ],
+    "teacher": "Дух пса",
+    "roll": {
+     "trait1": "willpower.permanent",
+     "trait2": "",
+     "difficulty": 7,
+     "byTarget": false
+    },
+    "cost": {
+     "willpower": 1
+    },
+    "text": "<p>Гару делится с соратником по стае или другим Костегрызом Яростью, Волей, уровнями здоровья или известным Даром (не выше Ранга получателя; Атрибуты и Способности — нельзя). <strong>1 Воля</strong>, бросок <strong>Воли</strong> (сложность 7): на сцену или пока кто-то из двоих не прервёт. Если получатель умрёт, не вернув одолженное, — оно потеряно навсегда.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "expel-spirit",
+    "name": "Изгнание духа",
+    "en": "Expel Spirit",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "theurge"
+     }
+    ],
+    "teacher": "Аватар Инкарны",
+    "roll": {
+     "trait1": "attributes.manipulation",
+     "trait2": "abilities.intimidation",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {},
+    "text": "<p>Выгоняет духа из места или предмета — вошёл ли он сам или связан. <strong>3 хода</strong> сосредоточения без помех. Если дух не хочет уходить — <strong>Манипуляция + Запугивание</strong> (сложность — Воля духа). Связан Ритуалом связывания — <strong>Смекалка + Ритуалы</strong> (сложность 7), успехов нужно больше, чем набрал связавший; вложен в фетиш Ритуалом фетиша — сложность <strong>9</strong>. Так можно «исцелить» фомора, изгнав Бейна, но бывший носитель умрёт, если его тут же не исцелить могучей магией.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "reynard-s-lie",
+    "name": "Ложь Ренара",
+    "en": "Reynard's Lie",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "ragabash"
+     }
+    ],
+    "teacher": "Учит, конечно, дух лиса",
+    "roll": {
+     "trait1": "attributes.wits",
+     "trait2": "abilities.subterfuge",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {},
+    "text": "<p>Наглая, нелепая ложь, в которую верят — какое-то время, даже вопреки уликам. Сначала ложь произносится, потом <strong>Смекалка + Хитрость</strong> (сложность — Смекалка + Хитрость слушателя, у толпы — наибольшая). <strong>1 успех</strong> убеждает одного, толпу — <strong>3 успеха</strong>. Провал вызывает подозрение по мере нелепости лжи, неудача — немедленную враждебность.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "exceptional-swordplay",
+    "name": "Отменное фехтование",
+    "en": "Exceptional Swordplay",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "silverFangs"
+     }
+    ],
+    "teacher": "Дух войны",
+    "roll": {
+     "trait1": "attributes.intelligence",
+     "trait2": "abilities.melee",
+     "difficulty": 8,
+     "byTarget": false
+    },
+    "cost": {
+     "willpower": 1
+    },
+    "text": "<p>Дар оттачивает и без того отменное владение клинком — любым оружием ближнего боя. <strong>1 Воля</strong>, <strong>Интеллект + Фехтование</strong> (сложность 8), рефлекторно, раз в ход: каждый успех — <strong>1 автоматический успех</strong> к удару.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "flames-of-hestia",
+    "name": "Пламя Гестии",
+    "en": "Flames of Hestia",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "blackFuries"
+     }
+    ],
+    "teacher": "Дух-слуга Гестии, Инкарны чистоты и исцеления",
+    "roll": {
+     "trait1": "werewolf.gnosis",
+     "trait2": "",
+     "difficulty": 7,
+     "byTarget": false
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Белое пламя вокруг рук очищает всё, чего касается. <strong>1 Гнозис</strong>, бросок <strong>Гнозиса</strong> (сложность 7). Каждый успех: очищает бочку воды или полную миску еды; <strong>или</strong> лечит <strong>1 уровень</strong> урона от болезни или яда (и исцеляет саму болезнь или яд); <strong>или</strong>, пока Дар действует, касание Бейна, фомора и прочих тварей Червя — <strong>1 уровень губительного</strong> урона.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "faerie-aid",
+    "name": "Помощь фей",
+    "en": "Faerie Aid",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "fianna"
+     }
+    ],
+    "teacher": "Дух сна, обычно после похода",
+    "roll": {
+     "trait1": "attributes.manipulation",
+     "trait2": "abilities.occult",
+     "difficulty": 8,
+     "byTarget": false
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Особым воем Гару зовёт на помощь всех фей поблизости по древним договорам — слушаются, но не без вопросов. Не меньше <strong>1 Гнозиса</strong>, <strong>Манипуляция + Оккультизм</strong> (сложность 8): больше Гнозиса — сильнее откликнувшиеся феи, больше успехов — их больше. Подробнее о феях — Dark Ages: Vampire.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "raven-s-curse",
+    "name": "Проклятие ворона",
+    "en": "Raven's Curse",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "shadowLords"
+     }
+    ],
+    "teacher": "Дух ворона",
+    "roll": {
+     "trait1": "attributes.manipulation",
+     "trait2": "abilities.archery",
+     "difficulty": 7,
+     "byTarget": false
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Проклятие смерти от стрел: стрелы, болты, дротики сами тянутся к цели. Обычно его кладут тайком перед боем — для «несчастного случая». Касание пальцами, <strong>1 Гнозис</strong>, <strong>Манипуляция + Лук</strong> (сложность 7). Срок: 1 успех — час, 2 — день, 3 — месяц, 4 — год, 5+ — пока не снимут. Попасть в цель метательным оружием — <strong>−2 к сложности</strong>, лучники в бою чаще целят в неё. Снимается по усмотрению рассказчика, обычно — Ритуалом очищения.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "snap-man-s-chains",
+    "name": "Разорвать путы человека",
+    "en": "Snap Man's Chains",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "redTalons"
+     }
+    ],
+    "teacher": "Любой дух зверя, щедрее всех — духи волков и туров",
+    "roll": {
+     "trait1": "attributes.manipulation",
+     "trait2": "abilities.primalUrge",
+     "difficulty": 8,
+     "byTarget": false
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Вой делает домашний скот совершенно диким: кони сбрасывают всадников и уносятся, волы кидаются на изгороди, собаки при первой слабости бросаются на хозяев — на ночь. Люди потом ищут ведьму среди своих. <strong>1 Гнозис</strong>, <strong>Манипуляция + Первобытный инстинкт</strong> (сложность 8): <strong>1 успех</strong> — скот маленького хутора, <strong>3</strong> — малой деревни, <strong>5</strong> — большого города.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "spirit-witness",
+    "name": "Свидетель-дух",
+    "en": "Spirit Witness",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "philodox"
+     }
+    ],
+    "teacher": "Дух черепахи",
+    "roll": {
+     "trait1": "attributes.charisma",
+     "trait2": "abilities.investigation",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {},
+    "text": "<p>Сквозь туман времени Гару видит былое — через духа, бывшего свидетелем: древнюю битву или стычку двух Гару (честный ли вызов, подлое ли убийство). Сначала надо найти духа; духи Геи не могут отказать. <strong>Обаяние + Расследование</strong>: дух никогда не покидал места (древнее дерево, огромный камень) — сложность <strong>7</strong>; странствующий дух — <strong>8</strong> (за последний год), <strong>9</strong> (за век), <strong>10</strong> (раньше). Привести духа на место — <strong>−1</strong> к сложности. Духи не Геи могут сопротивляться: Воля против Воли Гару, их успехи вычитаются.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "tongues",
+    "name": "Языки",
+    "en": "Tongues",
+    "level": 3,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "wardersOfMen"
+     }
+    ],
+    "teacher": "Дух ворона",
+    "roll": {
+     "trait1": "attributes.intelligence",
+     "trait2": "abilities.academics",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {
+     "willpower": 1
+    },
+    "text": "<p>Сильнее «Речи мира»: и речь, и письмо на любом встреченном людском языке — от королевского английского до шумерской клинописи. <strong>1 Воля</strong>, <strong>Интеллект + Академические знания</strong> (в книге — Лингвистика, в V20 Dark Ages её нет; правило системы): сложность по редкости языка (решает рассказчик), успехи — насколько свободно.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "angel-s-semblance",
+    "name": "Ангельский облик",
+    "en": "Angel's Semblance",
+    "level": 4,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "childrenOfGaia"
+     }
+    ],
+    "teacher": "Дух надежды",
+    "roll": null,
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Гару в <strong>Криносе</strong> не вызывает ужаса Бреда: видящие узрят ангела дивной благодати и святости (мусульманин — огненного посланника, язычник-норманн — валькирию). <strong>1 Гнозис</strong>, на сцену. Сила реакции — по таблице Бреда, но наоборот: страх сменяется восторгом, даже «оцепенение от ужаса» — полным блаженством.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "lordly-will",
+    "name": "Господская воля",
+    "en": "Lordly Will",
+    "level": 4,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "silverFangs"
+     }
+    ],
+    "teacher": "Аватар Сокола",
+    "roll": null,
+    "cost": {},
+    "text": "<p><strong>Постоянно</strong>, раз выучен: сложность всех попыток подчинить разум, психических атак и иных атак на рассудок Гару — <strong>10</strong>. Защищает от Доминирования и от большинства применений Присутствия и Помешательства.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "iron-cannot-pierce",
+    "name": "Железо не берёт",
+    "en": "Iron Cannot Pierce",
+    "level": 4,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "getOfFenris"
+     }
+    ],
+    "teacher": "Дух войны",
+    "roll": null,
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Гару вырезает на теле боевую руну (урона нет) и в течение часа тратит <strong>1 Гнозис и 1 Ярость</strong>: ни одно железное (и стальное) оружие не ранит его, а если удар нанёс бы больше <strong>2 уровней</strong> урона — оружие ломается. Прочее, в том числе зубы и когти, ранит как обычно.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "claws-of-the-glassblower",
+    "name": "Когти стеклодува",
+    "en": "Claws of the Glassblower",
+    "level": 4,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "boneGnawers"
+     }
+    ],
+    "teacher": "Дух песка или молнии",
+    "roll": null,
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Когти становятся острым стеклом и обламываются в ране. <strong>1 Гнозис</strong>: если удар когтями нанёс урон, осколки остаются в ране и наносят <strong>+1 уровень губительного</strong> урона <strong>каждый раунд</strong>, пока их не вынут; вынимать — целый ход, ничего другого жертва не делает. На следующий ход Гару не может ни пустить Дар в ход, ни бить когтями — они отрастают.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "bow-of-pegasus",
+    "name": "Лук Пегаса",
+    "en": "Bow of Pegasus",
+    "level": 4,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "blackFuries"
+     }
+    ],
+    "teacher": "Дух-слуга Пегаса",
+    "roll": {
+     "trait1": "werewolf.gnosis",
+     "trait2": "",
+     "difficulty": 6,
+     "byTarget": false
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Стрелы вспышкой света летят к любой цели в поле зрения, будто расстояния нет. <strong>1 Гнозис</strong>, бросок <strong>Гнозиса</strong> (сложность 6): на <strong>1 ход за успех</strong> стрелы достигают цели мгновенно, увернуться нельзя, сложность попадания — <strong>4</strong>.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "berserker-s-song",
+    "name": "Песнь берсерка",
+    "en": "Berserker's Song",
+    "level": 4,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "getOfFenris"
+     }
+    ],
+    "teacher": "Дух росомахи",
+    "roll": {
+     "trait1": "attributes.charisma",
+     "trait2": "abilities.primalUrge",
+     "difficulty": 6,
+     "byTarget": false
+    },
+    "cost": {
+     "rage": 2
+    },
+    "text": "<p>Гару поёт себя в управляемое бешенство: сразу <strong>Кринос</strong>, раны нипочём. <strong>2 Ярости</strong>, <strong>Обаяние + Первобытный инстинкт</strong> (сложность 6): бешенство на <strong>2 раунда за успех</strong>, прервать можно в любой момент. Все выгоды бешенства берсерка, но тактика сложнее, чем просто зубы и когти; все ментальные и эмоциональные атаки на Гару — <strong>+2 к сложности</strong>.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "song-of-mockery",
+    "name": "Песнь глумления",
+    "en": "Song of Mockery",
+    "level": 4,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "galliard"
+     }
+    ],
+    "teacher": "Дух пересмешника",
+    "roll": {
+     "trait1": "attributes.wits",
+     "trait2": "abilities.investigation",
+     "difficulty": 8,
+     "byTarget": false
+    },
+    "cost": {},
+    "text": "<p>Узнаёт самые тёмные тайны соперника — но только распевая их перед толпой. <strong>Смекалка + Расследование</strong> (сложность 8); песня складывается на ходу, каждый успех — лучше песня и ещё одна тайна: от мелочей (ест много лука) до страшного (породил метиса). Поэтическая вольность может скрыть худшее от тех, кто ждал просто песню.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "semblance",
+    "name": "Подобие",
+    "en": "Semblance",
+    "level": 4,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "fianna"
+     }
+    ],
+    "teacher": "Дух зерна, «дух духов»",
+    "roll": {
+     "trait1": "attributes.intelligence",
+     "trait2": "abilities.expression",
+     "difficulty": 6,
+     "byTarget": false
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Неподвижный морок, обманывающий все чувства. <strong>1 Гнозис за каждые 10 кубических футов</strong>, <strong>Интеллект + Выражение</strong> (сложность 6) — запомнить успехи. Усомнившийся бросает Интеллект + Бдительность (сложность 6) и должен набрать больше успехов, чтобы видеть сквозь морок.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "leper-s-curse",
+    "name": "Проклятие прокажённого",
+    "en": "Leper's Curse",
+    "level": 4,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "ragabash"
+     }
+    ],
+    "teacher": "Дух боли или болезни",
+    "roll": {
+     "trait1": "werewolf.gnosis",
+     "trait2": "",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Наводит на врага слабость и мёртвые, бесчувственные пятна на коже и шерсти; на Гару — верная кровная вражда. <strong>1 Гнозис</strong>, бросок <strong>Гнозиса</strong> (сложность — Воля цели); цель сопротивляется <strong>Гнозисом</strong> (у кого нет — Выносливостью) по сложности Гнозиса нападающего. Каждый чистый успех снимает <strong>1 точку любого Физического Атрибута</strong> — <strong>навсегда</strong>; вернуть можно только опытом (шрамы останутся). На одного противника — <strong>один раз в жизни</strong>.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "dolorous-stroke",
+    "name": "Скорбный удар",
+    "en": "Dolorous Stroke",
+    "level": 4,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "shadowLords"
+     }
+    ],
+    "teacher": "Дух смерти",
+    "roll": null,
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Удар такой беспощадности, что у видящих слабеет сердце. <strong>1 Гнозис</strong>, бросок атаки; больше ничего в этот ход. Промах — Дар не сработал. Попадание — <strong>+2 кубика</strong> к урону; если после прочности нанесено <strong>3+ уровня</strong>, все свидетели до конца сцены получают <strong>−1 кубик</strong> ко всем броскам против Гару.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "spirit-wassail",
+    "name": "Чаша духа",
+    "en": "Spirit Wassail",
+    "level": 4,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "theurge"
+     }
+    ],
+    "teacher": "Дух крысы",
+    "roll": {
+     "trait1": "werewolf.gnosis",
+     "trait2": "",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {},
+    "text": "<p>Гару вытягивает силу из духа себе в волю — даже из согласного, через боль. Встречный бросок <strong>Гнозиса</strong> против духа: дух теряет <strong>1 Эссенцию за успех</strong> до конца сцены; за каждые <strong>2</strong> отнятые — <strong>1 временная Воля</strong>. Сверх максимума — пропадает в конце сцены.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "gaze-of-the-gorgon",
+    "name": "Взор Горгоны",
+    "en": "Gaze of the Gorgon",
+    "level": 5,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "blackFuries"
+     }
+    ],
+    "teacher": "Горгона",
+    "roll": {
+     "trait1": "attributes.perception",
+     "trait2": "abilities.occult",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {},
+    "text": "<p>К этим редким и непредсказуемым духам подходят с опаской, а Фурии доверяют Дар лишь надёжнейшим. Встретившись взглядом, Гару обращает плоть в камень. <strong>Восприятие + Оккультизм</strong> (сложность — Воля цели): число успехов — сколько раундов жертва остаётся статуей. Ходят слухи, что старейшины умеют делать это навсегда.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "share-the-wolf-s-skin",
+    "name": "Волчья шкура",
+    "en": "Share the Wolf's Skin",
+    "level": 5,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "redTalons"
+     }
+    ],
+    "teacher": "Дух волка",
+    "roll": {
+     "trait1": "werewolf.gnosis",
+     "trait2": "",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Обращает другого в волка: Гару заперт в <strong>Лупусе</strong> до конца сцены, человек или зверь становится обычным волком <strong>навсегда</strong>. <strong>1 Гнозис</strong>, встречный бросок <strong>Гнозиса</strong> против <strong>постоянной Воли</strong> цели; хватает <strong>1 чистого успеха</strong>. </p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "dream-golem",
+    "name": "Голем сна",
+    "en": "Dream Golem",
+    "level": 5,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "galliard"
+     }
+    ],
+    "teacher": "Химерлинги",
+    "roll": {
+     "trait1": "attributes.intelligence",
+     "trait2": "abilities.performance",
+     "difficulty": 8,
+     "byTarget": false
+    },
+    "cost": {},
+    "text": "<p>Оживляет создание сна или кошмара. Растянутый бросок <strong>Интеллект + Исполнение</strong> (сложность 8): <strong>1 точка черт за успех</strong>, лепить можно сколько угодно, но прервавшись — не продолжить. Существованию нужен Гнозис: <strong>1 за сцену</strong>, в бою и при тяжёлом труде — <strong>1 за ход</strong>. Неудача на любом броске — создание свободно и действует само.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "earthfriend-s-pact",
+    "name": "Договор с землёй",
+    "en": "Earthfriend's Pact",
+    "level": 5,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "philodox"
+     }
+    ],
+    "teacher": "Духи земли — в память о древней дружбе Гару и элементаля",
+    "roll": {
+     "trait1": "attributes.charisma",
+     "trait2": "abilities.expression",
+     "difficulty": 8,
+     "byTarget": false
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Земля откликается на зов. <strong>1 Гнозис</strong>, <strong>Обаяние + Выражение</strong> (сложность 8). Первый ход: на <strong>25 ярдов</strong> вокруг земля ходит ходуном — все, кроме Гару, бросают Ловкость + Атлетика (сложность 7) или падают и получают <strong>5 уровней лёгкого урона</strong> (прочность против них — как обычно); кроме как удержаться или встать, ничего делать нельзя. Через полный ход земля разверзается: лежащие бросают Ловкость + Атлетика (сложность 6; в книге — Уклонение), иначе падают в трещину и получают <strong>10 уровней лёгкого</strong> урона при её смыкании (прочность — как обычно), выбираться — самим. Успехи сверх четырёх: +1 раунд тряски или +1 к сложностям за каждый, либо защита соратника (1 успех за каждого). Плата: в течение луны элементаль земли придёт с просьбой или заданием.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "call-for-vengeance",
+    "name": "Зов к мщению",
+    "en": "Call for Vengeance",
+    "level": 5,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "galliard"
+     }
+    ],
+    "teacher": "Дух предков",
+    "roll": {
+     "trait1": "attributes.stamina",
+     "trait2": "abilities.performance",
+     "difficulty": 7,
+     "byTarget": false
+    },
+    "cost": {},
+    "text": "<p>Когда преступление против Геи слишком велико, Гару воет к небесам имя преступника и его вину, и оба мира вторят. <strong>Выносливость + Исполнение</strong> (сложность 7): вой слышен на <strong>20 миль за успех</strong>. Гару, присоединившиеся к охоте, получают <strong>+3 к Воле</strong> (до 10) на её время; если преступник слышит — его Воля на неделю <strong>−2</strong>. Снова — только когда виновный пойман и предан суду Геи (решает рассказчик). </p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "false-comfort",
+    "name": "Ложный уют",
+    "en": "False Comfort",
+    "level": 5,
+    "groups": [
+     {
+      "kind": "breed",
+      "key": "homid"
+     },
+     {
+      "kind": "tribe",
+      "key": "wardersOfMen"
+     }
+    ],
+    "teacher": "Дух предков",
+    "roll": {
+     "trait1": "werewolf.gnosis",
+     "trait2": "",
+     "difficulty": 7,
+     "byTarget": false
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Человеческие доспехи, замки и стены для Гару будто не существуют. <strong>1 Гнозис</strong>, бросок <strong>Гнозиса</strong> (сложность 7): на <strong>1 ход за успех</strong> Гару не замечает людской работы, если сам не захочет, — видит, проходит и тянется сквозь стены, двери, броню и одежду. </p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/magic/nature/wolf-paw-glow-large-teal-blue.webp"
+   },
+   {
+    "key": "nightmare-possession",
+    "name": "Одержимость кошмаром",
+    "en": "Nightmare Possession",
+    "level": 5,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "theurge"
+     }
+    ],
+    "teacher": "Дух Дикости (Вайлдлинг)",
+    "roll": {
+     "trait1": "attributes.wits",
+     "trait2": "abilities.empathy",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "cost": {
+     "gnosis": 2
+    },
+    "text": "<p>Призывает страшного духа Дикости и сразу привязывает к жертве: та теряет разум и большую часть памяти, становится зверем; даже после изгнания духа вред душе необратим. <strong>Смекалка + Эмпатия</strong> (сложность — Воля цели + 3, не выше 10) и сколько-то Гнозиса, объявленного <strong>до</strong> результата: за каждые <strong>2 Гнозиса</strong> — <strong>−1 Интеллект</strong>, но не больше числа успехов (Интеллект жертвы ни игрок, ни персонаж не знают). Неудача — дух призван, но не связан и волен буйствовать.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   },
+   {
+    "key": "maw-of-the-whale",
+    "name": "Пасть кита",
+    "en": "Maw of the Whale",
+    "level": 5,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "boneGnawers"
+     }
+    ],
+    "teacher": "Дух сома",
+    "roll": {
+     "trait1": "attributes.stamina",
+     "trait2": "abilities.primalUrge",
+     "difficulty": 8,
+     "byTarget": false
+    },
+    "cost": {},
+    "text": "<p>Пасть раскрывается невероятно широко и глотает целиком — хоть коня со сбруей и подковами. <strong>Выносливость + Первобытный инстинкт</strong> (сложность 8); живое сопротивляется Ловкость + Атлетика (в книге — Уклонение). За очень крупную цель — <strong>+1 нужный успех</strong> за каждый уровень здоровья сверх семи или за каждые лишние 3 фута роста сверх роста Гару. Проглоченное попадает в Умбру, в «желудок» духа-кита, и хранится <strong>часов по Выносливости</strong>, после чего Гару его невредимым отрыгивает.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "blaze-of-glory",
+    "name": "Пламя славы",
+    "en": "Blaze of Glory",
+    "level": 5,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "getOfFenris"
+     }
+    ],
+    "teacher": "Лишь аватар Фенриса после тяжкого странствия по Умбре",
+    "roll": {
+     "trait1": "willpower.permanent",
+     "trait2": "",
+     "difficulty": 6,
+     "byTarget": false
+    },
+    "cost": {},
+    "text": "<p>Часто его получают старейшины перед последним походом. Одноразовый: Гару сгорает в огненном взрыве вместе с врагами. <strong>По 1 Ярости, Гнозису и Воле</strong>, бросок <strong>Воли</strong> (сложность 6): каждый успех — <strong>5 уровней губительного</strong> урона огнём всем и всему в <strong>30 футах</strong>, включая самого Гару; прочность не помогает.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "command-the-blaze",
+    "name": "Повелевать пожаром",
+    "en": "Command the Blaze",
+    "level": 5,
+    "groups": [
+     {
+      "kind": "tribe",
+      "key": "wardersOfMen"
+     }
+    ],
+    "teacher": "Огненный элементаль",
+    "roll": {
+     "trait1": "willpower.permanent",
+     "trait2": "",
+     "difficulty": 7,
+     "byTarget": false
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Городу, как лесу, порой нужен пожар; Хранитель направляет неизбежное пламя — прочь от библиотек и домов Родни. <strong>1 Гнозис</strong>, бросок <strong>Воли</strong> (сложность 7). Радиус власти от Гару: 1 успех — рука, 2 — комната, 3 — дом вроде постоялого двора, 4 — квартал или малый замок, 5 — три квартала или замок, 6+ — весь город. Огонь должен быть одним пожаром; Гару неподвижен, глаза закрыты — помеха или удар рвут власть. Через воду и голый камень огонь не идёт, но может прыгать и извиваться до <strong>15 футов</strong> от горючего.</p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+   },
+   {
+    "key": "chimerical-form",
+    "name": "Химерический облик",
+    "en": "Chimerical Form",
+    "level": 5,
+    "groups": [
+     {
+      "kind": "auspice",
+      "key": "ragabash"
+     }
+    ],
+    "teacher": "Химерлинг, дух снов о перемене",
+    "roll": {
+     "trait1": "attributes.intelligence",
+     "trait2": "abilities.animalKen",
+     "difficulty": 6,
+     "byTarget": false
+    },
+    "cost": {
+     "gnosis": 1
+    },
+    "text": "<p>Облик любого зверя — от зяблика до моржа — со всеми его природными свойствами (полёт, жабры, яд, особые чувства). Тварей Червя — нельзя; мифического зверя (единорог, грифон) того же размера — можно, но трудно. <strong>1 Гнозис</strong>, <strong>Интеллект + Обращение с животными</strong> (сложность 6): успех — любой обычный зверь; до конца сцены новые превращения в обычных зверей — без Гнозиса. Мифический облик — <strong>ещё 1 Гнозис</strong> и бросок по сложность <strong>10</strong>. </p>",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges",
+    "img": "icons/creatures/abilities/wolf-howl-moon-white.webp"
+   }
+  ],
+  "rites": [
+   "rite-of-cleansing",
+   "rite-of-contrition",
+   "rite-of-renunciation",
+   "moot-rite",
+   "rite-of-the-opened-caern",
+   "rite-of-the-opened-bridge",
+   "rite-of-the-shrouded-glen",
+   "rite-of-caern-building",
+   "gathering-for-the-departed",
+   "rite-of-the-winter-wolf",
+   "rite-of-binding",
+   "rite-of-the-questing-stone",
+   "rite-of-talisman-dedication",
+   "rite-of-spirit-awakening",
+   "rite-of-summoning",
+   "rite-of-the-fetish",
+   "rite-of-the-totem",
+   "rite-of-ostracism",
+   "stone-of-scorn",
+   "the-hunt",
+   "gaia-s-vengeful-teeth",
+   "rite-of-accomplishment",
+   "rite-of-wounding",
+   "rite-of-passage",
+   "rite-of-the-winter-winds",
+   "rite-of-reawakening",
+   "the-great-hunt",
+   "the-long-vigil",
+   "breath-of-gaia",
+   "greet-the-moon",
+   "greet-the-sun",
+   "hunting-prayer",
+   "prayer-for-the-prey"
+  ],
+  "newRites": [
+   {
+    "key": "awakening-of-gaia-s-strength",
+    "name": "Пробуждение силы Геи",
+    "en": "Awakening of Gaia's Strength",
+    "kind": "accord",
+    "kindName": "Ритуалы согласия",
+    "level": 3,
+    "gnosis": 0,
+    "roll": null,
+    "text": "<p>Укрепляет стену, ворота или дверь из камня или дерева (не металл, не стекло). Свой ритуал Хранителей Людей; прочие племена считают его ересью, но всё чаще просят Хранителей о нём. Мастер несёт кусочек того же материала, участники обходят предмет, призывая Гею вернуть ему живую силу. Предмет меньше стены (дверь) — <strong>−1</strong> к сложности, огромный (вся крепостная стена) — <strong>+2</strong> и больше; кусочек точно того же (щепа того же дерева, камень той же каменоломни) — <strong>−2</strong>. Успех: сложность повредить предмет <strong>+1 за успех</strong> (до +3) до следующего полнолуния.</p>",
+    "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges"
+   },
+   {
+    "key": "rite-of-the-wilderness",
+    "name": "Ритуал дикой глуши",
+    "en": "Rite of the Wilderness",
+    "kind": "accord",
+    "kindName": "Ритуалы согласия",
+    "level": 4,
+    "gnosis": 0,
+    "roll": null,
+    "text": "<p>Не даёт людям обжить место: духи земли портят всё у поселенцев — перегрызают верёвки и упряжь, крадут и гноят еду, разгоняют скот, сушат и травят колодцы («проклятие гоблинов»). Мастеру нужен предмет, которого не касался человек; три ночи участники зовут духов природы на защиту. Успех — лес «нечист» <strong>целый год</strong>: мрачно, тени удлиняются и шевелятся, слышны странные звуки. Магия или Истинная Вера могут противостоять; если лес сведут — действие кончается. Каэрн в 5 милях — <strong>−1</strong> к сложности. Только участок в несколько акров; дурная слава привлечёт Инквизицию или инферналистов.</p>",
+    "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges"
+   },
+   {
+    "key": "badger-s-burrow",
+    "name": "Барсучья нора",
+    "en": "Badger's Burrow",
+    "kind": "caern",
+    "kindName": "Ритуалы каэрна",
+    "level": 4,
+    "gnosis": 0,
+    "roll": {
+     "trait1": "attributes.perception",
+     "trait2": "abilities.rituals",
+     "difficulty": 6,
+     "byTarget": true
+    },
+    "text": "<p>Стражи каэрна чуют всё, что творится в его пределах. Мастер готовит поверхность (лужа, песок, щит) и льёт на неё пахучее (травы, моча); участники кружат вокруг с тихим рыком. <strong>Восприятие + Ритуалы</strong>: сложность <strong>5</strong> — сердце каэрна, <strong>6</strong> — широкая поляна, <strong>7</strong> — от сердца до границы, <strong>8</strong> — квадратный акр, <strong>9</strong> — небольшой лес. Каждый успех — <strong>1 вопрос</strong> о происходящем там. Провал — видение пусто, неудача — Гару видит то, что ожидает увидеть, а не правду.</p>",
+    "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges"
+   },
+   {
+    "key": "rite-of-foresight",
+    "name": "Ритуал провидения",
+    "en": "Rite of Foresight",
+    "kind": "mystic",
+    "kindName": "Мистические ритуалы",
+    "level": 3,
+    "gnosis": 0,
+    "roll": null,
+    "text": "<p>Малую жертву из трав сжигают на холме или кургане для окрестных духов, затем — медитация: дух Гару уходит в Умбру, и довольные духи дают видения возможного будущего (часто вперемешку с памятью о прошлом). Некоторые, особенно Молчаливые Странники, Дети Геи и Хранители Людей, принимают дурманы — гашиш, белладонну. Бросок <strong>Гнозиса</strong> (сложность 7). Если потревожить тело, Гару тут же возвращается и видения кончаются.</p>",
+    "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges"
+   },
+   {
+    "key": "luna-s-tears",
+    "name": "Слёзы Луны",
+    "en": "Luna's Tears",
+    "kind": "punishment",
+    "kindName": "Карающие ритуалы",
+    "level": 3,
+    "gnosis": 0,
+    "roll": null,
+    "text": "<p>Испытание по обычаю древних гэлов (чаще у Фианны) — если в вине нарушителя Литании или убийцы есть сомнение. Приговорённого обливают ледяной водой и изгоняют из владений на <strong>лунный месяц</strong> — до той же фазы. Весь срок он не восстанавливает Гнозис, не может есть, а каждый дождь для него — серебро: <strong>1 уровень губительного</strong> урона за ливень, прочностью не снижается и не лечится до конца изгнания (потом его рвёт). <strong>1 Воля</strong> — убедить себя, что это просто дождь (урона нет). Чаще на дождливом Севере; и дождей при этом ритуале будто больше.</p>",
+    "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges"
+   },
+   {
+    "key": "rite-of-the-hunting-ground",
+    "name": "Ритуал охотничьих угодий",
+    "en": "Rite of the Hunting Ground",
+    "kind": "minor",
+    "kindName": "Малые ритуалы",
+    "level": 0,
+    "gnosis": 0,
+    "roll": {
+     "trait1": "attributes.intelligence",
+     "trait2": "abilities.primalUrge",
+     "difficulty": 7,
+     "byTarget": false
+    },
+    "text": "<p>Гару в <strong>Лупусе</strong> метит угодья мочой на деревьях и кустах — от 10 минут до часа по размеру. Любой волк и Гару сразу понимает, что вошёл на чужую землю (это не мешает войти). Особые послания (приветствие, путь) — <strong>Интеллект + Первобытный инстинкт</strong> (сложность 7).</p>",
+    "img": "icons/creatures/abilities/wolf-heads-swirl-purple.webp",
+    "source": "Dark Ages: Werewolf",
+    "era": "darkAges"
+   }
+  ]
  }
 }

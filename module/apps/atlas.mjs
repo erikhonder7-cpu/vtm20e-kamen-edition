@@ -123,7 +123,7 @@ function wolfGroups() {
   return [
     { key: "tribes", label: loc("Atlas.Tribes"), items: (D.tribes ?? []).map(x => ({
       key: `tribe:${x.key}`, name: x.name, sub: x.en, sym: wg(`tribe-${x.key}`),
-      card: () => ({ kicker: loc("Werewolf.Tribe"), lore: lore("werewolf", "tribe", x.key),
+      card: () => ({ kicker: loc("Werewolf.Tribe"), lore: lore("werewolf", "tribe", x.key), ...(x.about ? { text: p(x.about) } : {}),
         facts: [fact(loc("Willpower"), x.willpower), fact(loc("Atlas.Totem"), x.totem), fact(loc("Atlas.Backgrounds"), x.backgrounds)].filter(Boolean),
         sections: secs([start(x.startGifts), own("tribe", x.key)]) }) })) },
     { key: "breeds", label: loc("Atlas.Breeds"), items: (D.breeds ?? []).map(x => ({

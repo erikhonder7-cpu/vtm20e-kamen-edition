@@ -94,6 +94,9 @@
     },
     {
       "src": "styles/r-dark-ages-silver.css"
+    },
+    {
+      "src": "styles/r-dark-ages-werewolf.css"
     }
   ],
   "languages": [

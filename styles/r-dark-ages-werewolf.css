@@ -1,0 +1,346 @@
+@charset "UTF-8";
+/* СОБРАНО tools/make_da_werewolf.mjs из styles/r-dark-ages.css — не править руками: правь тему эпохи и пересобери.
+   Лист оборотня в Тёмных веках: обсидиан и мрамор, серебро вместо золота, холодная хвоя вместо крови. */
+
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf {
+  --da-marble: url("../assets/ui/marble-black.webp");
+  --da-glass: linear-gradient(168deg, rgba(255, 255, 255, .1) 0%, rgba(255, 255, 255, .028) 17%, transparent 17.6%),
+    linear-gradient(180deg, #0c0c0e, #040405);
+  --da-glass-edge: inset 0 1px 0 rgba(255, 255, 255, .13), 0 0 0 1px #000, 0 4px 0 rgba(0, 0, 0, .45);
+  --da-gold: #9cacc6;
+  --da-gold-l: #c6dbfd;
+  --da-gold-d: #5a6473;
+  --da-gilt: linear-gradient(180deg, #d0e5ff 0%, #a4b4d0 42%, #758195 70%, #9cacc6 100%);
+  --da-cinnabar: #4d8572;
+  --da-cinnabar-d: #2a5345;
+  --da-rim: rgba(156, 172, 198, .3);
+  --da-hair: linear-gradient(90deg, transparent, rgba(168, 186, 214, .5) 20%, rgba(168, 186, 214, .5) 80%, transparent);
+  --r-blood: #2a5345;
+  --r-blood-l: #4d8572;
+  --r-blood-d: #0b1914;
+  --r-ink: #ebe7e1;
+  --r-ink-2: #bdb8b1;
+  --r-muted: #8d8983;
+  --r-line: rgba(156, 172, 198, .11);
+  --r-line-2: rgba(156, 172, 198, .24);
+  --r-s1: rgba(255, 255, 255, .02);
+  --r-s2: rgba(255, 255, 255, .04);
+  --r-s3: rgba(255, 255, 255, .08);
+  --r-accent: #599f88;
+  --r-red-t: var(--r-accent);
+  --r-dot-border: rgba(255, 255, 255, .22);
+  --r-dot-fill: radial-gradient(circle at 35% 28%, #a1d9c6 0 6%, #4d8572 17%, #274d40 55%, #0b1914 100%);
+  --r-gap-ring: #000;
+  --r-card-bg: transparent;
+  --r-option-bg: #0c0c0e;
+  --r-tricolor: var(--da-hair);
+  --r-bg: linear-gradient(168deg, rgba(255, 255, 255, .04) 0%, rgba(255, 255, 255, .01) 30%, transparent 48%),
+    radial-gradient(ellipse at 50% 42%, transparent 42%, rgba(0, 0, 0, .55) 100%),
+    linear-gradient(rgba(6, 6, 8, .4), rgba(6, 6, 8, .4)),
+    var(--da-marble) 0 0 / 1400px auto,
+    #0b0b0c;
+  --r-head-bg: var(--da-glass);
+  --r-panel-bg: rgba(0, 0, 0, .4);
+}
+body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-werewolf {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: rgb(0, 0, 0) 0px 0px 0px 1px, rgba(0, 0, 0, 0.85) 0px 24px 60px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-werewolf .window-header {
+  background: linear-gradient(rgb(23, 23, 26), rgb(7, 7, 8));
+  border-bottom-color: rgb(0, 0, 0);
+  color: rgb(220, 215, 208);
+  box-shadow: rgba(255, 255, 255, 0.09) 0px 1px 0px inset;
+}
+body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-werewolf .window-header::after {
+  opacity: 0.7;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-vcard, .r-tcol, .r-disc, .r-card-sec, .r-lib-card, .r-fx-card, .r-path, .r-assignat, .r-head-acts) {
+  border-top-color:;
+  border-top-style:;
+  border-top-width:;
+  border-right-color:;
+  border-right-style:;
+  border-right-width:;
+  border-bottom-style:;
+  border-bottom-width:;
+  border-left-color:;
+  border-left-style:;
+  border-left-width:;
+  border-image-source:;
+  border-image-slice:;
+  border-image-width:;
+  border-image-outset:;
+  border-image-repeat:;
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  background: var(--da-glass);
+  box-shadow: var(--da-glass-edge);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-vcard, .r-tcol)::before {
+  display: none;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-disc.is-clan {
+  box-shadow: inset 2px 0 0 #366455, var(--da-glass-edge);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-act:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-h2 {
+  color: var(--da-gold);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-h2 > span:first-child:not(.r-h2-tools) {
+  display: inline-block;
+  line-height: 1.55;
+  padding-top: 1px;
+  color: rgb(173, 191, 221);
+  text-shadow: rgb(0, 0, 0) 0px 1px 0px, rgba(0, 0, 0, 0.95) 0px 0px 4px, rgba(221, 243, 255, 0.12) 0px -1px 0px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-h2 > span:first-child:not(.r-h2-tools)::first-letter {
+  font-size: 1.6em;
+  line-height: 1;
+  margin-right: 1px;
+  color: var(--da-cinnabar);
+  text-shadow: rgba(198, 219, 253, 0.9) 0px 0px 1px, rgb(0, 0, 0) 0px 1px 0px, rgba(0, 0, 0, 0.9) 0px 0px 5px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-h2 {
+  position: relative;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-h2::after {
+  height: 1px;
+  align-self: center;
+  mask: none;
+  background: linear-gradient(90deg, rgba(168, 186, 214, 0.6), rgba(156, 172, 198, 0.32) 55%, rgba(156, 172, 198, 0.08) 90%, transparent);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-h2::before {
+  display: none;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-h2:not(:has(.r-h2-tools, .r-h2-total, .r-h2-tool))::before {
+  display: block;
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 168px;
+  height: 24px;
+  margin: 0px;
+  transform: translate(-50%, -50%);
+  border-radius: 0px;
+  box-shadow: none;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(104, 115, 132), rgb(168, 186, 214) 30%, rgb(209, 230, 255) 50%, rgb(168, 186, 214) 70%, rgb(104, 115, 132));
+  mask: url("../assets/ui/da-divider.svg") center center / contain no-repeat;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-rail {
+  background: linear-gradient(168deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 18%, transparent 18.6%), linear-gradient(rgb(12, 12, 14), rgb(3, 3, 4));
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: rgb(0, 0, 0) 1px 0px 0px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-rail::after {
+  background: repeating-linear-gradient(rgba(255, 255, 255, 0.1) 0px, rgba(255, 255, 255, 0.1) 3px, transparent 3px, transparent 7px);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-rtab {
+  color: rgb(141, 137, 131);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-rtab-coin {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.1) 0%, transparent 45%), rgb(5, 5, 6);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-rtab.active {
+  color: rgb(243, 240, 235);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.07), transparent 80%);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-rtab.active .r-rtab-coin {
+  border-color: rgb(77, 133, 114);
+  color: rgb(255, 255, 255);
+  background: radial-gradient(circle at 35% 28%, rgb(161, 217, 198) 0px, rgb(161, 217, 198) 4%, rgb(77, 133, 114) 16%, rgb(39, 77, 64) 55%, rgb(11, 25, 20) 100%);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-rtab.active::before {
+  background: rgb(235, 231, 225);
+  box-shadow: none;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-head {
+  background: linear-gradient(168deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 34%, transparent 34.6%), linear-gradient(rgb(13, 13, 15), rgb(5, 5, 6));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: rgb(0, 0, 0) 0px 1px 0px, rgba(0, 0, 0, 0.4) 0px 4px 0px;
+  padding-bottom: 12px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-head-acts {
+  background: linear-gradient(rgb(8, 8, 10), rgb(2, 2, 3));
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-portrait-frame .r-portrait {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: rgb(0, 0, 0) 0px 0px 0px 3px, rgba(255, 255, 255, 0.1) 0px 0px 0px 4px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-assignat {
+  border-top: 1px solid var(--da-rim);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-assignat-title {
+  color: rgb(235, 231, 225);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-drop svg {
+  stroke: rgba(255, 255, 255, 0.22);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-drop.is-filled svg {
+  fill: rgb(54, 100, 85);
+  stroke: rgb(82, 152, 129);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-btn, button, .r-vc-btn, .r-diff):not(.is-primary):not(.is-accent):not(.header-control):not(.is-active):not(.is-on) {
+  color: rgb(228, 224, 218);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  background: linear-gradient(rgb(30, 30, 33), rgb(10, 10, 11));
+  box-shadow: rgba(255, 255, 255, 0.13) 0px 1px 0px inset, rgb(0, 0, 0) 0px 0px 0px 1px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-btn, button, .r-vc-btn, .r-diff):not(.is-primary):not(.is-accent):not(.header-control):not(.is-active):not(.is-on):hover {
+  color: rgb(255, 255, 255);
+  border-color: rgba(255, 255, 255, 0.5);
+  background: linear-gradient(rgb(44, 44, 48), rgb(17, 17, 19));
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-btn, button).is-primary,
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-btn, button).is-accent,
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-diff.is-active, .r-vc-btn.is-on) {
+  color: rgb(255, 255, 255);
+  border: 1px solid rgb(77, 133, 114);
+  border-radius: 2px;
+  background: linear-gradient(rgb(52, 97, 82), rgb(27, 53, 44));
+  box-shadow: rgba(157, 215, 196, 0.25) 0px 1px 0px inset, rgb(0, 0, 0) 0px 0px 0px 1px;
+  text-shadow: rgba(0, 0, 0, 0.5) 0px 1px 0px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-btn, button).is-primary:hover,
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-btn, button).is-accent:hover {
+  background: linear-gradient(rgb(63, 113, 96), rgb(31, 63, 52));
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(input[type="text"], input[type="number"], input[type="search"], select, textarea):not(.r-name, .r-concept, .r-df *, .r-seal-select) {
+  background: rgb(2, 2, 3);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  box-shadow: rgb(0, 0, 0) 0px 1px 0px inset;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(input, select, textarea):not(.r-name, .r-concept, .r-df *):focus {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf input[type="checkbox"] {
+  background: rgb(2, 2, 3);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf input[type="checkbox"]:checked {
+  background: linear-gradient(rgb(52, 97, 82), rgb(27, 53, 44));
+  border-color: rgb(77, 133, 114);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-hbox-mark {
+  background: rgb(2, 2, 3);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-foot {
+  background: linear-gradient(rgb(12, 12, 14), rgb(3, 3, 4));
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: rgb(0, 0, 0) 0px -1px 0px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-dialog.r-type-werewolf {
+  --r-bg: linear-gradient(168deg, rgba(255, 255, 255, .05) 0%, rgba(255, 255, 255, .012) 30%, transparent 48%),
+    linear-gradient(rgba(6, 6, 7, .62), rgba(6, 6, 7, .62)),
+    var(--da-marble) -380px -260px / 1400px auto,
+    #0b0b0c;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-banner, .r-colhead) {
+  color: var(--da-gold);
+  text-shadow: rgb(0, 0, 0) 0px 1px 0px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-vcard, .r-tcol, .r-disc, .r-card-sec, .r-lib-card, .r-fx-card, .r-path, .r-assignat, .r-head-acts) {
+  border-bottom-color: rgba(156, 172, 198, 0.08);
+  box-shadow: rgba(198, 219, 253, 0.16) 0px 1px 0px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px inset, rgb(0, 0, 0) 0px 0px 0px 1px, rgba(0, 0, 0, 0.45) 0px 4px 0px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-head {
+  border-bottom-color: rgba(156, 172, 198, 0.3);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-vcard, .r-tcol) {
+  padding: 12px 14px 11px;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-vcard, .r-tcol)::before {
+  display: block;
+  content: "";
+  position: absolute;
+  inset: 4px;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+  border-radius: 2px;
+  border: 3px double rgba(156, 172, 198, 0.3);
+  background: none;
+  margin: -1px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-creator.r-type-werewolf {
+  --r-bg: linear-gradient(168deg, rgba(255, 255, 255, .035) 0%, transparent 40%),
+    linear-gradient(rgba(6, 6, 7, .8), rgba(6, 6, 7, .8)),
+    var(--da-marble) -380px -260px / 1400px auto,
+    #0b0b0c;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-creator.r-type-werewolf :is(.r-cr-tile, .r-cr-sect, .r-cr-clan, .r-cr-bg, .r-cr-mf, .r-cr-disc, .r-cr-sum-item, .r-cr-clancard) {
+  border-color: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  background: var(--da-glass);
+  box-shadow: rgba(198, 219, 253, 0.1) 0px 1px 0px inset, rgb(0, 0, 0) 0px 0px 0px 1px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-creator.r-type-werewolf :is(.r-cr-tile, .r-cr-sect, .r-cr-clan, .r-cr-bg, .r-cr-mf):hover {
+  border-color: rgba(156, 172, 198, 0.35);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-creator.r-type-werewolf :is(.r-cr-tile.is-active, .r-cr-sect.is-active, .r-cr-clan.is-active, .r-cr-bg.is-on, .r-cr-mf.is-on) {
+  border-color: rgba(77, 133, 114, 0.6);
+  background: linear-gradient(180deg, rgba(42, 83, 69, .22), rgba(42, 83, 69, .06)), var(--da-glass);
+  box-shadow: rgb(77, 133, 114) 2px 0px 0px inset, rgb(0, 0, 0) 0px 0px 0px 1px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-creator.r-type-werewolf .r-cr-clancard {
+  box-shadow: rgb(54, 100, 85) 2px 0px 0px inset, rgb(0, 0, 0) 0px 0px 0px 1px;
+}
+body.r-era-dark-ages:not(.r-theme-light) .r-roll-card.r-type-werewolf .r-die.is-d10 {
+  --d-hatch: repeating-linear-gradient(125deg, rgba(39, 43, 50, .32) 0 1px, transparent 1px 3px);
+}
+body.r-era-dark-ages:not(.r-theme-light) .r-roll-card.r-type-werewolf .r-die.is-d10.is-hit {
+  --d-face: #e8dcc0;
+  --d-side: #8491a8;
+  color: rgb(43, 29, 18);
+}
+body.r-era-dark-ages:not(.r-theme-light) .r-roll-card.r-type-werewolf .r-die.is-d10.is-ten {
+  --d-face: #f3e8cf;
+  --d-side: #9cacc6;
+  color: rgb(54, 100, 85);
+}
+body.r-era-dark-ages:not(.r-theme-light) .r-roll-card.r-type-werewolf .r-die.is-d10.is-miss {
+  --d-face: #121113;
+  --d-side: #1c1a1d;
+  --d-edge: rgba(156, 172, 198, .45);
+  --d-ink: #8b9ab1;
+}
+body.r-era-dark-ages:not(.r-theme-light) .r-roll-card.r-type-werewolf .r-die.is-d10.is-one {
+  --d-face: #25493d;
+  --d-edge: rgba(198, 219, 253, .55);
+  color: rgb(243, 232, 207);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf {
+  --r-drop-c1: #59ac90;
+  --r-drop-c2: #346253;
+  --r-drop-c3: #11221d;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-drop.is-filled svg path {
+  fill: url("#r-drop-vol");
+  stroke: rgb(22, 44, 36);
+  stroke-width: 1;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-drop.is-filled .r-drop-hi {
+  display: inline;
+  fill: rgba(168, 220, 203, 0.72);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf .r-drop:not(.is-filled) svg path {
+  fill: rgba(0, 0, 0, 0.5);
+  stroke: rgba(255, 255, 255, 0.2);
+}
+
+/* ── свои панели окон оборотня — пластины обсидиана ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-um-loc, .r-um-moon, .r-sept-card, .r-sept-who, .r-sept-totem, .r-sp-place, .r-sp-roll, .r-sp-state, .r-sp-who, .r-ww-forms, .r-ww-rankmedal, .r-gift, .r-choice, .r-purse) {
+  border: 1px solid var(--da-rim); border-bottom-color: rgba(255, 255, 255, .05); border-radius: 3px;
+  background: var(--da-glass);
+  box-shadow: var(--da-glass-edge);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf :is(.r-um-list, .r-sept-side) { background: rgba(0, 0, 0, .55); box-shadow: inset -1px 0 0 var(--da-rim); }
