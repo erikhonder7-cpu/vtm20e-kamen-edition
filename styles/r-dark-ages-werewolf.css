@@ -3,7 +3,7 @@
    Лист оборотня в Тёмных веках: обсидиан и мрамор, серебро вместо золота, холодная хвоя вместо крови. */
 
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-werewolf {
-  --da-marble: url("../assets/ui/marble-black.webp");
+  --da-marble: url("/systems/vtm20e-kamen-edition/assets/ui/marble-black.webp");
   --da-glass: linear-gradient(168deg, rgba(255, 255, 255, .1) 0%, rgba(255, 255, 255, .028) 17%, transparent 17.6%),
     linear-gradient(180deg, #0c0c0e, #040405);
   --da-glass-edge: inset 0 1px 0 rgba(255, 255, 255, .13), 0 0 0 1px #000, 0 4px 0 rgba(0, 0, 0, .45);

@@ -74,7 +74,7 @@
    ТЁМНЫЕ ВЕКА: тема Инквизитора (обсидиан, чёрный мрамор, золото и киноварь)
    ══════════════════════════════════════════════════════════════════════════ */
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-hunter {
-  --da-marble: url("../assets/ui/marble-black.webp");
+  --da-marble: url("/systems/vtm20e-kamen-edition/assets/ui/marble-black.webp");
   --da-glass:
     linear-gradient(168deg, rgba(255, 255, 255, .1) 0%, rgba(255, 255, 255, .028) 17%, transparent 17.6%),
     linear-gradient(180deg, #0c0c0e, #040405);

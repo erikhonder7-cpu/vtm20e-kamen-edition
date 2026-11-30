@@ -369,8 +369,8 @@ body.r-skin prose-mirror .editor-menu .pm-dropdown ul { background: var(--rk-coa
    (module/ui/journal-skin.mjs ставит data-r-line; журналы мира — цвет крови). Бумага — процедурное зерно и потёртые края. */
 body.r-skin .journal-entry {
   --rj-paper: #d6cfc2; --rj-paper-2: #c8c0b1; --rj-ink: #1e1b19; --rj-ink-2: #4a433d; --rj-rule: rgba(30, 27, 25, .28); --rj-accent: #7a151b;
-  --rj-grain: url("../assets/ui/journal-grain.webp");
-  --rj-blots: url("../assets/ui/journal-blots.webp");
+  --rj-grain: url("/systems/vtm20e-kamen-edition/assets/ui/journal-grain.webp");
+  --rj-blots: url("/systems/vtm20e-kamen-edition/assets/ui/journal-blots.webp");
 }
 body.r-skin .journal-entry[data-r-line="werewolf"] { --rj-accent: #24543d; }
 body.r-skin .journal-entry[data-r-line="mage"] { --rj-accent: #43307f; }

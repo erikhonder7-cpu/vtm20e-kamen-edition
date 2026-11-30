@@ -4,7 +4,7 @@
    data-r-fury: frenzy | rotschreck — ярость, Красный Ужас.
    Графика сообщает состояние: сухие пустые капли, кровь по краям, пульс ярости. Без анимации при «меньше движения». */
 :root {
-  --r-seep: url("../assets/ui/seep.webp");
+  --r-seep: url("/systems/vtm20e-kamen-edition/assets/ui/seep.webp");
 }
 
 /* голод: пустые капли сохнут — бурый рваный контур */
