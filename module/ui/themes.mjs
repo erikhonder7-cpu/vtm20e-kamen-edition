@@ -75,11 +75,18 @@ export function registerThemes() {
   Hooks.on("renderApplicationV2", (app, element, context, options) => {
     // перерисовка открытого окна: раскрытие строк (переходы) не проигрывается заново (styles/r-core.css, .r-quiet);
     // анимации появления не выключаем классом, а завершаем: снятие класса через 260 мс запустило бы их снова — моргание
-    if (element?.classList?.contains("vtm20") && options && !options.isFirstRender) {
+    // лист, у которого все части обновлены на месте (module/ui/morph.mjs), — пропускаем: элементы прежние, анимации появления
+    // не начинаются заново, а класс на корне окна — пересчёт стилей всего листа (~26 мс) дважды на каждый щелчок по точке
+    const morphed = app._rMorphed, allMorphed = morphed && (options?.parts ?? []).every(p => morphed.has(p));
+    if (element?.classList?.contains("vtm20") && options && !options.isFirstRender && !allMorphed) {
       element.classList.add("r-quiet");
       clearTimeout(quiet.get(element));
       quiet.set(element, setTimeout(() => element.classList.remove("r-quiet"), 260));
-      for (const an of element.getAnimations?.({ subtree: true }) ?? []) if (QUIET_ANIMATIONS.has(an.animationName)) an.finish();
+      // идущие анимации документа — их единицы; обход всего окна (getAnimations({ subtree: true })) стоил 150 мс на каждую
+      // перерисовку листа — каждый щелчок по точке
+      for (const an of document.getAnimations?.() ?? []) {
+        if (QUIET_ANIMATIONS.has(an.animationName) && element.contains(an.effect?.target ?? null)) an.finish();
+      }
     }
     // окна системы и стандартные подтверждения Foundry (их цвета — переменные Foundry, переопределены в теме типа)
     const isDialog = app instanceof foundry.applications.api.DialogV2;

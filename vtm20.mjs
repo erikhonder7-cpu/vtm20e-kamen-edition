@@ -156,18 +156,12 @@ Hooks.once("init", () => {
     ...CONFIG.statusEffects.filter(e => !["stun", "prone", "restrain", "sleep", "fear"].includes(e.id))
   ];
 
-  // Шрифты эпохи: в редакторах и рисунках на сцене
-  const F = `${SYSTEM_PATH}/fonts`;
+  // Шрифты эпохи: в редакторах и рисунках на сцене. Файлы подключает CSS системы (styles/r-core.css, @font-face) —
+  // здесь только имена (fonts: [] — «шрифт уже есть»). С адресами Foundry скачивал те же ~1,3 МБ второй раз, параллельно
+  // с CSS, и ждал их до готовности мира (замер загрузки: каждый файл — по два запроса)
   Object.assign(CONFIG.fontDefinitions, {
-    Prata: { editor: true, fonts: [{ urls: [`${F}/Prata-Regular.ttf`] }] },
-    Forum: { editor: true, fonts: [{ urls: [`${F}/Forum.ttf`] }] },
-    "Old Standard": { editor: true, fonts: [
-      { urls: [`${F}/OldStandard-Regular.ttf`] },
-      { urls: [`${F}/OldStandard-Italic.ttf`], style: "italic" },
-      { urls: [`${F}/OldStandard-Bold.ttf`], weight: 700 }
-    ] },
-    "IM Fell": { editor: true, fonts: [{ urls: [`${F}/IM_FELL_DW_PICA_RU.woff2`] }] },
-    "Marck Script": { editor: true, fonts: [{ urls: [`${F}/MarckScript.woff2`] }] }
+    Prata: { editor: true, fonts: [] }, Forum: { editor: true, fonts: [] }, "Old Standard": { editor: true, fonts: [] },
+    "IM Fell": { editor: true, fonts: [] }, "Marck Script": { editor: true, fonts: [] }
   });
 
   const { Actors, Items } = foundry.documents.collections;
@@ -312,9 +306,12 @@ Hooks.once("ready", async () => {
       await game.settings.set(SYSTEM_ID, "tokenLinkAll", true);
     } catch (e) { console.warn("VTM20 | связь жетонов", e); }
   }
-  // старт ждёт только оглавление справочника; тексты сил и ритуалов (~2,5 млн знаков) догружаются фоном
+  // старт ждёт только оглавление справочника; тексты сил и ритуалов (~4,7 МБ) догружаются фоном — в простое через пару
+  // секунд после входа, а не посреди загрузки мира (разбор JSON такого размера занимает основной поток). Кому они нужны
+  // раньше (библиотека, эффект силы), тот сам ждёт Codex.loadTexts()
   await Codex.load({ texts: false });
-  Codex.loadTexts().catch(e => console.error("VTM20 | догрузка текстов справочника:", e));
+  setTimeout(() => (window.requestIdleCallback ?? (f => setTimeout(f, 0)))(() =>
+    Codex.loadTexts().catch(e => console.error("VTM20 | догрузка текстов справочника:", e)), { timeout: 4000 }), 2500);
   // черты апокалиптической формы считаются по справочнику — пересчитать падших в форме, загруженных до него
   for (const a of game.actors.filter(x => x.type === "demon" && x.system.apocalyptic)) a.reset();
   // и Фера и метисы с уродствами: поправки их форм и уродств тоже из справочника
