@@ -548,8 +548,9 @@
 
     {{!-- II. Призрак (Wraith 20, гл. 1, 4): Легион — по смерти, Гильдия — по Арканосу (вступление — Фон «Статус»), фракция, как умер --}}
     {{#if is_wraith}}
-    {{!-- путь: призрак, Спектр (гл. 10), Восставший (гл. 11), проектор «Орфея» и Оттенок цвета (приложение) --}}
-    <div class="r-cr-tiles r-cr-garou-tiles is-five r-cr-wrpaths">
+    {{!-- путь: призрак, Спектр (гл. 10), Восставший (гл. 11), проектор «Орфея» и Оттенок цвета (приложение; в Тёмных веках без «Орфея») --}}
+    {{#if wraith.daNote}}<p class="r-note">{{wraith.daNote}}</p>{{/if}}
+    <div class="r-cr-tiles r-cr-garou-tiles {{#if darkAges}}is-three{{else}}is-five{{/if}} r-cr-wrpaths">
       {{#each wraith.paths}}<a class="r-cr-tile {{#if active}}is-active{{/if}}" data-action="wrPick" data-what="path" data-key="{{key}}" data-tooltip="{{full}}"><b><i class="fa-solid {{icon}}"></i> {{label}}</b><span class="r-cr-tile-text">{{sub}}</span></a>{{/each}}
     </div>
     {{#if wraith.isSpectre}}

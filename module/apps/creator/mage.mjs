@@ -52,12 +52,14 @@ export class MageCreator {
   /** Шаг «Фракция»: группа вкладками, фракция плитками со знаком, Сущность, родовая Сфера, фокус. */
   mageContext(ctx) {
     const st = this.st;
-    const D = mageData(), g = st.mg, f = this.mageFaction, grp = g.group || f?.group || D.groups?.[0]?.key || "";
+    const D = mageData(), g = st.mg, f = this.mageFaction;
+    const groupKeys = (D.groups ?? []).map(x => x.key);
+    const grp = groupKeys.includes(g.group) ? g.group : (groupKeys.includes(f?.group) ? f.group : (groupKeys[0] ?? ""));
     const allowed = f?.affinity?.length ? f.affinity : VTM20.mageSpheres;
     const fallen = this.mageFallen, own = list => [...(list ?? []).filter(x => x.nephandi && fallen), ...(list ?? []).filter(x => !x.nephandi)];
     ctx.isMage = true;
     ctx.mage = {
-      groups: (D.groups ?? []).map(x => ({ key: x.key, label: x.name, active: x.key === grp, sym: { src: mageGlyphSrc(x.key === "nephandi" ? "group-nephandi" : x.key === "technocracy" ? "group-technocracy" : x.key === "marauders" ? "group-marauders" : x.key === "traditions" ? "group-traditions" : "faction-orphans") } })),
+      groups: (D.groups ?? []).map(x => ({ key: x.key, label: x.name, active: x.key === grp, sym: { src: mageGlyphSrc(x.key === "nephandi" ? "group-nephandi" : x.key === "technocracy" ? "group-technocracy" : x.key === "marauders" ? "group-marauders" : x.key === "traditions" || x.key === "fellowships" ? "group-traditions" : "faction-orphans") } })),
       factions: (D.factions ?? []).filter(x => x.group === grp).map(x => ({ key: x.key, label: x.name, en: x.en, active: x.key === g.faction, sub: x.affinityText ?? "", sym: { src: mageGlyphSrc(factionGlyph(x)) } })),
       faction: f ? { ...f, sym: { src: mageGlyphSrc(factionGlyph(f)) } } : null,
       essences: (D.essences ?? []).map(e => ({ key: e.key, label: e.name, active: e.key === g.essence, text: plain(e.text ?? "") })),

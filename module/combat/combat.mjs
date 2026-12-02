@@ -13,6 +13,7 @@ import { allowAnyway } from "../apps/rule-gate.mjs";
 import { VTM20, SYSTEM_PATH, SYSTEM_ID } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
 import { rollPool, odds, chancesView, soakAndApply } from "../dice/roll.mjs";
+import { applyActionSplit, splitContext } from "../dice/split.mjs";
 import { movedThisTurn, moveHurts } from "./movement.mjs";
 import { RollDialog } from "../dice/dialog.mjs";
 import { mobBonus } from "../apps/extras.mjs";
@@ -146,12 +147,12 @@ export class AttackDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     window: { title: "VTM20.Combat.Attack", icon: "fa-solid fa-khanda" },
     position: { width: 660 },
     form: { handler: AttackDialog.#onSubmit, closeOnSubmit: true, submitOnChange: false },
-    actions: { pick: AttackDialog.#onPick, bump: AttackDialog.#onBump, martial: AttackDialog.#onMartial }
+    actions: { pick: AttackDialog.#onPick, bump: AttackDialog.#onBump, martial: AttackDialog.#onMartial, setSplitMode: AttackDialog.#onSetSplitMode, setSplitStep: AttackDialog.#onSetSplitStep }
   };
 
   static PARTS = { form: { template: `${SYSTEM_PATH}/templates/dice/attack-dialog.hbs` } };
 
-  constructor(actor, { weapon, maneuver, natural = null, celerityAction = false }) {
+  constructor(actor, { weapon, maneuver, natural = null, celerityAction = false } = {}) {
     super({ window: { title: `${t("Combat.Attack")}: ${actor.name}` } });
     this.actor = actor;
     this.celerityAction = !!celerityAction;
@@ -163,7 +164,7 @@ export class AttackDialog extends HandlebarsApplicationMixin(ApplicationV2) {
       foe: marked[0]?.uuid ?? "",
       pick: natural != null ? `f:${natural}` : beastForm === "wolf" ? `m:claws` : ["bat", "cobra"].includes(beastForm) ? `m:bite` : weapon ? `w:${weapon}` : maneuver ? `m:${maneuver}` : first ? `w:${first.id}` : "m:punch",
       position: "front", aim: "none", foes: crowdAround(actor), blind: false, target: "normal",
-      range: "normal", cover: 0, actions: celerityAction ? 1 : declaredActions(actor), bonus: 0, diffAdj: 0,
+      range: "normal", cover: 0, actions: celerityAction ? 1 : declaredActions(actor), splitMode: "v20", actionStep: 1, bonus: 0, diffAdj: 0,
       specialty: false, willpower: false, physical: true, wounds: true,
       // сдвинулся ли жетон в этот ход боя (combat/movement.mjs) — с «Тяжело ранен» движение и атака вместе стоят куба
       moved: movedThisTurn(actor),
@@ -271,9 +272,10 @@ export class AttackDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     // V20, таблица здоровья: «Тяжело ранен» и тяжелее — двигался и атакует в тот же ход: ещё −1 куб
     if (v.moved && moveHurts(a)) add(t("Combat.Move.MovedPenalty"), -1);
     if (c.attr === "dexterity" && a.armor.penalty) add(t("Roll.ArmorPenalty"), -a.armor.penalty);
+    const preSplitPool = Math.max(0, pool);
     if (v.actions > 1) {
-      const part = Math.floor(Math.max(0, pool) / v.actions);
-      bd.push({ label: t("Roll.MultiActions", { n: v.actions }), value: part - pool }); pool = part;
+      const sp = applyActionSplit(preSplitPool, v.actions, { mode: v.splitMode, step: v.actionStep });
+      bd.push({ label: sp.label, value: sp.delta }); pool = sp.pool;
     }
     // Сложность: база 6 (стрельба: в упор 4, до двойной дальности 8)
     const notes = [];
@@ -331,7 +333,7 @@ export class AttackDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const spec = specialtyPaths.map(p => a.traitSpecialty(p)).filter(Boolean).join(", ");
     if (c.auto) notes.push(t("Combat.PotenceDamage", { n: c.auto }));
     if (a.celerityActions) notes.push(t("Combat.CelerityNote", { n: a.celerityActions }));
-    return { pool: Math.max(0, pool), breakdown: bd, difficulty: Math.max(2, diff), damage: dmg, choice, notes, phys,
+    return { pool: Math.max(0, pool), preSplitPool, breakdown: bd, difficulty: Math.max(2, diff), damage: dmg, choice, notes, phys,
       specialtyName: spec, specialtyEligible: specialtyPaths.length > 0, attackAuto };
   }
 
@@ -372,6 +374,7 @@ export class AttackDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const chances = chancesView(odds({ pool: r.pool, difficulty: r.difficulty, specialty, willpower: v.willpower, auto: r.attackAuto ?? 0 }));
     return {
       v: { ...v, specialty }, ...r, canUseSpecialty: r.specialtyEligible, weapons, maneuvers, martial, martialInfo, martialOn, ranged: r.choice.ranged, foes, chances,
+      actionSplit: splitContext(r.preSplitPool, v.actions, v.splitMode, v.actionStep),
       damageType: game.i18n.localize(VTM20.damageTypes[r.choice.type]?.label ?? ""),
       positions: opt(["front", "flank", "rear"], v.position, "Combat.Pos"),
       aims: opt(["none", "medium", "small", "tiny"], v.aim, "Combat.Aim"),
@@ -406,6 +409,7 @@ export class AttackDialog extends HandlebarsApplicationMixin(ApplicationV2) {
       position: f.position ?? this.v.position, aim: f.aim ?? this.v.aim, target: f.target ?? this.v.target,
       range: f.range ?? this.v.range, cover: num(f.cover, this.v.cover),
       foes: Math.clamp(num(f.foes), 0, 4), blind: !!f.blind, actions: this.celerityAction ? 1 : Math.clamp(num(f.actions, 1), 1, 6),
+      actionStep: Math.clamp(this.v.actionStep || 1, 1, this.celerityAction ? 1 : Math.clamp(num(f.actions, 1), 1, 6)),
       bonus: num(f.bonus), diffAdj: num(f.diffAdj),
       specialty: !!f.specialty, willpower: !!f.willpower, physical: !!f.physical, wounds: !!f.wounds, moved: !!f.moved,
       messageMode: f.messageMode ?? this.v.messageMode
@@ -419,10 +423,13 @@ export class AttackDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const { openMartial } = await import("../apps/martial.mjs");
     openMartial(this.actor, { onSave: () => this.render() });
   }
+  static #onSetSplitMode(event, target) { this.v.splitMode = target.dataset.mode === "equal" ? "equal" : "v20"; this.render(); }
+  static #onSetSplitStep(event, target) { this.v.actionStep = Math.clamp(Number(target.dataset.step) || 1, 1, this.v.actions); this.render(); }
   static #onBump(event, target) {
     const k = target.dataset.field, d = Number(target.dataset.d);
     const lim = { actions: [1, 6], foes: [0, 4], bonus: [-20, 20], diffAdj: [-6, 6] }[k];
     this.v[k] = Math.clamp((this.v[k] ?? 0) + d, ...lim);
+    if (k === "actions") this.v.actionStep = Math.clamp(this.v.actionStep, 1, this.v.actions);
     this.render();
   }
 

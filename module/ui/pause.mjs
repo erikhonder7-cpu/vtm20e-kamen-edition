@@ -71,6 +71,14 @@ function chronicleDate() {
   } catch { return ""; }
 }
 
+function pauseBanner() {
+  const esc = s => foundry.utils.escapeHTML(String(s ?? "").trim());
+  let chapter = "", quote = "";
+  try { chapter = esc(game.settings.get(SYSTEM_ID, "pauseChapter")); } catch { /* до регистрации */ }
+  try { quote = esc(game.settings.get(SYSTEM_ID, "pauseQuote")); } catch { /* до регистрации */ }
+  return { chapter, quote };
+}
+
 /** Композиция — всегда по центру экрана: боковая панель её не сдвигает и не сжимает;
  *  на низких и узких экранах — пропорционально уменьшена, чтобы заголовок и лента часов не обрезались. */
 function fit(el) {
@@ -83,12 +91,16 @@ function build() {
   const el = document.createElement("div");
   el.id = ID;
   el.setAttribute("aria-live", "polite");
+  const banner = pauseBanner();
   if (useMoon()) {   // Тёмные века или явно выбранный вид — «Кровавая луна»
-    el.className = "rp-moonlook";
-    el.innerHTML = moonMarkup(t, meta(true), chronicleDate());
+    el.className = banner.chapter ? "rp-moonlook has-chapter" : "rp-moonlook";
+    el.innerHTML = moonMarkup(t, meta(true), chronicleDate(), banner);
     fit(el);
     return el;
   }
+  if (banner.chapter) el.className = "has-chapter";
+  const chapterEl = banner.chapter ? `<div class="rp-chapter" data-rp-chapter>${banner.chapter}</div>` : "";
+  const leadText = banner.quote || t("Lead");
   el.innerHTML = `<div class="rp-veil"></div><div class="rp-wave"></div>
 <div class="rp-stage">
   <div class="rp-stream"></div>
@@ -97,8 +109,9 @@ function build() {
   <div class="rp-pool">${poolSvg()}<div class="rp-splash">${SPLASH}<b></b></div></div>
   <div class="rp-shock"></div>
   <div class="rp-sep"><i></i>${ANKH}<i></i></div>
+  ${chapterEl}
   <h1 class="rp-title">${t("Title")}</h1>
-  <p class="rp-lead">${t("Lead")}</p>
+  <p class="rp-lead">${leadText}</p>
   <div class="rp-meta" data-rp-meta>${meta()}</div>
 </div>
 <div class="rp-foot">${t("Foot")}</div>`;
@@ -227,6 +240,16 @@ export function registerPause() {
     scope: "client", config: true, type: String, default: "drop",
     choices: { drop: "VTM20.Settings.PauseLook.drop", moon: "VTM20.Settings.PauseLook.moon", core: "VTM20.Settings.PauseLook.core" },
     onChange: () => applyLook()
+  });
+  game.settings.register(SYSTEM_ID, "pauseChapter", {
+    name: "VTM20.Settings.PauseChapter.Name", hint: "VTM20.Settings.PauseChapter.Hint",
+    scope: "world", config: true, type: String, default: "",
+    onChange: () => refreshPause()
+  });
+  game.settings.register(SYSTEM_ID, "pauseQuote", {
+    name: "VTM20.Settings.PauseQuote.Name", hint: "VTM20.Settings.PauseQuote.Hint",
+    scope: "world", config: true, type: String, default: "",
+    onChange: () => refreshPause()
   });
   Hooks.once("ready", () => applyLook());
   Hooks.on("pauseGame", paused => {

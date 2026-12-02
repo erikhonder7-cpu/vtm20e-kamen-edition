@@ -89,14 +89,14 @@ export const KINDS = localized([
   { key: "earthbound", group: "fallen", label: "Привязанный к Земле", icon: "fa-gem", actor: "demon" },
   { key: "thrall", group: "fallen", label: "Слуга падшего", icon: "fa-link", actor: "mortal" },
   { key: "mage", group: "awakened", label: "Маг", icon: "fa-hat-wizard", actor: "mage" },
-  { key: "technocrat", group: "awakened", label: "Технократ", icon: "fa-atom", actor: "mage" },
+  { key: "technocrat", group: "awakened", noDA: true, label: "Технократ", icon: "fa-atom", actor: "mage" },
   { key: "nephandus", group: "awakened", label: "Нефанд", icon: "fa-skull", actor: "mage" },
   { key: "sorcerer", group: "awakened", label: "Колдун", icon: "fa-book-skull", actor: "mortal" },
   { key: "consor", group: "awakened", label: "Консор", icon: "fa-user-group", actor: "mortal" },
   { key: "wraith", group: "dead", label: "Призрак", icon: "fa-ghost", actor: "wraith" },
   { key: "spectre", group: "dead", label: "Спектр", icon: "fa-skull", actor: "wraith" },
   { key: "risen", group: "dead", label: "Восставший", icon: "fa-person-rays", actor: "wraith" },
-  { key: "projector", group: "dead", label: "Проектор «Орфея»", icon: "fa-person-falling-burst", actor: "wraith" },
+  { key: "projector", group: "dead", noDA: true, label: "Проектор «Орфея»", icon: "fa-person-falling-burst", actor: "wraith" },
   { key: "plasmic", group: "dead", label: "Плазмик Бури", icon: "fa-tornado", actor: "wraith" },
   { key: "doomslayer", group: "dead", label: "Губитель рока", icon: "fa-shield-halved", actor: "wraith" },
   { key: "nomad", group: "dead", label: "Кочевник Нарыва", icon: "fa-person-walking-dashed-line-arrow-right", actor: "wraith" },
@@ -506,9 +506,9 @@ const BUILD = {
    * но ни одна не выше Арете; точка в родовой Сфере; Квинтэссенция — по Аватару; фокус — парадигма, практика, инструменты.
    * groups — из каких групп фракция (маг: Традиции и Ремёсла; технократ; Нефанд).
    */
-  mage(ctx, p, groups = ["traditions", "disparates"]) {
+  mage(ctx, p, groups = VTM20.isDarkAges() ? ["fellowships"] : ["traditions", "disparates"]) {
     const D = MM(), tier = ctx.power.tier, all = (D.factions ?? []).filter(f => groups.includes(f.group));
-    const f = all.find(x => x.key === p.faction) ?? wpick(all.map(x => [x, x.group === "traditions" ? 3 : 1]));
+    const f = all.find(x => x.key === p.faction) ?? wpick(all.map(x => [x, x.group === "traditions" || x.group === "fellowships" ? 3 : 1]));
     const fallen = f.group === "nephandi";
     const c = core(ctx, { attr: [7, 5, 3], abil: [13, 9, 5], virt: null, bg: 7, bgType: "mage" });
     const will = Math.clamp((D.creation?.willpower ?? 5) + ctx.power.add.will, 1, 10);

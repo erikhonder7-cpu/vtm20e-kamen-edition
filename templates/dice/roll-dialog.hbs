@@ -49,7 +49,24 @@
     <a class="r-step" data-action="bump" data-field="actions" data-d="-1">−</a>
     <input type="number" name="actions" value="{{v.actions}}" min="1" max="6" class="r-roll-num">
     <a class="r-step" data-action="bump" data-field="actions" data-d="1">+</a>
-  </div>{{/unless}}
+  </div>
+  {{#if actionSplit}}
+  <div class="r-split-panel">
+    <div class="r-split-modes">
+      <a class="r-split-chip {{#if actionSplit.isV20}}is-active{{/if}}" data-action="setSplitMode" data-mode="v20" data-tooltip="{{localize 'VTM20.Roll.SplitV20Hint'}}">{{localize "VTM20.Roll.SplitV20"}}</a>
+      <a class="r-split-chip {{#if actionSplit.isEqual}}is-active{{/if}}" data-action="setSplitMode" data-mode="equal" data-tooltip="{{localize 'VTM20.Roll.SplitEqualHint'}}">{{localize "VTM20.Roll.SplitEqual" n=actionSplit.n}}</a>
+    </div>
+    {{#if actionSplit.isV20}}
+    <div class="r-split-steps">
+      {{#each actionSplit.steps}}
+      <a class="r-split-step {{#if active}}is-active{{/if}}" data-action="setSplitStep" data-step="{{n}}">
+        <b>#{{n}}</b> <em>{{pen}}</em> <small>{{pool}} {{localize "VTM20.Roll.DiceShort"}}</small>
+      </a>
+      {{/each}}
+    </div>
+    {{/if}}
+  </div>
+  {{/if}}{{/unless}}
   {{/unless}}
 
   <div class="r-roll-row">

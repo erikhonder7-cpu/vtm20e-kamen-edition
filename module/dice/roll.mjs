@@ -322,6 +322,9 @@ export async function renderCard(state, actor = null) {
     damageDice: extra.damagePool != null ? extra.damagePool + Math.max(0, ev.successes - 1) : 0,
     damageType: extra.damageType ? game.i18n.localize(VTM20.damageTypes[extra.damageType]?.label ?? "") : "",
     canApply: state.kind === "damage" && ev.successes > 0,
+    applyTarget: extra.targetName || "",
+    applySoakPool: Number.isFinite(extra.targetSoak) ? extra.targetSoak : null,
+    applied: !!extra.applied,
     canFeed: state.kind === "hunt" && ev.outcome === "success",
     canFrenzy: state.kind === "hunt" && !!extra.hungry,
     canLoseWill: ["magic", "ritual"].includes(state.kind) && ev.outcome === "botch" && !extra.willLost,
@@ -364,10 +367,13 @@ export async function rollDamage({ actor, pool, damageType = "bashing", title, a
   // Доспех Терры: пул урона от огня — вдвое (с округлением вверх — правило системы)
   if (fire && targetActor?.system?.fx?.fireHalf) { pool = Math.ceil(pool / 2); notes = [...notes, `<i class="fa-solid fa-fire"></i> ${t("TP.TerraFire")}`]; }
   const bd = auto ? [{ label: t("Roll.PotenceAuto"), value: auto }] : [];
+  const targetUuid = typeof target === "string" ? target : targetActor?.uuid ?? null;
+  const targetName = targetActor?.name ?? "";
+  const targetSoak = targetActor?.soakPool?.(damageType, { fangs: aggravatedFangs, pierce, bullet, head, silver, supernatural, fire, sun }) ?? null;
   return rollPool({
     actor, title: title ?? t("Roll.Damage"), subtitle: game.i18n.localize(VTM20.damageTypes[damageType].label),
     pool: mistReduction ? Math.max(0, pool) : Math.max(auto ? 0 : 1, pool), difficulty: 6, kind: "damage", noBotch: true, notes, auto, breakdown: bd,
-    extra: { damageType, fangs: aggravatedFangs, damage: true, target, pierce, bullet, head, silver, soakDiff, supernatural, fire, sun }
+    extra: { damageType, fangs: aggravatedFangs, damage: true, target: targetUuid, targetName, targetSoak, pierce, bullet, head, silver, soakDiff, supernatural, fire, sun }
   });
 }
 
@@ -477,6 +483,7 @@ export function onChatCardClick(event) {
   if (combatAction === "targetApply") return import("../apps/target-powers.mjs").then(m => m.applyFromCard(message));
   if (combatAction?.startsWith?.("mage")) return import("../apps/mage.mjs").then(m => m.mageCardAction(message, combatAction));
   if (combatAction === "sinPrompt") return import("../apps/torment.mjs").then(m => m.sinFromPrompt(message));
+  if (combatAction === "gmPromptRoll") return import("../apps/session-panel.mjs").then(m => m.rollFromGmPrompt(message));
   if (combatAction === "virtueCheck") return import("./virtue-checks.mjs").then(m => m.rollFromPrompt(message));
   if (combatAction === "derangePick") return game.packs.get(`${SYSTEM_ID}.derangements`)?.render(true);
   if (["extend", "resist", "assist"].includes(combatAction)) {
@@ -487,7 +494,7 @@ export function onChatCardClick(event) {
   if (!state) return;
   const action = btn.dataset.rAction;
   if (action === "damage") return onDamage(message, state);
-  if (action === "apply") return onApply(state, { soak: btn.dataset.soak === "1" });
+  if (action === "apply") return onApply(message, state, { soak: btn.dataset.soak === "1", btn });
   if (action === "huntFrenzy") return foundry.utils.fromUuid(state.actorUuid).then(a => a?.isOwner && import("./virtue-checks.mjs").then(m => m.rollVirtueCheck(a, "frenzy")));
   if (action === "feed") return foundry.utils.fromUuid(state.actorUuid).then(a => import("../apps/night.mjs").then(m => m.feedAfterHunt(a, { animal: state.extra?.method === "animals" })));
   if (action === "loseWill") return onLoseWill(message, state, btn.dataset.permanent === "1");
@@ -533,17 +540,30 @@ async function onDamage(message, state) {
     supernatural: !!x.supernatural, fire: !!x.fire, sun: !!x.sun });
 }
 
-async function onApply(state, { soak }) {
+async function onApply(message, state, { soak, btn }) {
   const ev = evaluate(state.values, state);
   const x = state.extra ?? {};
-  // урон по атаке с целью идёт этой цели; иначе — выбранным или выделенным токенам
+  if (x.applied && x.target) return;
+  // урон по атаке с целью идёт этой цели (игрок-владелец цели может нажать сам); иначе — выбранным или выделенным токенам
   const linked = x.target ? await foundry.utils.fromUuid(x.target) : null;
   const targets = linked ? [linked] : [...game.user.targets].map(tk => tk.actor).filter(Boolean);
   const list = targets.length ? targets : canvas.tokens?.controlled.map(tk => tk.actor).filter(Boolean) ?? [];
   if (!list.length) { ui.notifications.warn(t("Notify.NoTarget")); return; }
+  let appliedCount = 0;
   for (const a of list) {
     if (!a.isOwner) { ui.notifications.warn(t("Notify.NotOwner", { name: a.name })); continue; }
     await soakAndApply(a, ev.successes, x.damageType ?? "bashing", { soak, fangs: x.fangs, pierce: x.pierce ?? 0, bullet: !!x.bullet, head: !!x.head, silver: !!x.silver,
       difficulty: x.soakDiff ?? null, supernatural: !!x.supernatural, fire: !!x.fire, sun: !!x.sun });
+    appliedCount++;
+  }
+  if (appliedCount > 0 && x.target) {
+    // помечаем прицельный урон как применённый (защита от двойного нажатия)
+    const box = btn?.closest?.(".r-card-buttons");
+    if (box) for (const b of box.querySelectorAll("button[data-r-action='apply']")) b.disabled = true;
+    if (message?.isOwner || game.user.isGM) {
+      const actor = state.actorUuid ? await foundry.utils.fromUuid(state.actorUuid) : null;
+      const next = { ...state, extra: { ...x, applied: true, targetName: x.targetName || linked?.name || "" } };
+      await message.update({ [`flags.${SYSTEM_ID}.roll`]: next, content: await renderCard(next, actor) });
+    }
   }
 }

@@ -34,8 +34,11 @@ const quiescent = () => (wraithData().shadowArchetypes ?? []).find(a => a.en ===
 
 export class WraithCreator {
   get isWraith() { return this.type === "wraith"; }
-  /** Путь: «» — призрак, spectre, risen, projector, hue. */
-  get wrPath() { return this.st?.wr?.path ?? ""; }
+  /** Путь: «» — призрак, spectre, risen, projector, hue (в Тёмных веках пути «Орфея» недоступны). */
+  get wrPath() {
+    const p = this.st?.wr?.path ?? "";
+    return VTM20.isDarkAges() && (wraithData().banPaths ?? []).includes(p) ? "" : p;
+  }
   get wrCaste() { return (wraithData().castes ?? []).find(c => c.key === this.st.wr.caste) ?? null; }
   get wrShade() { return (wraithData().shades ?? []).find(s => s.key === this.st.wr.shade) ?? null; }
   get wrNums() {
@@ -196,9 +199,11 @@ export class WraithCreator {
     const rows = (list, kind) => list.map((x, i) => ({ i, text: x.text, emotion: x.emotion ?? "", value: this.passionValue(kind, i), alloc: Number(x.value) || 0,
       dots: Array.from({ length: 5 }, (_, j) => ({ n: j + 1, state: j < (Number(x.value) || 0) ? "alloc" : j < this.passionValue(kind, i) ? "free" : "empty" })) }));
     const plain = (list, field) => list.map((x, i) => ({ ...x, i, dots: Array.from({ length: 5 }, (_, j) => ({ n: j + 1, state: j < (Number(x.value) || 0) ? "alloc" : "empty" })) }));
+    const banPaths = VTM20.isDarkAges() ? (D.banPaths ?? []) : [];
     ctx.wraith = {
       path: p, isSpectre: p === "spectre", isRisen: p === "risen", isProjector: p === "projector", isHue: p === "hue", noGuild: p === "spectre" || p === "hue",
-      paths: ["", "spectre", "risen", "projector", "hue"].map(k => ({ key: k, label: loc(`PathShort.${k || "wraith"}`), full: loc(`Path.${k || "wraith"}`), sub: loc(`PathSub.${k || "wraith"}`),
+      daNote: VTM20.isDarkAges() ? (D.note ?? "") : "",
+      paths: ["", "spectre", "risen", "projector", "hue"].filter(k => !banPaths.includes(k)).map(k => ({ key: k, label: loc(`PathShort.${k || "wraith"}`), full: loc(`Path.${k || "wraith"}`), sub: loc(`PathSub.${k || "wraith"}`),
         icon: { "": "fa-ghost", spectre: "fa-skull", risen: "fa-person-rays", projector: "fa-person-falling-burst", hue: "fa-droplet" }[k], active: k === p })),
       hueDark: w.hueDark ?? -1, quiescent: quiescent(), hueStains: HUE.stains,
       castes: (D.castes ?? []).map(c => ({ key: c.key, label: c.name, en: c.en, sub: plainText(c.creation).slice(0, 160), active: c.key === w.caste })),

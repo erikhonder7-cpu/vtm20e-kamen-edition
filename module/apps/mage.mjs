@@ -18,7 +18,14 @@ const esc = x => foundry.utils.escapeHTML(String(x ?? ""));
 const WHEEL = 20;
 
 const sphereOf = key => (M().spheres ?? []).find(s => s.key === key) ?? null;
-export const factionOf = actor => (M().factions ?? []).find(f => f.key === actor?.system?.mage?.faction) ?? null;
+export const factionOf = actor => {
+  const k = actor?.system?.mage?.faction;
+  if (!k) return null;
+  return (M().factions ?? []).find(f => f.key === k)
+    ?? (Codex.mageM20?.factions ?? []).find(f => f.key === k)
+    ?? (Codex.mageDA?.factions ?? []).find(f => f.key === k)
+    ?? null;
+};
 /** Технократ называет Сферы по-своему (Данные, Пространственная наука, Первичная Полезность). */
 const isTech = actor => factionOf(actor)?.group === "technocracy";
 /** Нефанд (Book of the Fallen): Сферы те же, но каждая стоит под своей Квлифой Квиппота; своя гамма листа. */
@@ -43,9 +50,22 @@ const mageGlyph = (name, cls = "") => `<span class="r-sym r-mg${cls ? ` ${cls}` 
 const subOf = actor => factionOf(actor)?.subs?.find(x => x.key === actor?.system?.mage?.sub) ?? null;
 /** Как зовётся течение у этой фракции: Дом, Методология, течение. */
 export const subLabel = f => t(f?.key === "order-of-hermes" ? "SubHouse" : f?.group === "technocracy" ? "SubMethod" : "Sub");
-// у гермета знак Дома — вместо знака Ордена
+// у гермета знак Дома — вместо знака Ордена; у Содружеств 1242 года — родственный знак из assets/mage
+const DA_GLYPH = {
+  "messianic-voices": "faction-celestial-chorus",
+  "old-faith": "faction-verbena",
+  "spirit-talkers": "faction-dreamspeakers",
+  valdaermen: "faction-verbena",
+  craftmasons: "group-technocracy",
+  chakravanti: "faction-euthanatoi",
+  solitaries: "faction-orphans"
+};
 // у сект Падших своих знаков нет — общий знак Нефанди
-export const factionGlyph = (f, sub = null) => f?.key === "order-of-hermes" && sub ? `house-${sub.key}` : f?.group === "nephandi" ? "group-nephandi" : f?.group === "marauders" ? "group-marauders" : f ? `faction-${f.key}` : "sphere-prime";
+export const factionGlyph = (f, sub = null) => f?.key === "order-of-hermes" && sub ? `house-${sub.key}`
+  : f?.group === "nephandi" ? "group-nephandi"
+  : f?.group === "marauders" ? "group-marauders"
+  : f && DA_GLYPH[f.key] ? DA_GLYPH[f.key]
+  : f ? `faction-${f.key}` : "sphere-prime";
 /** Знаки листа: на корешке и водяным знаком — фракция; на печати под портретом — родовая Сфера. */
 export function mageSigil(actor) {
   const f = factionOf(actor), sb = subOf(actor), aff = actor.system.mage?.affinity;

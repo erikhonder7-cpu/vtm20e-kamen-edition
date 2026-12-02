@@ -7739,7 +7739,7 @@ try {
     });
     // перворождённый: Мгла 4, Плетение 2 (разница 2 — не Дисбаланс), кубиков Высвобождения 3; Лето — любимый День
     const want = { data: [true, 3, 5], origin: [4, 2, ""], view: [4, true, 1, 3], cast: [6, 4, 3], unleash: [5, 2, "control", 1],
-      echo: 0, iron: [1, 2], forget: ["day:candorslight"], sheet: [true, 4, true] };
+      echo: 0, iron: [1, 3], forget: ["day:candorslight"], sheet: [true, 4, true] };
     const bad = Object.keys(want).filter(k => JSON.stringify(r[k]) !== JSON.stringify(want[k]));
     if (bad.length) throw new Error(bad.map(k => `${k}: ${JSON.stringify(r[k])} вместо ${JSON.stringify(want[k])}`).join("; "));
   });
@@ -7961,6 +7961,182 @@ try {
     if (!/Мука/i.test(r.house) || !/Облики/.test(r.house)) bad.push(`паспорт Дома «${r.house}»`);
     if (!r.aside) bad.push("нет Знаний в правой колонке");
     if (bad.length) throw new Error(bad.join("; "));
+  });
+
+  // ── Новое с v6.1+: Тёмные века (все линейки), Несколько действий, Ширма Рассказчика, Пауза с главой, Интерактивный бой и статусы, Древо рода, EN компендиумы ──
+  await check("Тёмные века: Маги 1242, Оборотни 1242, Призраки 1242, Привязанные и DA: Fae", async () => {
+    const r = await page.evaluate(async () => {
+      const sid = game.system.id, was = game.settings.get(sid, "era");
+      const { Codex } = await import(`/systems/${sid}/module/data/codex.mjs`);
+      const { KINDS } = await import(`/systems/${sid}/module/apps/npc-build.mjs`);
+      await Codex.load({ texts: false });
+      try {
+        await game.settings.set(sid, "era", "darkAges");
+        const mageGroups = (Codex.mage?.groups ?? []).map(g => g.key);
+        const mageFactions = (Codex.mage?.factions ?? []).map(f => f.key);
+        const banBgHidden = !Codex.backgrounds.some(b => b.line === "mage" && b.en === "Requisitions" && Codex.visible(b));
+        const wwTribes = (Codex.werewolf?.tribes ?? []).length;
+        const noCockroach = !(Codex.werewolf?.totems ?? []).some(x => x.en === "Cockroach");
+        const wrOpen = !!Codex.wraith?.guildsOpen;
+        const wrBan = (Codex.wraith?.banPaths ?? []).includes("projector") && (Codex.wraith?.banPaths ?? []).includes("hue");
+        const wrNoEmap = !(Codex.wraith?.relics ?? []).some(x => x.en === "eMap");
+        const noModernNpcs = ["demon", "technocrat", "projector"].every(k => KINDS.find(x => x.key === k)?.noDA === true);
+        const dafOrigins = (Codex.changeling?.daf?.origins ?? []).length;
+        return { mageGroups, mageFactions, banBgHidden, wwTribes, noCockroach, wrOpen, wrBan, wrNoEmap, noModernNpcs, dafOrigins };
+      } finally {
+        await game.settings.set(sid, "era", was);
+      }
+    });
+    const bad = [];
+    if (!r.mageGroups.includes("fellowships") || r.mageGroups.includes("technocracy")) bad.push(`mageGroups=${JSON.stringify(r.mageGroups)}`);
+    if (!r.mageFactions.includes("craftmasons") || !r.mageFactions.includes("old-faith")) bad.push("нет средневековых Содружеств Магов");
+    if (!r.banBgHidden) bad.push("технократический Фон не скрыт в DA");
+    if (r.wwTribes < 10 || !r.noCockroach) bad.push(`werewolf DA: tribes=${r.wwTribes}, noCockroach=${r.noCockroach}`);
+    if (!r.wrOpen || !r.wrBan || !r.wrNoEmap) bad.push(`wraith DA: open=${r.wrOpen}, ban=${r.wrBan}, noEmap=${r.wrNoEmap}`);
+    if (!r.noModernNpcs) bad.push("современные НПС не помечены noDA");
+    if (r.dafOrigins < 3) bad.push(`DA: Fae origins=${r.dafOrigins}`);
+    if (bad.length) throw new Error(bad.join("; "));
+  });
+
+  await check("Бой и броски: Несколько действий (деление пула V20 и поровну)", async () => {
+    const id = await temp("E2E — делитель");
+    const r = await page.evaluate(async id => {
+      const sid = game.system.id, a = game.actors.get(id);
+      await a.update({ "system.attributes.dexterity.value": 4, "system.abilities.brawl.value": 4 });
+      const { applyActionSplit } = await import(`/systems/${sid}/module/dice/split.mjs`);
+      const { RollDialog } = await import(`/systems/${sid}/module/dice/dialog.mjs`);
+      const { AttackDialog } = await import(`/systems/${sid}/module/combat/combat.mjs`);
+      const d1 = new RollDialog(a, { trait1: "attributes.dexterity", trait2: "abilities.brawl", actions: 3, splitMode: "v20", actionStep: 1 });
+      const d2 = new RollDialog(a, { trait1: "attributes.dexterity", trait2: "abilities.brawl", actions: 3, splitMode: "v20", actionStep: 2 });
+      const de = new RollDialog(a, { trait1: "attributes.dexterity", trait2: "abilities.brawl", actions: 3, splitMode: "equal", actionStep: 1 });
+      const atk = new AttackDialog(a);
+      atk.v.actions = 2; atk.v.splitMode = "v20"; atk.v.actionStep = 1;
+      const atkV20 = atk.compute().pool;
+      atk.v.actionStep = 2;
+      const atkV20s2 = atk.compute().pool;
+      return {
+        s1: d1.compute().pool, s2: d2.compute().pool, eq: de.compute().pool,
+        atkDiff: atkV20 - atkV20s2,
+        direct: [applyActionSplit(8, 3, { mode: "v20", step: 1 }).pool, applyActionSplit(8, 3, { mode: "v20", step: 3 }).pool, applyActionSplit(8, 3, { mode: "equal", step: 1 }).pool]
+      };
+    }, id);
+    if (r.s1 !== 5 || r.s2 !== 4 || r.eq !== 2 || r.atkDiff !== 1 || JSON.stringify(r.direct) !== "[5,3,2]") {
+      throw new Error(`неверное деление пула: ${JSON.stringify(r)}`);
+    }
+  });
+
+  await check("Ширма Рассказчика и пауза «Кровавая луна» с главой хроники", async () => {
+    const r = await page.evaluate(async () => {
+      const sid = game.system.id, wait = ms => new Promise(res => setTimeout(res, ms));
+      const wasLook = game.settings.get(sid, "pauseLook");
+      const wasCh = game.settings.get(sid, "pauseChapter");
+      const wasQ = game.settings.get(sid, "pauseQuote");
+      const beforeMsg = game.messages.size;
+      try {
+        const app = game.vtm20.openSessionPanel();
+        for (let i = 0; i < 30 && !document.querySelector("#r-session-panel"); i++) await wait(100);
+        const panel = document.querySelector("#r-session-panel");
+        panel?.querySelector('[data-action="spTab"][data-tab="ref"]')?.click();
+        await wait(250);
+        const tables = document.querySelectorAll("#r-session-panel .r-sp-refcard").length;
+        panel?.querySelector('[data-action="spTab"][data-tab="table"]')?.click();
+        await wait(250);
+        panel?.querySelector('[data-action="promptPreset"]')?.click();
+        await wait(500);
+        const promptMsg = [...game.messages].slice(beforeMsg).find(m => m.getFlag(sid, "checkPrompt"));
+        await app?.close();
+
+        await game.settings.set(sid, "pauseLook", "moon");
+        await game.settings.set(sid, "pauseChapter", "Глава IV · Кровавый снег");
+        await game.settings.set(sid, "pauseQuote", "Ночь не прощает долгов.");
+        game.togglePause(true, { broadcast: false });
+        for (let i = 0; i < 30 && !document.querySelector("#r-pause.rp-moonlook"); i++) await wait(100);
+        const pauseEl = document.querySelector("#r-pause.rp-moonlook");
+        const chapter = pauseEl?.querySelector("[data-rp-chapter]")?.textContent?.trim() ?? "";
+        const lead = pauseEl?.querySelector(".rpd-lead")?.textContent?.trim() ?? "";
+        game.togglePause(false, { broadcast: false });
+        await wait(300);
+        if (promptMsg) await promptMsg.delete();
+        return { tables, hasPrompt: !!promptMsg, hasMoon: !!pauseEl, chapter, lead };
+      } finally {
+        await game.settings.set(sid, "pauseLook", wasLook);
+        await game.settings.set(sid, "pauseChapter", wasCh);
+        await game.settings.set(sid, "pauseQuote", wasQ);
+        if (game.paused) game.togglePause(false, { broadcast: false });
+      }
+    });
+    if (r.tables < 5 || !r.hasPrompt || !r.hasMoon || r.chapter !== "Глава IV · Кровавый снег" || r.lead !== "Ночь не прощает долгов.") {
+      throw new Error(`ширма/пауза: ${JSON.stringify(r)}`);
+    }
+  });
+
+  await check("Бой в чате: интерактивная прочность на карточке и фирменные состояния", async () => {
+    const atkId = await temp("E2E — нападающий");
+    const defId = await temp("E2E — защитник");
+    const r = await page.evaluate(async ([atkId, defId]) => {
+      const sid = game.system.id, wait = ms => new Promise(res => setTimeout(res, ms));
+      const atk = game.actors.get(atkId), def = game.actors.get(defId);
+      const customIds = ["r-obfuscate", "r-hungry", "r-blood-bond", "r-possessed", "r-warded", "r-bedlam", "r-delirium", "r-lifelike"];
+      const iconsOk = customIds.every(id => /assets\/icons\/status\/.+\.svg$/.test(CONFIG.statusEffects.find(e => e.id === id)?.img ?? ""));
+      await def.toggleStatusEffect("r-obfuscate", { active: true });
+      const hasObf = def.statuses.has("r-obfuscate");
+
+      const { message: msg } = await game.vtm20.rollDamage({ actor: atk, pool: 4, auto: 3, damageType: "bashing", title: "E2E — удар", target: def.uuid });
+      await wait(400);
+      const beforeApplied = !!msg.getFlag(sid, "roll")?.extra?.applied;
+      const btnText = msg.content;
+      const hasTarget = btnText.includes("E2E — защитник");
+      // Имитируем клик по кнопке применения урона с прочностью в чате
+      const el = document.querySelector(`[data-message-id="${msg.id}"] button[data-r-action="apply"][data-soak="1"]`);
+      if (el) { el.click(); await wait(800); }
+      const afterApplied = !!game.messages.get(msg.id)?.getFlag(sid, "roll")?.extra?.applied;
+      return { iconsOk, hasObf, beforeApplied, hasTarget, clicked: !!el, afterApplied };
+    }, [atkId, defId]);
+    if (!r.iconsOk || !r.hasObf || r.beforeApplied || !r.hasTarget || !r.clicked || !r.afterApplied) {
+      throw new Error(`бой/статусы: ${JSON.stringify(r)}`);
+    }
+  });
+
+  await check("Древо рода: иерархия поколений, Узы крови и инспектор", async () => {
+    const sireId = await temp("E2E — Сир Рода");
+    const childeId = await temp("E2E — Потомок Рода");
+    const r = await page.evaluate(async ([sireId, childeId]) => {
+      const wait = ms => new Promise(res => setTimeout(res, ms));
+      const sire = game.actors.get(sireId), childe = game.actors.get(childeId);
+      await sire.update({ "system.clan": "ventrue", "system.generation": 9 });
+      await childe.update({ "system.clan": "ventrue", "system.generation": 10, "system.details.sire": sire.name,
+        "system.bonds": [{ name: sire.name, level: 2 }] });
+      const app = game.vtm20.openLineageTree(sire);
+      for (let i = 0; i < 30 && !document.querySelector("#r-lineage-tree .r-lt-node"); i++) await wait(100);
+      await wait(200);
+      const el = document.querySelector("#r-lineage-tree");
+      const out = {
+        nodes: el?.querySelectorAll(".r-lt-node").length ?? 0,
+        edges: el?.querySelectorAll(".r-lt-edge").length ?? 0,
+        bonds: el?.querySelectorAll(".r-lt-bond").length ?? 0,
+        inspector: el?.querySelector(".r-lt-card-panel")?.textContent?.includes("E2E — Потомок Рода") ?? false
+      };
+      await app?.close();
+      return out;
+    }, [sireId, childeId]);
+    if (r.nodes < 2 || r.edges < 1 || r.bonds < 1 || !r.inspector) {
+      throw new Error(`древо рода: ${JSON.stringify(r)}`);
+    }
+  });
+
+  await check("Английские компендиумы: динамический словарь pack-i18n", async () => {
+    const r = await page.evaluate(async () => {
+      await game.vtm20.packI18n.load("disciplines");
+      await game.vtm20.packI18n.load("equipment");
+      return {
+        weapons: game.vtm20.packI18n.translate("Оружие"),
+        darkAges: game.vtm20.packI18n.translate("Тёмные века"),
+        compound: game.vtm20.packI18n.translate("Оружие — Тёмные века")
+      };
+    });
+    if (r.weapons !== "Weapons" || r.darkAges !== "Dark Ages" || r.compound !== "Weapons — Dark Ages") {
+      throw new Error(`pack-i18n: ${JSON.stringify(r)}`);
+    }
   });
 
   // Модуль Берлина 1939 (vtm20e-kamen-berlin, отдельный от системы): если стоит в песочнице — включить, проверить и вернуть как было

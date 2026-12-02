@@ -352,3 +352,22 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*
 body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-drop.is-filled svg path { fill: url(#r-drop-vol); stroke: #4a0812; stroke-width: 1; }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-drop.is-filled .r-drop-hi { display: inline; fill: rgba(255, 230, 232, .72); }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20:is(.r-type-vampire, :not([class*="r-type-"])) .r-drop:not(.is-filled) svg path { fill: rgba(0, 0, 0, .5); stroke: rgba(255, 255, 255, .2); }
+
+/* ── Ширма Рассказчика и Древо рода в Тёмных веках: обсидиан, позолота и кровь ── */
+body.r-era-dark-ages:not(.r-theme-light) .vtm20 .r-sp.is-da .r-sp-bar,
+body.r-era-dark-ages:not(.r-theme-light) .vtm20 .r-sp.is-da .r-sp-refcard,
+body.r-era-dark-ages:not(.r-theme-light) .vtm20 .r-lt.is-da .r-lt-bar,
+body.r-era-dark-ages:not(.r-theme-light) .vtm20 .r-lt.is-da .r-lt-card-panel {
+  border-color: rgba(201, 164, 92, .24);
+  background: var(--da-glass);
+  box-shadow: inset 0 1px 0 rgba(236, 212, 156, .08);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20 .r-lt.is-da .r-lt-card {
+  fill: #131114; stroke: rgba(201, 164, 92, .42);
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20 .r-lt.is-da .r-lt-node.is-sel .r-lt-card {
+  fill: #240c12; stroke: #d23447;
+}
+body.r-era-dark-ages:not(.r-theme-light) .vtm20 .r-lt.is-da .r-lt-genbg {
+  fill: #4b0d18; stroke: rgba(201, 164, 92, .55);
+}

@@ -92,9 +92,59 @@ function werewolfDarkAges(W) {
     if (groups.length) gifts.push({ ...g, groups });
   }
   const rites = new Set(D.rites ?? []);
+  // современные индустриальные тотемы в 1242 году ещё не родились
+  const modernTotems = new Set(["Cockroach", "Big Joe Magarac", "O' Mighty Dolla' / Easy Credit", "Clashing Boom-Boom"]);
   return { ...W, breeds: over(W.breeds ?? [], D.breeds), auspices: over(W.auspices ?? [], D.auspices), tribes: D.tribes ?? W.tribes,
+    totems: (W.totems ?? []).filter(t => !modernTotems.has(t.en)),
     gifts: [...gifts, ...(D.newGifts ?? [])].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name)),
     rites: [...(W.rites ?? []).filter(r => rites.has(r.key)), ...(D.newRites ?? [])], era: "darkAges" };
+}
+
+/**
+ * Маги Тёмных веков (Dark Ages: Mage, 1242) поверх M20: девять Содружеств и одиночки вместо Традиций, Технократии и Ремёсел,
+ * Нефанди и Мародёры эпохи; гипертехнологические устройства («device») и технократические Факты скрыты.
+ */
+function mageDarkAges(M) {
+  const D = M?.darkAges;
+  if (!D) return null;
+  const byKey = Object.fromEntries((M.factions ?? []).map(f => [f.key, f]));
+  const keepN = new Set(D.keepNephandi ?? []), keepM = new Set(D.keepMarauders ?? []);
+  const fellowships = (D.factions ?? []).map(f => {
+    const base = f.inherit ? byKey[f.inherit] : null;
+    return base ? { ...base, ...f, group: f.group ?? "fellowships", subs: f.subs ?? base.subs, lore: f.lore ?? base.lore }
+      : { ...f, group: f.group ?? "fellowships" };
+  });
+  const extra = (M.factions ?? []).filter(f => (f.group === "nephandi" && (!keepN.size || keepN.has(f.key)))
+    || (f.group === "marauders" && (!keepM.size || keepM.has(f.key))));
+  const banBg = new Set(D.banBackgrounds ?? []);
+  return {
+    ...M,
+    source: D.source ?? M.source,
+    groups: D.groups ?? M.groups,
+    factions: [...fellowships, ...extra],
+    backgrounds: (M.backgrounds ?? []).filter(b => !banBg.has(b.en) && !b.technocracy),
+    wonders: (M.wonders ?? []).filter(w => w.kind !== "device" && !w.technocracy),
+    era: "darkAges"
+  };
+}
+
+/**
+ * Призраки Тёмных веков (Dark Ages: Wraith, 1242) поверх Wraith 20: до Восстания Гильдий (все Гильдии открыты),
+ * без современных путей («Орфей» — проектор и оттенок) и без современной техники в реликвиях.
+ */
+function wraithDarkAges(W) {
+  const D = W?.darkAges;
+  if (!D) return null;
+  const banRelics = new Set(D.banRelics ?? []);
+  return {
+    ...W,
+    source: D.source ?? W.source,
+    guildsOpen: !!D.guildsOpen,
+    banPaths: D.banPaths ?? [],
+    note: D.note ?? "",
+    relics: (W.relics ?? []).filter(r => !banRelics.has(r.en)),
+    era: "darkAges"
+  };
 }
 
 export const Codex = {
@@ -202,11 +252,21 @@ export const Codex = {
     this.werewolfDA = werewolfDarkAges(this.werewolfW20);
     Object.defineProperty(this, "werewolf", { configurable: true, enumerable: true,
       get() { return VTM20.isDarkAges() && this.werewolfDA ? this.werewolfDA : this.werewolfW20; }, set(v) { this.werewolfW20 = v; } });
-    // маги (data/mage.json, M20): свои Достоинства, недостатки и Факты — линией «mage», в конце
-    this.merits = [...this.merits, ...(this.mage?.merits ?? []).map(m => ({ ...m, line: "mage" }))];
-    this.backgrounds = [...this.backgrounds, ...(this.mage?.backgrounds ?? []).map(b => ({ ...b, line: "mage" }))];
-    // призраки (data/wraith.json, Wraith 20): свои Фоны — линией «wraith», в конце
-    this.backgrounds = [...this.backgrounds, ...(this.wraith?.backgrounds ?? []).map(b => ({ ...b, line: "wraith" }))];
+    // маги (data/mage.json, M20 и Dark Ages: Mage): свои Достоинства, недостатки и Факты — линией «mage», в конце
+    if (!Object.getOwnPropertyDescriptor(this, "mage")?.get) this.mageM20 = this.mage;
+    const mageBanBg = new Set(this.mageM20?.darkAges?.banBackgrounds ?? []);
+    this.merits = [...this.merits, ...(this.mageM20?.merits ?? []).map(m => ({ ...m, line: "mage" }))];
+    this.backgrounds = [...this.backgrounds, ...(this.mageM20?.backgrounds ?? []).map(b => ({ ...b, line: "mage",
+      ...(mageBanBg.has(b.en) || b.technocracy ? { noDA: true } : {}) }))];
+    this.mageDA = mageDarkAges(this.mageM20);
+    Object.defineProperty(this, "mage", { configurable: true, enumerable: true,
+      get() { return VTM20.isDarkAges() && this.mageDA ? this.mageDA : this.mageM20; }, set(v) { this.mageM20 = v; } });
+    // призраки (data/wraith.json, Wraith 20 и Dark Ages: Wraith): свои Фоны — линией «wraith», в конце
+    if (!Object.getOwnPropertyDescriptor(this, "wraith")?.get) this.wraithW20 = this.wraith;
+    this.backgrounds = [...this.backgrounds, ...(this.wraithW20?.backgrounds ?? []).map(b => ({ ...b, line: "wraith" }))];
+    this.wraithDA = wraithDarkAges(this.wraithW20);
+    Object.defineProperty(this, "wraith", { configurable: true, enumerable: true,
+      get() { return VTM20.isDarkAges() && this.wraithDA ? this.wraithDA : this.wraithW20; }, set(v) { this.wraithW20 = v; } });
     // подменыши (data/changeling.json, C20 и Dark Ages: Fae): свои Достоинства, Недостатки и Фоны — линией «changeling»
     this.merits = [...this.merits,
       ...(this.changeling?.merits ?? []).map(m => ({ ...m, line: "changeling", c20Only: true })),
@@ -485,7 +545,7 @@ export const Codex = {
    * «форма зуло» и «Богатыри» — своими настройками; прочие материалы Тёмных веков (кланы, Способности) — в своей эпохе.
    * «elder-only» (Elysium) — пометка черт для старейшин, на видимость не влияет.
    */
-  visible(x) { if (x?.alg) return this.livingGodsOn(); if (x?._eds) return this._edVisible().has(x); return !x?.era || x.era === "elder-only" || (x.era === "darkAges" && this.darkAgesOn()) || (x.era === "zulo" && zuloOn()) || (x.era === "bogatyr" && bogatyrOn()); },
+  visible(x) { if (x?.noDA && this.darkAgesOn()) return false; if (x?.alg) return this.livingGodsOn(); if (x?._eds) return this._edVisible().has(x); return !x?.era || x.era === "elder-only" || (x.era === "darkAges" && this.darkAgesOn()) || (x.era === "zulo" && zuloOn()) || (x.era === "bogatyr" && bogatyrOn()); },
 
   /** Ключ секты по свободному тексту (поле «Секта» на листе): «Камарилья» → camarilla. */
   sectKey(text) { return SECT_KEYS.find(([re]) => re.test(text ?? ""))?.[1] ?? ""; },

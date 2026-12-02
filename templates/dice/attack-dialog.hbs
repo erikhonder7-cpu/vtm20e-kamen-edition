@@ -51,6 +51,23 @@
         <span class="r-atk-num"><a class="r-step" data-action="bump" data-field="diffAdj" data-d="-1">−</a><input type="number" name="diffAdj" value="{{v.diffAdj}}"><a class="r-step" data-action="bump" data-field="diffAdj" data-d="1">+</a></span></label>
       <label class="r-check r-atk-blind"><input type="checkbox" name="blind" {{checked v.blind}}> {{localize "VTM20.Combat.Blind"}} <em>(+2)</em></label>
     </div>
+    {{#if actionSplit}}
+    <div class="r-split-panel">
+      <div class="r-split-modes">
+        <a class="r-split-chip {{#if actionSplit.isV20}}is-active{{/if}}" data-action="setSplitMode" data-mode="v20" data-tooltip="{{localize 'VTM20.Roll.SplitV20Hint'}}">{{localize "VTM20.Roll.SplitV20"}}</a>
+        <a class="r-split-chip {{#if actionSplit.isEqual}}is-active{{/if}}" data-action="setSplitMode" data-mode="equal" data-tooltip="{{localize 'VTM20.Roll.SplitEqualHint'}}">{{localize "VTM20.Roll.SplitEqual" n=actionSplit.n}}</a>
+      </div>
+      {{#if actionSplit.isV20}}
+      <div class="r-split-steps">
+        {{#each actionSplit.steps}}
+        <a class="r-split-step {{#if active}}is-active{{/if}}" data-action="setSplitStep" data-step="{{n}}">
+          <b>#{{n}}</b> <em>{{pen}}</em> <small>{{pool}} {{localize "VTM20.Roll.DiceShort"}}</small>
+        </a>
+        {{/each}}
+      </div>
+      {{/if}}
+    </div>
+    {{/if}}
   </details>
 
   <div class="r-roll-checks">

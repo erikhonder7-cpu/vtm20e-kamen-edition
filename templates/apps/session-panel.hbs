@@ -1,9 +1,39 @@
-{{!-- Панель сессии рассказчика (apps/session-panel.mjs, план 17): по сценам — персонажи, раны, запасы, состояния. --}}
-<div class="r-sp">
+{{!-- Ширма Рассказчика (apps/session-panel.mjs): живой стол + запрос бросков + таблицы правил (V20 и Тёмные века). --}}
+<div class="r-sp {{#if darkAges}}is-da{{/if}}">
   <header class="r-sp-head">
-    <div class="r-cr-gtabs">{{#each filters}}<a class="{{#if active}}is-active{{/if}}" data-action="filter" data-filter="{{key}}">{{label}}</a>{{/each}}</div>
-    <span class="r-sp-sum">{{localize "VTM20.Session.Sum" n=total a=alerts}}</span>
+    <div class="r-cr-gtabs">
+      {{#each tabs}}<a class="{{#if active}}is-active{{/if}}" data-action="spTab" data-tab="{{key}}"><i class="fa-solid {{icon}}"></i> {{label}}</a>{{/each}}
+    </div>
+    <div class="r-sp-head-right">
+      <a class="r-sp-pill" data-action="editChapter" data-tooltip="{{localize 'VTM20.Pause.ChapterEditHint'}}">
+        <i class="fa-solid fa-moon"></i>
+        <span>{{#if pauseChapter}}{{pauseChapter}}{{else}}{{localize "VTM20.Pause.ChapterNone"}}{{/if}}</span>
+      </a>
+      <a class="r-sp-pill" data-action="openLineage" data-tooltip="{{localize 'VTM20.LineageTree.Title'}}">
+        <i class="fa-solid fa-sitemap"></i>
+        <span>{{localize "VTM20.LineageTree.Short"}}</span>
+      </a>
+      <span class="r-sp-sum">{{localize "VTM20.Session.Sum" n=total a=alerts}}</span>
+    </div>
   </header>
+
+  {{#if isTable}}
+  <div class="r-sp-bar">
+    <div class="r-cr-gtabs is-sub">{{#each filters}}<a class="{{#if active}}is-active{{/if}}" data-action="filter" data-filter="{{key}}">{{label}}</a>{{/each}}</div>
+    <div class="r-sp-prompt">
+      <span class="r-sp-prompt-lbl"><i class="fa-solid fa-bullhorn"></i> {{localize "VTM20.Session.PromptLabel"}}</span>
+      <div class="r-sp-presets">
+        {{#each presets}}<a class="r-sp-preset" data-action="promptPreset" data-preset="{{key}}" data-tooltip="{{label}} ({{diff}})"><i class="fa-solid {{icon}}"></i> {{label}}</a>{{/each}}
+      </div>
+      <div class="r-sp-custom">
+        <select name="promptT1">{{#each t1Opts}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <span>+</span>
+        <select name="promptT2">{{#each t2Opts}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <input type="number" name="promptDiff" value="{{promptDiff}}" min="2" max="10" class="r-sp-diff" data-tooltip="{{localize 'VTM20.Roll.Difficulty'}}">
+        <button type="button" class="r-btn is-primary" data-action="sendPrompt"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
   <div class="r-sp-scroll">
     {{#each scenes}}
     <section class="r-sp-scene {{#if active}}is-active{{/if}}">
@@ -23,6 +53,9 @@
         <span class="r-sp-rolls">
           {{#each rolls}}<a class="r-sp-roll" data-action="roll" data-id="{{../id}}" data-roll="{{key}}" data-tooltip="{{label}}"><i class="fa-solid {{icon}}"></i><b>{{n}}</b></a>{{/each}}
           {{#each info}}<span class="r-sp-roll is-info" data-tooltip="{{label}}"><i class="fa-solid {{icon}}"></i><b>{{n}}</b></span>{{/each}}
+          <a class="r-sp-roll is-gm" data-action="blindRoll" data-id="{{id}}" data-tooltip="{{localize 'VTM20.Session.BlindRoll'}}"><i class="fa-solid fa-eye-slash"></i></a>
+          <a class="r-sp-roll is-gm" data-action="damage" data-id="{{id}}" data-tooltip="{{localize 'VTM20.Session.DamageBtn'}}"><i class="fa-solid fa-heart-crack"></i></a>
+          <a class="r-sp-roll is-gm" data-action="toggleState" data-id="{{id}}" data-tooltip="{{localize 'VTM20.Session.StatesTitle'}}"><i class="fa-solid fa-bolt"></i></a>
         </span>
         <span class="r-sp-states">{{#each states}}<span class="r-sp-state" data-tooltip="{{label}}"><img src="{{img}}" alt="">{{label}}</span>{{/each}}</span>
         <span class="r-sp-places">{{#each places}}<a class="r-sp-place {{#if viewed}}is-viewed{{/if}}" data-action="token" data-scene="{{scene}}" data-token="{{token}}" data-tooltip="{{localize 'VTM20.Session.ToToken'}}"><i class="fa-solid fa-location-crosshairs"></i></a>{{/each}}</span>
@@ -32,4 +65,23 @@
     {{else}}<p class="r-note">{{localize "VTM20.Session.Empty"}}</p>
     {{/each}}
   </div>
+  {{/if}}
+
+  {{#if isRef}}
+  <div class="r-sp-refbar">
+    <label class="r-sp-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" name="refQuery" value="{{refQuery}}" placeholder="{{localize 'VTM20.Session.RefSearch'}}"></label>
+    {{#if darkAges}}<span class="r-sp-erabadge"><i class="fa-solid fa-crown"></i> {{localize "VTM20.Session.DaBadge"}}</span>{{/if}}
+  </div>
+  <div class="r-sp-scroll r-sp-refgrid">
+    {{#each tables}}
+    <section class="r-sp-refcard {{#if (eq era 'darkAges')}}is-da-card{{/if}}">
+      <h3 class="r-h3"><i class="fa-solid {{icon}}"></i> {{title}}</h3>
+      <table class="r-sp-reftbl">
+        <thead><tr>{{#each cols}}<th>{{this}}</th>{{/each}}</tr></thead>
+        <tbody>{{#each rows}}<tr><td><b>{{this.[0]}}</b></td><td>{{this.[1]}}</td></tr>{{/each}}</tbody>
+      </table>
+    </section>
+    {{/each}}
+  </div>
+  {{/if}}
 </div>

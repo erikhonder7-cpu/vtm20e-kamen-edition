@@ -2925,6 +2925,7 @@
       "RollDamage": "Roll damage",
       "ApplySoak": "Apply with soak",
       "ApplyRaw": "Apply without soak",
+      "AppliedDone": "Damage applied: {target}",
       "NoDice": "no dice",
       "Initiative": "Initiative",
       "Awakening": "Waking during the day",
@@ -2975,7 +2976,12 @@
       },
       "Actions": "Actions per turn",
       "MultiActions": "Multiple actions ×{n}",
-      "MultiActionsHint": "Multiple actions: the smallest pool is split among all declared actions. Celerity grants extra actions without splitting.",
+      "MultiActionStep": "Action #{step} of {n}",
+      "MultiActionsHint": "Multiple actions (V20 / DA20): subtract N dice from the 1st action, N+1 from the 2nd, etc., or divide equally by N. Celerity grants extra actions without penalty.",
+      "SplitV20": "V20 (−N, −N−1…)",
+      "SplitV20Hint": "V20 / V20 Dark Ages rule: 1st action −N dice, 2nd −(N+1), 3rd −(N+2), etc.",
+      "SplitEqual": "Divide ÷{n}",
+      "SplitEqualHint": "Simplified equal split of the dice pool across actions.",
       "PotenceAuto": "Potence — automatic successes",
       "AutoSuccess": "Automatic successes (Potence)",
       "DiceShort": "d.",
@@ -3453,6 +3459,32 @@
       "WhyNew": "new dot — {n}",
       "WhyMul": "current {cur} × {k} = {n}",
       "WhyFlat": "cost {n}"
+    },
+    "LineageTree": {
+      "Title": "Lineage Tree",
+      "Short": "Lineage",
+      "AllClans": "All clans",
+      "SearchPh": "Search by name or clan…",
+      "ShowBonds": "Blood Bonds",
+      "ShowGhouls": "Ghouls",
+      "ShowMissing": "Unlisted sires",
+      "ZoomFit": "Fit tree to view",
+      "GenBand": "{r} Gen",
+      "GhoulBand": "Ghouls & Thralls",
+      "Empty": "No Kindred match the current filter. Fill in “Sire” on vampire sheets to build bloodline branches.",
+      "NotInWorld": "No sheet in world",
+      "Embraced": "Embraced",
+      "Domitor": "Domitor",
+      "Childer": "Childer",
+      "NoChilder": "none",
+      "Bonds": "Blood Bonds",
+      "BondTo": "Bound to {who} ({n})",
+      "BondFrom": "Holds bond on {who} ({n})",
+      "GenMismatch": "Generation mismatch with sire",
+      "OpenSheet": "Open sheet",
+      "OpenWeb": "Chronicle Web",
+      "CreateSheet": "Create Kindred sheet",
+      "Stats": "{nodes} nodes · {trees} lineages"
     },
     "Lineage": {
       "Title": "Lineage",
@@ -4523,6 +4555,14 @@
         "moon": "Blood Moon",
         "core": "Foundry default"
       },
+      "PauseChapter": {
+        "Name": "Chronicle chapter on pause screen",
+        "Hint": "Current chapter title (e.g. “Chapter III: Ashes Over Moscow”). Displayed on the pause screen and editable from the Storyteller Screen."
+      },
+      "PauseQuote": {
+        "Name": "Pause screen quote",
+        "Hint": "Custom epigraph or quote below the pause title instead of the default line."
+      },
       "NexusNav": {
         "Name": "Scene nexus instead of the navigation bar",
         "Hint": "Enabled: Foundry's scene strip is hidden, replaced by a plate with the nexus button, scene name and night clock."
@@ -5134,7 +5174,14 @@
       "Lead": "The Beast lies in wait. Not a drop will fall until the Storyteller allows it.",
       "LeadMoon": "The moon has passed into a bloody shadow. Not a drop will fall until the Storyteller allows it.",
       "Night": "Night",
-      "Foot": "The Blood remembers · The Blood will wait"
+      "Foot": "The Blood remembers · The Blood will wait",
+      "ChapterEditTitle": "Pause Screen · Chronicle Chapter",
+      "ChapterEditHint": "Set the chronicle chapter title and quote on the pause screen",
+      "ChapterNone": "No chapter set",
+      "ChapterLabel": "Chapter title",
+      "ChapterPlaceholder": "Chapter III · Ashes Over Moscow",
+      "QuoteLabel": "Quote / epigraph",
+      "QuotePlaceholder": "Leave blank for the default subtitle"
     },
     "Hud": {
       "Turn": {
@@ -5280,7 +5327,14 @@
       "torpor": "Torpor",
       "rapture": "Rapture",
       "harano": "Harano",
-      "lifelike": "Blush of Life"
+      "lifelike": "Blush of Life",
+      "obfuscate": "Obfuscated",
+      "hungry": "Hungry",
+      "bloodBond": "Blood Bound",
+      "possessed": "Possessed",
+      "warded": "Warded",
+      "bedlam": "Bedlam",
+      "delirium": "Delirium"
     },
     "Martial": {
       "Title": "Martial Training",
@@ -8734,13 +8788,26 @@
       "NodeAvatarFull": "{name}: the Avatar holds no more — personal Quintessence cannot exceed the Avatar rating ({n})."
     },
     "Session": {
-      "Title": "Session panel",
+      "Title": "Storyteller Screen",
       "Active": "active",
       "NoScene": "Off scene",
       "Empty": "No characters.",
       "Sum": "Characters: {n} · alerts: {a}",
       "Health": "Wounds: {n} of {m}",
       "ToToken": "To the token on its scene",
+      "TabTable": "Table",
+      "TabRef": "Reference",
+      "PromptLabel": "Request roll:",
+      "PromptHead": "Storyteller requests a roll",
+      "PromptBtn": "Roll",
+      "PromptNoActor": "Select your token or assign a character in your user profile.",
+      "BlindRoll": "Blind roll for character",
+      "DamageBtn": "Damage / Heal",
+      "StatesTitle": "Statuses",
+      "Apply": "Apply",
+      "Save": "Save",
+      "RefSearch": "Filter rules tables…",
+      "DaBadge": "Dark Ages (1242)",
       "Filter": {
         "players": "Player characters",
         "scene": "Everyone on scenes",
@@ -8751,11 +8818,15 @@
         "will": "Willpower",
         "rage": "Rage",
         "gnosis": "Gnosis",
+        "piety": "Piety",
         "conviction": "Conviction",
         "faith": "Faith",
+        "torment": "Torment",
         "quint": "Quintessence",
         "pathos": "Pathos",
         "corpus": "Corpus",
+        "mists": "Mists",
+        "weaving": "Weaving",
         "glamour": "Glamour"
       },
       "Roll": {

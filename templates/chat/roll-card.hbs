@@ -122,9 +122,13 @@
   <div class="r-card-buttons"><button type="button" data-r-action="feed"><i class="fa-solid fa-droplet"></i> {{localize "VTM20.Hunt.Feed"}}</button></div>
   {{/if}}
   {{#if canApply}}
+  {{#if applied}}
+  <div class="r-card-note"><i class="fa-solid fa-check"></i> {{localize "VTM20.Roll.AppliedDone" target=applyTarget}}</div>
+  {{else}}
   <div class="r-card-buttons">
-    <button type="button" data-r-action="apply" data-soak="1"><i class="fa-solid fa-shield-halved"></i> {{localize "VTM20.Roll.ApplySoak"}}</button>
+    <button type="button" data-r-action="apply" data-soak="1"><i class="fa-solid fa-shield-halved"></i> {{localize "VTM20.Roll.ApplySoak"}}{{#if applyTarget}} · {{applyTarget}}{{#if applySoakPool}} ({{applySoakPool}}){{/if}}{{/if}}</button>
     <button type="button" data-r-action="apply" data-soak="0"><i class="fa-solid fa-heart-crack"></i> {{localize "VTM20.Roll.ApplyRaw"}}</button>
   </div>
+  {{/if}}
   {{/if}}
 </div>

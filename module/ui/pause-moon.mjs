@@ -268,10 +268,13 @@ function starsMarkup() {
 }
 
 /** Разметка «Кровавой луны».
- *  t — перевод ключа VTM20.Pause.*, meta — строка «ночь · час · до рассвета», dateText — дата хроники (необязательно). */
-export function moonMarkup(t, meta, dateText = "") {
+ *  t — перевод ключа VTM20.Pause.*, meta — строка «ночь · час · до рассвета», dateText — дата хроники,
+ *  banner — { chapter, quote } (название главы и эпиграф из настроек мира или Ширмы Рассказчика). */
+export function moonMarkup(t, meta, dateText = "", banner = {}) {
   const x = sx(STREAKS[0], STREAKS[0].end), tip = STREAKS[0].end;   // кончик главного ручья, в единицах SVG луны
   const dateRow = dateText ? `<div class="rpd-date" data-rp-date><i></i><span>${dateText}</span><i></i></div>` : "";
+  const chapterRow = banner.chapter ? `<div class="rpd-chapter" data-rp-chapter>${banner.chapter}</div>` : "";
+  const leadText = banner.quote || t("LeadMoon");
   return `<div class="rpd-world"></div><div class="rpd-sky"></div><div class="rpd-stars">${starsMarkup()}</div>
 <div class="rpd-clouds"><div class="rpd-cloud rpd-cloud-a"></div><div class="rpd-cloud rpd-cloud-b"></div></div>
 <div class="rpd-stage" style="--tip-x:${f(x)};--tip-y:${f(tip)}">
@@ -291,8 +294,9 @@ export function moonMarkup(t, meta, dateText = "") {
   <div class="rpd-ripple"></div>
   <div class="rpd-text">
     ${dateRow}
+    ${chapterRow}
     <h1 class="rpd-title">${t("Title")}</h1>
-    <p class="rpd-lead">${t("LeadMoon")}</p>
+    <p class="rpd-lead">${leadText}</p>
     <div class="rpd-meta" data-rp-meta>${meta}</div>
   </div>
 </div>

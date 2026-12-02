@@ -170,7 +170,7 @@ function paramFields(kind, p) {
       F.push({ name: "creed", label: L("Creed"), options: [any(p.creed), ...HH().creeds.filter(c => c.key !== "bystander").map(c => opt(c.key, c.name, p.creed))] });
       break;
     case "mage": case "technocrat": case "nephandus": {
-      const groups = { mage: ["traditions", "disparates"], technocrat: ["technocracy"], nephandus: ["nephandi"] }[kind];
+      const groups = { mage: VTM20.isDarkAges() ? ["fellowships"] : ["traditions", "disparates"], technocrat: ["technocracy"], nephandus: ["nephandi"] }[kind];
       const M = MM(), list = (M.factions ?? []).filter(f => groups.includes(f.group)), f = list.find(x => x.key === p.faction);
       F.push({ name: "faction", label: loc("VTM20.Mage.Faction"), options: [any(p.faction), ...list.map(x => opt(x.key, x.name, p.faction))] });
       F.push({ name: "affinity", label: loc("VTM20.Mage.Affinity"), options: [any(p.affinity), ...(M.spheres ?? []).filter(x => !f?.affinity?.length || f.affinity.includes(x.key))
@@ -365,8 +365,10 @@ export class NpcGenerator extends HandlebarsApplicationMixin(ApplicationV2) {
     const D = await data();
     await Codex.load();
     const da = VTM20.isDarkAges();
-    // Тёмные века (1242): Падших нет — если был выбран «demon», переключаем на Привязанного
+    // Тёмные века (1242): Падших, Технократии и «Орфея» нет — переводим на ближайший вид эпохи
     if (da && this.ng.kind === "demon") { this.ng.kind = "earthbound"; this.ng.params = {}; this.draft = null; }
+    if (da && this.ng.kind === "technocrat") { this.ng.kind = "mage"; this.ng.params = {}; this.draft = null; }
+    if (da && this.ng.kind === "projector") { this.ng.kind = "wraith"; this.ng.params = {}; this.draft = null; }
     this.#ensureDraft();
     const s = this.ng, kind = kindOf(s.kind), role = roleOf(s.role);
     const kindLabel = k => lab(da && k.key === "thrall" ? "Kind.thrallDA" : `Kind.${k.key}`, k.label);

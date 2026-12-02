@@ -177,9 +177,24 @@ body.r-pause-drop #pause { display: none !important; }
 /* ── Текст ────────────────────────────────────────────────────────────── */
 
 #r-pause .rp-sep,
+#r-pause .rp-chapter,
 #r-pause .rp-title,
 #r-pause .rp-lead,
 #r-pause .rp-meta { position: absolute; left: 0; right: 0; margin: 0; text-align: center; }
+#r-pause .rp-chapter {
+  top: 294px;
+  font-family: "Cormorant SC", "Old Standard", Georgia, serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: #e4b596;
+  text-shadow: 0 0 18px rgba(196, 71, 76, .45), 0 2px 8px #000;
+  animation: rp-rise .85s 2.0s both;
+}
+#r-pause.has-chapter .rp-title { top: 320px; }
+#r-pause.has-chapter .rp-lead { top: 438px; }
+#r-pause.has-chapter .rp-meta { top: 494px; }
 #r-pause .rp-sep { top: 258px; display: flex; justify-content: center; align-items: center; gap: 18px; color: var(--rp-red); animation: rp-rise .8s 1.95s both; }
 #r-pause .rp-sep i { width: 90px; height: 1px; }
 #r-pause .rp-sep i:first-child { background: linear-gradient(90deg, transparent, rgba(196, 71, 76, .7)); }
@@ -487,11 +502,20 @@ body:not(.r-da-gold) #r-pause.rp-moonlook {
   position: absolute; left: 0; right: 0; top: 458px;
   display: flex; flex-direction: column; align-items: center; text-align: center;
 }
+#r-pause.rp-moonlook.has-chapter .rpd-text { top: 444px; }
 #r-pause.rp-moonlook .rpd-date {
   display: inline-flex; align-items: center; gap: 14px; margin-bottom: 14px;
   font-family: "Cormorant SC", "Old Standard", Georgia, serif;
   font-weight: 500; font-size: 13px; letter-spacing: .32em; text-transform: uppercase;
   color: var(--rpd-metal); opacity: .82; white-space: nowrap;
+}
+#r-pause.rp-moonlook.has-chapter .rpd-date { margin-bottom: 8px; }
+#r-pause.rp-moonlook .rpd-chapter {
+  margin: 0 0 10px;
+  font-family: "Cormorant SC", "Old Standard", Georgia, serif;
+  font-weight: 500; font-size: 15px; letter-spacing: .3em; text-transform: uppercase;
+  color: #e9c5a2; text-shadow: 0 0 22px rgba(210, 42, 54, .48), 0 2px 6px rgba(0, 0, 0, .9);
+  max-width: 780px;
 }
 #r-pause.rp-moonlook .rpd-date i { width: 44px; height: 1px; }
 #r-pause.rp-moonlook .rpd-date i:first-child { background: linear-gradient(90deg, transparent, var(--rpd-metal-soft)); }
@@ -608,14 +632,15 @@ body:not(.r-da-gold) #r-pause.rp-moonlook {
   }
   #r-pause.rp-moonlook .rpd-hang { animation: rpd-hang 5.5s 3.05s ease-in-out infinite; }
 
-  #r-pause.rp-moonlook .rpd-date  { animation: rpd-rise .65s .70s cubic-bezier(.23, 1, .32, 1) both; }
-  #r-pause.rp-moonlook .rpd-title { animation: rpd-rise .75s .78s cubic-bezier(.23, 1, .32, 1) both; }
-  #r-pause.rp-moonlook .rpd-lead  { animation: rpd-rise .70s .90s cubic-bezier(.23, 1, .32, 1) both; }
-  #r-pause.rp-moonlook .rpd-meta  { animation: rpd-rise .70s 1.00s cubic-bezier(.23, 1, .32, 1) both; }
-  #r-pause.rp-moonlook .rpd-foot  { animation: rpd-rise .70s 1.10s cubic-bezier(.23, 1, .32, 1) both; }
+  #r-pause.rp-moonlook .rpd-date    { animation: rpd-rise .65s .70s cubic-bezier(.23, 1, .32, 1) both; }
+  #r-pause.rp-moonlook .rpd-chapter { animation: rpd-rise .68s .74s cubic-bezier(.23, 1, .32, 1) both; }
+  #r-pause.rp-moonlook .rpd-title   { animation: rpd-rise .75s .78s cubic-bezier(.23, 1, .32, 1) both; }
+  #r-pause.rp-moonlook .rpd-lead    { animation: rpd-rise .70s .90s cubic-bezier(.23, 1, .32, 1) both; }
+  #r-pause.rp-moonlook .rpd-meta    { animation: rpd-rise .70s 1.00s cubic-bezier(.23, 1, .32, 1) both; }
+  #r-pause.rp-moonlook .rpd-foot    { animation: rpd-rise .70s 1.10s cubic-bezier(.23, 1, .32, 1) both; }
 
   /* Снятие паузы (1.5 с) */
-  #r-pause.rp-moonlook.rp-out :is(.rpd-date, .rpd-title, .rpd-lead, .rpd-meta, .rpd-foot) { animation: rpd-text-out .36s cubic-bezier(.4, 0, 1, 1) both; }
+  #r-pause.rp-moonlook.rp-out :is(.rpd-date, .rpd-chapter, .rpd-title, .rpd-lead, .rpd-meta, .rpd-foot) { animation: rpd-text-out .36s cubic-bezier(.4, 0, 1, 1) both; }
   #r-pause.rp-moonlook.rp-out .rpd-title { animation-delay: .03s; }
   #r-pause.rp-moonlook.rp-out .rpd-lead  { animation-delay: .06s; }
   #r-pause.rp-moonlook.rp-out .rpd-meta  { animation-delay: .09s; }

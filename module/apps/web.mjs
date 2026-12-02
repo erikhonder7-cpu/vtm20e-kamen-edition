@@ -114,7 +114,7 @@ class ChronicleWeb extends HandlebarsApplicationMixin(ApplicationV2) {
     classes: ["vtm20", "r-dialog", "r-web-app"],
     window: { title: "VTM20.Web.Title", icon: "fa-solid fa-circle-nodes", resizable: true },
     position: { width: 1240, height: 720 },
-    actions: { layer: ChronicleWeb.#onLayer, mine: ChronicleWeb.#onMine, sheet: ChronicleWeb.#onSheet, create: ChronicleWeb.#onCreate, relayout: ChronicleWeb.#onRelayout }
+    actions: { layer: ChronicleWeb.#onLayer, mine: ChronicleWeb.#onMine, sheet: ChronicleWeb.#onSheet, create: ChronicleWeb.#onCreate, relayout: ChronicleWeb.#onRelayout, lineageTree: ChronicleWeb.#onLineageTree }
   };
 
   static PARTS = { body: { template: `${SYSTEM_PATH}/templates/apps/web.hbs` } };
@@ -295,5 +295,11 @@ class ChronicleWeb extends HandlebarsApplicationMixin(ApplicationV2) {
     this.#pos = autoLayout(this.#graph.nodes);
     await this.#saveLayout();
     this.render();
+  }
+
+  /** Переключиться в иерархическое Древо рода. */
+  static #onLineageTree() {
+    const a = this.selected ? this.#graph?.nodes.get(this.selected)?.actor : null;
+    import("./lineage-tree.mjs").then(m => m.openLineageTree(a ?? null));
   }
 }

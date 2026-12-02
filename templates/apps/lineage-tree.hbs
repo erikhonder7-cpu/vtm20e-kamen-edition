@@ -1,0 +1,70 @@
+{{!-- Визуальное Древо рода (apps/lineage-tree.mjs): поколения, ветви Сир → Потомок, Узы крови и инспектор узла. --}}
+<div class="r-lt {{#if darkAges}}is-da{{/if}} {{#if card}}has-card{{/if}}">
+  <header class="r-lt-bar">
+    <div class="r-lt-filters">
+      <select name="ltClan" class="r-lt-select">
+        <option value="">{{localize "VTM20.LineageTree.AllClans"}}</option>
+        {{#each clanOptions}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+      <input type="search" name="ltSearch" class="r-lt-search" value="{{search}}" placeholder="{{localize 'VTM20.LineageTree.SearchPh'}}">
+      <a class="r-lt-chip {{#if showBonds}}is-on{{/if}}" data-action="toggleBonds"><i class="fa-solid fa-droplet"></i> {{localize "VTM20.LineageTree.ShowBonds"}}</a>
+      <a class="r-lt-chip {{#if showGhouls}}is-on{{/if}}" data-action="toggleGhouls"><i class="fa-solid fa-hand-holding-droplet"></i> {{localize "VTM20.LineageTree.ShowGhouls"}}</a>
+      <a class="r-lt-chip {{#if showMissing}}is-on{{/if}}" data-action="toggleMissing"><i class="fa-solid fa-ghost"></i> {{localize "VTM20.LineageTree.ShowMissing"}}</a>
+    </div>
+    <div class="r-lt-controls">
+      <span class="r-lt-stats">{{stats}}</span>
+      <div class="r-lt-zoom">
+        <a data-action="zoomOut" title="−"><i class="fa-solid fa-minus"></i></a>
+        <a data-action="zoomReset" data-lt-zoom>{{zoomPct}}%</a>
+        <a data-action="zoomIn" title="+"><i class="fa-solid fa-plus"></i></a>
+        <a data-action="zoomFit" data-tooltip="{{localize 'VTM20.LineageTree.ZoomFit'}}"><i class="fa-solid fa-maximize"></i></a>
+      </div>
+      <a class="r-lt-chip" data-action="openWeb"><i class="fa-solid fa-circle-nodes"></i> {{localize "VTM20.LineageTree.OpenWeb"}}</a>
+    </div>
+  </header>
+
+  <div class="r-lt-body">
+    <main class="r-lt-viewport">
+      {{#if hasNodes}}
+      <div class="r-lt-canvas">{{{svg}}}</div>
+      {{else}}
+      <p class="r-empty r-lt-empty">{{localize "VTM20.LineageTree.Empty"}}</p>
+      {{/if}}
+    </main>
+
+    {{#if card}}
+    <aside class="r-lt-card-panel">
+      <div class="r-lt-person">
+        {{#if card.img}}<img src="{{card.img}}" alt="">{{else}}<span class="r-lt-person-ph"><i class="fa-solid fa-droplet"></i></span>{{/if}}
+        <div>
+          <b>{{card.name}}</b>
+          <em>{{#if card.missing}}{{localize "VTM20.LineageTree.NotInWorld"}}{{else}}{{card.clanName}}{{#if card.genRoman}} · {{card.genRoman}}{{/if}}{{/if}}</em>
+        </div>
+      </div>
+      {{#if card.mismatch}}<div class="r-card-note is-warn"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "VTM20.LineageTree.GenMismatch"}}</div>{{/if}}
+      {{#if card.embraced}}<div class="r-lt-kv"><span>{{localize "VTM20.LineageTree.Embraced"}}</span><b>{{card.embraced}}</b></div>{{/if}}
+
+      <h3 class="r-h3 r-colhead"><span>{{card.parentLabel}}</span></h3>
+      {{#each card.parents}}
+      <a class="r-lt-link" data-action="selectNode" data-node="{{key}}"><b>{{name}}</b>{{#if gen}}<small>{{gen}}</small>{{/if}}</a>
+      {{else}}<p class="r-empty">—</p>{{/each}}
+
+      <h3 class="r-h3 r-colhead"><span>{{localize "VTM20.LineageTree.Childer"}}</span></h3>
+      {{#each card.childer}}
+      <a class="r-lt-link" data-action="selectNode" data-node="{{key}}"><b>{{name}}</b>{{#if gen}}<small>{{gen}}</small>{{/if}}</a>
+      {{else}}<p class="r-empty">{{localize "VTM20.LineageTree.NoChilder"}}</p>{{/each}}
+
+      <h3 class="r-h3 r-colhead"><span>{{localize "VTM20.LineageTree.Bonds"}}</span></h3>
+      {{#each card.bonds}}<div class="r-web-li is-bond">{{this}}</div>{{else}}<p class="r-empty">—</p>{{/each}}
+
+      <div class="r-lt-panel-foot">
+        {{#if card.actorId}}
+        <a class="r-btn is-primary" data-action="openSheet" data-id="{{card.actorId}}"><i class="fa-solid fa-scroll"></i> {{localize "VTM20.LineageTree.OpenSheet"}}</a>
+        {{else if gm}}
+        <a class="r-btn is-primary" data-action="createMissing"><i class="fa-solid fa-plus"></i> {{localize "VTM20.LineageTree.CreateSheet"}}</a>
+        {{/if}}
+      </div>
+    </aside>
+    {{/if}}
+  </div>
+</div>

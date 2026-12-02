@@ -8,6 +8,7 @@ import { totemTraits, totemOf, totemPools, totemBanned, spendTotemPool } from ".
 import { VTM20, SYSTEM_PATH, SYSTEM_ID } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
 import { rollPool, odds, chancesView, tormentRule, tormentOdds } from "./roll.mjs";
+import { applyActionSplit, splitContext } from "./split.mjs";
 import { meritModsFor } from "../data/merit-mods.mjs";
 import { substanceMods } from "../data/vessels.mjs";
 import { dreadDice, frenzyDiff, mindDiff, centered, painless } from "../apps/target-powers.mjs";
@@ -34,7 +35,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     window: { title: "VTM20.Roll.DialogTitle", icon: "fa-solid fa-dice-d10" },
     position: { width: 460 },
     form: { handler: RollDialog.#onSubmit, closeOnSubmit: true, submitOnChange: false },
-    actions: { setDifficulty: RollDialog.#onSetDifficulty, cancel: RollDialog.#onCancel, bump: RollDialog.#onBump }
+    actions: { setDifficulty: RollDialog.#onSetDifficulty, setSplitMode: RollDialog.#onSetSplitMode, setSplitStep: RollDialog.#onSetSplitStep, cancel: RollDialog.#onCancel, bump: RollDialog.#onBump }
   };
 
   static PARTS = { form: { template: `${SYSTEM_PATH}/templates/dice/roll-dialog.hbs` } };
@@ -51,7 +52,8 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     this.cfg = cfg;
     this.values = {
       trait1: cfg.trait1 ?? "", trait2: cfg.trait2 ?? "",
-      bonus: cfg.bonus ?? 0, difficulty: cfg.difficulty ?? (charmed(actor, cfg) ? 4 : VTM20.defaultDifficulty), actions: cfg.celerityAction ? 1 : (cfg.actions ?? declaredActions(actor)),
+      bonus: cfg.bonus ?? 0, difficulty: cfg.difficulty ?? (charmed(actor, cfg) ? 4 : VTM20.defaultDifficulty),
+      actions: cfg.celerityAction ? 1 : (cfg.actions ?? declaredActions(actor)), splitMode: cfg.splitMode ?? "v20", actionStep: cfg.actionStep ?? 1,
       contest: cfg.contest ?? "simple", need: cfg.need ?? 5,
       specialty: !!cfg.specialty, willpower: !!cfg.willpower,
       wounds: !cfg.reflexive, physical: true,
@@ -214,10 +216,12 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     // Дороги. Галочка — когда по часам хроники солнце над горизонтом; снять можно (вампир в укрытии от дневного оцепенения и т. п.)
     const dayCap = this.dayCapAvailable ? a.system.morality?.value ?? 0 : null;
     if (dayCap != null && v.dayCap && pool > dayCap) { bd.push({ label: t("Roll.DayCap", { n: dayCap }), value: dayCap - pool }); pool = dayCap; }
-    // Множественные действия (03): наименьший пул делится между действиями
+    // Множественные действия (V20 / DA20): нарастающий штраф −N, −(N+1)… или равное деление ÷N
+    const preSplitPool = Math.max(0, pool);
     if (v.actions > 1) {
-      const part = Math.floor(Math.max(0, pool) / v.actions);
-      bd.push({ label: t("Roll.MultiActions", { n: v.actions }), value: part - pool }); pool = part;
+      const sp = applyActionSplit(preSplitPool, v.actions, { mode: v.splitMode, step: v.actionStep });
+      bd.push({ label: sp.label, value: sp.delta });
+      pool = sp.pool;
     }
     const specs = [v.trait1, v.trait2].filter(p => a.traitSpecialtyEligible(p)).map(p => a.traitSpecialty(p)).filter(Boolean);
     // Сложность от включённых сил (data/effects.mjs): к Восприятию — сама, прочее — по обстоятельствам
@@ -273,7 +277,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     for (const d of diffSit) if (d.on && d.dice && d.kind !== "merit") { pool += d.value; bd.push({ label: d.label, value: d.value }); }
     const diffShift = diffAuto.filter(d => !d.dice).reduce((s, d) => s + d.value, 0) + diffSit.filter(d => d.on && !d.dice).reduce((s, d) => s + d.value, 0);
     const effDifficulty = Math.max(2, v.difficulty + diffShift);
-    return { pool: Math.max(0, pool), breakdown: bd, specialtyName: specs.join(", "), specialtyEligible: specs.length > 0,
+    return { pool: Math.max(0, pool), preSplitPool, breakdown: bd, specialtyName: specs.join(", "), specialtyEligible: specs.length > 0,
       physicalBonus: phys || auto, physicalDisplay: Math.max(Number(phys) || 0, Number(potentialAuto) || 0),
       physicalPotentialAuto: Number(potentialAuto) || 0, attr, physAttr, phys: Number(phys) || 0, diffAuto, diffSit, effDifficulty, auto: Number(auto) || 0 };
   }
@@ -357,6 +361,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const chances = chancesView(o);
     return {
       v: { ...v, specialty }, ...c, canUseSpecialty: c.specialtyEligible, chances, shownPool: pool,
+      actionSplit: splitContext(c.preSplitPool, v.actions, v.splitMode, v.actionStep),
       groups1: mark(groups1, v.trait1), groups2: mark(groups2, v.trait2),
       celerityAction: !!this.cfg.celerityAction,
       lockTraits: !!this.cfg.lockTraits, fixedPool: this.cfg.pool != null, locked: this.#locked(v),
@@ -406,7 +411,9 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const f = new foundry.applications.ux.FormDataExtended(this.element).object;
     Object.assign(this.values, {
       trait1: f.trait1 ?? this.values.trait1, trait2: f.trait2 ?? this.values.trait2,
-      bonus: Number(f.bonus) || 0, actions: Math.clamp(Number(f.actions) || 1, 1, 6), sway: f.sway ?? this.values.sway,
+      bonus: Number(f.bonus) || 0, actions: Math.clamp(Number(f.actions) || 1, 1, 6),
+      actionStep: Math.clamp(this.values.actionStep || 1, 1, Math.clamp(Number(f.actions) || 1, 1, 6)),
+      sway: f.sway ?? this.values.sway,
       contest: f.contest ?? this.values.contest, need: Math.clamp(Number(f.need) || 1, 1, 50),
       difficulty: Math.clamp(Number(f.difficulty) || 6, 2, 12),
       specialty: !!f.specialty, willpower: !!f.willpower, totemWill: !!f.totemWill, wounds: !!f.wounds, physical: !!f.physical,
@@ -424,11 +431,23 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     this.render();
   }
 
+  static #onSetSplitMode(event, target) {
+    this.values.splitMode = target.dataset.mode === "equal" ? "equal" : "v20";
+    this.render();
+  }
+
+  static #onSetSplitStep(event, target) {
+    this.values.actionStep = Math.clamp(Number(target.dataset.step) || 1, 1, this.values.actions);
+    this.render();
+  }
+
   static #onBump(event, target) {
     const k = target.dataset.field, d = Number(target.dataset.d);
     if (k === "difficulty") this.values.difficulty = Math.clamp(this.values.difficulty + d, 2, 12);
-    else if (k === "actions") this.values.actions = this.cfg.celerityAction ? 1 : Math.clamp(this.values.actions + d, 1, 6);
-    else this.values.bonus += d;
+    else if (k === "actions") {
+      this.values.actions = this.cfg.celerityAction ? 1 : Math.clamp(this.values.actions + d, 1, 6);
+      this.values.actionStep = Math.clamp(this.values.actionStep, 1, this.values.actions);
+    } else this.values.bonus += d;
     this.render();
   }
 

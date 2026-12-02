@@ -47,6 +47,8 @@ import { openSessionXp, registerSessionXp } from "./module/apps/session-xp.mjs";
 import { openSessionPanel, registerSessionPanel } from "./module/apps/session-panel.mjs";
 import { openCourt, registerCourt } from "./module/apps/court.mjs";
 import { openWeb, registerWeb } from "./module/apps/web.mjs";
+import { openLineageTree } from "./module/apps/lineage-tree.mjs";
+import { registerPackI18n, initPackDict, translatePackText } from "./module/data/pack-i18n.mjs";
 import { registerTimers, tickTimers } from "./module/apps/timers.mjs";
 import { registerTorpor, checkTorpor } from "./module/apps/torpor.mjs";
 import { registerIncome, checkIncome } from "./module/apps/income.mjs";
@@ -98,7 +100,7 @@ Hooks.once("init", () => {
     rollPool, evaluate, rollDamage, soakAndApply, openDamageDialog, RollDialog, openCreator,
     openHunt, nightfall, endScene, endStory, openAttack, openDefense, openHazard, openDiablerie, renderHud,
     openLibrary, openNpcGenerator, openClans, openLoreSearch, myNight: () => import("./module/apps/night.mjs").then(x => x.myNight()), openAtlas: (line, key) => import("./module/apps/atlas.mjs").then(x => x.openAtlas(line, key)),
-    openWorkshop: (actor, mode) => import("./module/apps/thaum-workshop.mjs").then(x => x.openWorkshop(actor, mode)), openBoons, openDowntime, openSessionXp, openSessionPanel, newSession: newSessionAll, openCourt, openWeb, openCoterie, openChronicle, giveHandout, money: Money, openCity, closeCity, toggleCity, cityMap,
+    openWorkshop: (actor, mode) => import("./module/apps/thaum-workshop.mjs").then(x => x.openWorkshop(actor, mode)), openBoons, openDowntime, openSessionXp, openSessionPanel, newSession: newSessionAll, openCourt, openWeb, openLineageTree, openCoterie, openChronicle, giveHandout, money: Money, openCity, closeCity, toggleCity, cityMap, packI18n: { load: initPackDict, translate: translatePackText },
     openSceneNexus, openCalendar, announceTime, getClock, getDate, stamp, clockBarData, nightPhase, moonPhase, republicanDate, longDate,
     apps: { SceneNexus, NightCalendar }
   };
@@ -137,8 +139,9 @@ Hooks.once("init", () => {
   CONFIG.Combat.fallbackTurnMarker = `systems/${SYSTEM_ID}/assets/icons/turn-marker.svg`;
   CONFIG.Combat.settings?.addTurnMarkerAnimation?.("vtm20-blood", { label: "VTM20.TurnMarker.Blood", config: { spin: 3, pulse: { speed: 16, min: 0.96, max: 1.04 } } });
 
-  // Состояния V20 на токенах (04, 05) — впереди стандартных
+  // Состояния V20 / Мира Тьмы на токенах (04, 05) — впереди стандартных
   const S = id => `VTM20.Status.${id}`;
+  const ST_ICON = n => `systems/${SYSTEM_ID}/assets/icons/status/${n}.svg`;
   CONFIG.statusEffects = [
     { id: "r-stunned", name: S("stunned"), img: "icons/svg/daze.svg" },
     { id: "r-prone", name: S("prone"), img: "icons/svg/falling.svg" },
@@ -148,11 +151,19 @@ Hooks.once("init", () => {
     { id: "r-harano", name: S("harano"), img: "icons/svg/downgrade.svg" },
     { id: "r-rotschreck", name: S("rotschreck"), img: "icons/svg/terror.svg" },
     { id: "r-rapture", name: S("rapture"), img: "icons/svg/aura.svg" },
-    // Видимость жизни (V20, гл. 5; V20 Dark Ages) — до конца сцены
-    { id: "r-lifelike", name: S("lifelike"), img: "icons/svg/heal.svg" },
+    // Видимость жизни / Румянец жизни (V20, гл. 5; V20 Dark Ages) — до конца сцены
+    { id: "r-lifelike", name: S("lifelike"), img: ST_ICON("blush") },
     { id: "r-torpor", name: S("torpor"), img: "icons/svg/sleep.svg" },
     // призрак в Испытании (Wraith 20, гл. 6) — до исхода броска выхода
     { id: "r-harrowing", name: S("harrowing"), img: "icons/svg/skull.svg" },
+    // фирменные состояния Мира Тьмы со своими знаками
+    { id: "r-obfuscate", name: S("obfuscate"), img: ST_ICON("obfuscate") },
+    { id: "r-hungry", name: S("hungry"), img: ST_ICON("hungry") },
+    { id: "r-blood-bond", name: S("bloodBond"), img: ST_ICON("blood-bond") },
+    { id: "r-possessed", name: S("possessed"), img: ST_ICON("possessed") },
+    { id: "r-warded", name: S("warded"), img: ST_ICON("warded") },
+    { id: "r-bedlam", name: S("bedlam"), img: ST_ICON("bedlam") },
+    { id: "r-delirium", name: S("delirium"), img: ST_ICON("delirium") },
     ...CONFIG.statusEffects.filter(e => !["stun", "prone", "restrain", "sleep", "fear"].includes(e.id))
   ];
 
@@ -203,6 +214,7 @@ Hooks.once("init", () => {
   registerSessionXp();
   registerNewSession();
   registerSessionPanel();
+  registerPackI18n();
   registerCourt();
   registerWeb();
   registerHelpers();
@@ -387,6 +399,7 @@ Hooks.on("getSceneControlButtons", controls => {
     "r-npc": { name: "r-npc", title: "VTM20.NpcGen.Title", icon: "fa-solid fa-users-viewfinder", order: 3, visible: isGM, button: true, onChange: () => openNpcGenerator() },
     "r-court": { name: "r-court", title: "VTM20.Court.Title", icon: "fa-solid fa-crown", order: 4, visible: true, button: true, onChange: () => openCourt() },
     "r-web": { name: "r-web", title: "VTM20.Web.Title", icon: "fa-solid fa-circle-nodes", order: 5, visible: true, button: true, onChange: () => openWeb() },
+    "r-lineage": { name: "r-lineage", title: "VTM20.LineageTree.Title", icon: "fa-solid fa-sitemap", order: 12, visible: true, button: true, onChange: () => openLineageTree() },
     "r-chronicle": { name: "r-chronicle", title: "VTM20.Chronicle.Tool", icon: "fa-solid fa-book-open", order: 7, visible: isGM, button: true, onChange: () => openChronicle() },
     "r-newsession": { name: "r-newsession", title: "VTM20.NewSession.Title", icon: "fa-solid fa-hourglass-start", order: 8, visible: isGM, button: true, onChange: () => newSessionAll() },
     "r-xp": { name: "r-xp", title: "VTM20.SessionXp.Title", icon: "fa-solid fa-star", order: 6, visible: isGM, button: true, onChange: () => openSessionXp() },
