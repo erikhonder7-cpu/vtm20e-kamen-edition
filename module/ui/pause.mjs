@@ -3,17 +3,24 @@
 // падает и замирает в воздухе — вместе с ней выцветает мир. Снятие паузы: капля
 // долетает до лужи, брызги и круги, мир снова окрашивается. Ночь, час и время
 // до рассвета — из ночных часов системы.
+// В Тёмных веках вместо капли — «Кровавая луна» (module/ui/pause-moon.mjs).
 
 import { SYSTEM_ID } from "../config.mjs";
-import { getClock, getDate, hhmm, nightNumber, nightPhase } from "../apps/calendar.mjs";
+import { getClock, getDate, hhmm, longDate, nightNumber, nightPhase } from "../apps/calendar.mjs";
+import { moonMarkup, moonMeta } from "./pause-moon.mjs";
 
 const ID = "r-pause";
 const t = k => game.i18n.localize(`VTM20.Pause.${k}`);
-const OUT_MS = 2100;   // длительность снятия паузы, см. r-pause.css
+const OUT_MS = 2100;        // длительность снятия паузы «Капля», см. r-pause.css
+const OUT_MS_MOON = 1500;   // длительность снятия паузы «Кровавая луна», см. r-pause.css
 let leaving = null;
+let soundTimer = null;
 let ticker = null;
 
-const enabled = () => game.settings.get(SYSTEM_ID, "pauseLook") === "drop";
+const look = () => game.settings.get(SYSTEM_ID, "pauseLook");
+const enabled = () => look() !== "core";
+const useMoon = () => look() === "moon" || document.body.classList.contains("r-era-dark-ages");
+const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
 
 const ROMAN = n => {
   const m = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
@@ -49,23 +56,39 @@ const ANKH = `<svg viewBox="0 0 20 30" xmlns="http://www.w3.org/2000/svg"><path 
 const SPLASH = [[-92, 64, 11], [-62, 98, 8], [-28, 124, 9], [8, 136, 6], [36, 118, 9], [68, 92, 8], [98, 60, 11], [-128, 30, 6], [132, 34, 6], [-14, 70, 5], [22, 78, 5]]
   .map(([dx, dy, r], i) => `<i style="--dx:${dx}px;--dy:${-dy}px;--r:${r}px;--d:${(i % 3) * 30}ms"></i>`).join("");
 
-function meta() {
+/** Строка «ночь · час · до рассвета»; moon — ячейками со знаками, для «Кровавой луны». */
+function meta(moon = false) {
   const ms = getClock();
   const until = nightPhase(ms).untilLabel.replace(/(\S+)$/, "<b>$1</b>");
+  if (moon) return moonMeta(`${t("Night")} ${ROMAN(Math.max(1, nightNumber(ms)))}`, hhmm(getDate()), until);
   return `${t("Night")} ${ROMAN(Math.max(1, nightNumber(ms)))}<s>✦</s>${hhmm(getDate())}<s>✦</s><span class="rp-moon"></span>${until}`;
 }
 
+function chronicleDate() {
+  try {
+    const raw = longDate(getDate());
+    return raw ? foundry.utils.escapeHTML(raw) : "";
+  } catch { return ""; }
+}
+
 /** Композиция — всегда по центру экрана: боковая панель её не сдвигает и не сжимает;
- *  на низких экранах — уменьшенная. */
+ *  на низких и узких экранах — пропорционально уменьшена, чтобы заголовок и лента часов не обрезались. */
 function fit(el) {
   el.style.setProperty("--rp-right", "0px");
-  el.style.setProperty("--rp-s", Math.min(1, window.innerHeight / 860).toFixed(3));
+  const s = Math.min(1, window.innerHeight / 860, window.innerWidth / 960);
+  el.style.setProperty("--rp-s", Math.max(.45, s).toFixed(3));
 }
 
 function build() {
   const el = document.createElement("div");
   el.id = ID;
   el.setAttribute("aria-live", "polite");
+  if (useMoon()) {   // Тёмные века или явно выбранный вид — «Кровавая луна»
+    el.className = "rp-moonlook";
+    el.innerHTML = moonMarkup(t, meta(true), chronicleDate());
+    fit(el);
+    return el;
+  }
   el.innerHTML = `<div class="rp-veil"></div><div class="rp-wave"></div>
 <div class="rp-stage">
   <div class="rp-stream"></div>
@@ -76,30 +99,84 @@ function build() {
   <div class="rp-sep"><i></i>${ANKH}<i></i></div>
   <h1 class="rp-title">${t("Title")}</h1>
   <p class="rp-lead">${t("Lead")}</p>
-  <div class="rp-meta">${meta()}</div>
+  <div class="rp-meta" data-rp-meta>${meta()}</div>
 </div>
 <div class="rp-foot">${t("Foot")}</div>`;
   fit(el);
   return el;
 }
 
+function clearTimers() {
+  clearTimeout(leaving); leaving = null;
+  clearTimeout(soundTimer); soundTimer = null;
+  clearInterval(ticker); ticker = null;
+}
+
 function show() {
   if (!enabled()) return;
-  clearTimeout(leaving); leaving = null;
+  clearTimers();
   document.getElementById(ID)?.remove();
   const el = build();
   document.body.appendChild(el);
-  clearInterval(ticker);
-  ticker = setInterval(() => { const m = el.querySelector(".rp-meta"); if (m) m.innerHTML = meta(); }, 20000);
+  ticker = setInterval(() => {
+    const isMoon = el.classList.contains("rp-moonlook");
+    const m = el.querySelector("[data-rp-meta]");
+    if (m) m.innerHTML = meta(isMoon);
+    if (isMoon) {
+      const d = el.querySelector("[data-rp-date] span");
+      if (d) d.textContent = longDate(getDate());
+    }
+  }, 20000);
 }
 
 function release() {
   const el = document.getElementById(ID);
   clearInterval(ticker); ticker = null;
+  clearTimeout(soundTimer); soundTimer = null;
   if (!el || el.classList.contains("rp-out")) return;
+  const isMoon = el.classList.contains("rp-moonlook");
+  const reduced = reducedMotion();
   el.classList.add("rp-out");
-  setTimeout(drip, 430);
-  leaving = setTimeout(() => { el.remove(); leaving = null; }, OUT_MS);
+  soundTimer = setTimeout(() => {
+    soundTimer = null;
+    if (isMoon) moonReleaseSound(); else drip();
+  }, reduced ? 0 : (isMoon ? 320 : 430));
+  const outMs = reduced ? (isMoon ? 260 : 80) : (isMoon ? OUT_MS_MOON : OUT_MS);
+  leaving = setTimeout(() => { el.remove(); leaving = null; }, outMs);
+}
+
+/** Звук снятия «Кровавой луны» — синтез: вязкая капля и тихий далёкий отзвук тёмной меди. */
+function moonReleaseSound() {
+  try {
+    const vol = Number(game.settings.get("core", "globalInterfaceVolume") ?? .5);
+    if (!vol) return;
+    const ac = game.audio?.interface?.context ?? new AudioContext();
+    const now = ac.currentTime;
+    // Глухая вязкая капля
+    const gd = ac.createGain();
+    gd.connect(ac.destination);
+    gd.gain.setValueAtTime(.0001, now);
+    gd.gain.exponentialRampToValueAtTime(.24 * vol, now + .008);
+    gd.gain.exponentialRampToValueAtTime(.0001, now + .19);
+    const od = ac.createOscillator();
+    od.type = "sine";
+    od.frequency.setValueAtTime(310, now);
+    od.frequency.exponentialRampToValueAtTime(980, now + .065);
+    od.connect(gd); od.start(now); od.stop(now + .21);
+    // Приглушённый низкий бронзовый колокол (два негармоничных обертона, мягкий спад)
+    for (const [freq, amp, dur] of [[146.8, .12, 1.05], [293.7, .055, .82], [351.0, .03, .62]]) {
+      const g = ac.createGain();
+      g.connect(ac.destination);
+      g.gain.setValueAtTime(.0001, now);
+      g.gain.exponentialRampToValueAtTime(amp * vol, now + .022);
+      g.gain.exponentialRampToValueAtTime(.0001, now + dur);
+      const o = ac.createOscillator();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(freq, now);
+      o.frequency.exponentialRampToValueAtTime(freq * .992, now + dur);
+      o.connect(g); o.start(now); o.stop(now + dur + .04);
+    }
+  } catch (e) { /* без звука — не беда */ }
 }
 
 /** Звук падения капли — синтез, без файлов; громкость — «Интерфейс» в настройках звука. */
@@ -134,17 +211,21 @@ function applyLook() {
   document.body.classList.toggle("r-pause-drop", enabled());
   if (enabled() && game.paused) show();
   else {
-    clearInterval(ticker); ticker = null;
-    clearTimeout(leaving); leaving = null;
+    clearTimers();
     document.getElementById(ID)?.remove();
   }
+}
+
+/** Обновить экран паузы, если игра сейчас на паузе (например, при смене эпохи или летоисчисления). */
+export function refreshPause() {
+  if (enabled() && game.paused) show();
 }
 
 export function registerPause() {
   game.settings.register(SYSTEM_ID, "pauseLook", {
     name: "VTM20.Settings.PauseLook.Name", hint: "VTM20.Settings.PauseLook.Hint",
     scope: "client", config: true, type: String, default: "drop",
-    choices: { drop: "VTM20.Settings.PauseLook.drop", core: "VTM20.Settings.PauseLook.core" },
+    choices: { drop: "VTM20.Settings.PauseLook.drop", moon: "VTM20.Settings.PauseLook.moon", core: "VTM20.Settings.PauseLook.core" },
     onChange: () => applyLook()
   });
   Hooks.once("ready", () => applyLook());

@@ -307,6 +307,336 @@ body.r-pause-drop #pause { display: none !important; }
 @keyframes rp-text-out { to { opacity: 0; filter: blur(6px); transform: translateY(-8px); } }
 @keyframes rp-fade-out { to { opacity: 0; } }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   Кровавая луна — пауза Тёмных веков (module/ui/pause-moon.mjs; корень #r-pause.rp-moonlook).
+   Луна 360 px (SVG 392 ед. → .918 px), центр — 180 px от верха сцены.
+   Затмение работает полностью на GPU-композиторе: поверх серебряной луны с морями и кратерами
+   движется (transform: translate3d) мягкий диск земной тени с медным полутеневым краем
+   (mix-blend-mode: multiply + screen), сохраняя рельеф по обе стороны терминатора.
+   Поддерживаются оба стиля Тёмных веков: «Золото и обсидиан» (r-da-gold) и «Серебро и бордо».
+   ══════════════════════════════════════════════════════════════════════════ */
+
+#r-pause.rp-moonlook {
+  --rpd-acc: #dc2c3e;
+  --rpd-acc-l: #ff7e88;
+  --rpd-lead: #cfb4b2;
+  --rpd-metal: #d8b878;
+  --rpd-metal-soft: rgba(216, 184, 120, .34);
+  --rpd-line: rgba(220, 44, 62, .46);
+  --rpd-spring: linear(0, .065 5%, .26 11%, .61 20%, .94 31%, 1.09 41%, 1.11 47%, 1.04 59%, .985 72%, 1.008 86%, 1);
+  color: #f4ebe6;
+}
+body:not(.r-da-gold) #r-pause.rp-moonlook {
+  --rpd-acc: #cc2b4d;
+  --rpd-acc-l: #f8889e;
+  --rpd-lead: #c5aeb6;
+  --rpd-metal: #bcc6d6;
+  --rpd-metal-soft: rgba(188, 198, 214, .34);
+  --rpd-line: rgba(204, 43, 77, .46);
+}
+
+/* ── Фон, небо, звёзды и ночная дымка ── */
+#r-pause.rp-moonlook .rpd-world {
+  position: absolute; inset: 0;
+  backdrop-filter: grayscale(1) brightness(.40) contrast(1.14);
+}
+#r-pause.rp-moonlook .rpd-sky {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% calc(50% - 196px * var(--rp-s)), rgba(48, 44, 52, .48), rgba(10, 9, 12, .86) 42%, rgba(3, 3, 5, .96) 76%);
+}
+#r-pause.rp-moonlook .rpd-sky::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 50% calc(50% - 196px * var(--rp-s)), rgba(158, 12, 24, .60), rgba(98, 5, 16, .62) 23%, rgba(44, 2, 9, .84) 48%, rgba(11, 0, 3, .96) 78%, #040002),
+    linear-gradient(180deg, transparent 54%, rgba(58, 0, 10, .52));
+}
+
+#r-pause.rp-moonlook .rpd-stars { position: absolute; inset: 0; }
+#r-pause.rp-moonlook .rpd-stars i {
+  position: absolute; border-radius: 50%; opacity: var(--so, .35);
+}
+#r-pause.rp-moonlook .rpd-stars i.is-dim { width: 1.2px; height: 1.2px; background: #ebd6d8; }
+#r-pause.rp-moonlook .rpd-stars i.is-mid { width: 1.8px; height: 1.8px; background: #fff0e8; }
+#r-pause.rp-moonlook .rpd-stars i.is-hi {
+  width: 2.3px; height: 2.3px; background: #fff6f0;
+  box-shadow: 0 0 6px rgba(255, 210, 214, .65);
+}
+
+#r-pause.rp-moonlook .rpd-clouds { position: absolute; inset: 0; overflow: hidden; opacity: .55; }
+#r-pause.rp-moonlook .rpd-cloud {
+  position: absolute; left: -25%; width: 150%; height: 260px; pointer-events: none;
+  background:
+    radial-gradient(ellipse 26% 42% at 22% 52%, rgba(8, 2, 4, .78), transparent 72%),
+    radial-gradient(ellipse 32% 38% at 54% 46%, rgba(10, 2, 5, .64), transparent 70%),
+    radial-gradient(ellipse 24% 44% at 82% 56%, rgba(8, 2, 4, .72), transparent 72%);
+  filter: blur(18px);
+}
+#r-pause.rp-moonlook .rpd-cloud-a { top: calc(50% - 140px * var(--rp-s)); opacity: .68; }
+#r-pause.rp-moonlook .rpd-cloud-b { top: calc(50% - 260px * var(--rp-s)); height: 200px; opacity: .42; transform: scaleX(-1); }
+
+/* ── Сцена ── */
+#r-pause.rp-moonlook .rpd-stage {
+  position: absolute; left: 0; right: 0; top: 50%; height: 724px;
+  margin-top: calc(-364px * var(--rp-s));
+  transform: scale(var(--rp-s)); transform-origin: 50% 0;
+}
+
+/* Пререндеренные GPU-ореолы вместо анимированного box-shadow */
+#r-pause.rp-moonlook .rpd-halo {
+  position: absolute; left: calc(50% - 440px); top: -260px; width: 880px; height: 880px;
+  border-radius: 50%; pointer-events: none;
+}
+#r-pause.rp-moonlook .rpd-halo-pale {
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 246, 236, .34) 0 21%, rgba(235, 224, 214, .14) 32%, transparent 62%);
+}
+#r-pause.rp-moonlook .rpd-halo-blood {
+  opacity: 1;
+  background:
+    radial-gradient(circle, rgba(242, 42, 56, .42) 0 21%, rgba(188, 12, 30, .28) 30%, rgba(124, 4, 18, .15) 45%, transparent 68%);
+}
+
+/* Тонкое кольцо средневековой астролябии вокруг луны */
+#r-pause.rp-moonlook .rpd-astro {
+  position: absolute; left: calc(50% - 240px); top: -60px; width: 480px; height: 480px;
+  color: var(--rpd-metal); opacity: .34; pointer-events: none;
+}
+#r-pause.rp-moonlook .rpd-astro-svg { display: block; width: 100%; height: 100%; }
+
+/* ── Диск луны и GPU-затмение ── */
+#r-pause.rp-moonlook :is(.rpd-moon, .rpd-drips) {
+  position: absolute; left: calc(50% - 180px); top: 0; width: 360px; height: 360px;
+}
+#r-pause.rp-moonlook .rpd-moon {
+  border-radius: 50%; overflow: hidden; isolation: isolate;
+  box-shadow: 0 0 26px rgba(210, 26, 42, .36), 0 0 2px rgba(255, 160, 140, .28);
+}
+#r-pause.rp-moonlook .rpd-moon-svg { display: block; width: 100%; height: 100%; }
+
+/* Земная тень (умбра + медный край полутени): 1040×1040 (~2.9× радиуса луны); closest-side держит 100% внутри круга без резкого среза */
+#r-pause.rp-moonlook .rpd-umbra {
+  position: absolute; left: -340px; top: -340px; width: 1040px; height: 1040px;
+  border-radius: 50%; pointer-events: none;
+  transform: translate3d(120px, -96px, 0);   /* итоговое положение полной фазы: верх-право в глубокой тени, низ-лево в медной дуге */
+}
+#r-pause.rp-moonlook .rpd-umbra-mul {
+  mix-blend-mode: multiply;
+  background: radial-gradient(circle closest-side,
+    #4c040b 0%, #6c0711 36%, #a80f1b 58%, #d82f1f 70%,
+    #e86f42 79%, #f4b694 87%, #fce3d4 93%, #ffffff 98%, #ffffff 100%);
+}
+#r-pause.rp-moonlook .rpd-umbra-glow {
+  mix-blend-mode: screen; opacity: .9;
+  background: radial-gradient(circle closest-side,
+    rgba(60, 0, 6, 0) 0 46%,
+    rgba(222, 32, 38, .18) 62%,
+    rgba(255, 84, 52, .30) 74%,
+    rgba(255, 138, 86, .14) 84%,
+    transparent 96%);
+}
+/* Сферическая кромка и лёгкое релеевское сияние края диска */
+#r-pause.rp-moonlook .rpd-moon-rim {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  box-shadow: inset 12px -10px 26px rgba(255, 84, 62, .16), inset -26px 14px 44px rgba(10, 0, 3, .78);
+}
+
+/* ── Потёки крови, шейка, бусина и капля ── */
+#r-pause.rp-moonlook .rpd-drips {
+  overflow: visible; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .58));
+}
+#r-pause.rp-moonlook .rpd-rv {
+  clip-path: inset(-20px -20px -120px -20px);
+}
+#r-pause.rp-moonlook .rpd-neck {
+  position: absolute;
+  left: calc(50% + var(--tip-x) * .918px - 1.2px);
+  top: calc(180px + var(--tip-y) * .918px - 4px);
+  width: 2.4px; height: 11px; border-radius: 0 0 2px 2px;
+  background: linear-gradient(180deg, #6e050e, #a80d1b);
+  transform-origin: 50% 0;
+}
+#r-pause.rp-moonlook .rpd-bead {
+  position: absolute;
+  left: calc(50% + var(--tip-x) * .918px - 3px);
+  top: calc(180px + var(--tip-y) * .918px - 4px);
+  width: 6px; height: 6px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle at 35% 35%, #ea3a46, #7a0610 62%, #280104);
+}
+#r-pause.rp-moonlook .rpd-drop {
+  position: absolute; width: 24px; height: 34px;
+  left: calc(50% + var(--tip-x) * .918px - 12px);
+  top: calc(180px + var(--tip-y) * .918px - 5px);
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 0 12px rgba(215, 24, 38, .48)) drop-shadow(0 8px 8px rgba(0, 0, 0, .82));
+}
+#r-pause.rp-moonlook .rpd-drop svg { display: block; width: 100%; height: 100%; }
+#r-pause.rp-moonlook .rpd-hang { width: 100%; height: 100%; transform-origin: 50% 0; }
+
+/* Алая рябь при падении капли на снятии паузы */
+#r-pause.rp-moonlook .rpd-ripple {
+  position: absolute;
+  left: calc(50% + var(--tip-x) * .918px - 180px);
+  top: calc(180px + var(--tip-y) * .918px + 132px - 36px);
+  width: 360px; height: 72px; border-radius: 50%; opacity: 0; pointer-events: none;
+  border: 1.2px solid rgba(235, 68, 82, .75);
+  box-shadow: 0 0 22px rgba(220, 34, 52, .35), inset 0 0 16px rgba(220, 34, 52, .22);
+}
+
+/* ── Типографика и лента часов ── */
+#r-pause.rp-moonlook .rpd-text {
+  position: absolute; left: 0; right: 0; top: 458px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+#r-pause.rp-moonlook .rpd-date {
+  display: inline-flex; align-items: center; gap: 14px; margin-bottom: 14px;
+  font-family: "Cormorant SC", "Old Standard", Georgia, serif;
+  font-weight: 500; font-size: 13px; letter-spacing: .32em; text-transform: uppercase;
+  color: var(--rpd-metal); opacity: .82; white-space: nowrap;
+}
+#r-pause.rp-moonlook .rpd-date i { width: 44px; height: 1px; }
+#r-pause.rp-moonlook .rpd-date i:first-child { background: linear-gradient(90deg, transparent, var(--rpd-metal-soft)); }
+#r-pause.rp-moonlook .rpd-date i:last-child { background: linear-gradient(90deg, var(--rpd-metal-soft), transparent); }
+
+#r-pause.rp-moonlook .rpd-title {
+  margin: 0; padding-left: .34em;
+  font-family: "Cormorant SC", "Cormorant Garamond", Georgia, serif;
+  font-weight: 500; font-size: 64px; line-height: 1;
+  letter-spacing: .34em; text-transform: uppercase; white-space: nowrap;
+  color: #f4ebe8;
+  text-shadow: 0 0 42px rgba(196, 14, 34, .58), 0 3px 0 #000;
+}
+#r-pause.rp-moonlook .rpd-title em {
+  font-style: normal; font-weight: 500; text-shadow: none;
+  background: linear-gradient(180deg, #ffd6da 0%, #f84a5c 24%, #cc182c 54%, #940d1e 80%, #d4283c 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 -1px 0 rgba(255, 210, 216, .42)) drop-shadow(0 2px 0 rgba(24, 0, 2, .96)) drop-shadow(0 0 22px rgba(232, 24, 46, .52));
+}
+#r-pause.rp-moonlook .rpd-lead {
+  margin: 18px 0 22px; font-style: italic; font-size: 20px; line-height: 1.4;
+  letter-spacing: .02em; color: var(--rpd-lead);
+}
+#r-pause.rp-moonlook .rpd-meta {
+  display: flex; justify-content: center; align-items: center; padding: 11px 6px; white-space: nowrap;
+  border-top: 1px solid var(--rpd-line); border-bottom: 1px solid var(--rpd-line);
+  background: linear-gradient(90deg, transparent, rgba(120, 0, 16, .34), transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 210, .06), inset 0 -1px 0 rgba(255, 224, 210, .06);
+  font-family: "Cormorant SC", "Old Standard", Georgia, serif;
+  font-weight: 500; font-size: 15px; letter-spacing: .3em; color: #efe0d9;
+}
+#r-pause.rp-moonlook .rpd-cell { display: inline-flex; align-items: center; gap: 11px; padding: 0 24px; }
+#r-pause.rp-moonlook .rpd-cell + .rpd-cell { border-left: 1px solid var(--rpd-line); }
+#r-pause.rp-moonlook .rpd-ic { display: inline-flex; width: 16px; height: 16px; color: var(--rpd-acc-l); filter: drop-shadow(0 0 5px rgba(220, 20, 40, .55)); }
+#r-pause.rp-moonlook .rpd-ic svg, #r-pause.rp-moonlook .rpd-end svg { display: block; width: 100%; height: 100%; }
+#r-pause.rp-moonlook .rpd-end { display: inline-flex; width: 10px; height: 13px; margin: 0 14px; color: var(--rpd-acc); filter: drop-shadow(0 0 6px rgba(220, 20, 40, .6)); }
+#r-pause.rp-moonlook .rpd-meta b { margin-left: .5em; font-weight: 500; color: var(--rpd-acc-l); }
+#r-pause.rp-moonlook .rpd-foot {
+  position: absolute; left: 0; right: 0; bottom: max(22px, calc(48px * var(--rp-s)));
+  text-align: center;
+  font-family: "Cormorant SC", "Old Standard", Georgia, serif;
+  font-size: 13px; letter-spacing: .58em; color: rgba(255, 164, 174, .46);
+}
+
+/* ── Хореография входа и снятия паузы (только при no-preference; при reduce — мягкое затухание без движения) ── */
+@keyframes rpd-in { from { opacity: 0; } }
+@keyframes rpd-out { to { opacity: 0; } }
+@keyframes rpd-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes rpd-text-out { to { opacity: 0; filter: blur(4px); transform: translateY(-7px); } }
+@keyframes rpd-moon-enter { from { opacity: 0; transform: scale(.96); } }
+@keyframes rpd-tw { 50% { opacity: calc(var(--so, .35) * .32); } }
+@keyframes rpd-breathe { 50% { opacity: .68; transform: scale(.965); } }
+@keyframes rpd-spin { to { transform: rotate(360deg); } }
+@keyframes rpd-drift-a { from { transform: translate3d(-6%, 0, 0); } to { transform: translate3d(6%, 0, 0); } }
+@keyframes rpd-drift-b { from { transform: scaleX(-1) translate3d(-5%, 0, 0); } to { transform: scaleX(-1) translate3d(5%, 0, 0); } }
+@keyframes rpd-halo-pale-in { 0% { opacity: 0; } 22% { opacity: 1; } 68% { opacity: .82; } 100% { opacity: 0; } }
+@keyframes rpd-umbra-sweep {
+  from { transform: translate3d(540px, -440px, 0); }
+  to   { transform: translate3d(120px, -96px, 0); }
+}
+@keyframes rpd-umbra-clear {
+  from { transform: translate3d(120px, -96px, 0); }
+  to   { transform: translate3d(-540px, 440px, 0); }
+}
+@keyframes rpd-flow { from { clip-path: inset(-20px -20px calc(100% - 175px) -20px); opacity: 0; } 12% { opacity: 1; } }
+@keyframes rpd-neck-in { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes rpd-swell {
+  from { opacity: 0; transform: scale(.16, .12); }
+  14%  { opacity: 1; }
+  to   { opacity: 1; transform: scale(1, 1); }
+}
+@keyframes rpd-hang { 50% { transform: translateY(2.5px) scale(.985, 1.035); } }
+@keyframes rpd-fall {
+  0%   { opacity: 1; transform: none; }
+  78%  { opacity: 1; transform: translateY(140px) scale(.84, 1.28); }
+  100% { opacity: 0; transform: translateY(168px) scale(.62, .72); }
+}
+@keyframes rpd-bead-recoil {
+  0%   { opacity: 1; transform: scale(1.4, 1.2); }
+  45%  { opacity: 1; transform: scale(.86, 1.08); }
+  100% { opacity: 0; transform: scale(.9, .9); }
+}
+@keyframes rpd-ripple-out {
+  0%   { opacity: .85; transform: scale(.12); }
+  100% { opacity: 0; transform: scale(1.38); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #r-pause.rp-moonlook .rpd-world { animation: rpd-in .7s ease-out both; }
+  #r-pause.rp-moonlook .rpd-sky { animation: rpd-in .7s ease-out both; }
+  #r-pause.rp-moonlook .rpd-sky::after { animation: rpd-in 1.55s .45s ease-in-out both; }
+  #r-pause.rp-moonlook .rpd-stars { animation: rpd-in .9s .25s ease-out both; }
+  #r-pause.rp-moonlook .rpd-stars i.is-hi,
+  #r-pause.rp-moonlook .rpd-stars i.is-mid { animation: rpd-tw 5.5s ease-in-out infinite; }
+  #r-pause.rp-moonlook .rpd-clouds { animation: rpd-in 1.4s .6s ease-out both; }
+  #r-pause.rp-moonlook .rpd-cloud-a { animation: rpd-drift-a 38s ease-in-out infinite alternate; }
+  #r-pause.rp-moonlook .rpd-cloud-b { animation: rpd-drift-b 48s ease-in-out infinite alternate; }
+
+  #r-pause.rp-moonlook .rpd-halo-pale { animation: rpd-halo-pale-in 2.0s ease-in-out both; }
+  #r-pause.rp-moonlook .rpd-halo-blood { animation: rpd-in 1.45s .55s ease-out both, rpd-breathe 6.5s 2.2s ease-in-out infinite; }
+  #r-pause.rp-moonlook .rpd-astro { animation: rpd-in 1.2s .85s ease-out both, rpd-spin 320s linear infinite; }
+  #r-pause.rp-moonlook .rpd-moon { animation: rpd-moon-enter .75s cubic-bezier(.22, 1, .36, 1) both; }
+  #r-pause.rp-moonlook .rpd-umbra-mul { animation: rpd-umbra-sweep 1.6s .15s cubic-bezier(.42, .05, .24, 1) both; }
+  #r-pause.rp-moonlook .rpd-umbra-glow { animation: rpd-umbra-sweep 1.6s .15s cubic-bezier(.42, .05, .24, 1) both, rpd-in 1.2s .55s ease-out both; }
+
+  #r-pause.rp-moonlook .rpd-rv0 { animation: rpd-flow 1.15s 1.30s cubic-bezier(.45, 0, .35, 1) both; }
+  #r-pause.rp-moonlook .rpd-rv1 { animation: rpd-flow .95s 1.58s cubic-bezier(.45, 0, .35, 1) both; }
+  #r-pause.rp-moonlook .rpd-rv2 { animation: rpd-flow .90s 1.80s cubic-bezier(.45, 0, .35, 1) both; }
+  #r-pause.rp-moonlook .rpd-rv3 { animation: rpd-flow .85s 2.00s cubic-bezier(.45, 0, .35, 1) both; }
+  #r-pause.rp-moonlook .rpd-neck { animation: rpd-neck-in .35s 2.12s ease-out both; }
+  #r-pause.rp-moonlook .rpd-drop {
+    animation: rpd-swell .85s 2.15s cubic-bezier(.22, 1.15, .36, 1) both;
+    animation-timing-function: var(--rpd-spring);
+  }
+  #r-pause.rp-moonlook .rpd-hang { animation: rpd-hang 5.5s 3.05s ease-in-out infinite; }
+
+  #r-pause.rp-moonlook .rpd-date  { animation: rpd-rise .65s .70s cubic-bezier(.23, 1, .32, 1) both; }
+  #r-pause.rp-moonlook .rpd-title { animation: rpd-rise .75s .78s cubic-bezier(.23, 1, .32, 1) both; }
+  #r-pause.rp-moonlook .rpd-lead  { animation: rpd-rise .70s .90s cubic-bezier(.23, 1, .32, 1) both; }
+  #r-pause.rp-moonlook .rpd-meta  { animation: rpd-rise .70s 1.00s cubic-bezier(.23, 1, .32, 1) both; }
+  #r-pause.rp-moonlook .rpd-foot  { animation: rpd-rise .70s 1.10s cubic-bezier(.23, 1, .32, 1) both; }
+
+  /* Снятие паузы (1.5 с) */
+  #r-pause.rp-moonlook.rp-out :is(.rpd-date, .rpd-title, .rpd-lead, .rpd-meta, .rpd-foot) { animation: rpd-text-out .36s cubic-bezier(.4, 0, 1, 1) both; }
+  #r-pause.rp-moonlook.rp-out .rpd-title { animation-delay: .03s; }
+  #r-pause.rp-moonlook.rp-out .rpd-lead  { animation-delay: .06s; }
+  #r-pause.rp-moonlook.rp-out .rpd-meta  { animation-delay: .09s; }
+  #r-pause.rp-moonlook.rp-out .rpd-hang  { animation: none; }
+  #r-pause.rp-moonlook.rp-out .rpd-neck  { animation: rpd-out .1s ease-in both; }
+  #r-pause.rp-moonlook.rp-out .rpd-bead  { animation: rpd-bead-recoil .55s .06s ease-out both; }
+  #r-pause.rp-moonlook.rp-out .rpd-drop  { animation: rpd-fall .38s cubic-bezier(.55, 0, 1, .45) both; }
+  #r-pause.rp-moonlook.rp-out .rpd-ripple { animation: rpd-ripple-out .68s .32s cubic-bezier(.15, .65, .3, 1) both; }
+  #r-pause.rp-moonlook.rp-out .rpd-rv    { clip-path: none; animation: rpd-out .55s .18s ease-in both; }
+  #r-pause.rp-moonlook.rp-out .rpd-umbra-mul { animation: rpd-umbra-clear .82s .22s cubic-bezier(.45, 0, .35, 1) both; }
+  #r-pause.rp-moonlook.rp-out .rpd-umbra-glow { animation: rpd-umbra-clear .82s .22s cubic-bezier(.45, 0, .35, 1) both, rpd-out .55s .15s ease-in both; }
+  #r-pause.rp-moonlook.rp-out .rpd-halo-blood { animation: rpd-out .55s .15s ease-in both; }
+  #r-pause.rp-moonlook.rp-out .rpd-halo-pale { animation: rpd-in .4s .35s ease-out both, rpd-out .45s .95s ease-in both; }
+  #r-pause.rp-moonlook.rp-out .rpd-astro { animation: rpd-out .45s ease-in both; }
+  #r-pause.rp-moonlook.rp-out .rpd-moon  { animation: rpd-out .5s .92s ease-in both; }
+  #r-pause.rp-moonlook.rp-out .rpd-sky::after { animation: rpd-out .65s .25s ease-in both; }
+  #r-pause.rp-moonlook.rp-out :is(.rpd-sky, .rpd-stars, .rpd-clouds, .rpd-world) { animation: rpd-out .58s .88s ease-in both; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  #r-pause, #r-pause * { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  #r-pause:not(.rp-moonlook), #r-pause:not(.rp-moonlook) * { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  #r-pause.rp-moonlook { animation: rpd-in .24s ease-out both; }
+  #r-pause.rp-moonlook.rp-out { animation: rpd-out .22s ease-in both; }
 }

@@ -77,7 +77,7 @@ import { registerGeneration } from "./module/apps/diablerie.mjs";
 import { CoterieSheet, DomainSheet } from "./module/sheets/group-sheet.mjs";
 import { registerSpiritSheet } from "./module/sheets/spirit-sheet.mjs";
 import { registerCityMap, openCity, closeCity, toggleCity, cityMap } from "./module/ui/citymap.mjs";
-import { registerPause } from "./module/ui/pause.mjs";
+import { registerPause, refreshPause } from "./module/ui/pause.mjs";
 import { registerThemes } from "./module/ui/themes.mjs";
 import { registerDemonHooks } from "./module/apps/torment.mjs";
 import { registerSounds } from "./module/ui/sounds.mjs";
@@ -552,7 +552,7 @@ function registerSettings() {
     name: "VTM20.Settings.Reckoning.Name", hint: "VTM20.Settings.Reckoning.Hint",
     scope: "world", config: true, type: String, default: "ad",
     choices: { ad: "VTM20.Settings.Reckoning.ad", am: "VTM20.Settings.Reckoning.am" },
-    onChange: () => { for (const app of foundry.applications.instances.values()) if (app.rendered) app.render(); }
+    onChange: () => { for (const app of foundry.applications.instances.values()) if (app.rendered) app.render(); refreshPause(); }
   });
   game.settings.register(SYSTEM_ID, "era", {
     name: "VTM20.Settings.Era.Name", hint: "VTM20.Settings.Era.Hint",
@@ -561,7 +561,7 @@ function registerSettings() {
     onChange: v => {
       document.body.classList.toggle("r-era-dark-ages", v === "darkAges");
       for (const app of foundry.applications.instances.values()) if (app.document?.documentName === "Actor") app.render();
-      refreshCalendar(); paintClockBar(); renderHud();   // от эпохи зависят дата, подпись «год Свободы» и тема HUD
+      refreshCalendar(); paintClockBar(); renderHud(); refreshPause();   // от эпохи зависят дата, подпись «год Свободы», тема HUD и вид паузы
     }
   });
   // прежний переключатель «Контент из Dark Ages» — заменён настройкой «Редакции и источники»; хранится, чтобы перенести
