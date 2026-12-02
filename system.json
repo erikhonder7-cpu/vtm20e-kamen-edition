@@ -2,7 +2,7 @@
   "id": "vtm20e-kamen-edition",
   "title": "World of Darkness 20E \"Kamen&Shamil Edition\"",
   "description": "World of Darkness 20th Anniversary Edition for Foundry VTT v14 — seven game lines on one unified ruleset: Vampire: The Masquerade (V20 & Dark Ages), Werewolf: The Apocalypse (W20 & Dark Ages), Mage: The Ascension (M20), Wraith: The Oblivion (W20), Changeling: The Dreaming (C20), Demon: The Fallen, and Hunter: The Reckoning (plus Dark Ages: Inquisitor). Custom sheets, creation wizard, automated rolls, combat & HUD, NPC generator, interactive city map, court, chronicle clock, and full RU/EN support.",
-  "version": "6.1.0",
+  "version": "6.2.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
@@ -970,7 +970,7 @@
   "background": "systems/vtm20e-kamen-edition/assets/ui/background.png",
   "url": "https://github.com/erikhonder7-cpu/vtm20e-kamen-edition",
   "manifest": "https://github.com/erikhonder7-cpu/vtm20e-kamen-edition/releases/latest/download/system.json",
-  "download": "https://github.com/erikhonder7-cpu/vtm20e-kamen-edition/releases/download/v6.1.0/vtm20e-kamen-edition.zip",
+  "download": "https://github.com/erikhonder7-cpu/vtm20e-kamen-edition/releases/download/v6.2.0/vtm20e-kamen-edition.zip",
   "packFolders": [
     {
       "name": "Vampire: The Masquerade",
