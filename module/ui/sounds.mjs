@@ -8,6 +8,7 @@
 // Громкость — «Интерфейс» Foundry × своя настройка клиента; выключаются отдельной галочкой.
 
 import { SYSTEM_ID } from "../config.mjs";
+import { getNetworkProfile, fetchResilient, versionedUrl } from "../data/i18n-data.mjs";
 
 let ac = null;
 const context = () => game.audio?.interface?.context ?? (ac ??= new AudioContext());
@@ -62,10 +63,18 @@ function heart(c, out, gain, at = 0) {
   tone(c, out, { from: 54, to: 34, dur: .18, gain: gain * .75, at: at + .19, lp: 140 });
 }
 
-/** Записи: загрузка и разбор один раз на файл. */
+/** Записи: загрузка и разбор один раз на файл (с кэшем браузера и повтором при сетевом сбое). */
 const buffers = new Map();
 function load(c, file) {
-  if (!buffers.has(file)) buffers.set(file, fetch(`${BASE()}${file}.ogg`).then(r => r.arrayBuffer()).then(a => c.decodeAudioData(a)).catch(() => null));
+  if (!buffers.has(file)) {
+    const url = versionedUrl(`${BASE()}${file}.ogg`);
+    const p = fetchResilient(url, { cache: "force-cache", timeoutMs: 10000, retries: 1 })
+      .then(r => (r.ok ? r.arrayBuffer() : null))
+      .then(a => (a ? c.decodeAudioData(a) : null))
+      .catch(() => null)
+      .then(buf => { if (!buf) buffers.delete(file); return buf; });
+    buffers.set(file, p);
+  }
   return buffers.get(file);
 }
 /** Сыграть одну из записей files: громкость gain, задержка at (с), скорость rate (ниже — глуше), лёгкий разброс высоты (exact — без него). */
@@ -144,12 +153,31 @@ export function registerSounds() {
   });
 
   let ready = false;
-  // при загрузке мира листы и окна меняются пачкой — звучать начинаем чуть позже; записи и эхо готовим в простое
-  Hooks.once("ready", () => setTimeout(() => {
-    ready = true;
-    const idle = globalThis.requestIdleCallback ?? (f => setTimeout(f, 500));
-    idle(() => { try { if (!volume()) return; const c = context(); vault(c); for (const list of Object.values(F)) for (const f of list) load(c, f); } catch { /* позже */ } });
-  }, 3000));
+  // при загрузке мира листы и окна меняются пачкой — звучать начинаем чуть позже; записи и эхо готовим в простое.
+  // В режиме Radmin VPN не шлём 24 OGG-запроса залпом при входе: прогреваем только клик, остальные — по первому звуку.
+  Hooks.once("ready", () => {
+    const prof = getNetworkProfile();
+    const delay = prof.lazySounds ? Math.round(4500 + Math.random() * 4500) : 3000;
+    setTimeout(() => {
+      ready = true;
+      const idle = globalThis.requestIdleCallback ?? (f => setTimeout(f, 500));
+      idle(async () => {
+        try {
+          if (!volume()) return;
+          const c = context();
+          vault(c);
+          if (prof.lazySounds) {
+            await load(c, "click");
+            return;
+          }
+          const all = Object.values(F).flat();
+          for (let i = 0; i < all.length; i += 2) {
+            await Promise.all(all.slice(i, i + 2).map(f => load(c, f)));
+          }
+        } catch { /* позже */ }
+      });
+    }, delay);
+  });
 
   document.addEventListener("click", ev => { if (ready && ev.target.closest?.(BUTTONS)) playSound("click"); }, true);
 

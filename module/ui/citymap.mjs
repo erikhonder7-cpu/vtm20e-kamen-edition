@@ -22,6 +22,7 @@
 // передвигают перетаскиванием (владелец и ведущий), собирают в группы, прячут от игроков.
 
 import { SYSTEM_ID, SYSTEM_PATH, VTM20 } from "../config.mjs";
+import { isRadminMode, fetchResilient, versionedUrl } from "../data/i18n-data.mjs";
 import { getClock, clockRunning, setClockRunning, setClockRate, glideTo, advanceClock, sunTimes, realNow, MS_MIN, MS_DAY } from "../apps/calendar.mjs";
 import {
   whereIs, cityFlag, placeActor, leaderOf, followersOf, groupOf, joinGroup, leaveGroup, mapVisible, isHiddenOnMap, meters
@@ -175,7 +176,7 @@ function save({ world = game.user.isGM, own = true } = {}) {
     S.dirtyWorld = false; S.dirtyOwn = false;
     if (w && game.user.isGM) { S.echo = JSON.stringify(S.state); await game.settings.set(SYSTEM_ID, "cityMap", S.state); }
     if (o) await game.user.setFlag(SYSTEM_ID, "cityMarks", S.privates);
-  }, 250);
+  }, isRadminMode() ? 450 : 250);
 }
 
 async function loadIndex() {
@@ -186,10 +187,23 @@ async function loadIndex() {
 async function loadPresets() {
   await loadIndex();
   const id = city().preset;
-  if (id && !(id in S.presets)) {
+  if (id && !S.presets[id]) {
     const entry = S.presetIndex.find(c => c.id === id);
-    S.presets[id] = entry?.url ? await fetch(entry.url).then(r => r.json()).catch(() => null) : null;
-    S.metros[id] = entry?.metroUrl ? await fetch(entry.metroUrl).then(r => r.json()).catch(() => null) : null;
+    if (entry?.url) {
+      const data = await fetchResilient(entry.url, { cache: "force-cache", timeoutMs: 20000, retries: 3 })
+        .then(r => (r.ok ? r.json() : null)).catch(() => null);
+      // При сетевом сбое (обрыв Radmin VPN) не фиксируем null навечно, чтобы повторная попытка смогла докачать пресет!
+      if (data) S.presets[id] = data;
+    } else {
+      S.presets[id] = null;
+    }
+    if (entry?.metroUrl && !S.metros[id]) {
+      const metro = await fetchResilient(entry.metroUrl, { cache: "force-cache", timeoutMs: 20000, retries: 2 })
+        .then(r => (r.ok ? r.json() : null)).catch(() => null);
+      if (metro) S.metros[id] = metro;
+    } else if (!entry?.metroUrl) {
+      S.metros[id] = null;
+    }
   }
 }
 
@@ -474,15 +488,28 @@ async function loadLib() {
   if (!document.getElementById("r-maplibre-css")) {
     const style = document.createElement("style");
     style.id = "r-maplibre-css";
-    style.textContent = `@import url("${SYSTEM_PATH}/lib/maplibre/maplibre-gl.css") layer(compatibility);`;
+    style.textContent = `@import url("${versionedUrl(`${SYSTEM_PATH}/lib/maplibre/maplibre-gl.css`)}") layer(compatibility);`;
     document.head.appendChild(style);
   }
-  if (!window.maplibregl) await new Promise((ok, fail) => {
-    const s = document.createElement("script");
-    s.src = `${SYSTEM_PATH}/lib/maplibre/maplibre-gl.js`;
-    s.onload = ok; s.onerror = fail;
-    document.head.appendChild(s);
-  });
+  if (!window.maplibregl) {
+    const src = versionedUrl(`${SYSTEM_PATH}/lib/maplibre/maplibre-gl.js`);
+    let lastErr = null;
+    for (let attempt = 0; attempt < 3 && !window.maplibregl; attempt++) {
+      try {
+        await new Promise((ok, fail) => {
+          const s = document.createElement("script");
+          s.src = attempt === 0 ? src : `${src}${src.includes("?") ? "&" : "?"}r=${attempt}`;
+          s.onload = ok;
+          s.onerror = e => { s.remove(); fail(e); };
+          document.head.appendChild(s);
+        });
+      } catch (e) {
+        lastErr = e;
+        if (attempt < 2) await new Promise(r => setTimeout(r, 600 * (attempt + 1)));
+      }
+    }
+    if (!window.maplibregl) throw lastErr ?? new Error("maplibre-gl.js load failed");
+  }
   return (S.gl = window.maplibregl);
 }
 

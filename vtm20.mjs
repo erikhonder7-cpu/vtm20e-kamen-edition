@@ -7,6 +7,7 @@ import { registerGolconda } from "./module/apps/golconda.mjs";
 import { registerMageWeek, mageWeekTick, registerWonderLinks } from "./module/apps/mage-state.mjs";
 import { registerDataModels } from "./module/data/models.mjs";
 import { Codex } from "./module/data/codex.mjs";
+import { getNetworkProfile, idbHasDataKey, clearDataCache, getDataCacheStats } from "./module/data/i18n-data.mjs";
 import { VtMActor } from "./module/documents/actor.mjs";
 import { VtMItem } from "./module/documents/item.mjs";
 import { VtMActorSheet } from "./module/sheets/actor-sheet.mjs";
@@ -102,6 +103,7 @@ Hooks.once("init", () => {
     openLibrary, openNpcGenerator, openClans, openLoreSearch, myNight: () => import("./module/apps/night.mjs").then(x => x.myNight()), openAtlas: (line, key) => import("./module/apps/atlas.mjs").then(x => x.openAtlas(line, key)),
     openWorkshop: (actor, mode) => import("./module/apps/thaum-workshop.mjs").then(x => x.openWorkshop(actor, mode)), openBoons, openDowntime, openSessionXp, openSessionPanel, newSession: newSessionAll, openCourt, openWeb, openLineageTree, openCoterie, openChronicle, giveHandout, money: Money, openCity, closeCity, toggleCity, cityMap, packI18n: { load: initPackDict, translate: translatePackText },
     openSceneNexus, openCalendar, announceTime, getClock, getDate, stamp, clockBarData, nightPhase, moonPhase, republicanDate, longDate,
+    net: { profile: getNetworkProfile, clearCache: clearDataCache, stats: getDataCacheStats },
     apps: { SceneNexus, NightCalendar }
   };
 
@@ -319,13 +321,20 @@ Hooks.once("ready", async () => {
     } catch (e) { console.warn("VTM20 | связь жетонов", e); }
   }
   // старт ждёт только оглавление справочника и линии, которые в мире есть (Codex.worldLines: в мире одних вампиров — без
-  // оборотней, магов, призраков… ~4,7 МБ данных). Остальные линии и тексты сил и ритуалов (~4,7 МБ) догружаются фоном — в
-  // простое через пару секунд после входа, а не посреди загрузки мира (разбор JSON такого размера занимает основной поток).
-  // Кому они нужны раньше (лист, библиотека, мастер создания, эффект силы), тот сам ждёт Codex.load() / Codex.loadTexts()
+  // оборотней, магов, призраков… ~4,7 МБ данных). В режиме Radmin VPN (26.x / удалённый HTTP) не качаем неиспользуемые
+  // линейки в фоне при входе (они подгрузятся по требованию при открытии мастера/библиотеки и сохранятся в IndexedDB),
+  // а тексты сил и ритуалов прогреваем бережно со случайным разбросом, чтобы 5 игроков не забивали канал ведущего разом.
   await Codex.load({ texts: false, lines: Codex.worldLines() });
-  const idle = f => setTimeout(() => (window.requestIdleCallback ?? (g => setTimeout(g, 0)))(f, { timeout: 4000 }), 2500);
-  idle(() => Codex.load({ texts: false }).catch(e => console.error("VTM20 | догрузка линий справочника:", e))
-    .finally(() => idle(() => Codex.loadTexts().catch(e => console.error("VTM20 | догрузка текстов справочника:", e)))));
+  const netProf = getNetworkProfile();
+  const idle = (f, delay = 2500) => setTimeout(() => (window.requestIdleCallback ?? (g => setTimeout(g, 0)))(f, { timeout: 4000 }), delay);
+  if (netProf.deferUnusedLines) {
+    const textsCached = (await idbHasDataKey("base:disciplines-text")) && (await idbHasDataKey("base:rituals-text"));
+    const jitter = textsCached ? 1800 : (game.user.isGM ? 3500 : Math.round(6000 + Math.random() * 10000));
+    idle(() => Codex.loadTexts().catch(e => console.error("VTM20 | догрузка текстов справочника:", e)), jitter);
+  } else {
+    idle(() => Codex.load({ texts: false }).catch(e => console.error("VTM20 | догрузка линий справочника:", e))
+      .finally(() => idle(() => Codex.loadTexts().catch(e => console.error("VTM20 | догрузка текстов справочника:", e)))));
+  }
   // черты апокалиптической формы считаются по справочнику — пересчитать падших в форме, загруженных до него
   for (const a of game.actors.filter(x => x.type === "demon" && x.system.apocalyptic)) a.reset();
   // и Фера и метисы с уродствами: поправки их форм и уродств тоже из справочника
@@ -349,21 +358,25 @@ Hooks.once("ready", async () => {
  * четверть секунды. Делаем это заранее, по одному шаблону в простое браузера: загрузить, один раз прогнать вхолостую.
  */
 function warmTemplates() {
+  const netProf = getNetworkProfile();
   const idle = window.requestIdleCallback ? fn => window.requestIdleCallback(fn, { timeout: 3000 }) : fn => setTimeout(fn, 250);
   const files = [
     ...["tabs", "header", "vitals", "traits", "disciplines", "effects", "advantages", "gear", "bio", "foot", "gate",
       { vampire: [], ghoul: [], mortal: [], hunter: ["edges"], mage: ["spheres"], werewolf: ["gifts"], demon: ["lores"], wraith: ["arcanoi"], changeling: ["arts"] }]
       .flatMap(x => typeof x === "string" ? [x] : [...new Set(game.actors.map(a => a.type))].flatMap(type => x[type] ?? [])).map(f => `templates/actor/${f}.hbs`),
-    "templates/dice/roll-dialog.hbs", "templates/chat/roll-card.hbs", "templates/apps/creator.hbs", "templates/apps/library.hbs"
+    "templates/dice/roll-dialog.hbs", "templates/chat/roll-card.hbs",
+    ...(netProf.radmin ? [] : ["templates/apps/creator.hbs", "templates/apps/library.hbs"])
   ];
   const dry = fn => { try { fn({}, { allowProtoMethodsByDefault: true, allowProtoPropertiesByDefault: true }); } catch (e) { /* пустой контекст — шаблону нечего рисовать */ } };
   const step = async () => {
     const f = files.shift();
     if (!f) { for (const p of ["rDots", "rPower"]) { const fn = Handlebars.partials[p]; if (typeof fn === "function") dry(fn); } return; }
     try { dry(await foundry.applications.handlebars.getTemplate(`${SYSTEM_PATH}/${f}`)); } catch (e) { /* шаблона нет — откроется как обычно */ }
-    idle(step);
+    if (netProf.radmin) setTimeout(() => idle(step), 120);
+    else idle(step);
   };
-  setTimeout(() => idle(step), 2500);
+  const startDelay = netProf.radmin ? Math.round(5000 + Math.random() * 6000) : 2500;
+  setTimeout(() => idle(step), startDelay);
 }
 
 /* ── Нексус: перенос токенов через флаги User ──────────────────────────── */
@@ -668,6 +681,15 @@ function registerSettings() {
     name: "VTM20.Settings.UiSkin.Name", hint: "VTM20.Settings.UiSkin.Hint",
     scope: "client", config: true, type: Boolean, default: true,
     onChange: v => document.body.classList.toggle("r-skin", !!v)
+  });
+  game.settings.register(SYSTEM_ID, "networkMode", {
+    name: "VTM20.Settings.NetworkMode.Name", hint: "VTM20.Settings.NetworkMode.Hint",
+    scope: "client", config: true, type: String, default: "auto",
+    choices: {
+      auto: "VTM20.Settings.NetworkMode.auto",
+      radmin: "VTM20.Settings.NetworkMode.radmin",
+      normal: "VTM20.Settings.NetworkMode.normal"
+    }
   });
 }
 

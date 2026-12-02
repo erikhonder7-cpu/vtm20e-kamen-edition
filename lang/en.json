@@ -4455,6 +4455,13 @@
         "Name": "Interface sound volume",
         "Hint": "A share of the “Interface” volume in Foundry's sound settings."
       },
+      "NetworkMode": {
+        "Name": "Network mode (Radmin VPN)",
+        "Hint": "Optimizations for Radmin VPN (26.x.x.x) and plain HTTP connections: persistent IndexedDB cache for system data, max 3 concurrent HTTP/1.1 requests, automatic retries on packet drops, and no background download of unused game lines or audio bursts on join.",
+        "auto": "Auto (detect Radmin VPN / remote HTTP)",
+        "radmin": "Radmin VPN / low-bandwidth",
+        "normal": "Local / fast connection"
+      },
       "LivingGods": {
         "Name": "Age of the Living Gods content (fan-made)",
         "Hint": "The fan supplement Vampire: Age of the Living Gods: the Mortis Discipline, its Paths, Abilities and Status Backgrounds. Hidden by default; when enabled it shows in any era, both V20 and Dark Ages."

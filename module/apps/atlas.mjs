@@ -11,6 +11,7 @@
 
 import { SYSTEM_PATH, VTM20 } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
+import { fetchJsonCached } from "../data/i18n-data.mjs";
 import { applyGlossary } from "../ui/glossary.mjs";
 import { cardTools } from "../ui/atlas-links.mjs";
 import { M, mageGlyphSrc, subLabel, factionGlyph } from "./mage.mjs";
@@ -305,8 +306,8 @@ function ghoulGroups() {
 
 /** Правила гулей (Ghouls & Revenants) и глава «Богатыри» (хоумрул) — только для справочника, в Codex не грузятся. */
 async function loadGhoulRules() {
-  if (!Codex.ghoulRules) Codex.ghoulRules = await fetch(`${SYSTEM_PATH}/data/rules-ghouls.json`).then(r => r.json()).catch(() => []);
-  if (!Codex.bogatyrRules) Codex.bogatyrRules = await fetch(`${SYSTEM_PATH}/data/rules-homerules.json`).then(r => r.json())
+  if (!Codex.ghoulRules) Codex.ghoulRules = await fetchJsonCached("data/rules-ghouls.json", { cacheKey: "base:rules-ghouls" }).catch(() => []);
+  if (!Codex.bogatyrRules) Codex.bogatyrRules = await fetchJsonCached("data/rules-homerules.json", { cacheKey: "base:rules-homerules" })
     .then(list => list.find(c => c.key === "12") ?? null).catch(() => null);
 }
 

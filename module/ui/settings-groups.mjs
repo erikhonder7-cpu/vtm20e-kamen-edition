@@ -10,7 +10,7 @@ const GROUPS = [
   ["city", ["latitude", "longitude", "utcOffset", "dawnWarnings", "cityMapEnabled", "nexusNav", "huntersAlert"]],
   ["combat", ["combatInitEachTurn", "combatInitFixed", "combatDeclare"]],
   ["rules", ["horridForm", "bogatyri", "tormentRule", "exorcismRule", "hunterGrowth", "hunterSacrifice", "hunterFreeform", "hunterEdgeCost", "hunterFifth", "koldunRoll", "koldunOutside", "krainaPaths"]],
-  ["ui", ["sheetTheme", "uiSkin", "hud", "pauseLook", "uiSounds", "uiSoundVolume"]]
+  ["ui", ["sheetTheme", "uiSkin", "hud", "pauseLook", "uiSounds", "uiSoundVolume", "networkMode"]]
 ];
 
 const head = key => {

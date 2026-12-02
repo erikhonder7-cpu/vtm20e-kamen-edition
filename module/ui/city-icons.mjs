@@ -3,6 +3,7 @@
 // Вынесено из citymap.mjs; состояние карты — city-state.mjs.
 
 import { SYSTEM_PATH } from "../config.mjs";
+import { getNetworkProfile, fetchResilient, versionedUrl } from "../data/i18n-data.mjs";
 import { CITY_CATEGORIES, catOf, CITY_KINDS, SEAL_SVG, WAX } from "./city-kinds.mjs";
 import { revolution } from "./city-style.mjs";
 import { sealURL, extSeal, drawSeal } from "./city-seals.mjs";
@@ -10,15 +11,25 @@ import { EXT } from "./city-ext.mjs";
 
 export const iconOk = {};
 
-/** Эмблема (SVG одним путём) цветом кости — картинка для холста. */
+const emblemCache = new Map();
+
+/** Эмблема (SVG одним путём) цветом кости — картинка для холста (с кэшем и повторами при обрывах Radmin VPN). */
 export async function emblem(key) {
-  const url = EXT.placeKinds[key]?.svg ?? EXT.catSvg?.[key] ?? `${SYSTEM_PATH}/assets/icons/city/${key}.svg`;   // эмблемы видов мест модулей — из модуля
-  const txt = await fetch(url).then(r => r.ok ? r.text() : "").catch(() => "");
-  if (!txt) return null;
-  const img = new Image();
-  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(txt.replace(/<path /g, '<path fill="#f3e7cd" '))}`;
-  try { await img.decode(); } catch (e) { return null; }
-  return img;
+  if (emblemCache.has(key)) return emblemCache.get(key);
+  const rawUrl = EXT.placeKinds[key]?.svg ?? EXT.catSvg?.[key] ?? `${SYSTEM_PATH}/assets/icons/city/${key}.svg`;   // эмблемы видов мест модулей — из модуля
+  const url = versionedUrl(rawUrl);
+  const p = fetchResilient(url, { cache: "force-cache", timeoutMs: 12000, retries: 2 })
+    .then(r => (r.ok ? r.text() : ""))
+    .catch(() => "")
+    .then(async txt => {
+      if (!txt) { emblemCache.delete(key); return null; }
+      const img = new Image();
+      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(txt.replace(/<path /g, '<path fill="#f3e7cd" '))}`;
+      try { await img.decode(); } catch { emblemCache.delete(key); return null; }
+      return img;
+    });
+  emblemCache.set(key, p);
+  return p;
 }
 
 /** Значки мест: в эпоху Революции — эмблемы на сургуче, иначе — глиф Font Awesome в тёмном круге цвета категории. */
@@ -34,6 +45,14 @@ export async function buildIcons() {
     ...Object.entries(CITY_KINDS).map(([k, [icon, cat]]) => [`k-${k}`, k, icon, catOf(cat).color, catOf(cat).icon, cat])
   ];
   const sealed = revolution() || EXT.sealed.some(f => f());
+  // Параллельная предзагрузка SVG-эмблем порциями (3 на Radmin VPN / 6 локально) вместо 20+ последовательных RTT!
+  if (sealed) {
+    const svgKeys = [...new Set(all.map(([, svg]) => svg).filter(svg => !/^f-/.test(svg) && SEAL_SVG.has(svg)))];
+    const batchSize = getNetworkProfile().radmin ? 3 : 6;
+    for (let i = 0; i < svgKeys.length; i += batchSize) {
+      await Promise.all(svgKeys.slice(i, i + batchSize).map(k => emblem(k)));
+    }
+  }
   for (let [k, svg, icon, color, fallback, cat] of all) {
     // штабы фракций — печати мастера (assets/factions/seal-*.webp, tools/build_faction_seals.py)
     const fac = sealed && /^f-/.test(svg) ? await extSeal(svg.slice(2)) : null;

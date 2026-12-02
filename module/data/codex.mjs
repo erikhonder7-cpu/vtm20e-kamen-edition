@@ -4,7 +4,7 @@
 // tools/build_data.py из книг (books/Мир Тьмы), здесь — только загрузка и поиск.
 
 import { VTM20, SYSTEM_PATH, SYSTEM_ID } from "../config.mjs";
-import { isEn, fetchData, fetchEnMap, setModEnMap, setGlossaryEn } from "./i18n-data.mjs";
+import { isEn, fetchData, fetchEnMap, setModEnMap, setGlossaryEn, isRadminMode } from "./i18n-data.mjs";
 import { mergeTexts } from "./text-split.mjs";
 import { zuloOn } from "./zulo.mjs";
 import { bogatyrOn } from "./bogatyr.mjs";
@@ -209,7 +209,14 @@ export const Codex = {
     if (this.textsReady) return this;
     this._texts ??= (async () => {
       await this.load({ texts: false, lines: [] });       // текстам нужно только ядро
-      const [d, r] = await Promise.all(["disciplines", "rituals"].map(f => fetchData(`${f}-text`)));
+      let d, r;
+      if (isRadminMode()) {
+        // По Radmin VPN качаем два крупных файла текстов (1.9 + 2.8 МБ) по одному, чтобы не забивать канал ведущего
+        d = await fetchData("disciplines-text");
+        r = await fetchData("rituals-text");
+      } else {
+        [d, r] = await Promise.all(["disciplines", "rituals"].map(f => fetchData(`${f}-text`)));
+      }
       mergeTexts("disciplines", this.disciplines, d);
       mergeTexts("rituals", this.rituals, r);
       this._daThaum();                    // тексты вернули прежние карточки путей Тауматургии V20 DA — снова заменить

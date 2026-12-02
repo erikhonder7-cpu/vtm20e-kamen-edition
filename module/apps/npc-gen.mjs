@@ -12,6 +12,7 @@ import { W as WR } from "./wraith.mjs";
 import { C as CL } from "./changeling.mjs";
 import { VTM20, SYSTEM_PATH, SYSTEM_ID } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
+import { fetchJsonCached } from "../data/i18n-data.mjs";
 import { WEAPON_PRESETS, ARMOR_PRESETS } from "../data/equipment.mjs";
 import { LibraryItems } from "./library.mjs";
 import { weaponIcon, armorIcon } from "../data/icons.mjs";
@@ -41,7 +42,7 @@ const norm = x => String(x ?? "").toLowerCase().replace(/ё/g, "е");
 
 let DATA = null;
 async function data() {
-  DATA ??= await fetch(`${SYSTEM_PATH}/data/npc.json`).then(r => r.json());
+  DATA ??= await fetchJsonCached("data/npc.json", { cacheKey: "base:npc" });
   return DATA;
 }
 /** Звери справочника (Анимализм, Зов) и создание по статблоку (apps/target-powers.mjs). */
