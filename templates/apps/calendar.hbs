@@ -31,13 +31,25 @@
   {{#if tabFlow}}
   <div class="r-cal-sec">
     <div class="r-cal-lbl">{{localize "VTM20.Calendar.SetDateTime"}}</div>
+    {{#if annoMundi}}
+    {{!-- византийская эра: прямой ввод юлианского числа, месяца (от сентября к августу) и года от сотворения мира --}}
+    <div class="r-cal-set r-cal-am">
+      <input type="number" name="amDay" value="{{amDay}}" min="1" max="{{amMaxDay}}" class="r-cal-am-day" aria-label="{{localize 'VTM20.Calendar.DayLabel'}}">
+      <select name="amMonth" class="r-cal-am-mon" aria-label="{{localize 'VTM20.Calendar.MonthLabel'}}">
+        {{#each amMonths as |m|}}<option value="{{m.value}}" {{#if m.selected}}selected{{/if}}>{{m.label}}</option>{{/each}}
+      </select>
+      <input type="number" name="amYear" value="{{amYear}}" min="1" max="9999" class="r-cal-am-year" aria-label="{{localize 'VTM20.Calendar.YearLabel'}}">
+      <input type="time" name="time" value="{{timeInput}}" class="r-cal-am-time">
+      <button type="submit" class="r-cal-ok" title="{{localize 'VTM20.Common.Apply'}}"><i class="fa-solid fa-check"></i></button>
+    </div>
+    <p class="r-note" data-cal-am-preview>{{annoMundiHint}}</p>
+    {{else}}
     <div class="r-cal-set">
       <input type="date" name="date" value="{{dateInput}}">
       <input type="time" name="time" value="{{timeInput}}">
       <button type="submit" class="r-cal-ok" title="{{localize 'VTM20.Common.Apply'}}"><i class="fa-solid fa-check"></i></button>
     </div>
-    {{!-- от сотворения мира: поле — по григорианскому календарю, подпись даты — юлианская (apps/calendar.mjs → longDate) --}}
-    {{#if annoMundi}}<p class="r-note">{{localize "VTM20.Calendar.AnnoMundiInput" date=annoMundiNow}}</p>{{/if}}
+    {{/if}}
   </div>
 
   <div class="r-cal-sec">

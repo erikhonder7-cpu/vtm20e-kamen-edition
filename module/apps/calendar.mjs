@@ -182,22 +182,57 @@ export function julianDate(d) {
   const c = jdn + 32082, dd = Math.floor((4 * c + 3) / 1461), e = c - Math.floor(1461 * dd / 4), mm = Math.floor((5 * e + 2) / 153);
   return { year: dd - 4800 + Math.floor(mm / 10), month: mm + 2 - 12 * Math.floor(mm / 10), day: e - Math.floor((153 * mm + 2) / 5) + 1 };
 }
+/** Число дней в юлианском месяце (month 0–11; в юлианском календаре високосен каждый 4-й год). */
+export function julianDaysInMonth(year, month) {
+  if (month === 1) return ((year % 4) + 4) % 4 === 0 ? 29 : 28;
+  return [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month] ?? 31;
+}
+/** Перевод юлианской даты ({ year, month (0–11), day }) в григорианскую — обратная пара к julianDate. */
+export function julianToGregorian(year, month, day) {
+  const m0 = Math.min(11, Math.max(0, Math.trunc(Number(month) || 0)));
+  const y0 = Math.trunc(Number(year) || 0);
+  const d0 = Math.min(julianDaysInMonth(y0, m0), Math.max(1, Math.trunc(Number(day) || 1)));
+  const m1 = m0 + 1;
+  const a = Math.floor((14 - m1) / 12), y = y0 + 4800 - a, m = m1 + 12 * a - 3;
+  const jdn = d0 + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+  const f = jdn + 32044, g = Math.floor((4 * f + 3) / 146097), h = f - Math.floor(146097 * g / 4);
+  const i = Math.floor((4 * h + 3) / 1461), k = h - Math.floor(1461 * i / 4), l = Math.floor((5 * k + 2) / 153);
+  return { year: 100 * g + i - 4800 + Math.floor(l / 10), month: l + 2 - 12 * Math.floor(l / 10), day: k - Math.floor((153 * l + 2) / 5) + 1 };
+}
+/**
+ * Дата часов (григорианский Date) из византийской даты от сотворения мира:
+ * amYear — год от С. М. (новый год с 1 сентября), julMonth (0–11) и julDay — юлианские месяц и число.
+ */
+export function fromByzantineDate(amYear, julMonth, julDay, h = 0, min = 0) {
+  const m = Math.min(11, Math.max(0, Math.trunc(Number(julMonth) || 0)));
+  const jYear = Math.trunc(Number(amYear) || 7001) - 5508 - (m >= 8 ? 1 : 0);
+  const g = julianToGregorian(jYear, m, julDay);
+  const dt = new Date(2000, 0, 1, h, min);
+  dt.setFullYear(g.year, g.month, g.day);
+  return dt;
+}
 /** Год хроники в выбранном летоисчислении: от сотворения мира — по юлианской дате, новый год с 1 сентября. */
 export function chronicleYear(d) {
   if (reckoning() !== "am") return d.getFullYear();
   const j = julianDate(d);
   return j.year + 5508 + (j.month >= 8 ? 1 : 0);
 }
+/** Число и месяц с учётом летоисчисления (в византийской эре — юлианские). */
+export function dayMonth(d, month = "long") {
+  if (reckoning() === "am") {
+    const j = julianDate(d);
+    return new Date(2000, j.month, j.day).toLocaleDateString(game.i18n.lang, { day: "numeric", month });
+  }
+  return d.toLocaleDateString(game.i18n.lang, { day: "numeric", month });
+}
 export function longDate(d) {
   if (reckoning() === "am") {
-    // византийская эра — по юлианскому календарю: число и месяц юлианские (подпись месяца — через любой год)
-    const j = julianDate(d), dm = new Date(2000, j.month, j.day).toLocaleDateString(game.i18n.lang, { day: "numeric", month: "long" });
-    return game.i18n.format("VTM20.Calendar.AnnoMundi", { date: dm, year: chronicleYear(d) });
+    return game.i18n.format("VTM20.Calendar.AnnoMundi", { date: dayMonth(d, "long"), year: chronicleYear(d) });
   }
   return d.toLocaleDateString(game.i18n.lang, { day: "numeric", month: "long", year: "numeric" });
 }
 export function shortDate(d) {
-  return d.toLocaleDateString(game.i18n.lang, { day: "numeric", month: "short" });
+  return dayMonth(d, "short");
 }
 export function weekday(d) { return d.toLocaleDateString(game.i18n.lang, { weekday: "long" }); }
 export function stamp(ms = getClock()) { const d = new Date(ms); return `${longDate(d)} · ${hhmm(d)}`; }
@@ -519,6 +554,17 @@ const RATES = [1, 10, 60, 300];
 const ADVANCES = [[-MS_HOUR, "−1", "Hours"], [10 * MS_MIN, "+10", "Minutes"], [30 * MS_MIN, "+30", "Minutes"], [MS_HOUR, "+1", "Hours"],
   [3 * MS_HOUR, "+3", "Hours"], [MS_DAY, "+1", "Days"], [7 * MS_DAY, "+7", "Days"]];
 const advances = () => ADVANCES.map(([ms, n, unit]) => ({ ms, label: `${n} ${game.i18n.localize(`VTM20.Calendar.${unit}`)}` }));
+/** Месяцы византийского года в порядке от Новолетия (1 сентября → 31 августа). */
+const BYZANTINE_MONTHS = [8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7];
+const byzantineMonthLabel = m => new Date(2000, m, 1)
+  .toLocaleDateString(game.i18n.lang, { day: "numeric", month: "long" })
+  .replace(/^\d+\s*|\s*\d+$/g, "").trim();
+function byzantineInputHint(d) {
+  const j = julianDate(d);
+  const julDm = new Date(2000, j.month, j.day).toLocaleDateString(game.i18n.lang, { day: "numeric", month: "long" });
+  const greg = d.toLocaleDateString(game.i18n.lang, { day: "numeric", month: "short", year: "numeric" });
+  return game.i18n.format("VTM20.Calendar.AnnoMundiInput", { julian: `${julDm} ${j.year}`, gregorian: greg });
+}
 
 export class NightCalendar extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
@@ -551,9 +597,14 @@ export class NightCalendar extends HandlebarsApplicationMixin(ApplicationV2) {
   async _prepareContext() {
     const d = getDate(), ms = getClock();
     const c = clockBarData();
+    const am = reckoning() === "am", j = am ? julianDate(d) : null;
     return {
       dateInput: ymd(d), timeInput: hhmm(d),
-      annoMundi: reckoning() === "am", annoMundiNow: longDate(d),
+      annoMundi: am, annoMundiNow: longDate(d),
+      annoMundiHint: am ? byzantineInputHint(d) : "",
+      amDay: j?.day ?? 1, amYear: am ? chronicleYear(d) : 0,
+      amMaxDay: j ? julianDaysInMonth(j.year, j.month) : 31,
+      amMonths: am ? BYZANTINE_MONTHS.map(m => ({ value: m, label: byzantineMonthLabel(m), selected: m === j.month })) : [],
       ...c,
       sunrise: hhmm(new Date(c.phase.sunrise)), sunset: hhmm(new Date(c.phase.sunset)),
       advances: advances(),
@@ -577,6 +628,30 @@ export class NightCalendar extends HandlebarsApplicationMixin(ApplicationV2) {
     // Календарь и часы открываются щелчком по всему полю, а не только по крошечному значку.
     for (const i of this.element.querySelectorAll(".r-cal-set input[type=date], .r-cal-set input[type=time]"))
       i.addEventListener("click", () => { try { i.showPicker(); } catch {} });
+    // Византийская дата: живой пересчёт максимума дней (високосный февраль) и подсказки от Р. Х. до нажатия «Применить».
+    const amRow = this.element.querySelector(".r-cal-am");
+    if (amRow) {
+      const dayEl = amRow.querySelector("input[name=amDay]");
+      const monEl = amRow.querySelector("select[name=amMonth]");
+      const yrEl = amRow.querySelector("input[name=amYear]");
+      const noteEl = this.element.querySelector("[data-cal-am-preview]");
+      const syncAm = () => {
+        const y = Number(yrEl?.value), m = Number(monEl?.value), day = Number(dayEl?.value);
+        if (!Number.isFinite(y) || y < 1 || !Number.isFinite(m)) return;
+        const jYear = Math.trunc(y) - 5508 - (m >= 8 ? 1 : 0);
+        const maxD = julianDaysInMonth(jYear, m);
+        if (dayEl) {
+          dayEl.max = String(maxD);
+          if (Number.isFinite(day) && day > maxD) dayEl.value = String(maxD);
+        }
+        const safeDay = Math.min(maxD, Math.max(1, Math.trunc(Number(dayEl?.value) || 1)));
+        if (noteEl) noteEl.textContent = byzantineInputHint(fromByzantineDate(y, m, safeDay));
+      };
+      for (const el of [dayEl, monEl, yrEl]) {
+        el?.addEventListener("input", syncAm);
+        el?.addEventListener("change", syncAm);
+      }
+    }
     // заметка к ночи сохраняется, когда ведущий уходит из поля
     for (const t of this.element.querySelectorAll("textarea[data-night]"))
       t.addEventListener("change", () => setNightNote(Number(t.dataset.night), t.value));
@@ -605,10 +680,17 @@ export class NightCalendar extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #onSubmit(event, form, formData) {
     const o = formData.object;
-    if (o.date) {
+    const [h, m] = String(o.time || "21:00").split(":").map(Number);
+    let t = null;
+    if (o.amYear !== undefined && o.amYear !== null && o.amYear !== "" && o.amMonth !== undefined && o.amDay !== undefined) {
+      t = fromByzantineDate(Number(o.amYear), Number(o.amMonth), Number(o.amDay), h, m).getTime();
+    } else if (o.date) {
       const [Y, M, D] = String(o.date).split("-").map(Number);
-      const [h, m] = String(o.time || "21:00").split(":").map(Number);
-      const t = new Date(Y, M - 1, D, h, m).getTime();
+      const dt = new Date(2000, 0, 1, h, m);
+      dt.setFullYear(Y, M - 1, D);
+      t = dt.getTime();
+    }
+    if (Number.isFinite(t)) {
       await setClock(t);
       // дата раньше начала хроники (например, хроника Тёмных веков в мире, где началом стоит 1789 год) — хроника начинается
       // с этой ночи, иначе номер ночи уходит в минус
@@ -680,7 +762,8 @@ export function refreshCalendar({ force = false } = {}) {
   if (!app?.rendered) return;
   const root = app.element;
   const busy = root?.contains(document.activeElement) && document.activeElement?.matches("input, select, textarea")
-    || [...(root?.querySelectorAll("input, textarea") ?? [])].some(i => i.value !== i.defaultValue);
+    || [...(root?.querySelectorAll("input, textarea") ?? [])].some(i => i.value !== i.defaultValue)
+    || [...(root?.querySelectorAll("select") ?? [])].some(s => [...s.options].some(o => o.selected !== o.defaultSelected));
   if (busy && !force) app._paintClock();
   else app.render();
 }

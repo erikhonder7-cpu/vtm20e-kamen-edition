@@ -134,7 +134,7 @@ export async function applyPath(message, state, x, tp, target, n, flags, api) {
     : ["scene", "manual"].includes(code) ? null : untilOf(code, now, api);
   if (!f.mode) f.mode = until ? "timed" : code === "manual" ? "manual" : "scene";
   if (until) f.until = until;
-  const durText = until ? t("DurUntil", { at: new Date(until).toLocaleDateString(game.i18n.lang, { day: "numeric", month: "long" }) }) : t(`Dur.${code === "manual" ? "forever" : "scene"}`);
+  const durText = until ? t("DurUntil", { at: api.dayMonth(new Date(until)) }) : t(`Dur.${code === "manual" ? "forever" : "scene"}`);
   await target.createEmbeddedDocuments("ActiveEffect", [{ name, img: Codex.disciplineIcon(disc), description: `<p>${esc(desc)}</p>`,
     ...(fx.statuses ? { statuses: fx.statuses } : {}), flags: { [SYSTEM_ID]: f } }]);
   // Марионетка: и самому тауматургу +2 к сложности своих действий

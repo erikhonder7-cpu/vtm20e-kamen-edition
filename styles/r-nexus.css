@@ -191,8 +191,12 @@ body.r-nav-off #scene-navigation { display: none !important; }
 .r-cal-sec-last { border-bottom: 0; padding-bottom: 14px; }
 .r-cal-lbl { display: flex; align-items: center; margin-bottom: 7px; font-family: var(--nx-caps); font-size: 12.5px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--nx-bone-2); }
 .r-cal-set { display: flex; align-items: stretch; gap: 6px; }
-.r-cal-set input { flex: 1 1 auto; }
-.r-cal-set input[type=date], .r-cal-set input[type=time] { color-scheme: dark; cursor: pointer; }
+.r-cal-set input, .r-cal-set select { flex: 1 1 auto; min-width: 0; }
+.r-cal-set input[type=date], .r-cal-set input[type=time], .r-cal-set select { color-scheme: dark; cursor: pointer; }
+.r-cal-set.r-cal-am .r-cal-am-day { flex: 0 0 50px; text-align: center; }
+.r-cal-set.r-cal-am .r-cal-am-mon { flex: 1 1 112px; }
+.r-cal-set.r-cal-am .r-cal-am-year { flex: 0 0 68px; text-align: center; }
+.r-cal-set.r-cal-am .r-cal-am-time { flex: 0 0 78px; }
 .r-cal-set input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .8; }
 .r-cal-set label { flex: 0 0 auto; align-self: center; font-family: var(--nx-caps); font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--nx-muted); }
 .r-cal-lat input { flex: 1 1 60px; min-width: 0; }
