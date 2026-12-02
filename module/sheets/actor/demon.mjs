@@ -71,8 +71,8 @@ function onThrallOpen(event, target) {
   const x = this.actor.system.thralls?.[Number(target.closest("[data-index]")?.dataset.index)];
   return thrallState(x ?? {}).actor?.sheet.render({ force: true });
 }
-/** Привязанный к Земле (Earthbound): Тёмные Знания и ритуалы Привязанных без Муки, свой опыт. */
-function onToggleEarthbound() { return this.actor.update({ "system.earthbound": !this.actor.system.earthbound }); }
+/** Привязанный к Земле (Earthbound): Тёмные Знания и ритуалы Привязанных без Муки, свой опыт. В Тёмных веках не снимается. */
+function onToggleEarthbound() { if (VTM20.isDarkAges()) return; return this.actor.update({ "system.earthbound": !this.actor.system.earthbound }); }
 function onHouseAtlas() { return openHouses(this.actor.system.house); }
 function onTormentSin() { return virtuePrompt(this.actor, "sin"); }
 function onThrallSin() { return thrallSin(this.actor); }

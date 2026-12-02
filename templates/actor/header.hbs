@@ -20,7 +20,7 @@
         {{else if isDemon}}<span class="r-seal-num r-seal-icon r-seal-glyph">{{#if sigil.sym}}{{rSym sigil.sym}}{{else}}<i class="fa-solid fa-fire-flame-curved"></i>{{/if}}</span><span class="r-seal-cap {{#if house}}{{#if (gt house.name.length 11)}}is-long{{/if}}{{/if}}">{{#if house}}{{house.name}}{{else}}{{typeLabel}}{{/if}}</span>
         {{else if mageSeal}}<span class="r-seal-num r-seal-icon r-seal-glyph">{{rSym mageSeal.sym "r-mg"}}</span><span class="r-seal-cap">{{mageSeal.label}}</span>
         {{else if isWraith}}<span class="r-seal-num r-seal-icon r-seal-glyph">{{#if wraithInfo.legionSym}}{{rSym wraithInfo.legionSym "r-wrg"}}{{else}}<i class="fa-solid {{#if spectre}}fa-skull{{else}}fa-ghost{{/if}}"></i>{{/if}}</span><span class="r-seal-cap">{{#if wraithInfo.legion}}{{wraithInfo.legion.name}}{{else}}{{typeLabel}}{{/if}}</span>
-        {{else if isChangeling}}<span class="r-seal-num r-seal-icon"><i class="fa-solid fa-wand-sparkles"></i></span><span class="r-seal-cap {{#if changelingInfo.kith}}{{#if (gt changelingInfo.kith.name.length 11)}}is-long{{/if}}{{/if}}">{{#if changelingInfo.kith}}{{changelingInfo.kith.name}}{{else}}{{typeLabel}}{{/if}}</span>
+        {{else if isChangeling}}<span class="r-seal-num r-seal-icon {{#if daf.courtSym}}r-seal-glyph{{/if}}">{{#if daf.courtSym}}{{rSym daf.courtSym}}{{else}}<i class="fa-solid {{#if daf}}fa-sun-plant-wilt{{else}}fa-wand-sparkles{{/if}}"></i>{{/if}}</span><span class="r-seal-cap {{#if daf.court}}{{#if (gt daf.court.name.length 11)}}is-long{{/if}}{{else if changelingInfo.kith}}{{#if (gt changelingInfo.kith.name.length 11)}}is-long{{/if}}{{/if}}">{{#if daf}}{{#if daf.court}}{{daf.court.name}}{{else if daf.origin}}{{daf.origin.name}}{{else}}{{typeLabel}}{{/if}}{{else if changelingInfo.kith}}{{changelingInfo.kith.name}}{{else}}{{typeLabel}}{{/if}}</span>
         {{else if werewolfSeal}}<span class="r-seal-num r-seal-icon r-seal-glyph">{{rSym werewolfSeal.sym "r-wg"}}</span><span class="r-seal-cap">{{werewolfSeal.label}}</span>
         {{else if isInquisitor}}<span class="r-seal-num r-seal-icon"><i class="fa-solid fa-cross"></i></span><span class="r-seal-cap {{#if inqInfo.order}}{{#if (gt inqInfo.order.name.length 11)}}is-long{{/if}}{{/if}}">{{#if inqInfo.order}}{{inqInfo.order.name}}{{else}}{{typeLabel}}{{/if}}</span>
         {{else if isCreature}}<span class="r-seal-num r-seal-icon"><i class="fa-solid fa-paw"></i></span><span class="r-seal-cap">{{typeLabel}}</span>
@@ -37,7 +37,7 @@
         {{#if house}}<i class="r-kicker-dia"></i><em class="r-kicker-nick is-link" data-action="houseAtlas" data-tooltip="{{localize 'VTM20.Demon.AtlasOpen'}}">«{{house.akkadian}}»</em>{{/if}}
         {{#if sectSym}}<i class="r-kicker-dia"></i>{{rSym sectSym "r-sym-inline"}}{{/if}}
         {{#if courtOffice}}<i class="r-kicker-dia"></i><em class="r-kicker-nick r-kicker-court is-link {{#if courtOffice.off}}is-off{{/if}}" data-action="openCourtSeat" data-seat="{{courtOffice.seat}}" data-tooltip="{{localize 'VTM20.Court.OnSheet'}}"><i class="fa-solid fa-crown"></i> {{courtOffice.title}}, {{courtOffice.seatName}}</em>{{#if courtMore}}<em class="r-kicker-nick r-kicker-court is-link" data-action="openCourtSeat" data-seat="{{courtMore.seat}}" data-tooltip="{{courtMore.tip}}">+{{courtMore.n}}</em>{{/if}}{{/if}}
-        <span class="r-motto" aria-hidden="true">{{#if earthbound}}Adorate me{{else if isDemon}}Non serviam{{else if isWerewolf}}Pro Gaia{{else if isInquisitor}}{{#if inqInfo.order.motto}}{{inqInfo.order.motto}}{{else}}In Nomine Domini{{/if}}{{else if isHunter}}Vigilate{{else if isWraith}}Memento mori{{else if isChangeling}}Somnia vera{{else if isMage}}{{#if mageInfo.fallen}}Qlippoth{{else if mageInfo.tech}}Ordo ex Scientia{{else}}Ascensio{{/if}}{{else if darkAgesEra}}Sanguis est vita{{else}}La Liberté ou la Mort{{/if}}</span>
+        <span class="r-motto" aria-hidden="true">{{#if earthbound}}Adorate me{{else if isDemon}}Non serviam{{else if isWerewolf}}Pro Gaia{{else if isInquisitor}}{{#if inqInfo.order.motto}}{{inqInfo.order.motto}}{{else}}In Nomine Domini{{/if}}{{else if isHunter}}Vigilate{{else if isWraith}}Memento mori{{else if isChangeling}}{{#if daf}}Nebulae et Umbrae{{else}}Somnia vera{{/if}}{{else if isMage}}{{#if mageInfo.fallen}}Qlippoth{{else if mageInfo.tech}}Ordo ex Scientia{{else}}Ascensio{{/if}}{{else if darkAgesEra}}Sanguis est vita{{else}}La Liberté ou la Mort{{/if}}</span>
       </div>
       <div class="r-name-row">
         <input class="r-name {{nameSize}}" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'VTM20.Sheet.Name'}}" spellcheck="false">
@@ -122,8 +122,10 @@
           <select name="system.house"><option value="">—</option>{{#each houses}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
         <label class="r-df is-visage" {{#if visageLore}}data-tooltip="{{visageLore}}"{{/if}}><span>{{localize "VTM20.Demon.Visage"}}</span>
           <select name="system.visage"><option value="">—</option>{{#each visages}}<option value="{{value}}" {{#if selected}}selected{{/if}} title="{{lore}}">{{label}}</option>{{/each}}</select></label>
+        {{#if showDemonFaction}}
         <label class="r-df is-faction"><span>{{localize "VTM20.Demon.Faction"}}</span>
           <select name="system.faction"><option value="">—</option>{{#each factions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+        {{/if}}
         {{/if}}
 
         {{#if isWerewolf}}
@@ -182,8 +184,10 @@
         {{#if isChangeling}}
         {{!-- Подменыш (C20, гл. 3): кит, ступень, Дом, двор; Наследия Благое и Неблагое; Порог (как добывает Гламур) и Антитеза.
              Ликиец (Players Guide, гл. 7): Облик, Форма, двор, основное и Кошмар-Наследия, Аналог и Тезис --}}
+        {{#unless darkAgesEra}}
         <label class="r-df"><span>{{localize "VTM20.Lykeian.VariantLabel"}}</span>
           <select name="system.changeling.variant">{{#each changelingInfo.variants}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+        {{/unless}}
         {{#if lykeian}}
         <label class="r-df" {{#if lykeian.guise}}data-tooltip="{{lykeian.guise.text}}"{{/if}}><span>{{localize "VTM20.Lykeian.Guise"}}</span>
           <select name="system.changeling.lykeian.guise"><option value="">—</option>{{#each lykeian.guises}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
@@ -213,6 +217,8 @@
           <select name="system.changeling.daf.origin">{{#each daf.origins}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
         <label class="r-df" {{#if daf.court}}data-tooltip="{{daf.court.text}}"{{/if}}><span>{{localize "VTM20.Changeling.CourtLabel"}}</span>
           <select name="system.changeling.daf.court"><option value="">—</option>{{#each daf.courts}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+        <span class="r-df r-daf-formtag"><span>{{localize "VTM20.Fae.Daf.FormLabel"}}</span>
+          <b>{{daf.formLabel}}{{#if daf.stateLabel}} · <em class="is-warn">{{daf.stateLabel}}</em>{{/if}}</b></span>
         {{else if inan}}
         <label class="r-df" {{#if inan.phylum}}data-tooltip="{{inan.phylum.empire}}"{{/if}}><span>{{localize "VTM20.Fae.Inan.Phylum"}}</span>
           <select name="system.changeling.kith"><option value="">—</option>{{#each inan.kiths}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>

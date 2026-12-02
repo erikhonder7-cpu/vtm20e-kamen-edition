@@ -21,7 +21,7 @@ import { changelingInfo, artsView, CHANGELING_SIGIL, kithGlyph, clGlyph } from "
 import { lykeianInfo } from "../apps/lykeian.mjs";
 import { agendasView } from "../apps/agenda.mjs";
 import { hsienView, inanimaeView } from "../apps/fae-variants.mjs";
-import { dafView } from "../apps/dark-fae.mjs";
+import { dafView, isDaf } from "../apps/dark-fae.mjs";
 import { wraithInfo, arcanoiView, passionsView, setNecropolis, setPlace } from "../apps/wraith.mjs";
 import * as Resolution from "../apps/resolution.mjs";
 import * as Thorns from "../apps/thorns.mjs";
@@ -320,7 +320,9 @@ openStrategy: () => openStrategy(),
     if (this.actor.type === "mage" && tabs.disciplines) Object.assign(tabs.disciplines, { label: "VTM20.Mage.Spheres", icon: isTechnocrat(this.actor) ? "fa-solid fa-atom" : "fa-solid fa-hat-wizard" });
     if (this.actor.type === "werewolf" && tabs.disciplines) Object.assign(tabs.disciplines, { label: "VTM20.Werewolf.Gifts", icon: "fa-solid fa-paw" });
     if (this.actor.type === "wraith" && tabs.disciplines) Object.assign(tabs.disciplines, { label: "VTM20.Wraith.Arcanoi", icon: "fa-solid fa-ghost" });
-    if (this.actor.type === "changeling" && tabs.disciplines) Object.assign(tabs.disciplines, { label: "VTM20.Changeling.Arts", icon: "fa-solid fa-wand-sparkles" });
+    if (this.actor.type === "changeling" && tabs.disciplines) Object.assign(tabs.disciplines, isDaf(this.actor)
+      ? { label: "VTM20.Fae.Daf.Dominions", icon: "fa-solid fa-sun-plant-wilt" }
+      : { label: "VTM20.Changeling.Arts", icon: "fa-solid fa-wand-sparkles" });
     if (this.actor.type === "demon" && tabs.disciplines) Object.assign(tabs.disciplines, { label: "VTM20.Demon.Lores", icon: "fa-solid fa-fire-flame-curved" });
     let i = 0;
     for (const tab of Object.values(tabs)) tab.roman = ROMAN[i++];
@@ -346,7 +348,7 @@ openStrategy: () => openStrategy(),
       hasBlood: actor.hasBlood,
       // Видимость жизни: включена ли и сколько стоит (8 − мораль; при 8+ бесплатно)
       lifelike: actor.type === "vampire" ? { on: !!actor.statuses?.has("r-lifelike"), cost: Math.max(0, 8 - (actor.system.morality?.value ?? 0)) } : null,
-      typeLabel: isInquisitor(actor) ? t("Inquisitor.TypeLabel") : actor.type === "ghoul" && ["revenant", "dhampir", "bogatyr"].includes(actor.system.ghoulType) ? t(`GhoulType.${actor.system.ghoulType}`) : game.i18n.localize(`TYPES.Actor.${actor.type}`),
+      typeLabel: isInquisitor(actor) ? t("Inquisitor.TypeLabel") : isDaf(actor) ? t("Fae.Daf.TypeLabel") : actor.type === "demon" && VTM20.isDarkAges() ? t("Creator.Earthbound") : actor.type === "ghoul" && ["revenant", "dhampir", "bogatyr"].includes(actor.system.ghoulType) ? t(`GhoulType.${actor.system.ghoulType}`) : game.i18n.localize(`TYPES.Actor.${actor.type}`),
       needsCreation: this.needsCreation,
       tabs: this._prepareTabs("primary")
     });
@@ -410,9 +412,9 @@ openStrategy: () => openStrategy(),
       }
       ctx.cl.allOpen = ctx.cl.own.length > 0 && ctx.cl.own.every(a => a.open);
       ctx.hsien = hsienView(actor, dots); ctx.inan = inanimaeView(actor, dots); ctx.daf = dafView(actor, dots);
-      if (ctx.daf?.courtSym) ctx.sigil.sym = ctx.daf.courtSym;
-      ctx.sigil = { ...ctx.sigil, img: CHANGELING_SIGIL, label: ctx.changelingInfo.kith?.name ?? ctx.lykeian?.guise?.name ?? "",
-        sym: ctx.lykeian ? clGlyph("guise", actor.system.changeling.lykeian?.guise) : kithGlyph(actor.system.changeling.kith) }; ctx.lineAtlas = true; }
+      ctx.sigil = { ...ctx.sigil, img: CHANGELING_SIGIL,
+        label: ctx.daf ? (ctx.daf.court?.name ?? ctx.daf.origin?.name ?? "") : (ctx.changelingInfo.kith?.name ?? ctx.lykeian?.guise?.name ?? ""),
+        sym: ctx.daf ? (ctx.daf.courtSym ?? ctx.daf.originSym) : ctx.lykeian ? clGlyph("guise", actor.system.changeling.lykeian?.guise) : kithGlyph(actor.system.changeling.kith) }; ctx.lineAtlas = true; }
     else if (actor.type !== "mortal") prepareDisciplines(this, ctx);
     // вкладка «Витэ» (гуль или ревенант среди смертных): Дисциплины тем же расчётом, что у гуля
     if (this.showVitae) { ctx.ghouled = ghouledView(actor, dots); if (!ctx.disciplines) prepareDisciplines(this, ctx); }

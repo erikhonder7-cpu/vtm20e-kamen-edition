@@ -303,7 +303,7 @@
       <h4 class="r-banner"><span>{{house.name}}</span></h4>
       <span class="r-cr-clancard-sym r-cr-medal">{{#if house.sym}}{{rSym house.sym}}{{else}}<img src="systems/vtm20e-kamen-edition/assets/ui/fallen-sigil.svg" alt="">{{/if}}</span>
       <div class="r-cr-clancard-body">
-        <div class="r-cr-clancard-title">{{house.name}} <em>«{{house.akkadian}}»</em> · <small>{{localize "VTM20.Demon.StartTorment"}} {{#if st.earthbound}}10{{else}}{{house.torment}}{{/if}}</small></div>
+        <div class="r-cr-clancard-title">{{house.name}} <em>«{{house.akkadian}}»</em> · <small>{{localize "VTM20.Demon.StartTorment"}} {{#if isEarthbound}}10{{else}}{{house.torment}}{{/if}}</small></div>
         <p class="r-note">{{house.text}}</p>
         <div class="r-cr-discrow">
           <span class="r-cr-or">{{localize "VTM20.Demon.Visage"}}:</span>
@@ -312,17 +312,19 @@
         <a class="r-cr-clan-more" data-action="houseAtlas"><i class="fa-solid fa-book-open"></i> {{localize "VTM20.Demon.Atlas"}}</a>
       </div>
     </div>
-    {{!-- Привязанный к Земле (Earthbound, гл. 3): переключатель, правила, реликварий --}}
-    <div class="r-cr-eb {{#if st.earthbound}}is-on{{/if}}">
+    {{!-- Привязанный к Земле (Earthbound, гл. 3): переключатель, правила, реликварий; в Тёмных веках Падших нет — только Привязанные --}}
+    <div class="r-cr-eb {{#if isEarthbound}}is-on{{/if}}">
       <div class="r-cr-eb-head">
         <span class="r-cr-eb-sym"><i class="fa-solid fa-fire"></i></span>
         <div class="r-cr-eb-titles">
           <b>{{localize "VTM20.Creator.Earthbound"}}</b>
-          <span class="r-note">{{#if st.earthbound}}{{localize "VTM20.Creator.EarthboundOn"}}{{else}}{{localize "VTM20.Creator.EarthboundOff"}}{{/if}}</span>
+          <span class="r-note">{{#if darkAges}}{{localize "VTM20.Creator.EarthboundDarkAges"}}{{else if isEarthbound}}{{localize "VTM20.Creator.EarthboundOn"}}{{else}}{{localize "VTM20.Creator.EarthboundOff"}}{{/if}}</span>
         </div>
-        <a class="r-btn {{#if st.earthbound}}is-ghost{{else}}is-primary{{/if}}" data-action="earthbound">{{#if st.earthbound}}<i class="fa-solid fa-rotate-left"></i> {{localize "VTM20.Creator.EarthboundBack"}}{{else}}<i class="fa-solid fa-gem"></i> {{localize "VTM20.Creator.EarthboundMake"}}{{/if}}</a>
+        {{#unless darkAges}}
+        <a class="r-btn {{#if isEarthbound}}is-ghost{{else}}is-primary{{/if}}" data-action="earthbound">{{#if isEarthbound}}<i class="fa-solid fa-rotate-left"></i> {{localize "VTM20.Creator.EarthboundBack"}}{{else}}<i class="fa-solid fa-gem"></i> {{localize "VTM20.Creator.EarthboundMake"}}{{/if}}</a>
+        {{/unless}}
       </div>
-      {{#if st.earthbound}}
+      {{#if isEarthbound}}
       <ul class="r-cr-eb-rules">
         <li><b>8 / 6 / 4</b><span>{{localize "VTM20.Sheet.Attributes"}}</span></li>
         <li><b>17 / 12 / 7</b><span>{{localize "VTM20.Sheet.Abilities"}}</span></li>
@@ -345,11 +347,18 @@
     </div>
     {{/if}}
     <div class="r-cols2 r-cr-genrow">
+      {{#unless darkAges}}
       <div>
         <h3 class="r-h3">{{localize "VTM20.Demon.Faction"}}</h3>
         <div class="r-cr-discrow">{{#each factions}}<a class="r-cr-disc-chip is-choice {{#if active}}is-active{{/if}}" data-action="faction" data-faction="{{key}}" data-tooltip="{{text}}">{{name}}</a>{{/each}}</div>
         <p class="r-note r-explain">{{localize "VTM20.Creator.FactionHint"}}</p>
       </div>
+      {{else}}
+      <div>
+        <h3 class="r-h3">{{localize "VTM20.Creator.Earthbound"}}</h3>
+        <p class="r-note r-explain">{{localize "VTM20.Creator.NoFactionsDA"}}</p>
+      </div>
+      {{/unless}}
       <div class="r-fields is-two r-cr-names">
         <label class="r-f"><span>{{localize "VTM20.Demon.Celestial"}}</span><input type="text" data-field="names.celestial" value="{{st.names.celestial}}"></label>
         <label class="r-f"><span>{{localize "VTM20.Demon.TrueName"}}</span><input type="text" data-field="names.trueName" value="{{st.names.trueName}}"></label>
@@ -360,7 +369,9 @@
     {{!-- II. Гару (W20, гл. 3): род — Гару или один из Фера; порода, аугурия, племя плитками; у Фера — выбор внутри рода --}}
     {{!-- II. Подменыш (C20, гл. 3): кит, ступень, двор, Дом, Наследия, Порог и Антитеза --}}
     {{#if is_changeling}}
+    {{#unless cl.dafLocked}}
     <div class="r-cr-tiles r-cr-garou-tiles is-two">{{#each cl.variants}}<a class="r-cr-tile {{#if active}}is-active{{/if}}" data-action="clPick" data-what="variant" data-key="{{key}}"><b>{{label}}</b></a>{{/each}}</div>
+    {{/unless}}
     {{#if cl.lykeian}}
     <h3 class="r-h3">{{localize "VTM20.Lykeian.Guise"}}</h3>
     <div class="r-cr-clans r-cr-tribes">
@@ -428,6 +439,25 @@
     <h3 class="r-h3">{{localize "VTM20.Changeling.CourtLabel"}}</h3>
     <div class="r-cr-tiles r-cr-garou-tiles">{{#each cl.dafCourts}}<a class="r-cr-tile {{#if active}}is-active{{/if}}" data-action="clPick" data-what="dafCourt" data-key="{{key}}"><b>{{label}}</b><span class="r-cr-tile-text">{{localize "VTM20.Fae.Daf.Favorite"}}: {{sub}}</span></a>{{/each}}</div>
     {{#if cl.dafCourt}}<p class="r-note">{{cl.dafCourt.text}}</p>{{/if}}
+    {{#if cl.dafFeat}}
+    <h3 class="r-h3">{{localize "VTM20.Fae.Daf.FeaturesHead"}}</h3>
+    <p class="r-note">{{localize "VTM20.FaeCr.FeatHint" l=cl.dafFeat.lCount lb=cl.dafFeat.lBudget g=cl.dafFeat.gCount gb=cl.dafFeat.gBudget e=cl.dafFeat.echoes}}
+      <a class="r-btn is-ghost" data-action="dafFeature" data-op="echoMinus"><i class="fa-solid fa-minus"></i></a>
+      <a class="r-btn is-ghost" data-action="dafFeature" data-op="echoPlus" data-tooltip="{{localize 'VTM20.FaeCr.ExtraEchoHint'}}"><i class="fa-solid fa-plus"></i> {{localize "VTM20.Fae.Daf.Echoes"}} (+{{cl.dafFeat.extra}})</a>
+    </p>
+    {{#if cl.dafFeat.over}}<p class="r-note is-warn">{{localize "VTM20.FaeCr.FeatOver"}}</p>{{/if}}
+    {{#if cl.dafFeat.risk}}<p class="r-note is-warn">{{localize "VTM20.Fae.Daf.FeatureEchoRisk"}}</p>{{/if}}
+    <div class="r-toolbar r-cl-add">
+      <select>
+        <optgroup label="{{localize 'VTM20.Fae.Daf.FeatureLesser'}}">{{#each cl.dafFeat.lesserAvail}}<option value="{{key}}" title="{{tip}}">{{label}}</option>{{/each}}</optgroup>
+        <optgroup label="{{localize 'VTM20.Fae.Daf.FeatureGreater'}}">{{#each cl.dafFeat.greaterAvail}}<option value="{{key}}" title="{{tip}}">{{label}}</option>{{/each}}</optgroup>
+      </select>
+      <a class="r-btn" data-action="dafFeature" data-op="add"><i class="fa-solid fa-plus"></i> {{localize "VTM20.Fae.Daf.FeatureAdd"}}</a>
+    </div>
+    {{#if cl.dafFeat.picked.length}}
+    <div class="r-cr-discrow">{{#each cl.dafFeat.picked}}<span class="r-cr-disc-chip {{#if greater}}is-active{{/if}}" data-tooltip="{{text}}"><b>{{name}}</b> <a data-action="dafFeature" data-op="del" data-i="{{i}}"><i class="fa-solid fa-xmark"></i></a></span>{{/each}}</div>
+    {{/if}}
+    {{/if}}
     {{#if cl.tempers2}}<p class="r-note r-explain">{{localize "VTM20.FaeCr.DafTempers" m=cl.tempers2.mists wv=cl.tempers2.weaving w=cl.will}}</p>{{/if}}
     {{#each cl.issues}}<p class="r-note is-warn">{{this}}</p>{{/each}}
     {{else}}

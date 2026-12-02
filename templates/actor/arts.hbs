@@ -117,8 +117,19 @@
       {{#if daf.origin}}<p class="r-note">{{daf.origin.name}}: {{localize "VTM20.Fae.Daf.UnleashDice" n=daf.unleashDice}}</p>{{/if}}
     </div>
     {{#if editable}}<div class="r-cl-dream-bar">
-      <a class="r-btn" data-action="clDaf" data-op="origin" data-tooltip="{{localize 'VTM20.Fae.Daf.OriginHint'}}"><i class="fa-solid fa-seedling"></i> {{localize "VTM20.Fae.Daf.OriginStart"}}</a>
+      {{#if daf.canHuman}}<a class="r-btn" data-action="clDaf" data-op="shift" data-tooltip="{{localize 'VTM20.Fae.Daf.ShiftHint'}}"><i class="fa-solid fa-masks-theater"></i> {{localize "VTM20.Fae.Daf.ShiftTitle"}}</a>{{/if}}
+      <a class="r-btn" data-action="clDaf" data-op="kenning" data-tooltip="{{localize 'VTM20.Fae.Daf.GiftKenningHint'}}"><i class="fa-solid fa-eye"></i> {{localize "VTM20.Fae.Daf.GiftKenning"}}</a>
+      <a class="r-btn" data-action="clDaf" data-op="hide" data-tooltip="{{localize 'VTM20.Fae.Daf.HideMortalsHint'}}"><i class="fa-solid fa-smog"></i> {{localize "VTM20.Fae.Daf.HideMortals"}}</a>
+      <a class="r-btn" data-action="clDaf" data-op="dispel" data-tooltip="{{localize 'VTM20.Fae.Daf.DispelHint'}}"><i class="fa-solid fa-ban"></i> {{localize "VTM20.Fae.Daf.Dispel"}}</a>
+      <a class="r-btn" data-action="clDaf" data-op="witness" data-tooltip="{{localize 'VTM20.Fae.Daf.WitnessBtnHint'}}"><i class="fa-solid fa-eye-low-vision"></i> {{localize "VTM20.Fae.Daf.WitnessShort"}}</a>
       <a class="r-btn" data-action="clDaf" data-op="iron" data-tooltip="{{localize 'VTM20.Fae.Daf.IronHint'}}"><i class="fa-solid fa-khanda"></i> {{localize "VTM20.Changeling.ColdIronShort"}}</a>
+      {{#if daf.state}}
+      <a class="r-btn is-active" data-action="clDaf" data-op="stateCure" data-tooltip="{{localize 'VTM20.Fae.Daf.CureHint'}}"><i class="fa-solid fa-sun"></i> {{daf.stateLabel}}</a>
+      {{else}}
+      <a class="r-btn" data-action="clDaf" data-op="stateLost" data-tooltip="{{localize 'VTM20.Fae.Daf.StateLostHint'}}"><i class="fa-solid fa-cloud"></i> {{localize "VTM20.Fae.Daf.State.lost"}}</a>
+      <a class="r-btn" data-action="clDaf" data-op="stateLocked" data-tooltip="{{localize 'VTM20.Fae.Daf.StateLockedHint'}}"><i class="fa-solid fa-lock"></i> {{localize "VTM20.Fae.Daf.State.locked"}}</a>
+      {{/if}}
+      <a class="r-btn" data-action="clDaf" data-op="origin" data-tooltip="{{localize 'VTM20.Fae.Daf.OriginHint'}}"><i class="fa-solid fa-seedling"></i> {{localize "VTM20.Fae.Daf.OriginStart"}}</a>
       {{#if isGM}}<span class="r-cl-gm"><a class="r-btn" data-action="clDaf" data-op="echo" data-tooltip="{{localize 'VTM20.Fae.Daf.EchoHint'}}"><i class="fa-solid fa-bell"></i> {{localize "VTM20.Fae.Daf.EchoTitle"}}</a></span>{{/if}}
     </div>{{/if}}
   </div>
@@ -218,7 +229,111 @@
     {{/each}}
   </div>
   {{/if}}
-  {{!-- Спутники Грёзы — четыре панели сеткой: сокровища, химеры, ремесло, клятвы --}}
+  {{!-- Спутники: для Dark Ages: Fae — Черты мьена, Клятвы Тёмных веков, Сокровища и фэйская пыль, Спрайты/Владения/Эхо; для C20 — сокровища, химеры, ремесло, клятвы --}}
+  {{#if daf}}
+  <div class="r-cla-annex r-daf-annex">
+    <section class="r-cla-panel is-daf-features">
+      <h2 class="r-h2 r-cla-ph"><i class="fa-solid fa-sparkles"></i><span>{{localize "VTM20.Fae.Daf.FeaturesHead"}}</span>
+        <span class="r-h2-tools">
+          <span class="r-cl-state {{#if daf.echoRisk}}is-bedlam{{/if}}" data-tooltip="{{localize 'VTM20.Fae.Daf.FeatureBudgetHint'}}">{{daf.lesserCount}}/{{daf.lesserBudget}} · {{daf.greaterCount}}</span>
+          {{#if editable}}<a class="r-btn is-sq" data-action="clDaf" data-op="featAdd" data-tooltip="{{localize 'VTM20.Fae.Daf.FeatureAdd'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
+        </span></h2>
+      {{#if daf.echoRisk}}<p class="r-note is-warn"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "VTM20.Fae.Daf.FeatureEchoRisk"}}</p>{{/if}}
+      {{#if daf.features.length}}<div class="r-cl-oaths">
+        {{#each daf.features}}<article class="r-vcard r-cl-oath r-daf-feat {{#if greater}}is-greater{{/if}}">
+          <header><b>{{name}}</b> <em>{{#if greater}}{{localize "VTM20.Fae.Daf.FeatureGreater"}}{{else}}{{localize "VTM20.Fae.Daf.FeatureLesser"}}{{/if}}</em>
+            {{#if @root.editable}}<span class="r-cl-oath-tools"><a data-action="clDaf" data-op="featDel" data-i="{{i}}" data-tooltip="{{localize 'VTM20.Sheet.Delete'}}"><i class="fa-solid fa-xmark"></i></a></span>{{/if}}</header>
+          {{#if note}}<p class="r-cl-oath-fx">{{note}}</p>{{/if}}
+          {{#if text}}<p class="r-note">{{text}}</p>{{/if}}
+        </article>{{/each}}
+      </div>{{/if}}
+    </section>
+
+    <section class="r-cla-panel is-oath">
+      <h2 class="r-h2 r-cla-ph"><i class="fa-solid fa-handshake-angle"></i><span>{{localize "VTM20.Fae.Daf.OathsHead"}}</span>
+        <span class="r-h2-tools">
+          {{#if daf.oathDice}}<span class="r-cl-state" data-tooltip="{{localize 'VTM20.Fae.Daf.OathPoolHint'}}"><i class="fa-solid fa-shield-halved"></i> {{daf.oathDice}}</span>{{/if}}
+          {{#if editable}}<a class="r-btn is-sq" data-action="clDaf" data-op="oathForge" data-tooltip="{{localize 'VTM20.Fae.Daf.OathForge'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
+        </span></h2>
+      {{#if daf.oaths.length}}<div class="r-cl-oaths">
+        {{#each daf.oaths}}<article class="r-vcard r-cl-oath r-daf-oath {{#if broken}}is-broken{{/if}} {{#unless active}}is-off{{/unless}}">
+          <header><b>{{name}}</b> <em>{{tierLabel}} {{dots}}</em>{{#if with}} <span>— {{with}}</span>{{/if}}
+            {{#if broken}}<span class="r-cl-state is-bedlam">{{localize "VTM20.Changeling.Oath.Forsworn"}}</span>{{/if}}
+            {{#if @root.editable}}<span class="r-cl-oath-tools">
+              {{#if active}}{{#unless broken}}<a data-action="clDaf" data-op="oathRecover" data-i="{{i}}" data-tooltip="{{localize 'VTM20.Fae.Daf.OathRecoverHint'}}"><i class="fa-solid fa-rotate"></i></a>{{/unless}}{{/if}}
+              <a data-action="clDaf" data-op="oathToggle" data-i="{{i}}" data-tooltip="{{localize 'VTM20.Fae.Daf.OathToggleHint'}}"><i class="fa-solid {{#if active}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></a>
+              <a data-action="clDaf" data-op="oathBreak" data-i="{{i}}" data-tooltip="{{localize 'VTM20.Fae.Daf.OathBreakHint'}}"><i class="fa-solid fa-heart-crack"></i></a>
+              <a data-action="clDaf" data-op="oathDel" data-i="{{i}}" data-tooltip="{{localize 'VTM20.Sheet.Delete'}}"><i class="fa-solid fa-xmark"></i></a>
+            </span>{{/if}}</header>
+          {{#if faeDeal}}<p class="r-cl-oath-fx"><b>{{localize "VTM20.Fae.Daf.OathFaeDeal"}}:</b> {{faeDeal}}</p>{{/if}}
+          {{#if mortalDuty}}<p class="r-cl-oath-fx"><b>{{localize "VTM20.Fae.Daf.OathMortalDuty"}}:</b> {{mortalDuty}}</p>{{/if}}
+          {{#if penalty}}<p class="r-note"><b>{{localize "VTM20.Fae.Daf.OathPenalty"}}:</b> {{penalty}}</p>{{/if}}
+        </article>{{/each}}
+      </div>{{/if}}
+    </section>
+
+    <section class="r-cla-panel is-treasure">
+      <h2 class="r-h2 r-cla-ph"><i class="fa-solid fa-gem"></i><span>{{localize "VTM20.Fae.Daf.TreasuresDustHead"}}</span>
+        {{#if editable}}<span class="r-h2-tools">
+          <a class="r-btn is-sq" data-action="clDaf" data-op="trAdd" data-tooltip="{{localize 'VTM20.Fae.Daf.TreasureAdd'}}"><i class="fa-solid fa-gem"></i></a>
+          <a class="r-btn is-sq" data-action="clDaf" data-op="dustBrew" data-tooltip="{{localize 'VTM20.Fae.Daf.DustBrew'}}"><i class="fa-solid fa-flask"></i></a>
+        </span>{{/if}}</h2>
+      {{#if daf.treasures.length}}<div class="r-cl-oaths">
+        {{#each daf.treasures}}<article class="r-vcard r-cl-oath r-cl-treasure">
+          <header><b>{{name}}</b> <em>{{dots}}{{#if oathcraft}} · {{localize "VTM20.Fae.Daf.Oathcraft"}}{{/if}}</em>
+            {{#if charges}}<span class="r-cl-state">×{{charges}}</span>{{/if}}
+            {{#if @root.editable}}<span class="r-cl-oath-tools">
+              <a data-action="clDaf" data-op="trUse" data-i="{{i}}" data-tooltip="{{localize 'VTM20.Fae.Daf.Use'}}"><i class="fa-solid fa-wand-sparkles"></i></a>
+              <a data-action="clDaf" data-op="trDel" data-i="{{i}}" data-tooltip="{{localize 'VTM20.Sheet.Delete'}}"><i class="fa-solid fa-xmark"></i></a>
+            </span>{{/if}}</header>
+          {{#if text}}<p class="r-note">{{text}}</p>{{/if}}
+        </article>{{/each}}
+      </div>{{/if}}
+      {{#if daf.dust.length}}<div class="r-cl-oaths">
+        {{#each daf.dust}}<article class="r-vcard r-cl-oath r-daf-dust">
+          <header><b><i class="fa-solid fa-flask"></i> {{name}}</b> <em>{{dots}}</em> <span class="r-cl-state">×{{doses}}</span>
+            {{#if @root.editable}}<span class="r-cl-oath-tools">
+              <a data-action="clDaf" data-op="dustUse" data-i="{{i}}" data-tooltip="{{localize 'VTM20.Fae.Daf.DustUse'}}"><i class="fa-solid fa-sparkles"></i></a>
+              <a data-action="clDaf" data-op="dustDel" data-i="{{i}}" data-tooltip="{{localize 'VTM20.Sheet.Delete'}}"><i class="fa-solid fa-xmark"></i></a>
+            </span>{{/if}}</header>
+          {{#if text}}<p class="r-note">{{text}}</p>{{/if}}
+        </article>{{/each}}
+      </div>{{/if}}
+    </section>
+
+    <section class="r-cla-panel is-daf-realm">
+      <h2 class="r-h2 r-cla-ph"><i class="fa-solid fa-fort-awesome"></i><span>{{localize "VTM20.Fae.Daf.SpritesHoldingsHead"}}</span>
+        {{#if editable}}<span class="r-h2-tools">
+          <a class="r-btn is-sq" data-action="clDaf" data-op="spriteAdd" data-tooltip="{{localize 'VTM20.Fae.Daf.SpriteAdd'}}"><i class="fa-solid fa-feather-pointed"></i></a>
+          <a class="r-btn is-sq" data-action="clDaf" data-op="holdingsEdit" data-tooltip="{{localize 'VTM20.Fae.Daf.HoldingsEdit'}}"><i class="fa-solid fa-fort-awesome"></i></a>
+          <a class="r-btn is-sq" data-action="clDaf" data-op="echoAdd" data-tooltip="{{localize 'VTM20.Fae.Daf.EchoAdd'}}"><i class="fa-solid fa-bell"></i></a>
+        </span>{{/if}}</h2>
+      {{#if daf.holdings.has}}
+      <article class="r-vcard r-cl-oath r-daf-holding">
+        <header><b><i class="fa-solid fa-fort-awesome"></i> {{#if daf.holdings.name}}{{daf.holdings.name}}{{else}}{{localize "VTM20.Fae.Daf.HoldingsLabel"}}{{/if}}</b> <em>{{daf.holdings.dots}}{{#if daf.holdings.favName}} · {{daf.holdings.favName}}{{/if}}</em></header>
+        <p class="r-cl-oath-fx">{{localize "VTM20.Fae.Daf.HoldingsStats" s=daf.holdings.size d=daf.holdings.defense m=daf.holdings.magic e=daf.holdings.environment}}</p>
+        {{#if daf.holdings.effects}}<p class="r-note">{{daf.holdings.effects}}</p>{{/if}}
+      </article>
+      {{/if}}
+      {{#if daf.sprites.length}}<div class="r-cl-oaths">
+        {{#each daf.sprites}}<article class="r-vcard r-cl-oath {{#if usedSession}}is-off{{/if}}">
+          <header><b><i class="fa-solid fa-feather-pointed"></i> {{name}}</b> <em>{{dots}}</em>
+            {{#if @root.editable}}<span class="r-cl-oath-tools">
+              <a data-action="clDaf" data-op="spriteMists" data-i="{{i}}" data-tooltip="{{localize 'VTM20.Fae.Daf.SpriteMistsHint'}}"><i class="fa-solid fa-star"></i></a>
+              <a data-action="clDaf" data-op="spriteReset" data-i="{{i}}" data-tooltip="{{localize 'VTM20.Fae.Daf.SpriteSessionHint'}}"><i class="fa-solid {{#if usedSession}}fa-rotate-left{{else}}fa-shield-halved{{/if}}"></i></a>
+              <a data-action="clDaf" data-op="spriteDel" data-i="{{i}}" data-tooltip="{{localize 'VTM20.Sheet.Delete'}}"><i class="fa-solid fa-xmark"></i></a>
+            </span>{{/if}}</header>
+          {{#if charms}}<p class="r-note">{{charms}}</p>{{/if}}
+        </article>{{/each}}
+      </div>{{/if}}
+      {{#if daf.echoNotes.length}}
+      <div class="r-cl-states r-daf-echoes">
+        {{#each daf.echoNotes}}<span class="r-cl-state is-bedlam"><i class="fa-solid fa-bell"></i> {{text}}{{#if @root.editable}} <a data-action="clDaf" data-op="echoDel" data-i="{{i}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}</span>{{/each}}
+      </div>
+      {{/if}}
+    </section>
+  </div>
+  {{else}}
   <div class="r-cla-annex">
     <section class="r-cla-panel is-treasure">
     {{!-- Сокровища (C20, гл. 8): сила Искусства без Царств, свой запас Гламура; разрушение — Гламур и триггер Банальности --}}
@@ -283,4 +398,5 @@
     </div>{{/if}}
     </section>
   </div>
+  {{/if}}
 </section>

@@ -26,6 +26,7 @@ import { paradoxOf, castEffect, castRote, sphereName, aretePool, factionOf, mt, 
 import { assumeForm } from "../apps/torment.mjs";
 import { W as wraithData, shroudOf } from "../apps/wraith.mjs";
 import { C as clData, inWyrd, bedlamOf } from "../apps/changeling.mjs";
+import { isDaf, dafOrigin, dafCourt } from "../apps/dark-fae.mjs";
 import { togglePowerEffect } from "../apps/power-effects.mjs";
 
 const ID = "r-hud";
@@ -101,7 +102,7 @@ function subtitleOf(a, kind) {
       const who = fera ? lbl(fera) : lbl(D.tribes.find(x => x.key === w.tribe));
       return [who, fera ? "" : lbl(D.auspices.find(x => x.key === w.auspice)), t("Hud.Rank", { n: w.rank })].filter(Boolean).join(" · ");
     }
-    case "demon": { const h = Codex.house(s.house); return [h?.name ?? typeName, h?.visages?.[s.visage] ?? ""].filter(Boolean).join(" · "); }
+    case "demon": { const h = Codex.house(s.house), eb = !!s.earthbound || VTM20.isDarkAges(); return [h?.name ?? (eb ? t("Creator.Earthbound") : typeName), h?.visages?.[s.visage] || (eb ? t("Demon.Earthbound") : "")].filter(Boolean).join(" · "); }
     case "hunter": {
       if (isInquisitor(a)) { const o = orderOf(s.inquisitor?.order); return [o?.name ?? t("Inquisitor.TypeLabel"), stageOf(a).name].filter(Boolean).join(" · "); }
       const c = hunterData().creeds.find(x => x.key === s.hunter?.creed); return c ? `${c.name} · ${c.who}` : typeName;
@@ -115,6 +116,10 @@ function subtitleOf(a, kind) {
     }
     case "changeling": {
       const c = s.changeling, D = clData();
+      if (isDaf(a)) {
+        const d = c.daf ?? {};
+        return [dafOrigin(d.origin)?.name ?? t("Fae.Daf.TypeLabel"), dafCourt(d.court)?.name, d.state ? t(`Fae.Daf.State.${d.state}`) : ""].filter(Boolean).join(" · ");
+      }
       return [D.kiths?.find(k => k.key === c.kith)?.name ?? typeName, D.seemings?.find(x => x.key === c.seeming)?.name, c.court ? t(`Changeling.Court.${c.court}`) : ""].filter(Boolean).join(" · ");
     }
     case "mortal": return s.kinfolk?.on ? t("Hud.Kind.kinfolk") : s.kami?.on ? t("Hud.Kind.kami") : s.fomor?.on ? t("Hud.Kind.fomor") : typeName;
@@ -330,6 +335,14 @@ function rightWing(a, kind) {
       else out.push(line(w.projector?.on ? t("Wraith.Angst") : t("Wraith.Shadow"), [dots(w.shadow.angst.permanent, 10, "torment"), boxes(w.shadow.angst.temporary, 10, "torment")],
         `${w.shadow.angst.temporary}<small>/${w.shadow.angst.permanent}</small>`, { tip: t("Wraith.AngstHint") }));
     }
+  } else if (kind === "changeling" && isDaf(a)) {
+    const d = s.changeling.daf ?? {};
+    out.push(line(t("Fae.Daf.Mists"), [dots(d.mists?.permanent ?? 0, 10, "glamour"), boxes(d.mists?.temporary ?? 0, 10, "glamour")], `${d.mists?.temporary ?? 0}<small>/${d.mists?.permanent ?? 0}</small>`,
+      { tip: t("Fae.Daf.MistsHint") }));
+    out.push(line(t("Fae.Daf.Weaving"), [dots(d.weaving?.permanent ?? 0, 10, "banality"), boxes(d.weaving?.temporary ?? 0, 10, "banality")], `${d.weaving?.temporary ?? 0}<small>/${d.weaving?.permanent ?? 0}</small>`,
+      { tip: t("Fae.Daf.WeavingHint") }));
+    out.push(line(t("Fae.Daf.Echoes"), [boxes(Math.min(10, d.echoes ?? 0), 10, "nightmare")], `${d.echoes ?? 0}`,
+      { tip: t("Fae.Daf.EchoesHint") }));
   } else if (kind === "changeling") {
     // подменыш (C20, гл. 6): Гламур — рейтинг и пул, Банальность — рейтинг и пул (выше Гламура — Туманы), Кошмар и Дисбаланс
     const c = s.changeling;

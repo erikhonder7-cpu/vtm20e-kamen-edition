@@ -27,8 +27,10 @@ export function lineEmblem(actor) {
   } catch { return null; }
 }
 /** Маг Технократического Союза: свои термины и холодная гамма (styles/types/mage.css, .r-mage-tech). */
-/** Подменыш Dark Ages: Fae — своя гамма «Вайда и серебро» (styles/types/changeling.css, .r-cl-dark). */
-export const isDarkFae = actor => actor?.type === "changeling" && actor.system?.changeling?.variant === "daf";
+/** Подменыш Dark Ages: Fae — своя гамма «Вайда и серебро» (styles/types/changeling.css, .r-cl-dark); в Тёмных веках — всегда. */
+export const isDarkFae = actor => actor?.type === "changeling" && (actor.system?.changeling?.variant === "daf" || !!globalThis.CONFIG?.VTM20?.isDarkAges?.());
+/** Привязанный к Земле (Earthbound): в Тёмных веках все демоны Привязаны к Земле. */
+export const isEarthbound = actor => actor?.type === "demon" && (!!actor.system?.earthbound || !!globalThis.CONFIG?.VTM20?.isDarkAges?.());
 /** Спектр — призрак, павший в Забвение (Wraith 20, гл. 10): своя палитра «Желчь Забвения» (styles/types/wraith.css). */
 export const isSpectre = actor => actor?.type === "wraith" && !!actor.system?.wraith?.spectre?.on;
 export const isTechnocrat = actor => actor?.type === "mage"
@@ -66,7 +68,7 @@ export const themeOf = actor => !actor?.type ? null : actor.type === "spirit" ||
   : actor.type === "coterie" && actor.system?.kind === "cell" ? "hunter" : actor.type;   // ячейка охотников — в гамме охотников
 
 /** Класс темы для своих HTML-кусков (карточки, уведомления). */
-export const themeClass = actor => actor?.type ? `r-type-${themeOf(actor)}${isTechnocrat(actor) ? " r-mage-tech" : ""}${isNephandus(actor) ? " r-mage-fallen" : ""}${isDarkFae(actor) ? " r-cl-dark" : ""}${isSpectre(actor) ? " r-wr-spectre" : ""}` : "";
+export const themeClass = actor => actor?.type ? `r-type-${themeOf(actor)}${isTechnocrat(actor) ? " r-mage-tech" : ""}${isNephandus(actor) ? " r-mage-fallen" : ""}${isDarkFae(actor) ? " r-cl-dark" : ""}${isSpectre(actor) ? " r-wr-spectre" : ""}${isEarthbound(actor) ? " r-earthbound" : ""}` : "";
 
 const quiet = new WeakMap();
 /** Анимации появления (styles/r-core.css, r-apps.css): при перерисовке открытого окна — сразу в конечное состояние. */
@@ -104,7 +106,7 @@ export function registerThemes() {
     element.classList.toggle("r-mage-fallen", "mageFallen" in app ? !!app.mageFallen : isNephandus(owner));
     element.classList.toggle("r-cl-dark", "isDafCr" in app ? !!app.isDafCr : isDarkFae(owner));
     element.classList.toggle("r-wr-spectre", isSpectre(owner));   // мастер Тёмных веков — тоже в «Вайде и серебре»
-    if (owner) element.classList.toggle("r-earthbound", "isEarthbound" in app ? !!app.isEarthbound : !!owner.system?.earthbound);   // мастер решает сам
+    if (owner) element.classList.toggle("r-earthbound", "isEarthbound" in app ? !!app.isEarthbound : isEarthbound(owner));   // мастер решает сам
     // щелчок в окне персонажа — его тему получит и подтверждение, которое откроется следом
     if (!element.dataset.rTheme) {
       element.dataset.rTheme = "1";

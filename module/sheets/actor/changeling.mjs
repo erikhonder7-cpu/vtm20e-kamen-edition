@@ -9,16 +9,33 @@ import { castCantrip, unleash, artRow, spendGlamour, gainGlamour, gainNightmare,
 import { dropRede, reaping, legacyGlamour, shedBanality, shedImbalance } from "../../apps/lykeian.mjs";
 import { wuTan, neiTan, maskOfShintai, sacrificeChi, unleashSliver, harvest, reapInanimae, huskRoll, rebind } from "../../apps/fae-variants.mjs";
 
-import { castDaf, unleashDaf, echoRoll, dafColdIron, forgetCantrip, originDefaults } from "../../apps/dark-fae.mjs";
+import { castDaf, unleashDaf, echoRoll, dafColdIron, forgetCantrip, originDefaults,
+  shiftForm, giftOfKenning, hideFromMortals, dispelCantrip, dafStateAction,
+  witnessEchoRoll, addEchoNote, delEchoNote, addDafFeature, delDafFeature,
+  forgeDafOath, oathRecoverWeaving, toggleDafOath, dropDafOath,
+  addDafTreasure, useDafTreasure, delDafTreasure, brewDafDust, useDafDust, delDafDust,
+  addDafSprite, spriteAction, editDafHoldings } from "../../apps/dark-fae.mjs";
 
-/** Dark Ages: Fae (apps/dark-fae.mjs): кантрип, Высвобождение Домена, Эхо, холодное железо, забыть кантрип, старт Происхождения (выучить — в библиотеке). */
+/** Dark Ages: Fae (apps/dark-fae.mjs): кантрипы, Высвобождение, Облик, Мгла/Плетение, Эхо, Черты мьена, Клятвы, Сокровища, пыль, спрайты, Владения. */
 function onDaf(event, target) {
-  const { op, key } = target.dataset, a = this.actor;
+  const { op, key, i } = target.dataset, a = this.actor;
   if (op === "cast") return castDaf(a, key);
   if (op === "unleash") return unleashDaf(a, key);
   if (op === "forget") return forgetCantrip(a, key);
   if (op === "origin") return a.update(originDefaults(a.system.changeling.daf.origin));
-  return { echo: echoRoll, iron: dafColdIron }[op]?.(a);
+  if (op === "stateLost" || op === "stateLocked" || op === "stateCure")
+    return dafStateAction(a, op === "stateLost" ? "lost" : op === "stateLocked" ? "locked" : "cure");
+  if (op === "oathToggle" || op === "oathBreak") return toggleDafOath(a, i, op);
+  if (op === "spriteMists" || op === "spriteReset" || op === "spriteDel") return spriteAction(a, i, op);
+  return {
+    echo: echoRoll, iron: dafColdIron, shift: shiftForm, kenning: giftOfKenning, hide: hideFromMortals, dispel: dispelCantrip,
+    witness: witnessEchoRoll, echoAdd: addEchoNote, echoDel: x => delEchoNote(x, i),
+    featAdd: addDafFeature, featDel: x => delDafFeature(x, i),
+    oathForge: forgeDafOath, oathRecover: x => oathRecoverWeaving(x, i), oathDel: x => dropDafOath(x, i),
+    trAdd: addDafTreasure, trUse: x => useDafTreasure(x, i), trDel: x => delDafTreasure(x, i),
+    dustBrew: brewDafDust, dustUse: x => useDafDust(x, i), dustDel: x => delDafDust(x, i),
+    spriteAdd: addDafSprite, holdingsEdit: editDafHoldings
+  }[op]?.(a);
 }
 
 /** Хсиен и инанимае (apps/fae-variants.mjs): Ву Тань, Ней Тань, Маска Шинтай, жертва Чи; Высвобождение Слайвера, Сбор, Жатва, Оболочка, Якорь. */

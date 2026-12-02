@@ -577,20 +577,20 @@ body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-dhampir {
   --h-acc: #c45f92; --h-acc-d: #6e2350; --h-acc-rgb: 196, 95, 146;
 }
 body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-mage {
-  --da-gold: #b8a4d6; --da-gold-l: #e0d3f5; --da-gold-d: #5c4880; --da-gold-rgb: 184, 164, 214;
-  --h-acc: #b093e6; --h-acc-d: #4a3a86; --h-acc-rgb: 176, 147, 230;
+  --da-gold: #cbb06c; --da-gold-l: #f0dca4; --da-gold-d: #6e5a2c; --da-gold-rgb: 203, 176, 108;
+  --h-acc: #8f7be0; --h-acc-d: #3b2d7a; --h-acc-rgb: 143, 123, 224;
 }
 body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-wraith {
-  --da-gold: #9aa6b5; --da-gold-l: #d2dbe6; --da-gold-d: #525c68; --da-gold-rgb: 154, 166, 181;
-  --h-acc: #c9d2dc; --h-acc-d: #5d646e; --h-acc-rgb: 201, 210, 220;
+  --da-gold: #a0acb8; --da-gold-l: #d4dde6; --da-gold-d: #525c68; --da-gold-rgb: 160, 172, 184;
+  --h-acc: #5aa398; --h-acc-d: #254c46; --h-acc-rgb: 90, 163, 152;
 }
 body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-changeling {
-  --da-gold: #d9a0be; --da-gold-l: #f4d2e4; --da-gold-d: #7d4a66; --da-gold-rgb: 217, 160, 190;
-  --h-acc: #e586d2; --h-acc-d: #7f2775; --h-acc-rgb: 229, 134, 210;
+  --da-gold: #aebee0; --da-gold-l: #dce6ff; --da-gold-d: #516080; --da-gold-rgb: 174, 190, 224;
+  --h-acc: #6b8ee8; --h-acc-d: #28408a; --h-acc-rgb: 107, 142, 232;
 }
 body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-demon {
-  --da-gold: #cf8a55; --da-gold-l: #f0be8e; --da-gold-d: #78421b; --da-gold-rgb: 207, 138, 85;
-  --h-acc: #e4793e; --h-acc-d: #8a3412; --h-acc-rgb: 228, 121, 62;
+  --da-gold: #cc8c54; --da-gold-l: #f2c494; --da-gold-d: #72401a; --da-gold-rgb: 204, 140, 84;
+  --h-acc: #d95a34; --h-acc-d: #721e10; --h-acc-rgb: 217, 90, 52;
 }
 body.r-era-dark-ages:not(.r-theme-light) #r-hud.rh-t-mortal {
   --da-gold: #c2b391; --da-gold-l: #e6dac0; --da-gold-d: #6e634c; --da-gold-rgb: 194, 179, 145;

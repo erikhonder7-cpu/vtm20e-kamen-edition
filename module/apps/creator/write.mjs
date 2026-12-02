@@ -119,7 +119,7 @@ export class WriteCreator {
     }
     if (this.isDemon) {
       delete sys.morality;
-      Object.assign(sys, { house: st.house, visage: st.visage, faction: st.faction, names: { ...st.names },
+      Object.assign(sys, { house: st.house, visage: st.visage, faction: VTM20.isDarkAges() ? "" : st.faction, names: { ...st.names },
         faith: { permanent: this.morality, temporary: this.morality },
         torment: { permanent: this.houseData?.torment ?? 3, temporary: 0 }, apocalyptic: false });
       // Привязанный: Мука 10, Добродетелей нет — их точки стали Потребностями
@@ -178,7 +178,7 @@ export class WriteCreator {
     }
     const bgLine = this.isThrall ? "demon" : VTM20.traitLine(this.type);       // слуга — факты биографии из книги падших
     const bgDone = new Set();                           // одноимённые (охотничий и анархов «Арсенал») — один раз, своя линия первой
-    const bgList = Codex.backgrounds.filter(b => (!b.dhampir || this.isDhampir) && ((b.line ?? "") === bgLine || ((this.isHunter || this.isInquisitor) && VTM20.backgroundAllowed(b, "hunter"))) && !(this.isLost && b.noBystander))
+    const bgList = Codex.backgrounds.filter(b => (!b.dhampir || this.isDhampir) && ((b.line ?? "") === bgLine || ((this.isHunter || this.isInquisitor || (this.isChangeling && VTM20.isDarkAges())) && VTM20.backgroundAllowed(b, this.type))) && !(this.isLost && b.noBystander))
       .sort((x, y) => ((y.line ?? "") === bgLine) - ((x.line ?? "") === bgLine));
     for (const b of bgList) {   // одноимённые у демонов — своя линия
       if (bgDone.has(b.name)) continue;

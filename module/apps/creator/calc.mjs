@@ -81,8 +81,8 @@ export class CalcCreator {
     };
   }
 
-  /** Падший создаётся Привязанным к Земле (переключатель на шаге Дома). */
-  get isEarthbound() { return this.type === "demon" && !!this.st?.earthbound; }
+  /** Падший создаётся Привязанным к Земле (переключатель на шаге Дома; в Тёмных веках — всегда). */
+  get isEarthbound() { return this.type === "demon" && (!!this.st?.earthbound || VTM20.isDarkAges()); }
   /** Смертный создаётся слугой падшего (переключатель на шаге концепции). */
   get isThrall() { return this.type === "mortal" && !!this.st?.thrall; }
   /** Инквизитор (Dark Ages: Inquisitor — тип hunter в эпохе darkAges). */

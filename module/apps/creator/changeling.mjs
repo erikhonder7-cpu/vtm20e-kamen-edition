@@ -37,7 +37,7 @@ const VARIANT_RULES = {
 
 export class ChangelingCreator {
   get isChangeling() { return this.type === "changeling"; }
-  get clVariant() { return this.isChangeling ? (this.st?.cl?.variant ?? "") : ""; }
+  get clVariant() { return this.isChangeling ? (VTM20.isDarkAges() ? "daf" : (this.st?.cl?.variant ?? "")) : ""; }
   /** Ликиец (C20 Players Guide, гл. 7): Облик и Форма вместо кита и ступени, Реды вместо Искусств и Царств. */
   get isLykeian() { return this.clVariant === "lykeian"; }
   get isHsienCr() { return this.clVariant === "hsien"; }
@@ -275,11 +275,28 @@ export class ChangelingCreator {
       phyla: other("inanimae").map(k => { const p = (D.inanimae?.phyla ?? []).find(x => x.key === k.key); return { key: k.key, label: k.name, active: k.key === c.kith,
         sub: [p?.empire, p?.affinity ? t(`FaeCr.Sliver.${p.affinity}`) : t("FaeCr.NoAffinity"), p?.start?.length ? `${p.start[0]}/${p.start[1]}/${p.start[2]}` : ""].filter(Boolean).join(" · ") }; }),
       inanCourts: ["gladeling", "krofted"].map(k => ({ key: k, label: t(`Fae.Inan.Court.${k}`), active: k === (c.inanCourt || "gladeling") })),
-      // Тёмные века: Происхождение и Двор
+      // Тёмные века: Происхождение, Двор, Черты мьена (малые за Мглу, инанимае +1 великая; +1 Эхо → +2 малые или +1 великая)
       origins: (D.daf?.origins ?? []).map(o => ({ key: o.key, label: o.name, active: o.key === c.origin, sub: `${t("Fae.Daf.Mists")} ${o.mists} · ${t("Fae.Daf.Weaving")} ${o.weaving} · ${t("Fae.Daf.Dominions")} ${o.dominions}` })),
       origin: this.clDafOrigin, dafCourts: (D.daf?.courts ?? []).map(k => ({ key: k.key, label: k.name, active: k.key === c.dafCourt,
         sub: k.favorite ? t(`Fae.Daf.Dom.${k.favorite}`) : "—" })), dafCourt: this.clDafCourt,
       tempers2: this.isDafCr ? { mists: this.morality, weaving: this.clWeaving } : null,
+      dafLocked: VTM20.isDarkAges(),
+      dafFeat: this.isDafCr ? (() => {
+        const lesserAll = D.daf?.features?.lesser ?? [], greaterAll = D.daf?.features?.greater ?? [];
+        const picked = (c.dafFeatures ?? []).map((f, i) => {
+          const def = (f.tier === "greater" ? greaterAll : lesserAll).find(x => x.key === f.key);
+          return { i, ...f, greater: f.tier === "greater", name: def?.name ?? f.key, text: def?.text ?? "" };
+        });
+        const extra = Number(c.dafExtraEcho) || 0, baseEcho = c.origin === "inanimae" ? 2 : 1;
+        const gFree = c.origin === "inanimae" ? 1 : 0, lCount = picked.filter(x => !x.greater).length, gCount = picked.filter(x => x.greater).length;
+        const gUsedExtra = Math.max(0, gCount - gFree);
+        const lBudget = this.morality + Math.max(0, extra - gUsedExtra) * 2;
+        const gBudget = gFree + extra;
+        return { picked, extra, echoes: baseEcho + extra, lCount, gCount, lBudget, gBudget,
+          over: lCount > lBudget || gCount > gBudget, risk: lCount >= 5 || gCount >= 1,
+          lesserAvail: lesserAll.map(x => ({ key: `lesser:${x.key}`, label: x.name, tip: x.text })),
+          greaterAvail: greaterAll.map(x => ({ key: `greater:${x.key}`, label: x.name, tip: x.text })) };
+      })() : null,
       // китейн
       kiths: (D.kiths ?? []).map(k => ({ key: k.key, label: k.name, en: k.en, active: k.key === c.kith,
         // сродство — одним словом: без английского в скобках и точки в конце («Актёр (Actor).» → «Актёр»)
@@ -331,8 +348,11 @@ export class ChangelingCreator {
         slivers: Object.fromEntries(SLIVERS.map(k => [k, val(k)])) } };
     if (this.isDafCr) return { ...prev, variant: "daf", kith: "", seeming: "", house: "", threshold: "", antithesis: "", ...zero,
       glamour: { permanent: 0, temporary: 0 }, banality: { permanent: 0, temporary: 0 }, nightmare: 0, imbalance: 0,
-      daf: { ...(prev.daf ?? {}), origin: c.origin, court: c.dafCourt, echoes: 1, mists: { permanent: this.morality, temporary: this.morality },
-        weaving: { permanent: this.clWeaving, temporary: this.clWeaving }, dominions: Object.fromEntries(DOMINIONS.map(k => [k, val(k)])), cantrips: [...(c.cantrips ?? [])] } };
+      daf: { ...(prev.daf ?? {}), origin: c.origin, court: c.dafCourt, form: "mien", state: "",
+        echoes: (c.origin === "inanimae" ? 2 : 1) + (Number(c.dafExtraEcho) || 0),
+        mists: { permanent: this.morality, temporary: this.morality },
+        weaving: { permanent: this.clWeaving, temporary: this.clWeaving }, dominions: Object.fromEntries(DOMINIONS.map(k => [k, val(k)])),
+        cantrips: [...(c.cantrips ?? [])], features: foundry.utils.deepClone(c.dafFeatures ?? []) } };
     return { ...prev, variant: "", kith: c.kith, seeming: c.seeming, house: c.house, court: c.court || "seelie",
       legacies: { seelie: c.legacySeelie, unseelie: c.legacyUnseelie }, threshold: c.threshold, antithesis: c.antithesis,
       arts: Object.fromEntries(VTM20.changelingArts.map(k => [k, val(k)])), realms: Object.fromEntries(VTM20.changelingRealms.map(k => [k, val(k)])), ...tempers };
@@ -342,6 +362,7 @@ export class ChangelingCreator {
 /** Выбор на шаге «Грёза» (вариант, кит, ступень, двор, точка на выбор). */
 function onClPick(event, target) {
   const { what, key } = target.dataset;
+  if (what === "variant" && VTM20.isDarkAges()) return;
   this.st.cl[what] = key;
   if (what === "seeming" && !this.clSeeming?.choice) this.st.cl.wilder = "";
   if (what === "shape" && key !== "animal") this.st.cl.wilder = "";
@@ -369,4 +390,16 @@ function onDafCantrip(event, target) {
   else if (op === "del") this.st.cl.cantrips = list.filter(x => x !== key);
   this.render();
 }
-export const CHANGELING_CR_ACTIONS = { clPick: onClPick, lyRede: onLyRede, dafCantrip: onDafCantrip };
+/** Черты мьена и доп. Эхо Тёмных веков в мастере создания. */
+function onDafFeature(event, target) {
+  const { op, i } = target.dataset, c = this.st.cl;
+  c.dafFeatures ??= [];
+  if (op === "add") {
+    const val = target.closest(".r-cl-add")?.querySelector("select")?.value;
+    if (val) { const [tier, key] = val.split(":"); c.dafFeatures.push({ tier, key, note: "" }); }
+  } else if (op === "del") c.dafFeatures.splice(Number(i), 1);
+  else if (op === "echoPlus") c.dafExtraEcho = Math.min(5, (Number(c.dafExtraEcho) || 0) + 1);
+  else if (op === "echoMinus") c.dafExtraEcho = Math.max(0, (Number(c.dafExtraEcho) || 0) - 1);
+  this.render();
+}
+export const CHANGELING_CR_ACTIONS = { clPick: onClPick, lyRede: onLyRede, dafCantrip: onDafCantrip, dafFeature: onDafFeature };

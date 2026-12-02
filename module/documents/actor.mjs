@@ -47,6 +47,14 @@ export class VtMActor extends Actor {
     if (this.type === "vampire" || this.type === "ghoul") Object.assign(proto, { "prototypeToken.sight.enabled": true });
     // новый Сородич без заданного поколения — базовое поколение эпохи (V20 — 13-е, V20 Dark Ages — 12-е)
     if (this.type === "vampire" && data.system?.generation === undefined) proto["system.generation"] = VTM20.baseGeneration();
+    // Тёмные века (1242): Падших нет — каждый новый демон создаётся Привязанным к Земле (Мука 10, Вера 4)
+    if (this.type === "demon" && VTM20.isDarkAges()) {
+      proto["system.earthbound"] = true;
+      if (data.system?.torment?.permanent === undefined) proto["system.torment.permanent"] = 10;
+      if (data.system?.faith?.permanent === undefined) { proto["system.faith.permanent"] = 4; proto["system.faith.temporary"] = 4; }
+    }
+    // Тёмные века (1242): новый фэ сразу в режиме Dark Ages: Fae
+    if (this.type === "changeling" && VTM20.isDarkAges() && !data.system?.changeling?.variant) proto["system.changeling.variant"] = "daf";
     // жетон связан с актёром (урон, кровь, эффекты — общие с листом); статисты-существа — копиями, как и прежде.
     // Явно заданное значение (импорт из компендия, призыв статистов) не трогаем.
     if (!["creature", "spirit"].includes(this.type) && data.prototypeToken?.actorLink === undefined) proto["prototypeToken.actorLink"] = true;

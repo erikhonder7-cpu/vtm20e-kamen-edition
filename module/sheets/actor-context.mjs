@@ -135,8 +135,10 @@ export function prepareHeader(sheet, ctx) {
   if (ctx.isDemon) {
     const house = Codex.house(s.house);
     ctx.house = house;
+    ctx.earthbound = !!s.earthbound || VTM20.isDarkAges();
     ctx.houses = Codex.houses.map(h => ({ value: h.key, label: h.name, selected: h.key === s.house }));   // аккадское имя — в строке над именем
     ctx.factions = Codex.factions.map(f => ({ value: f.key, label: f.name, selected: f.key === s.faction, tip: f.text }));
+    ctx.showDemonFaction = !VTM20.isDarkAges() || !!s.faction;
     ctx.visages = Object.entries(house?.visages ?? {}).map(([k, name]) => ({ value: k, label: name, lore: Codex.lore(k)?.name ?? k, selected: k === s.visage }));
     ctx.visageLore = ctx.visages.find(v => v.selected)?.lore ?? "";
   }
@@ -486,8 +488,9 @@ export function prepareLores(sheet, ctx) {
     };
   }).sort((x, y) => (y.own - x.own) || (y.common - x.common) || x.name.localeCompare(y.name, "ru"));
   ctx.allOpen = ctx.lores.length > 0 && ctx.lores.every(l => l.open);
-  ctx.earthbound = !!s.earthbound;
-  if (s.earthbound) {
+  ctx.earthbound = !!s.earthbound || VTM20.isDarkAges();
+  ctx.earthboundLocked = VTM20.isDarkAges();
+  if (ctx.earthbound) {
     const R = reliquaryInfo(a);
     ctx.possession = possessionView(a);
     ctx.reliquary = { ...R, kinds: ["ideal", "improvised", "natural"].map(k => ({ value: k, label: t(`Demon.ReliquaryKind.${k}`), selected: k === R.kind })),

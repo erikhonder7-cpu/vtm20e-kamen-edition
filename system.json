@@ -100,6 +100,18 @@
     },
     {
       "src": "styles/r-dark-ages-inquisitor.css"
+    },
+    {
+      "src": "styles/r-dark-ages-fae.css"
+    },
+    {
+      "src": "styles/r-dark-ages-mage.css"
+    },
+    {
+      "src": "styles/r-dark-ages-wraith.css"
+    },
+    {
+      "src": "styles/r-dark-ages-demon.css"
     }
   ],
   "languages": [

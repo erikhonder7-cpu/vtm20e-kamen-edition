@@ -96,7 +96,7 @@ function onGarouExtra(event, target) {
   w.extra = w.extra.includes(k) ? w.extra.filter(x => x !== k) : [...w.extra, k];
   this.render();
 }
-function onEarthbound() { this.st.earthbound = !this.st.earthbound; this.render(); }
+function onEarthbound() { if (VTM20.isDarkAges()) return; this.st.earthbound = !this.st.earthbound; this.render(); }
 function onThrall() { this.st.thrall = !this.st.thrall; if (this.st.thrall) this.st.mark = ""; this.render(); }
 /** Особый смертный: Родня, Ками или фомор (повторный щелчок — обычный смертный). */
 function onMark(event, target) { const m = target.dataset.mark ?? ""; this.st.mark = m; if (this.st.mark) this.st.thrall = false; this.render(); }

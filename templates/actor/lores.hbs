@@ -7,7 +7,11 @@
       {{#if editable}}
       {{#if missingHouse}}<a class="r-h2-btn" data-action="addHouseLores" data-tooltip="{{localize 'VTM20.Demon.AddHouseLoresHint'}}"><i class="fa-solid fa-fire-flame-curved"></i> <span class="r-h2-lbl">{{localize "VTM20.Demon.AddHouseLores"}}</span></a>{{/if}}
       <a class="r-h2-btn" data-action="library" data-kind="lore" data-tooltip="{{localize 'VTM20.Demon.AddLore'}}"><i class="fa-solid fa-book-skull"></i> <span class="r-h2-lbl">{{localize "VTM20.Demon.AddLore"}}</span></a>
+      {{#if earthboundLocked}}
+      <span class="r-h2-btn is-plain is-on" data-tooltip="{{localize 'VTM20.Creator.EarthboundDarkAges'}}"><i class="fa-solid fa-gem"></i> <span class="r-h2-lbl">{{localize "VTM20.Demon.Earthbound"}}</span></span>
+      {{else}}
       <a class="r-h2-btn is-plain {{#if earthbound}}is-on{{/if}}" data-action="toggleEarthbound" data-tooltip="{{localize 'VTM20.Demon.EarthboundTip'}}"><i class="fa-solid {{#if earthbound}}fa-gem{{else}}fa-link-slash{{/if}}"></i> <span class="r-h2-lbl">{{localize "VTM20.Demon.Earthbound"}}</span></a>
+      {{/if}}
       {{/if}}
     </span>
   </h2>

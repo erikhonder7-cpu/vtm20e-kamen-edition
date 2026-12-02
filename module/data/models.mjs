@@ -448,6 +448,8 @@ export class DemonData extends BaseActorData {
 
   prepareDerivedData() {
     this.morality.path = "humanity";
+    // Тёмные века (1242): Бездна ещё не вскрыта — Падших в мире нет, все демоны Привязаны к Земле (Мука 10 навсегда)
+    if (VTM20.isDarkAges()) { this.earthbound = true; this.torment.permanent = 10; }
     super.prepareDerivedData();
     this.traitMax = 5;
     this.faith.value = this.faith.temporary;
@@ -1037,10 +1039,21 @@ export class ChangelingData extends BaseActorData {
         // Хсиен (C20, гл. 39; apps/fae-variants.mjs): Чи Инь и Ян, Югэн, школы Ву Тань, двор, Наследия Инь и Ян
         hsien: new SchemaField({ yin: int(1, 1, 5), yang: int(1, 1, 5), yugen: int(0, 0, 20), court: str(""), legacyYin: str(""), legacyYang: str(""),
           schools: new SchemaField(Object.fromEntries(["ditan", "houtan", "lintan", "tietan", "shuitan", "neitan"].map(k => [k, int(0, 0, 5)]))) }),
-        // Dark Ages: Fae (apps/dark-fae.mjs): Происхождение, Двор, Мгла и Плетение, четыре Домена, известные кантрипы «домен:ключ», Эхо
+        // Dark Ages: Fae (apps/dark-fae.mjs): Происхождение, Двор, Мгла и Плетение, четыре Домена, кантрипы, Эхо,
+        // Черты мьена (малые/великие), Клятвы Тёмных веков, Сокровища и оатхкрафт, фэйская пыль, спрайты, Владения, облик и Потерянный/Запертый
         daf: new SchemaField({ origin: str("changeling"), court: str(""), echoes: int(1, 0, 20),
+          form: str("mien"), state: str(""),
           mists: new SchemaField({ permanent: int(2, 0, 10), temporary: int(2, 0, 10) }), weaving: new SchemaField({ permanent: int(4, 0, 10), temporary: int(4, 0, 10) }),
-          dominions: new SchemaField(Object.fromEntries(["dawn", "day", "dusk", "night"].map(k => [k, int(0, 0, 5)]))), cantrips: new ArrayField(str()) }),
+          dominions: new SchemaField(Object.fromEntries(["dawn", "day", "dusk", "night"].map(k => [k, int(0, 0, 5)]))), cantrips: new ArrayField(str()),
+          features: new ArrayField(new SchemaField({ key: str(""), tier: str("lesser"), note: str("") })),
+          oaths: new ArrayField(new SchemaField({ name: str(""), tier: str("iron"), rating: int(1, 1, 5), with: str(""),
+            faeDeal: str(""), mortalDuty: str(""), faeBreak: str(""), mortalBreak: str(""), penalty: str(""),
+            active: new BooleanField({ initial: true }), broken: new BooleanField({ initial: false }) })),
+          treasures: new ArrayField(new SchemaField({ key: str(""), name: str(""), level: int(1, 1, 5), oathcraft: new BooleanField({ initial: false }), charges: int(1, 0, 99), text: str("") })),
+          dust: new ArrayField(new SchemaField({ key: str(""), name: str(""), level: int(1, 1, 5), doses: int(1, 0, 99), text: str("") })),
+          sprites: new ArrayField(new SchemaField({ name: str(""), rating: int(1, 1, 5), usedSession: new BooleanField({ initial: false }), charms: str("") })),
+          holdings: new SchemaField({ name: str(""), rating: int(0, 0, 5), size: int(0, 0, 5), defense: int(0, 0, 5), magic: int(0, 0, 5), environment: int(0, 0, 5), favDomain: str(""), effects: str("") }),
+          echoNotes: new ArrayField(str()) }),
         // инанимае (C20, гл. 40): двор (Глэйдлинги / Крофтед), Якорь, Оболочка, Слайверы, Якорь утрачен
         inanimae: new SchemaField({ court: str("gladeling"), anchor: str(""), husk: str(""), anchorLost: new BooleanField({ initial: false }),
           slivers: new SchemaField(Object.fromEntries(["aquis", "petros", "pyros", "stratus", "verdage"].map(k => [k, int(0, 0, 5)]))) }),
@@ -1053,6 +1066,16 @@ export class ChangelingData extends BaseActorData {
   prepareDerivedData() {
     super.prepareDerivedData();
     const c = this.changeling;
+    // Тёмные века (1242): все фэ играют по Dark Ages: Fae (Мгла, Плетение, Домены, Эхо; без химерических ран C20)
+    if (VTM20.isDarkAges()) c.variant = "daf";
+    if (c.variant === "daf") {
+      c.glamour.value = c.daf.mists.temporary; c.glamour.max = c.daf.mists.permanent;
+      c.mists = false; c.undone = false; c.imbalance = 0; c.bedlam = false;
+      const ch = c.chimerical;
+      Object.assign(ch, { aggravated: 0, lethal: 0, bashing: 0, damage: 0, incapacitated: false, penalty: 0, status: "healthy",
+        levels: VTM20.healthLevels.map((lvl, i) => ({ ...lvl, index: i, state: "empty" })) });
+      return;
+    }
     c.glamour.temporary = Math.min(c.glamour.temporary, c.glamour.permanent);
     c.glamour.value = c.glamour.temporary; c.glamour.max = c.glamour.permanent;
     // Туманы (гл. 6): пул Банальности выше рейтинга Гламура

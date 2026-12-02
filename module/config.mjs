@@ -97,7 +97,7 @@ VTM20.abilitiesForEra = (era, type = "") => {
   for (const [k, a] of Object.entries(VTM20.abilities)) {
     if (a.era && ![].concat(a.era).includes(era)) continue;
     if (a.only && ![].concat(a.only).includes(type) && a.allIn !== era) continue;   // Интуиция и Религия — только у демонов; Загадки — у Гару и магов
-    if (a.not && [].concat(a.not).includes(type)) continue;     // у подменыша нет Шестого чувства, Оккультизма и Финансов (C20)
+    if (a.not && [].concat(a.not).includes(type) && !(era === "darkAges" && type === "changeling" && k === "occult")) continue;     // у подменыша в C20 нет Шестого чувства, Оккультизма и Финансов; в Dark Ages: Fae Оккультизм разрешён (о не-фэ)
     out[a.group].push(k);
   }
   for (const g of Object.keys(out)) {
@@ -254,6 +254,9 @@ VTM20.altLabel = x => String(VTM20.enUI() ? "" : (x?.en ?? ""));
  */
 VTM20.traitFor = (m, who = {}) => {
   const line = who.thrall ? "demon" : VTM20.traitLine(who.type);
+  const isDafWho = who.type === "changeling" && (who.daf || VTM20.isDarkAges());
+  if (m.c20Only && isDafWho) return false;
+  if (m.dafOnly && !isDafWho) return false;
   if ((m.line ?? "") !== line && !(who.type === "hunter" && !m.line)) return false;
   if (who.thrall && m.category === "infernal") return false;
   if (m.ghoul && who.type && !(who.type === "ghoul" && !who.dhampir)) return false;
@@ -342,7 +345,17 @@ VTM20.ghoulKindredBackgrounds = ["Herd"];
 /** Доступен ли факт биографии персонажу этого типа. */
 // охотник — и общие факты смертных (линия ""), и свои (линия «hunter»), но не сектантские
 // Факты гулей и ревенантов (Ghouls & Revenants: Домитор, Двойная жизнь, Старший в семье, Мажордом) — только гулю
-VTM20.backgroundAllowed = (b, type) => (!b?.ghoul || type === "ghoul")
-  && !(b?.htrOnly && VTM20.isDarkAges())
-  && ((b?.line ?? "") === VTM20.traitLine(type) || (type === "hunter" && !b?.line && !b?.sect && !b?.sabbat))
-  && (type === "vampire" || !!b?.line || !VTM20.kindredOnlyBackgrounds.includes(b?.en) || (type === "ghoul" && VTM20.ghoulKindredBackgrounds.includes(b?.en)));
+/** Общие Фоны Dark Ages: Vampire, доступные фэ в Dark Ages: Fae (помимо 6 собственных Фонов книги). */
+VTM20.dafSharedBackgrounds = ["Allies", "Contacts", "Influence", "Mentor", "Resources", "Status"];
+VTM20.backgroundAllowed = (b, type) => {
+  if (type === "changeling" && VTM20.isDarkAges()) {
+    if (b?.c20Only) return false;
+    if (b?.dafOnly) return true;
+    return !b?.line && !b?.ghoul && !b?.dhampir && !b?.sect && !b?.sabbat && VTM20.dafSharedBackgrounds.includes(b?.en);
+  }
+  if (b?.dafOnly) return false;
+  return (!b?.ghoul || type === "ghoul")
+    && !(b?.htrOnly && VTM20.isDarkAges())
+    && ((b?.line ?? "") === VTM20.traitLine(type) || (type === "hunter" && !b?.line && !b?.sect && !b?.sabbat))
+    && (type === "vampire" || !!b?.line || !VTM20.kindredOnlyBackgrounds.includes(b?.en) || (type === "ghoul" && VTM20.ghoulKindredBackgrounds.includes(b?.en)));
+};

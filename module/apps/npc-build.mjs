@@ -85,7 +85,7 @@ export const KINDS = localized([
   { key: "kami", group: "garou", label: "Ками", icon: "fa-leaf", actor: "mortal" },
   { key: "fomor", group: "garou", label: "Фомор", icon: "fa-biohazard", actor: "mortal" },
   { key: "spirit", group: "garou", label: "Дух", icon: "fa-wind", actor: "spirit" },
-  { key: "demon", group: "fallen", label: "Падший", icon: "fa-fire-flame-curved", actor: "demon" },
+  { key: "demon", group: "fallen", noDA: true, label: "Падший", icon: "fa-fire-flame-curved", actor: "demon" },
   { key: "earthbound", group: "fallen", label: "Привязанный к Земле", icon: "fa-gem", actor: "demon" },
   { key: "thrall", group: "fallen", label: "Слуга падшего", icon: "fa-link", actor: "mortal" },
   { key: "mage", group: "awakened", label: "Маг", icon: "fa-hat-wizard", actor: "mage" },
@@ -126,7 +126,7 @@ export const GROUPS = localized([
   { key: "garou", label: "Стая Гару", coterie: "pack", members: [M("garou", "brute", "", 1, { auspice: "ahroun" }), M("garou", "artist", "", 0, { auspice: "galliard" }),
     M("garou", "lawyer", "", 0, { auspice: "philodox" }), M("garou", "seer", "shaman", 0, { auspice: "theurge" }), M("garou", "thief", "", 0, { auspice: "ragabash" })] },
   { key: "cell", noDA: true, label: "Ячейка охотников", coterie: "cell", members: [M("hunter", "soldier", "veteran", 1), M("hunter", "detective", "cop", 0), M("hunter", "cleric", "priest", 0), M("hunter", "techie", "hacker", 0)] },
-  { key: "cult", label: "Культ падшего", coterie: "coterie", members: [M("demon", "leader", "preacher", 1), M("thrall", "cleric", "cultist", 0), M("thrall", "broker", "banker", 0),
+  { key: "cult", noDA: true, label: "Культ падшего", coterie: "coterie", members: [M("demon", "leader", "preacher", 1), M("thrall", "cleric", "cultist", 0), M("thrall", "broker", "banker", 0),
     M("thrall", "bodyguard", "escort", 0), M("thrall", "servant", "secretary", -1)] },
   { key: "ghouls", label: "Гули одного дома", coterie: "coterie", members: [M("ghoul", "servant", "butler", 0, { ghoulType: "vassal" }), M("ghoul", "bodyguard", "", 0, { ghoulType: "vassal" }),
     M("ghoul", "broker", "", 0, { ghoulType: "vassal" }), M("ghoul", "doctor", "", -1, { ghoulType: "vassal" })] },
@@ -151,7 +151,9 @@ export const GROUPS = localized([
   { key: "inquisition", da: true, label: "Охотники на нечисть", coterie: "cell", members: [M("hunter", "soldier", "knight", 1), M("hunter", "cleric", "inquisitor", 0),
     M("hunter", "tracker", "huntsman", 0), M("hunter", "scholar", "astrologer", 0)] },
   { key: "watch", da: true, label: "Городская стража", coterie: "", members: [M("mortal", "detective", "watchman", 1), M("mortal", "soldier", "crossbowman", 0),
-    M("mortal", "soldier", "manatarms", 0), M("mortal", "detective", "bailiff", -1)] }
+    M("mortal", "soldier", "manatarms", 0), M("mortal", "detective", "bailiff", -1)] },
+  { key: "cultDA", da: true, label: "Культ Привязанного", coterie: "coterie", members: [M("earthbound", "leader", "preacher", 1), M("thrall", "cleric", "cultist", 0),
+    M("thrall", "scholar", "astrologer", 0), M("thrall", "soldier", "manatarms", 0), M("thrall", "servant", "steward", -1)] }
 ]);
 /** Общие для группы параметры: выбираются один раз (Легион Круга). */
 const SHARED = { legion: () => pick(WR().legions ?? [{ key: "" }]).key };
@@ -471,8 +473,9 @@ const BUILD = {
   },
 
   demon(ctx, p, eb = false) {
+    eb = eb || VTM20.isDarkAges();
     const houses = Codex.houses, house = houses.find(h => h.key === p.house) ?? pick(houses);
-    const faction = Codex.factions.find(f => f.key === p.faction) ?? pick(Codex.factions);
+    const faction = VTM20.isDarkAges() ? null : (Codex.factions.find(f => f.key === p.faction) ?? pick(Codex.factions));
     const R = eb ? { attr: [8, 6, 4], abil: [17, 12, 7], virt: 3, bg: 10, lores: 10, faith: 4 } : { attr: [7, 5, 3], abil: [13, 9, 5], virt: 3, bg: 5, lores: 3, faith: 3 };
     const c = core(ctx, { attr: R.attr, abil: R.abil, virt: R.virt, bg: R.bg, bgType: "demon", abilType: "demon" });
     const common = Codex.demon?.common ?? [];
@@ -789,6 +792,45 @@ function wraithNpc(ctx, p, mode) {
 function changelingNpc(ctx, p) {
   const D = CL(), tier = ctx.power.tier;
   const c = core(ctx, { attr: [7, 5, 3], abil: [13, 9, 5], virt: null, bg: 5, bgType: "changeling", abilType: "changeling" });
+  if (VTM20.isDarkAges() && D.daf?.origins?.length) {
+    const daf = D.daf;
+    const origin = daf.origins.find(o => o.key === p.origin) ?? pick(daf.origins);
+    const court = daf.courts.find(x => x.key === p.dafCourt) ?? pick(daf.courts);
+    const domKeys = ["dawn", "day", "dusk", "night"], cap = Math.min(5, 3 + Math.max(0, tier - 1));
+    const dominions = Object.fromEntries(domKeys.map(k => [k, 0]));
+    spread(domKeys, origin.dominions + tier * 2, cap, (k, v) => (k === court.favorite ? 3 : 1) * (v ? 1.5 : 1), dominions);
+    const mists = Math.clamp(origin.mists + Math.floor(tier / 2), 1, 10);
+    const weaving = Math.clamp(origin.weaving + Math.floor(tier / 2), 1, 10);
+    const will = Math.clamp(4 + ctx.power.add.will, 1, 10);
+    const cantrips = [];
+    for (const k of domKeys) {
+      if (!dominions[k]) continue;
+      const pool = (daf.cantrips ?? []).filter(x => (x.domain === k || x.domain === "common") && x.level <= dominions[k]);
+      for (const ct of pickN(pool, Math.min(weaving, pool.length))) cantrips.push(`${k}:${ct.key}`);
+    }
+    const features = [
+      ...pickN(daf.features?.lesser ?? [], Math.min(mists, 3)).map(f => ({ key: f.key, tier: "lesser", note: "" })),
+      ...(origin.key === "inanimae" ? pickN(daf.features?.greater ?? [], 1).map(f => ({ key: f.key, tier: "greater", note: "" })) : [])
+    ];
+    const sys = baseSystem(ctx, c, { morality: false });
+    delete sys.virtues;
+    sys.willpower = { permanent: will, temporary: will };
+    sys.changeling = { variant: "daf", kith: "", seeming: "", court: "", house: "", title: "",
+      legacies: { seelie: "", unseelie: "" }, threshold: "", antithesis: "", mien: "",
+      arts: Object.fromEntries(VTM20.changelingArts.map(k => [k, 0])), realms: Object.fromEntries(VTM20.changelingRealms.map(k => [k, 0])),
+      glamour: { permanent: 0, temporary: 0 }, banality: { permanent: 0, temporary: 0 }, nightmare: 0, imbalance: 0,
+      daf: { origin: origin.key, court: court.key, form: "mien", state: "", echoes: origin.key === "inanimae" ? 2 : 1,
+        mists: { permanent: mists, temporary: mists }, weaving: { permanent: weaving, temporary: weaving },
+        dominions, cantrips, features, oaths: [], treasures: [], dust: [], sprites: [],
+        holdings: { name: "", rating: 0, size: 0, defense: 0, magic: 0, environment: 0, favDomain: "", effects: "" },
+        echoNotes: pickN(daf.echoExamples ?? [], origin.key === "inanimae" ? 2 : 1) } };
+    const powers = domKeys.filter(k => dominions[k] > 0).sort((a, b) => dominions[b] - dominions[a])
+      .map(k => ({ label: game.i18n.localize(`VTM20.Fae.Daf.Dom.${k}`), v: dominions[k] }));
+    return { actor: "changeling", img: "changeling", system: sys, items: bgItems(c), c, powers,
+      powersLabel: game.i18n.localize("VTM20.Fae.Daf.Dominions"),
+      traits: [[game.i18n.localize("VTM20.Fae.Daf.Mists"), mists], [game.i18n.localize("VTM20.Fae.Daf.Weaving"), weaving], [t("Willpower"), will]],
+      tags: [origin.name, court.name].filter(Boolean) };
+  }
   const kith = (D.kiths ?? []).find(k => k.key === p.kith) ?? (D.otherKiths ?? []).find(k => k.key === p.kith) ?? pick(D.kiths ?? [{ key: "", name: "" }]);
   const seeming = (D.seemings ?? []).find(s => s.key === p.seeming) ?? pick(D.seemings ?? [{ key: "" }]);
   const court = p.court || (Math.random() < .55 ? "seelie" : "unseelie");

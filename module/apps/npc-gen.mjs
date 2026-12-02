@@ -236,6 +236,11 @@ function paramFields(kind, p) {
       break;
     case "changeling": {
       const Dc = CL();
+      if (VTM20.isDarkAges() && Dc.daf?.origins?.length) {
+        F.push({ name: "origin", label: loc("VTM20.Fae.Daf.Origin"), options: [any(p.origin), ...(Dc.daf.origins ?? []).map(o => opt(o.key, o.name, p.origin))] });
+        F.push({ name: "dafCourt", label: loc("VTM20.Changeling.CourtLabel"), options: [any(p.dafCourt), ...(Dc.daf.courts ?? []).map(c => opt(c.key, c.name, p.dafCourt))] });
+        break;
+      }
       F.push({ name: "kith", label: loc("VTM20.Changeling.Kith"), options: [any(p.kith), ...(Dc.kiths ?? []).map(k => opt(k.key, k.name, p.kith))] });
       F.push({ name: "seeming", label: loc("VTM20.Changeling.Seeming"), options: [any(p.seeming), ...(Dc.seemings ?? []).map(s => opt(s.key, s.name, p.seeming))] });
       F.push({ name: "court", label: loc("VTM20.Changeling.CourtLabel"), options: [any(p.court), ...["seelie", "unseelie"].map(k => opt(k, loc(`VTM20.Changeling.Court.${k}`), p.court))] });
@@ -254,7 +259,7 @@ function paramFields(kind, p) {
       break;
     case "demon": case "earthbound":
       F.push({ name: "house", label: L("House"), options: [any(p.house), ...Codex.houses.map(h => opt(h.key, h.name, p.house))] });
-      F.push({ name: "faction", label: L("Faction"), options: [any(p.faction), ...Codex.factions.map(f => opt(f.key, f.name, p.faction))] });
+      if (!VTM20.isDarkAges()) F.push({ name: "faction", label: L("Faction"), options: [any(p.faction), ...Codex.factions.map(f => opt(f.key, f.name, p.faction))] });
       break;
   }
   ghouledField();
@@ -359,10 +364,14 @@ export class NpcGenerator extends HandlebarsApplicationMixin(ApplicationV2) {
   async _prepareContext() {
     const D = await data();
     await Codex.load();
+    const da = VTM20.isDarkAges();
+    // Тёмные века (1242): Падших нет — если был выбран «demon», переключаем на Привязанного
+    if (da && this.ng.kind === "demon") { this.ng.kind = "earthbound"; this.ng.params = {}; this.draft = null; }
     this.#ensureDraft();
     const s = this.ng, kind = kindOf(s.kind), role = roleOf(s.role);
-    const kinds = KIND_GROUPS.map(g => ({ ...g, label: lab(`KindGroup.${g.key}`, g.label),
-      items: KINDS.filter(k => k.group === g.key && (!k.homerule || k.homerule())).map(k => ({ ...k, label: lab(`Kind.${k.key}`, k.label), active: k.key === s.kind })) }));
+    const kindLabel = k => lab(da && k.key === "thrall" ? "Kind.thrallDA" : `Kind.${k.key}`, k.label);
+    const kinds = KIND_GROUPS.map(g => ({ ...g, label: lab(da && g.key === "fallen" ? "KindGroup.fallenDA" : `KindGroup.${g.key}`, g.label),
+      items: KINDS.filter(k => k.group === g.key && (!k.noDA || !da) && (!k.homerule || k.homerule())).map(k => ({ ...k, label: kindLabel(k), active: k.key === s.kind })) })).filter(g => g.items.length);
     const roleGroups = ROLE_GROUPS.map(g => ({ ...g, label: lab(`RoleGroup.${g.key}`, g.label),
       roles: ROLES.filter(r => r.group === g.key).map(r => ({ key: r.key, icon: r.icon, label: roleLabel(r), active: r.key === s.role })) }));
     const subs = role ? subsForEra(role, game.settings.get(SYSTEM_ID, "era")).map(x => ({ key: x.key, label: lab(`Sub.${x.key}`, x.label), active: x.key === s.sub })) : [];

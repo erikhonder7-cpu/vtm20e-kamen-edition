@@ -60,7 +60,7 @@ export class ContextCreator {
       st, ui: this.ui, rem, rules: this.rules, type: this.type,
       marks: this.type === "mortal" ? this.markView() : null,
       isVampire: this.type === "vampire", isGhoul: this.type === "ghoul", isDemon: this.isDemon, isEarthbound: this.isEarthbound, isThrall: this.isThrall, isMortal: this.type === "mortal", isHunter: this.isHunter, isInquisitor: this.isInquisitor, isLost: this.isLost, isWerewolf: this.isWerewolf, discLabel: this.discLabel, bgLabel: this.bgLabel,
-      typeLabel: this.isInquisitor ? t("Inquisitor.TypeLabel") : loc(`TYPES.Actor.${this.type}`), typeSigil: VTM20.typeSigil(this.type), typeSym: this.type === "werewolf" ? { src: foundry.utils.getRoute(VTM20.typeSigil(this.type)) } : null,
+      typeLabel: this.isInquisitor ? t("Inquisitor.TypeLabel") : this.isEarthbound ? t("Creator.Earthbound") : loc(`TYPES.Actor.${this.type}`), typeSigil: VTM20.typeSigil(this.type), typeSym: this.type === "werewolf" ? { src: foundry.utils.getRoute(VTM20.typeSigil(this.type)) } : null,
       steps: this.steps.map((k, i) => ({ i, key: k, n: i + 1, label: t(`Creator.Step.${this.stepName(k)}`), active: i === this.step, done: this.stepOk(k, rem) && i !== this.step })),
       stepKey: key, stepNumber: this.step + 1, stepCount: this.steps.length,
       // у гуля свои подсказки там, где правила другие (нет Становления, Дисциплины — от домитора)
@@ -95,9 +95,9 @@ export class ContextCreator {
       sym: this.type === "vampire" ? Codex.clanSymbol(st.clan) : Codex.sectSymbol(st.sect),
       generation: gen, blood: gen ? VTM20.generationOf(gen).pool : null,
       morality: this.morality, willpower: this.willpower, pathName: this.isChangeling ? this.clMoralityLabel : this.isMage ? loc("VTM20.Mage.Arete") : this.isDemon ? t("Demon.Faith") : this.isThrall ? t("Creator.ThrallFaith") : this.isHunter ? t("Hunter.Conviction") : this.pathData?.name ?? "", ledger,
-      torment: this.houseData?.torment ?? null, demon: this.isDemon
+      torment: this.isEarthbound ? 10 : (this.houseData?.torment ?? null), demon: this.isDemon
     };
-    if (this.isDemon) Object.assign(ctx.patent, { clan: this.houseData?.name ?? "", sect: Codex.faction(st.faction)?.name ?? "", sectSym: null });
+    if (this.isDemon) Object.assign(ctx.patent, { clan: this.houseData?.name ?? "", sect: VTM20.isDarkAges() ? t("Creator.Earthbound") : Codex.faction(st.faction)?.name ?? "", sectSym: null });
     if (this.isMage) this.magePatent(ctx);
     if (this.isWraith) this.wraithPatent(ctx);
     if (this.isChangeling) this.clPatent(ctx);
@@ -296,7 +296,8 @@ export class ContextCreator {
     // какие Факты в эпохе — решают редакции (Codex.visible: Факты V20 с текстом V20 DA, гулей Ghouls & Revenants — в обеих эпохах);
     // Каитифу в Тёмных веках Статус не положен (V20 DA, гл. 4)
     const DA = VTM20.isDarkAges() && ["vampire", "ghoul", "mortal"].includes(this.type);
-    const daOk = b => !(DA && b.en === "Status" && this.st.clan === "caitiff");
+    const daOk = b => !(DA && b.en === "Status" && this.st.clan === "caitiff")
+      && !(this.isDafCr && this.st.cl.dafCourt === "solstice" && b.en === "Status");
     const bgList = Codex.backgrounds.filter(b => Codex.visible(b) && bgOk(b) && daOk(b)), bgNames = new Set(bgList.map(b => b.name)), bgKept = new Set();
     ctx.bgCards = Codex.backgrounds.filter(b => bgList.includes(b) || (b.name in st.bg && !bgNames.has(b.name) && !bgKept.has(b.name) && bgKept.add(b.name))).map(b => {
       const on = b.name in st.bg || (st.free.bg[b.name] ?? 0) > 0;
@@ -326,7 +327,7 @@ export class ContextCreator {
     const myClan = this.type === "vampire" ? Codex.traitClan(st.clan) : "";
     const mySect = st.sectKey || Codex.sectKey(st.sect);
     // кому видна черта — VTM20.traitFor (то же правило, что в библиотеке); слуга берёт черты падших, кроме инфернальных
-    const who = { type: this.type, dhampir: this.isDhampir, lost: this.isLost, thrall: this.isThrall, nephandi: this.isMage && this.mageFallen };
+    const who = { type: this.type, dhampir: this.isDhampir, lost: this.isLost, thrall: this.isThrall, nephandi: this.isMage && this.mageFallen, daf: this.isDafCr };
     // черты гулей (Ghouls & Revenants) — своей вкладкой «Гулевые», как клановые у вампира
     // запрет клану или линии (notClan: «Тореадорам недоступно», DA High/Low Clans) — черту не показываем
     const banned = m => !!st.clan && (m.notClan ?? []).includes(st.clan);

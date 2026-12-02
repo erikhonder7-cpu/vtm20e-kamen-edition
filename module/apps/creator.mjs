@@ -66,7 +66,8 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
       domitorClan: s.domitorClan || "", domitorGeneration: s.domitorGeneration || 13,
       // варианты дампира (Accursed Heirs): «сильный» — 7/4/3, 12/8/4 и ещё точка Дисциплины клана Предка; «без Кровных прав» — +1 третичной Способности
       dhStrong: false, dhNoRights: false, tier: "fledgling", xpTotal: 0, hunterExtra: 0,
-      house: s.house || "devils", visage: s.visage ?? "", faction: s.faction ?? "",
+      house: s.house || "devils", visage: s.visage ?? "", faction: VTM20.isDarkAges() ? "" : (s.faction ?? ""),
+      earthbound: !!s.earthbound || (actor.type === "demon" && VTM20.isDarkAges()), reliquary: s.reliquary?.kind || "ideal",
       names: { celestial: s.names?.celestial ?? "", trueName: s.names?.trueName ?? "" },
       attrPrio: ["physical", "social", "mental"], abilPrio: ["talents", "skills", "knowledges"],
       attr: {}, abil: {}, disc: {}, bg: {},
@@ -114,13 +115,14 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
         legacySeelie: s.changeling?.legacies?.seelie || "", legacyUnseelie: s.changeling?.legacies?.unseelie || "",
         threshold: s.changeling?.threshold || "", antithesis: s.changeling?.antithesis || "",
         // ликиец (Players Guide, гл. 7): Облик, Форма (у животного — +1 Воля или Гламур — поле wilder), Тезис, Аналог, Кошмар-Наследие, Реды
-        variant: s.changeling?.variant || "", guise: s.changeling?.lykeian?.guise || "", shape: s.changeling?.lykeian?.shape || "",
+        variant: VTM20.isDarkAges() ? "daf" : (s.changeling?.variant || ""), guise: s.changeling?.lykeian?.guise || "", shape: s.changeling?.lykeian?.shape || "",
         thesis: s.changeling?.lykeian?.thesis || "", analog: s.changeling?.lykeian?.analog || "", nightmareLegacy: s.changeling?.lykeian?.nightmareLegacy || "",
         redes: foundry.utils.deepClone(s.changeling?.lykeian?.redes ?? []),
-        // Хсиен: двор, Наследия Инь и Ян; инанимае: двор, Якорь, Оболочка; Тёмные века: Происхождение, Двор, кантрипы
+        // Хсиен: двор, Наследия Инь и Ян; инанимае: двор, Якорь, Оболочка; Тёмные века: Происхождение, Двор, кантрипы, Черты мьена, доп. Эхо
         hsienCourt: s.changeling?.hsien?.court || "", legacyYin: s.changeling?.hsien?.legacyYin || "", legacyYang: s.changeling?.hsien?.legacyYang || "",
         inanCourt: s.changeling?.inanimae?.court || "gladeling", anchor: s.changeling?.inanimae?.anchor || "", husk: s.changeling?.inanimae?.husk || "",
-        origin: s.changeling?.daf?.origin || "", dafCourt: s.changeling?.daf?.court || "", cantrips: [...(s.changeling?.daf?.cantrips ?? [])] },
+        origin: s.changeling?.daf?.origin || (VTM20.isDarkAges() ? "changeling" : ""), dafCourt: s.changeling?.daf?.court || "",
+        cantrips: [...(s.changeling?.daf?.cantrips ?? [])], dafFeatures: foundry.utils.deepClone(s.changeling?.daf?.features ?? []), dafExtraEcho: 0 },
       ww: { breed: s.werewolf?.breed || "homid", auspice: s.werewolf?.auspice || "ragabash", tribe: s.werewolf?.tribe || "boneGnawers",
         fera: s.werewolf?.fera || "", sub: {}, gifts: {}, extra: [], deform: "", renown: { glory: 0, honor: 0, wisdom: 0 }, beast: {} }
     };
@@ -179,6 +181,8 @@ export class VtMCreator extends HandlebarsApplicationMixin(ApplicationV2) {
     const pick = ok(local) && ok(flag) ? ((local.ts ?? 0) >= (flag.ts ?? 0) ? local : flag) : ok(local) ? local : ok(flag) ? flag : null;
     if (!pick) return false;
     this.st = foundry.utils.mergeObject(this.st, pick.st, { inplace: false, insertKeys: true, insertValues: true });
+    if (this.type === "demon" && VTM20.isDarkAges()) { this.st.earthbound = true; this.st.faction = ""; }
+    if (this.type === "changeling" && VTM20.isDarkAges()) { this.st.cl.variant = "daf"; this.st.cl.origin ||= "changeling"; }
     if (pick.ui && typeof pick.ui === "object") {
       if (pick.ui.clanGroup) this.ui.clanGroup = pick.ui.clanGroup;
       if (pick.ui.mfTab) this.ui.mfTab = pick.ui.mfTab;

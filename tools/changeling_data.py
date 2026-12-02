@@ -757,9 +757,179 @@ def _daf_cantrip(line, domain, level):
             "params": plain(params), "text": plain(m.group(4))}
 
 
+# Категории Достоинств и Недостатков Dark Ages: Fae (по книге: физические / социальные / ментальные / сверхъестественные)
+DAF_MERIT_CAT = {
+    "Angelic": "physical", "Demonic": "physical", "Frailty of the Flesh": "physical", "Unearthly Mien": "physical",
+    "Cherished and Feared": "social", "Prodigal Changeling": "social", "Child of Inanimae": "social",
+    "Inanimae Parent": "social", "Known Echo": "social", "Fosterling": "social", "Oathbreaker": "social",
+    "Mortal Gift of the Bard": "mental", "Gifted Teacher": "mental", "Riddlemaster": "mental",
+    "Mind of the Mists": "mental", "Free Thinker": "mental", "Stable Mind": "mental",
+    "Undereducated": "mental", "Human Appetites": "mental", "Delicate Soul": "mental", "Iron Tongue": "mental",
+    "Supernatural Cantrip Affinity": "supernatural", "Attuned": "supernatural", "Kenning Affinity": "supernatural",
+    "Unleashing Control": "supernatural", "Echo Intolerant": "supernatural", "Unseasonal": "supernatural",
+    "Crafted": "supernatural", "Dominion Ineptitude": "supernatural",
+}
+
+DAF_LESSER_FEATURES = [
+    {"key": "elementalBlessing", "name": "Стихийное благословение", "en": "Elemental Blessing", "text": "Отблеск стихии в облике (искры в волосах, запах грозы, иней на ресницах, шёпот листвы)."},
+    {"key": "elongatedForm", "name": "Вытянутый облик", "en": "Elongated Form", "text": "Нечеловечески длинные тонкие пальцы, шея, конечности или изящный вытянутый силуэт."},
+    {"key": "giftOfSeason", "name": "Дар Сезона", "en": "Gift of the Season", "text": "Вокруг фэ веет его временем года: весенние почки, летнее тепло, осенний ветер или зимняя стужа."},
+    {"key": "seasonalEyes", "name": "Глаза сезона", "en": "Eyes of the Season", "text": "Радужка и взгляд выдают природу Двора: весенние бури, летнее золото, осенний дым или зимний лёд."},
+    {"key": "faerieStatureLesser", "name": "Размер фэ (малый)", "en": "Faerie Stature (Lesser)", "text": "Рост отклонён от человеческой нормы до ±6 дюймов без игровых штрафов."},
+    {"key": "repulsiveBearing", "name": "Отталкивающий вид", "en": "Repulsive Bearing", "text": "Пугающе чуждая, нескладная или гротескная внешность (при Внешности/Обаянии ≤2)."},
+    {"key": "faerieScent", "name": "Запах фэ", "en": "Faerie Scent", "text": "Стойкий неземной аромат: мох, мёд, озон, гниль осеннего леса, морская соль или холодное железо."},
+    {"key": "skinTone", "name": "Цвет кожи", "en": "Skin Tone", "text": "Необычный оттенок кожи: мраморная бледность, кора, медь, бронза, синева или серебристый отлив."},
+    {"key": "unearthlyBeauty", "name": "Неземная красота", "en": "Unearthly Beauty", "text": "Слишком совершенные, тревожаще прекрасные черты лица (при Внешности/Обаянии ≥3)."},
+]
+
+DAF_GREATER_FEATURES = [
+    {"key": "armoredHide", "name": "Бронированная шкура", "en": "Armored Hide", "text": "3 кубика поглощения любого урона до обычного броска поглощения."},
+    {"key": "bestialForm", "name": "Звериный облик", "en": "Bestial Form", "text": "−3 к сложности Знания зверей (хищники), −1 к Запугиванию и Выживанию; укус +1 урон."},
+    {"key": "elementalForm", "name": "Стихийная форма", "en": "Elemental Form", "text": "Воздух: −½ урона от падения; земля: кристаллические кулаки (+2 кубика, летальный); огонь: поджигает касанием; вода: +2 к Уклонению; дерево: питание светом (+1 Мгла за 2 ч на солнце)."},
+    {"key": "eyesOfMists", "name": "Глаза Мглы", "en": "Eyes of the Mists", "text": "Завлекающий (как «Соблазн»), страшный (Мужество/Воля сл. 5) или повелевающий взгляд (Воля сл. 6, +1 к сложности против вас на сцену)."},
+    {"key": "faerieStatureGreater", "name": "Размер фэ (великий)", "en": "Faerie Stature (Greater)", "text": "Великан до 14 футов (+3 «Синяки», +1 Сила, −1 сл. попадания по вам) или карлик ≥1 фута (Сила ≤3, +1 Ловкость, +2 сл. попадания по вам, без «Ранения»)."},
+    {"key": "monstrousForm", "name": "Облик чудовища", "en": "Monstrous Form", "text": "Зубы (Сила +2 губительный), когти (Сила +1 губительный) или рога (Сила +2 летальный, +3 кубика поглощения головы)."},
+    {"key": "seasonalSkin", "name": "Кожа сезона", "en": "Seasonal Skin", "text": "−2 к сложности Скрытности в природной среде, +1 кубик поглощения в сезон своего Двора."},
+    {"key": "variableSize", "name": "Размер по выбору", "en": "Variable Size", "text": "Изменение роста на ±2 × Мгла дюймов по желанию, +2 кубика к Уклонению."},
+]
+
+DAF_DUST = [
+    {"key": "sleep", "name": "Пыль сна", "en": "Sleep Dust", "level": 1, "text": "Усыпляет цель на 1 час за дозу (Воля сл. 6 сопротивляется)."},
+    {"key": "lust", "name": "Пыль похоти", "en": "Lust Dust", "level": 1, "text": "Разжигает острое желание у цели на сцену (Воля сл. 6 сопротивляется)."},
+    {"key": "bliss", "name": "Пыль блаженства", "en": "Bliss Dust", "level": 1, "text": "Сладкая эйфория: −1 к сложности социальных бросков против цели (Воля сл. 6)."},
+    {"key": "confusion", "name": "Пыль смятения", "en": "Confusion Dust", "level": 2, "text": "Путает мысли: +2 к сложности всех ментальных действий (Воля сл. 7)."},
+    {"key": "forgetfulness", "name": "Пыль забывчивости", "en": "Forgetfulness Dust", "level": 2, "text": "Заставляет забыть последний час (Воля сл. 7)."},
+    {"key": "rage", "name": "Пыль ярости", "en": "Rage Dust", "level": 3, "text": "Ввергает цель в слепую ярость на сцену (Воля сл. 8)."},
+    {"key": "sizeShift", "name": "Пыль изменения размера", "en": "Size-Shifting Dust", "level": 4, "text": "Уменьшает до ×1/16 или увеличивает до ×4 на сцену (ур. 2 — вдвое; Воля сл. 9)."},
+    {"key": "pillarOfFire", "name": "Столб огня", "en": "Pillar of Fire Dust", "level": 5, "text": "Вспыхивает столбом пламени: 6 кубиков губительного урона, Воля не спасает."},
+]
+
+DAF_ECHO_EXAMPLES = [
+    "Кресты и святые символы", "Молитвы", "Люди с глубокой верой", "Девственницы", "Поцелуй красавицы",
+    "Называние имени задом наперёд", "Обладание частью фэ (зуб, кожа, кость)", "Вход без приглашения",
+    "Звон церковных колоколов", "Железные подковы над дверью и окном",
+    "Называние истинного имени (эффект ур. 5, Клятвы смягчают)", "Холодное железо",
+    "Люди в одежде наизнанку", "Человеческая еда", "Освящённая земля", "Бросание соли через плечо",
+    "Четырёхлистный клевер", "Крик петуха", "Упрёк «как ребёнка»", "Отказ в гостеприимстве", "Детский смех",
+]
+
+
+def _parse_daf_backgrounds(t1):
+    part = t1.split("## Фоны", 1)[1].split("\n## ", 1)[0]
+    out = []
+    for line in part.splitlines():
+        m = re.match(r"^- \*\*([^*(]+?)\s*\(([^)]+)\):?\*\*:?\s*(.*)$", line)
+        if not m:
+            continue
+        name, en, body = m.group(1).strip().rstrip(":"), m.group(2).strip(), plain(m.group(3))
+        out.append({"key": _slug(en), "name": name, "en": en, "era": "darkAges", "source": "Dark Ages: Fae",
+                    "html": f"<p>{cap(body)}</p>"})
+    return out
+
+
+def _parse_daf_merits(t1):
+    part = t1.split("## Достоинства и Недостатки", 1)[1].split("\n## ", 1)[0]
+    out = []
+    for line in part.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.strip().startswith("|") else []
+        if len(cells) < 3 or cells[0] == "Название" or set(cells[0]) <= set("-"):
+            continue
+        name, en = ru_en(cells[0])
+        en = en.replace("Clateel/", "").strip()
+        cost_raw = cells[1].replace("−", "-").replace("…", "–")
+        eff = cap(plain(cells[2]).replace(" (имя в OCR искажено)", ""))
+        cat = DAF_MERIT_CAT.get(en, "supernatural")
+        # Двойные записи: «1 / -1» (Достоинство и Недостаток отдельно)
+        if "/" in cost_raw and not re.match(r"^-", cost_raw.strip()):
+            parts = [p.strip() for p in cost_raw.split("/")]
+            entries = []
+            for p in parts:
+                neg = p.startswith("-")
+                nums = [int(x) for x in re.findall(r"\d+", p)]
+                if nums:
+                    entries.append(("flaw" if neg else "merit", min(nums), max(nums), str(nums[0])))
+        else:
+            neg = cost_raw.strip().startswith("-")
+            nums = [int(x) for x in re.findall(r"\d+", cost_raw)]
+            if not nums:
+                continue
+            lo, hi = min(nums), max(nums)
+            label = f"{lo}–{hi}" if lo != hi else str(lo)
+            if "/" in cost_raw and len(nums) > 2:
+                label = "/".join(str(x) for x in nums)
+            entries = [("flaw" if neg else "merit", lo, hi, label)]
+        for kind, lo, hi, label in entries:
+            sysline = f"{'Достоинство' if kind == 'merit' else 'Недостаток'} фэ Тёмных веков (Dark Ages: Fae), {CAT_RU[cat]} черта; цена {label}."
+            out.append({"kind": kind, "category": cat, "name": name, "en": en, "cost": label, "min": lo, "max": hi,
+                        "clan": "", "sect": "", "era": "darkAges", "source": "Dark Ages: Fae",
+                        "html": f'<h4 class="r-sec">Описание</h4>\n<p>{eff}</p>\n<h4 class="r-sec">Система</h4>\n<p>{sysline}</p>'})
+    return out
+
+
+def _parse_daf_treasures(t6):
+    out = []
+    # Образцы Сокровищ (таблица)
+    part = t6.split("### Образцы Сокровищ", 1)[1].split("\n### ", 1)[0]
+    for line in part.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.strip().startswith("|") else []
+        if len(cells) < 3 or cells[0] == "Сокровище" or set(cells[0]) <= set("-"):
+            continue
+        m = re.match(r"^([^()]+?)\s*\(([^)]+)\)$", cells[0])
+        en, ru = (m.group(1).strip(), cap(m.group(2).strip())) if m else (cells[0], cells[0])
+        lv = int(re.search(r"\d+", cells[1]).group(0)) if re.search(r"\d+", cells[1]) else 1
+        out.append({"key": _slug(en), "name": ru, "en": en, "level": lv, "oathcraft": False, "text": cap(plain(cells[2]))})
+    # Оатхкрафт-Сокровища
+    oath_ru = {
+        "Shatterhammer": "Молот Крушения", "Sword of Drowning": "Меч Утопления",
+        "Cauldron of Nightmares": "Котёл Кошмаров", "Castor's Star": "Звезда Кастора",
+    }
+    opart = t6.split("### Оатхкрафт-Сокровища", 1)[1].split("\n## ", 1)[0]
+    for line in opart.splitlines():
+        m = re.match(r"^- \*\*([^*]+)\*\*\s*\(ур\.?\s*(\d+)\):\s*(.*)$", line)
+        if not m:
+            continue
+        en, lv, txt = m.group(1).strip(), int(m.group(2)), cap(plain(m.group(3)))
+        out.append({"key": _slug(en), "name": oath_ru.get(en, en), "en": en, "level": lv, "oathcraft": True, "text": txt})
+    return out
+
+
+def _norm_daf_terms(s):
+    """Приводит новые тексты Dark Ages: Fae к единым терминам системы (tools/check-terms.mjs)."""
+    reps = [
+        (r"Сила Воли", "Воля"), (r"Силы Воли", "Воли"), (r"Силой Воли", "Волей"), (r"Силу Воли", "Волю"),
+        (r"кубиков поглощения", "кубиков прочности"), (r"кубика поглощения", "кубика прочности"),
+        (r"кубик поглощения", "кубик прочности"), (r"обычного броска поглощения", "обычного броска прочности"),
+        (r"поглощение урона", "прочность"), (r"поглощения урона", "прочности"),
+        (r"\+1 поглощение", "+1 прочность"),
+        (r"ударного/летального/губительного", "лёгкого/тяжёлого/губительного"),
+        (r"ударный", "лёгкий"), (r"ударного", "лёгкого"),
+        (r"летальный уровень", "тяжёлый уровень"), (r"летального уровня", "тяжёлого уровня"),
+        (r"летальных уровней", "тяжёлых уровней"), (r"летальный урон", "тяжёлый урон"),
+        (r"летального урона", "тяжёлого урона"), (r"летальный и губительный", "тяжёлый и губительный"),
+        (r"летальный\)", "тяжёлый)"), (r"летального;", "тяжёлого;"), (r"летальный,", "тяжёлый,"),
+        (r"летального за ход", "тяжёлого урона за ход"),
+        (r"(?<![А-Яа-яЁё])ботч(?![А-Яа-яЁё])", "провал"),
+        (r"(?<![А-Яа-яЁё])сл\.\s*", "сложность "),
+    ]
+    for pat, repl in reps:
+        s = re.sub(pat, repl, s)
+    return s
+
+
+def _norm_tree(obj):
+    if isinstance(obj, str):
+        return _norm_daf_terms(obj)
+    if isinstance(obj, list):
+        return [_norm_tree(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: (v if k in ("key", "en", "source", "era", "kind", "category", "cost") else _norm_tree(v)) for k, v in obj.items()}
+    return obj
+
+
 def parse_daf():
-    """Происхождения и Дворы (таблицы гл. 1), кантрипы (общие — для всех Доменов, и по Доменам), провалы Высвобождения."""
+    """Происхождения, Дворы, Фоны, Достоинства/Недостатки, Черты мьена, 162 кантрипа, Сокровища, фэйская пыль, Эхо и провалы Высвобождения."""
     t1 = daf("01")
+    t6 = daf("06")
     origins, courts = [], []
     for line in t1.splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
@@ -808,7 +978,12 @@ def parse_daf():
         fm = re.search(r"Провалы Высвобождения [А-Яа-яё]+(?::\*\*|\n)\s*(.+)", daf(prefix))
         if fm:
             fails[dom] = plain(fm.group(1))
-    return {"origins": origins, "courts": courts, "cantrips": cantrips, "unleashFails": fails}
+    return {
+        "origins": origins, "courts": courts, "cantrips": cantrips, "unleashFails": fails,
+        "backgrounds": _norm_tree(_parse_daf_backgrounds(t1)), "merits": _norm_tree(_parse_daf_merits(t1)),
+        "features": _norm_tree({"lesser": DAF_LESSER_FEATURES, "greater": DAF_GREATER_FEATURES}),
+        "treasures": _norm_tree(_parse_daf_treasures(t6)), "dust": _norm_tree(DAF_DUST), "echoExamples": DAF_ECHO_EXAMPLES,
+    }
 
 
 def parse_books():
