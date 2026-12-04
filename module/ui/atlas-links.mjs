@@ -22,7 +22,7 @@ const cache = new Map();
 function linkIndex(line) {
   if (!cache.has(line)) cache.set(line, (async () => {
     await Codex.load();
-    let list = [];
+    let list;
     if (line === "vampire") list = (Codex.clans ?? []).map(c => ({ name: c.name, key: c.key }));
     else if (line === "demon") list = [...(Codex.houses ?? []), ...(Codex.factions ?? [])].map(h => ({ name: h.name, key: h.key }));
     else { const { atlasLinkIndex } = await import("../apps/atlas.mjs"); list = await atlasLinkIndex(line); }

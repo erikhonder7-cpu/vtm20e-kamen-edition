@@ -91,6 +91,16 @@ body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .themed {
   --color-warm-2: #657081;
   --input-focus-outline-color: #758195;
   --button-focus-outline-color: #758195;
+  --color-text-selection-bg: #4c5461;
+  --color-text-hyperlink: #adbfdd;
+  --content-link-icon-color: #9cacc6;
+  --color-border-highlight: #758195;
+  --color-shadow-primary: rgba(156, 172, 198, .3);
+  --color-shadow-highlight: #758195;
+  --sidebar-entry-hover-bg: rgba(156, 172, 198, .09);
+  --table-row-color-highlight: rgba(156, 172, 198, .12);
+  --checkbox-checked-color: #758195;
+  accent-color: rgb(117, 129, 149);
 }
 body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) :is(.ui-control, .placeable-hud) {
   --control-active-bg-color: rgba(156, 172, 198, .16);
@@ -123,19 +133,6 @@ body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) #chat-message:fo
   border-right-color: rgb(117, 129, 149);
   border-bottom-color: rgb(117, 129, 149);
   border-left-color: rgb(117, 129, 149);
-}
-body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light),
-body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .themed {
-  --color-text-selection-bg: #4c5461;
-  --color-text-hyperlink: #adbfdd;
-  --content-link-icon-color: #9cacc6;
-  --color-border-highlight: #758195;
-  --color-shadow-primary: rgba(156, 172, 198, .3);
-  --color-shadow-highlight: #758195;
-  --sidebar-entry-hover-bg: rgba(156, 172, 198, .09);
-  --table-row-color-highlight: rgba(156, 172, 198, .12);
-  --checkbox-checked-color: #758195;
-  accent-color: rgb(117, 129, 149);
 }
 body:not(.r-da-gold).r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20, .journal-entry, .journal-sheet, .journal-entry-page) :is(button, a.button):not(.header-control, .icon, .plain, .ui-control, .inline-control) {
   border-top-color: rgba(156, 172, 198, 0.3);

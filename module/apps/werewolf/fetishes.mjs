@@ -2,7 +2,7 @@
 // Оборотень — фетиши и талены (W20, гл. 4): настройка, примирение с духом, применение, изготовление.
 
 import { RollDialog } from "../../dice/dialog.mjs";
-import { t, esc, W, riteOf, wwGlyph, wwHead, wwPick, spend } from "../werewolf.mjs";
+import { t, esc, W, riteOf, wwGlyph, wwHead, wwPick, spend } from "./shared.mjs";
 
 export const fetishOf = key => (W().fetishes ?? []).find(f => f.key === key) ?? null;
 

@@ -29,3 +29,21 @@ export const S = {
   lastLabels: 0,
   menuFolder: null,   // папка, у которой раскрыто меню «⋯»
 };
+
+export const city = () => S.state.cities[S.state.current] ?? Object.values(S.state.cities)[0];
+export const preset = () => S.presets[city().preset];
+
+export function poiIndex() {
+  const out = new Map();
+  for (const f of preset()?.folders ?? []) for (const m of f.markers) out.set(m.id, { base: m, folder: f });
+  return out;
+}
+
+const mapHost = {};
+export function registerCityHost(host) { Object.assign(mapHost, host); }
+export const poiView = (...a) => mapHost.poiView?.(...a);
+export const openCity = (...a) => mapHost.openCity?.(...a);
+export const drawOverlay = (...a) => mapHost.drawOverlay?.(...a);
+export const pick = (...a) => mapHost.pick?.(...a);
+export const fly = (...a) => mapHost.fly?.(...a);
+export const drawBody = (...a) => mapHost.drawBody?.(...a);

@@ -41,6 +41,14 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage {
     #0b0b0c;
   --r-head-bg: var(--da-glass);
   --r-panel-bg: rgba(0, 0, 0, .4);
+  --r-drop-c1: #725ec1;
+  --r-drop-c2: #3e3175;
+  --r-drop-c3: #140f29;
+  --m-gold: var(--da-gold);
+  --m-gold-l: var(--da-gold-l);
+  --m-violet: var(--r-accent);
+  --m-violet-l: #c2b6ee;
+  --m-violet-d: var(--da-cinnabar-d);
 }
 body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-mage {
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -53,17 +61,28 @@ body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-mage .window-
   box-shadow: rgba(255, 255, 255, 0.09) 0px 1px 0px inset;
 }
 body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-mage .window-header::after {
-  opacity: 0.7;
+  background: var(--da-hair);
+  opacity: 0.85;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage :is(.r-vcard, .r-tcol, .r-disc, .r-card-sec, .r-lib-card, .r-fx-card, .r-path, .r-assignat, .r-head-acts) {
   border: 1px solid var(--da-rim);
-  border-bottom-color: rgba(255, 255, 255, 0.05);
   border-radius: 3px;
   background: var(--da-glass);
-  box-shadow: var(--da-glass-edge);
+  border-bottom-color: rgba(180, 163, 124, 0.08);
+  box-shadow: rgba(230, 208, 158, 0.16) 0px 1px 0px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px inset, rgb(0, 0, 0) 0px 0px 0px 1px, rgba(0, 0, 0, 0.45) 0px 4px 0px;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage :is(.r-vcard, .r-tcol)::before {
-  display: none;
+  display: block;
+  content: "";
+  position: absolute;
+  inset: 4px;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+  border-radius: 2px;
+  border: 3px double rgba(180, 163, 124, 0.3);
+  background: none;
+  margin: -1px;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage .r-disc.is-clan {
   box-shadow: inset 2px 0 0 #403276, var(--da-glass-edge);
@@ -73,6 +92,7 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage .r-act:hover {
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage .r-h2 {
   color: var(--da-gold);
+  position: relative;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage .r-h2 > span:first-child:not(.r-h2-tools) {
   display: inline-block;
@@ -87,9 +107,6 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage .r-h2 > span:first-c
   margin-right: 1px;
   color: var(--da-cinnabar);
   text-shadow: rgba(230, 208, 158, 0.9) 0px 0px 1px, rgb(0, 0, 0) 0px 1px 0px, rgba(0, 0, 0, 0.9) 0px 0px 5px;
-}
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage .r-h2 {
-  position: relative;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage .r-h2::after {
   height: 1px;
@@ -146,7 +163,7 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage .r-rtab.active::befo
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage .r-head {
   background: linear-gradient(168deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 34%, transparent 34.6%), linear-gradient(rgb(13, 13, 15), rgb(5, 5, 6));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(180, 163, 124, 0.3);
   box-shadow: rgb(0, 0, 0) 0px 1px 0px, rgba(0, 0, 0, 0.4) 0px 4px 0px;
   padding-bottom: 12px;
 }
@@ -232,30 +249,9 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage :is(.r-banner, .r-co
   color: var(--da-gold);
   text-shadow: rgb(0, 0, 0) 0px 1px 0px;
 }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage :is(.r-vcard, .r-tcol, .r-disc, .r-card-sec, .r-lib-card, .r-fx-card, .r-path, .r-assignat, .r-head-acts) {
-  border: 1px solid var(--da-rim);
-  border-bottom-color: rgba(180, 163, 124, 0.08);
-  box-shadow: rgba(230, 208, 158, 0.16) 0px 1px 0px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px inset, rgb(0, 0, 0) 0px 0px 0px 1px, rgba(0, 0, 0, 0.45) 0px 4px 0px;
-}
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage .r-head {
-  border-bottom-color: rgba(180, 163, 124, 0.3);
-}
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage :is(.r-vcard, .r-tcol) {
   padding: 12px 14px 11px;
   border-color: rgba(255, 255, 255, 0.1);
-}
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage :is(.r-vcard, .r-tcol)::before {
-  display: block;
-  content: "";
-  position: absolute;
-  inset: 4px;
-  width: auto;
-  height: auto;
-  pointer-events: none;
-  border-radius: 2px;
-  border: 3px double rgba(180, 163, 124, 0.3);
-  background: none;
-  margin: -1px;
 }
 body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-creator.r-type-mage {
   --r-bg: linear-gradient(168deg, rgba(255, 255, 255, .035) 0%, transparent 40%),
@@ -304,11 +300,6 @@ body.r-era-dark-ages:not(.r-theme-light) .r-roll-card.r-type-mage .r-die.is-d10.
   --d-edge: rgba(230, 208, 158, .55);
   color: rgb(243, 232, 207);
 }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage {
-  --r-drop-c1: #725ec1;
-  --r-drop-c2: #3e3175;
-  --r-drop-c3: #140f29;
-}
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage .r-drop.is-filled svg path {
   fill: url("#r-drop-vol");
   stroke: rgb(26, 20, 52);
@@ -324,8 +315,6 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage .r-drop:not(.is-fill
 }
 
 /* ── Маг Тёмных веков: панели Сфер, фокуса, ротэ, чудес и чародейства — обсидиановые пластины ── */
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage { --m-gold: var(--da-gold); --m-gold-l: var(--da-gold-l); --m-violet: var(--r-accent); --m-violet-l: #c2b6ee; --m-violet-d: var(--da-cinnabar-d); }
-body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-mage .window-header::after { background: var(--da-hair); opacity: .85; }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage :is(.r-vcard, .r-tcol)::after { display: none; }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage .r-h2 > span:first-child { background: none; padding-bottom: 0; }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-mage :is(.r-vcard, .r-tcol, .r-edge-path) { outline: none; }

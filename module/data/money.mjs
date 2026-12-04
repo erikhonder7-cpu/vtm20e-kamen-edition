@@ -24,7 +24,7 @@ export function normUnits(units) {
 /** Валюты мира, заведённые рассказчиком (настройка customCurrencies, окно «Валюты мира»):
  *  { ключ: { label, symbol, custom, units? } }; units — набор монет, которые размениваются друг на друга. */
 export function customCurrencies() {
-  let list = [];
+  let list;
   try { list = game.settings.get(SYSTEM_ID, "customCurrencies") ?? []; } catch { list = []; }
   return Object.fromEntries(list.filter(c => c?.key && c.label).map(c => {
     const units = normUnits(c.units);

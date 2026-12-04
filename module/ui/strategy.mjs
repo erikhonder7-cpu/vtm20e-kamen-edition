@@ -16,7 +16,8 @@
 
 import { SYSTEM_ID } from "../config.mjs";
 import { EXT, registerCityExtension } from "./city-ext.mjs";
-import { ST } from "./strategy-state.mjs";
+import { ST, viewOf } from "./strategy-state.mjs";
+export { viewOf } from "./strategy-state.mjs";
 import { FLAG, S, esc, uid, MAX, INTENTS, perkName, PROJ, projectsOf, needOf, sectorName, DEFAULT_BID, strat, save, owner, meActor, bidsOf, doneOf, setBids, allBids, sees, visibleSectors, CONVENTIONS, DEAD_FACTIONS } from "./strategy-rules.mjs";
 import { Codex } from "../data/codex.mjs";
 export { strat } from "./strategy-rules.mjs";
@@ -194,12 +195,6 @@ function attach(root, api) {
 
 /* ── Масштаб соты ── */
 
-/** Видимая часть соты при текущем масштабе: ширина и высота — доля «вписанного» вида, центр — zoom.cx/cy. */
-export function viewOf() {
-  const w = ST.base.w / ST.zoom.k, h = ST.base.h / ST.zoom.k;
-  ST.zoom.cx ??= ST.base.minX + ST.base.w / 2; ST.zoom.cy ??= ST.base.minY + ST.base.h / 2;
-  return { x: ST.zoom.cx - w / 2, y: ST.zoom.cy - h / 2, w, h };
-}
 function applyView(svg) {
   const v = viewOf();
   svg.setAttribute("viewBox", `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`);

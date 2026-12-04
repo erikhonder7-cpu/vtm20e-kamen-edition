@@ -1,0 +1,15 @@
+# Non-architectural media, vendored libraries, compiled packs, and RPG lore books
+assets/
+fonts/
+lib/
+packs/
+books/
+tools/sources/
+tools/maps/
+tools/.cache/
+docs/screens/
+docs/*.webp
+docs/*.png
+docs/*.jpg
+docs/Сомнительные_места_справочника*.md
+package-lock.json

@@ -5,9 +5,8 @@
 import { SYSTEM_ID, VTM20 } from "../config.mjs";
 import { EXT } from "./city-ext.mjs";
 import { odds } from "../dice/roll.mjs";
-import { ST } from "./strategy-state.mjs";
+import { ST, viewOf } from "./strategy-state.mjs";
 import { S, HEX, esc, unitLabel, MAX, KINDS, INTENTS, PERKS, perkName, projectsOf, allProjects, needOf, sphereName, sectorName, DEFAULT_BID, owner, mine, meActor, bidsOf, doneOf, allBids, sees, visibleSectors, poolOf, outcome, resistPools, faces } from "./strategy-rules.mjs";
-import { viewOf } from "./strategy.mjs";
 
 /** Шапка: ход, вкладки, выбор персонажа игрока. */
 export function head(s) {

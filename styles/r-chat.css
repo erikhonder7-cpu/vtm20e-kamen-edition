@@ -16,10 +16,9 @@
 }
 .r-roll-card::before { content: ""; position: absolute; left: -1px; top: -1px; width: 34px; height: 2px; background: #8c1c22; }
 /* Кромка слева — по исходу: успех костью, исключительный ярче, неудача серым, провал кровью */
-.r-roll-card { border-left: 3px solid #3a3833; }
+.r-roll-card { border-left: 3px solid #3a3833; position: relative; overflow: hidden; }
 .r-roll-card.is-success { border-left-color: #b3aa98; }
 .r-roll-card.is-exceptional, .r-roll-card.is-phenomenal { border-left-color: #efe6d4; box-shadow: inset 3px 0 8px -4px rgba(239, 230, 212, .5); }
-.r-roll-card.is-botch { border-left-color: #c4474c; }
 .r-roll-card.is-damage { border-left-color: #8c1c22; }
 .r-roll-card.is-soak { border-left-color: #46557a; }
 /* Подсчёт под костями */
@@ -147,10 +146,9 @@
 .r-item-card .r-card-body p { margin: 0 0 5px; }
 
 /* Короткое уведомление */
-.r-notice { padding: 4px 8px; font-size: 13px; font-style: italic; border-left: 2px solid #4a453c; background: rgba(0, 0, 0, .25); color: #d8cfbf; }
+.r-notice { position: relative; margin: 2px 0; padding: 7px 10px; font-size: 13px; font-style: normal; line-height: 1.4; background: linear-gradient(180deg, #1a1a1d, #141416); border: 1px solid #2c2c31; border-left: 3px solid #3a3833; color: #d8cfbf; }
 /* значок в начале — в своей колонке: перенесённая строка встаёт под текст, а не под значок */
 .r-notice:has(> i[class*="fa-"]:first-child) { position: relative; padding-left: 28px; }
-.r-notice > i[class*="fa-"]:first-child { position: absolute; left: 8px; top: 6px; width: 1.25em; margin: 0; text-align: center; }
 .r-notice i { color: #c4474c; margin-right: 4px; }
 .r-notice .r-fate { font-style: normal; font-family: "IM Fell SC", "Forum", serif; letter-spacing: 1.5px; text-transform: uppercase; color: #c4474c; }
 .r-notice.is-warn { border-left-color: #b83a3f; }
@@ -214,11 +212,11 @@
 .r-card-effect .r-card-body td { border-top: 1px solid var(--r-line); padding: 2px 4px; }
 
 /* ── Связка «атака → защита» ─────────────────────────────────────────── */
-.r-combat-card .r-cc-head { display: flex; align-items: center; gap: 7px; margin: 2px 0 6px; font-family: "Prata", "Old Standard", Georgia, serif; font-size: 14px; }
-.r-combat-card .r-cc-head img { width: 28px; height: 28px; border: 1px solid var(--r-line-2); border-radius: 50%; object-fit: cover; object-position: 50% 15%; filter: grayscale(.3); }
-.r-combat-card .r-cc-head b { font-weight: 400; color: var(--r-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-combat-card .r-cc-head { display: flex; gap: 7px; margin: 2px 0 6px; font-family: "Prata", "Old Standard", Georgia, serif; font-size: 14px; align-items: center; }
+.r-combat-card .r-cc-head img { border: 1px solid var(--r-line-2); object-fit: cover; object-position: 50% 15%; filter: grayscale(.3); border-radius: 2px; width: 24px; height: 24px; }
+.r-combat-card .r-cc-head b { font-weight: 400; color: var(--r-ink); flex: 1 1 0; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.15; overflow-wrap: normal; word-break: normal; }
 .r-combat-card .r-cc-head i { color: var(--r-accent); font-size: 12px; }
-.r-combat-card .r-cc-line { margin: 0 0 6px; font-size: 12.5px; color: var(--r-ink-2); }
+.r-combat-card .r-cc-line { margin: 0 0 6px; font-size: 12.5px; color: var(--r-ink-2); padding-bottom: 6px; border-bottom: 1px solid rgba(216, 207, 191, .12); }
 .r-combat-card .r-cc-line b { font-family: "Prata", "Old Standard", serif; font-weight: 400; color: var(--r-ink); }
 .r-combat-card .r-cc-ask { margin: 0 0 4px; font-size: 12px; font-style: italic; color: var(--r-muted); }
 .r-combat-card .r-cc-defend { flex-wrap: wrap; }
@@ -316,10 +314,8 @@
 
 /* ── Единый вид карточек (2.9): уведомления и карточки боя — тем же языком, что броски ───────────── */
 /* уведомление — маленькая карточка: тот же фон, кромка слева по смыслу, текст прямой */
-.r-notice { position: relative; margin: 2px 0; padding: 7px 10px; font-size: 13px; font-style: normal; line-height: 1.4;
-  background: linear-gradient(180deg, #1a1a1d, #141416); border: 1px solid #2c2c31; border-left: 3px solid #3a3833; color: #d8cfbf; }
 .r-notice::before { content: ""; position: absolute; left: -3px; top: -1px; width: 26px; height: 2px; background: #8c1c22; }
-.r-notice > i[class*="fa-"]:first-child { color: #c4474c; margin-right: 6px; }
+.r-notice > i[class*="fa-"]:first-child { position: absolute; left: 8px; top: 6px; width: 1.25em; margin: 0; text-align: center; color: #c4474c; margin-right: 6px; }
 .r-notice b { font-family: "Prata", "Old Standard", Georgia, serif; font-weight: 400; color: #e9dfcf; }
 .r-notice .r-muted { font-size: 12px; font-style: italic; color: #7d766a; }
 .r-notice em { color: #b3aa98; }
@@ -329,9 +325,7 @@
 .r-notice .r-card-buttons { margin-top: 7px; }
 /* карточка боя: шапка как у бросков — квадратные портреты, имена шрифтом заголовков */
 .r-combat-card .r-cc-head, .r-contest-card .r-cc-head { gap: 8px; margin: 2px 0 7px; font-family: "Prata", "Old Standard", Georgia, serif; font-size: 14.5px; }
-.r-combat-card .r-cc-head img { width: 30px; height: 30px; border-radius: 2px; }
 .r-combat-card .r-cc-head i, .r-contest-card .r-cc-head i { flex: 0 0 auto; color: #c4474c; font-size: 12px; }
-.r-combat-card .r-cc-line { padding-bottom: 6px; border-bottom: 1px solid rgba(216, 207, 191, .12); }
 /* главное действие карточки — красным, как кнопка урона */
 .r-card-buttons button[data-r-action=fixedDamage], .r-card-buttons button[data-r-action=combatDamage],
 .r-card-buttons button[data-r-action=targetApply], .r-card-buttons button[data-r-action=riddleRoll],
@@ -340,9 +334,6 @@
 .r-card-buttons button[data-r-action=targetApply]:hover, .r-card-buttons button[data-r-action=riddleRoll]:hover,
 .r-card-buttons button[data-r-action=virtueCheck]:hover, .r-card-buttons button[data-r-action=powerHit]:hover { background: #a3242b; border-color: #d4545a; }
 /* узкий чат: имена в шапке карточки боя переносятся по словам, а не обрезаются */
-.r-combat-card .r-cc-head { align-items: center; }
-.r-combat-card .r-cc-head img { width: 24px; height: 24px; }
-.r-combat-card .r-cc-head b { flex: 1 1 0; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.15; overflow-wrap: normal; word-break: normal; }
 .r-combat-card .r-cc-head b:last-of-type { text-align: right; }
 
 /* Итоги ночи: по персонажу — ресурсы (что изменилось — стрелкой), раны, действующие эффекты */
@@ -359,7 +350,6 @@
 .r-night-sum .r-ns-hurt em { color: #b9b0a0; }
 
 /* Знак линейки на карточке броска (клан, племя, фракция) — водяным знаком в правом нижнем углу */
-.r-roll-card { position: relative; overflow: hidden; }
 .r-roll-card > .r-card-emblem { position: absolute; right: -10px; bottom: -12px; width: 92px; height: 92px; opacity: .07; pointer-events: none; }
 .r-roll-card > :not(.r-card-emblem) { position: relative; }
 

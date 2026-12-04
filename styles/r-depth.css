@@ -48,12 +48,11 @@
 /* запас крови: отсвет слева, тот же объём */
 :where(body:not(.r-theme-light)) .vtm20 .r-assignat {
   border-top-color: #a4262c;
-  background:
-    radial-gradient(70% 140% at 0% 50%, rgba(150, 22, 30, .32), transparent 70%),
+  background: radial-gradient(70% 140% at 0% 50%, rgba(150, 22, 30, .32), transparent 70%),
     linear-gradient(180deg, rgba(255, 255, 255, .02), rgba(0, 0, 0, .3)),
     rgba(16, 15, 17, .8);
+  box-shadow: var(--r-depth);
 }
-:where(body:not(.r-theme-light)) .vtm20 .r-assignat { box-shadow: var(--r-depth); }
 
 /* ── Заголовки и имя — оттиск ── */
 :where(body:not(.r-theme-light)) .vtm20 :is(.r-banner, .r-colhead, .r-assignat-title, .r-h2) { text-shadow: 0 1px 0 rgba(0, 0, 0, .9); }

@@ -6,8 +6,7 @@ import { SYSTEM_ID } from "../config.mjs";
 import { masqueradeAt } from "./masquerade.mjs";
 import { EXT } from "./city-ext.mjs";
 import { L, esc, domainActorOn, domainActorColor, inZone, canEditDomain, domainOwners, centroid } from "./city-util.mjs";
-import { S } from "./city-state.mjs";
-import { city, poiView, poiIndex, openCity, drawOverlay, pick, fly, drawBody } from "./citymap.mjs";
+import { S, city, poiView, poiIndex, openCity, drawOverlay, pick, fly, drawBody } from "./city-state.mjs";
 import { whereIs } from "./citychars.mjs";
 
 /** Метка хроники или готовое место текущего города, связанное со сценой. */

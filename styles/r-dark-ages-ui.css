@@ -66,7 +66,20 @@ body.r-era-dark-ages.r-skin:not(.r-theme-light) #context-menu .context-item:hove
 
 /* акценты Foundry — потёртое золото вместо крови: активные кнопки инструментов, переключатели, обводка поля при фокусе */
 body.r-era-dark-ages.r-skin:not(.r-theme-light), body.r-era-dark-ages.r-skin:not(.r-theme-light) .themed {
-  --color-warm-1: #c9a45c; --color-warm-2: #8a6a2e; --input-focus-outline-color: #a07a35; --button-focus-outline-color: #a07a35;
+  --color-warm-1: #c9a45c;
+  --color-warm-2: #8a6a2e;
+  --input-focus-outline-color: #a07a35;
+  --button-focus-outline-color: #a07a35;
+  --color-text-selection-bg: #6b4f1f;
+  --color-text-hyperlink: #d8b874;
+  --content-link-icon-color: #c9a45c;
+  --color-border-highlight: #a07a35;
+  --color-shadow-primary: rgba(201, 164, 92, .3);
+  --color-shadow-highlight: #a07a35;
+  --sidebar-entry-hover-bg: rgba(201, 164, 92, .09);
+  --table-row-color-highlight: rgba(201, 164, 92, .12);
+  --checkbox-checked-color: #a07a35;
+  accent-color: #a07a35;
 }
 body.r-era-dark-ages.r-skin:not(.r-theme-light) :is(.ui-control, .placeable-hud) {
   --control-active-bg-color: rgba(201, 164, 92, .16); --control-active-border-color: #a07a35;
@@ -85,12 +98,6 @@ body.r-era-dark-ages.r-skin:not(.r-theme-light) .application:not(.vtm20) nav.tab
 body.r-era-dark-ages.r-skin:not(.r-theme-light) #chat-message:focus { border-color: #a07a35; }
 
 /* ── Палитра Foundry: подсветка, тени, ссылки, выделение, наведение, флажки — золото вместо крови (ошибки — по-прежнему красные) ── */
-body.r-era-dark-ages.r-skin:not(.r-theme-light), body.r-era-dark-ages.r-skin:not(.r-theme-light) .themed {
-  --color-text-selection-bg: #6b4f1f; --color-text-hyperlink: #d8b874; --content-link-icon-color: #c9a45c;
-  --color-border-highlight: #a07a35; --color-shadow-primary: rgba(201, 164, 92, .3); --color-shadow-highlight: #a07a35;
-  --sidebar-entry-hover-bg: rgba(201, 164, 92, .09); --table-row-color-highlight: rgba(201, 164, 92, .12);
-  --checkbox-checked-color: #a07a35; accent-color: #a07a35;
-}
 
 /* ── Окна ядра (настройки, конфиги, диалоги, компендии, таблицы…): мрамор под вуалью, обсидиановые кнопки, поля-колодцы.
    Журналы — со своим пергаментом, их не трогаем ── */

@@ -5,7 +5,7 @@
 
 import { SYSTEM_ID } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
-import { wwGlyph, wwHead } from "./werewolf.mjs";
+import { wwGlyph, wwHead } from "./werewolf/shared.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
 const t = (k, d) => d ? game.i18n.format(`VTM20.Sept.${k}`, d) : game.i18n.localize(`VTM20.Sept.${k}`);

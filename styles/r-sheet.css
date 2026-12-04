@@ -145,8 +145,17 @@
 .vtm20 a.r-pbadge:hover { transform: scale(1.1); }
 .vtm20 .r-seal {
   /* margin: 0 — Foundry v14 (foundry2.css) даёт любому figure figcaption отступ 1rem сверху: печать отрывалась от портрета */
-  display: flex; align-items: baseline; justify-content: center; gap: 6px; height: 22px; padding: 0 6px; margin: 0;
-  background: #0a0a0c; border: 1px solid rgba(216, 207, 191, .22); border-top: 2px solid #8c1c22;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 6px;
+  margin: 0;
+  background: #0a0a0c;
+  border: 1px solid rgba(216, 207, 191, .22);
+  border-top: 2px solid #8c1c22;
+  position: relative;
 }
 .vtm20 .r-seal-num { font-family: var(--r-display); font-size: 14px; line-height: 19px; color: #e6ddcc; }
 .vtm20 .r-seal-num.r-seal-icon { font-size: 11px; color: #c4474c; }
@@ -285,12 +294,11 @@
 }
 .vtm20 .r-act.is-hot { padding: 0 7px; }
 .vtm20 .r-act.is-hot span { display: none; }
-.vtm20 .r-act.is-hot i { font-size: 14px; }
 .vtm20 .r-act i { color: var(--r-muted); font-size: 12px; }
 .vtm20 .r-act b { font-family: var(--r-display); font-weight: 400; font-size: 15px; color: var(--r-ink); letter-spacing: 0; }
 .vtm20 .r-act:hover { color: var(--r-ink); background: var(--r-s2); }
-.vtm20 .r-act:hover i { color: var(--r-ink); }
-.vtm20 .r-act.is-hot i { color: var(--r-accent); }
+.vtm20 .r-act:hover i { color: var(--r-ink); text-shadow: 0 0 8px rgba(216, 207, 191, .5); }
+.vtm20 .r-act.is-hot i { font-size: 14px; color: var(--r-accent); }
 .vtm20 .r-act.is-hot:hover { background: rgba(140, 28, 34, .2); }
 .vtm20 .r-acts-spacer { flex: 1 1 auto; }
 .vtm20 .r-act.is-on, .vtm20 .r-act.is-on i { color: var(--r-accent); }   /* включённое состояние (форма падшего) */
@@ -522,7 +530,7 @@
 
 .vtm20 .r-disc { position: relative; margin: 0 0 6px; border: 1px solid var(--r-line); background: var(--r-card-bg); }
 .vtm20 .r-disc.is-clan { box-shadow: inset 2px 0 0 #8c1c22; }
-.vtm20 .r-disc-head { display: flex; align-items: center; gap: 12px; padding: 6px 12px; }
+.vtm20 .r-disc-head { display: flex; align-items: center; gap: 12px; padding: 6px 12px; cursor: pointer; }
 .vtm20 .r-disc-sigil {
   width: 30px; height: 30px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%;
   color: var(--r-ink-2); font-size: 13px; background: rgba(0, 0, 0, .35); border: 1px solid var(--r-line-2);
@@ -554,7 +562,6 @@
 .vtm20 .r-disc.is-open .r-disc-body { grid-template-rows: 1fr; }
 .vtm20 .r-disc-inner { min-height: 0; overflow: hidden; padding: 0 14px 0 54px; opacity: 0; transition: opacity .2s ease, padding .25s ease; }
 .vtm20 .r-disc.is-open .r-disc-inner { padding: 2px 14px 10px 54px; border-top: 1px solid var(--r-line); opacity: 1; }
-.vtm20 .r-disc-head { cursor: pointer; }
 .vtm20 .r-disc-head:hover { background: rgba(255, 255, 255, .02); }
 @media (prefers-reduced-motion: reduce) { .vtm20 .r-disc-body, .vtm20 .r-disc-inner { transition: none; } }
 
@@ -679,7 +686,7 @@
 
 /* ── Биография ────────────────────────────────────────────────────────── */
 
-.vtm20 .r-editor { min-height: 140px; margin-bottom: 6px; border: 1px solid var(--r-line); background: var(--r-s1); }
+.vtm20 .r-editor { min-height: 140px; margin-bottom: 6px; border: 1px solid var(--r-line); background: var(--r-s1); position: relative; }
 .vtm20 .r-editor prose-mirror { display: block; min-height: 140px; padding: 6px 10px; font-family: var(--r-body); font-size: 14.5px; line-height: 1.5; }
 /* На листе — «страница» с кровавой чертой по левому полю */
 .vtm20 .r-bio .r-editor { position: relative; min-height: 96px; padding-left: 8px; background: linear-gradient(90deg, rgba(140, 28, 34, .06), transparent 30%), var(--r-s1); }
@@ -820,9 +827,20 @@
 /* ── Подвал ────────────────────────────────────────────────────────────── */
 
 .vtm20 .r-foot {
-  grid-area: foot; display: flex; align-items: center; gap: 14px; min-height: 30px; padding: 4px 20px;
-  background: #0a0a0c; border-top: 1px solid #222226;
-  font-size: 12.5px; color: #7d766a; white-space: nowrap; overflow: hidden;
+  grid-area: foot;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 30px;
+  padding: 4px 20px;
+  border-top: 1px solid #222226;
+  font-size: 12.5px;
+  color: #7d766a;
+  white-space: nowrap;
+  overflow: hidden;
+  background: linear-gradient(90deg, transparent 0 18px, rgba(196, 71, 76, .25) 18px 19px, transparent 19px),
+    repeating-linear-gradient(180deg, transparent 0 9px, rgba(216, 207, 191, .035) 9px 10px),
+    #0a0a0c;
 }
 .vtm20 .r-foot-clock b { font-family: var(--r-display); font-weight: 400; font-size: 14.5px; color: #e6ddcc; }
 .vtm20 .r-foot-clock i { color: #8a8274; }
@@ -832,12 +850,6 @@
 .vtm20 .r-foot-spacer { flex: 1 1 auto; }
 .vtm20 .r-foot-item i { color: #5f594f; margin-right: 3px; }
 .vtm20 .r-foot-item b { font-family: var(--r-display); font-weight: 400; color: #e6ddcc; }
-.vtm20 .r-foot {
-  background:
-    linear-gradient(90deg, transparent 0 18px, rgba(196, 71, 76, .25) 18px 19px, transparent 19px),
-    repeating-linear-gradient(180deg, transparent 0 9px, rgba(216, 207, 191, .035) 9px 10px),
-    #0a0a0c;
-}
 .vtm20 .r-foot-item.is-xp { padding: 2px 10px; border: 1px solid rgba(196, 71, 76, .45); background: rgba(140, 28, 34, .14); color: #a49d8e; }
 .vtm20 .r-foot-item.is-xp i { color: #c4474c; }
 .vtm20 .r-foot-item.is-xp b { font-size: 15px; color: #f4ecdd; }
@@ -1015,7 +1027,6 @@ body.r-theme-light .vtm20 .r-motto { color: rgba(140, 28, 34, .75); }
 .vtm20 .r-dot:active, .vtm20 .r-box:active, .vtm20 .r-drop:active svg { transform: scale(.82); }
 .vtm20 .r-power-roll:hover, .vtm20 .r-trait-roll:hover, .vtm20 .r-icon-btn[data-action="rollTrait"]:hover { text-shadow: 0 0 8px rgba(196, 71, 76, .8); }
 .vtm20 a.r-trait-label:hover, .vtm20 .r-power-name:hover { text-shadow: 0 0 10px rgba(196, 71, 76, .35); }
-.vtm20 .r-act:hover i { text-shadow: 0 0 8px rgba(216, 207, 191, .5); }
 .vtm20 .r-act.is-hot:hover i { color: #e3676c; text-shadow: 0 0 10px rgba(196, 71, 76, .8); }
 @media (prefers-reduced-motion: reduce) { .vtm20 .r-portrait-veil { animation: none !important; } }
 
@@ -1097,7 +1108,6 @@ body.r-theme-light .vtm20 .r-motto { color: rgba(140, 28, 34, .75); }
 .vtm20 .r-boon .r-icon-btn.is-on { color: var(--r-accent); }
 
 /* Поколение — сама печать под портретом: щелчок открывает список (поле в шапке больше не дублирует) */
-.vtm20 .r-seal { position: relative; }
 .vtm20 .r-seal-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .vtm20 .r-seal-caret { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-size: 8px; color: var(--r-muted); opacity: 0; transition: opacity .15s; pointer-events: none; }
 .vtm20 .r-seal:has(.r-seal-select):hover { border-color: #c4474c; box-shadow: 0 0 8px rgba(196, 71, 76, .35); }
@@ -1262,7 +1272,6 @@ body.r-theme-light .vtm20 .r-motto { color: rgba(140, 28, 34, .75); }
 .vtm20 .r-rail-sigil img[src*="-sigil.svg"] { filter: none; }
 
 /* диаблери: пока в ауре видны чёрные прожилки — череп на печати поколения */
-.vtm20 .r-seal { position: relative; }
 .vtm20 .r-seal-veins { position: absolute; top: -6px; right: -6px; font-size: 10px; color: #d8cfbf; background: #0d0d0f; border: 1px solid #8c1c22; border-radius: 50%; padding: 3px; }
 .vtm20 .r-seal.has-veins { box-shadow: 0 0 0 1px rgba(0, 0, 0, .8), 0 0 8px rgba(0, 0, 0, .9) inset; }
 
@@ -1347,7 +1356,6 @@ body.r-theme-light .vtm20 .r-motto { color: rgba(140, 28, 34, .75); }
 .vtm20 .r-editor.is-empty prose-mirror { min-height: 72px; }
 .vtm20 .r-editor.is-empty:not(:has(prose-mirror.active))::after { content: attr(data-empty); position: absolute; left: 26px; right: 44px; top: 12px;
   font-style: italic; font-size: 13px; line-height: 1.4; color: var(--r-muted); pointer-events: none; }
-.vtm20 .r-editor { position: relative; }
 
 /* значок библиотеки у подписи поля (Натура, Маска — архетипы) */
 .vtm20 .r-df-lib { margin-left: 6px; font-size: 10px; color: var(--r-muted); cursor: pointer; opacity: .7; transition: opacity .15s, color .15s; }

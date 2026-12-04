@@ -13,5 +13,6 @@ packs/*/LOG
 packs/*/LOG.old
 
 node_modules/
+graphify-out/
 .DS_Store
 Thumbs.db

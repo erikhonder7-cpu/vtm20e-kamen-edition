@@ -41,6 +41,15 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon {
     #0b0b0c;
   --r-head-bg: var(--da-glass);
   --r-panel-bg: rgba(0, 0, 0, .4);
+  --r-drop-c1: #d66a49;
+  --r-drop-c2: #833922;
+  --r-drop-c3: #2e120a;
+  --d-gold: var(--da-gold);
+  --d-gold-l: var(--da-gold-l);
+  --d-ember: var(--da-cinnabar);
+  --d-ember-d: var(--da-cinnabar-d);
+  --d-steel: var(--da-gold-d);
+  --d-steel-d: #140b08;
 }
 body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-demon {
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -53,17 +62,28 @@ body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-demon .window
   box-shadow: rgba(255, 255, 255, 0.09) 0px 1px 0px inset;
 }
 body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-demon .window-header::after {
-  opacity: 0.7;
+  background: var(--da-hair);
+  opacity: 0.85;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon :is(.r-vcard, .r-tcol, .r-disc, .r-card-sec, .r-lib-card, .r-fx-card, .r-path, .r-assignat, .r-head-acts) {
   border: 1px solid var(--da-rim);
-  border-bottom-color: rgba(255, 255, 255, 0.05);
   border-radius: 3px;
   background: var(--da-glass);
-  box-shadow: var(--da-glass-edge);
+  border-bottom-color: rgba(198, 135, 87, 0.08);
+  box-shadow: rgba(252, 173, 111, 0.16) 0px 1px 0px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px inset, rgb(0, 0, 0) 0px 0px 0px 1px, rgba(0, 0, 0, 0.45) 0px 4px 0px;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon :is(.r-vcard, .r-tcol)::before {
-  display: none;
+  display: block;
+  content: "";
+  position: absolute;
+  inset: 4px;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+  border-radius: 2px;
+  border: 3px double rgba(198, 135, 87, 0.3);
+  background: none;
+  margin: -1px;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon .r-disc.is-clan {
   box-shadow: inset 2px 0 0 #853b24, var(--da-glass-edge);
@@ -73,6 +93,7 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon .r-act:hover {
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon .r-h2 {
   color: var(--da-gold);
+  position: relative;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon .r-h2 > span:first-child:not(.r-h2-tools) {
   display: inline-block;
@@ -87,9 +108,6 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon .r-h2 > span:first-
   margin-right: 1px;
   color: var(--da-cinnabar);
   text-shadow: rgba(252, 173, 111, 0.9) 0px 0px 1px, rgb(0, 0, 0) 0px 1px 0px, rgba(0, 0, 0, 0.9) 0px 0px 5px;
-}
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon .r-h2 {
-  position: relative;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon .r-h2::after {
   height: 1px;
@@ -146,7 +164,7 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon .r-rtab.active::bef
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon .r-head {
   background: linear-gradient(168deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 34%, transparent 34.6%), linear-gradient(rgb(13, 13, 15), rgb(5, 5, 6));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(198, 135, 87, 0.3);
   box-shadow: rgb(0, 0, 0) 0px 1px 0px, rgba(0, 0, 0, 0.4) 0px 4px 0px;
   padding-bottom: 12px;
 }
@@ -232,30 +250,9 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon :is(.r-banner, .r-c
   color: var(--da-gold);
   text-shadow: rgb(0, 0, 0) 0px 1px 0px;
 }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon :is(.r-vcard, .r-tcol, .r-disc, .r-card-sec, .r-lib-card, .r-fx-card, .r-path, .r-assignat, .r-head-acts) {
-  border: 1px solid var(--da-rim);
-  border-bottom-color: rgba(198, 135, 87, 0.08);
-  box-shadow: rgba(252, 173, 111, 0.16) 0px 1px 0px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px inset, rgb(0, 0, 0) 0px 0px 0px 1px, rgba(0, 0, 0, 0.45) 0px 4px 0px;
-}
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon .r-head {
-  border-bottom-color: rgba(198, 135, 87, 0.3);
-}
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon :is(.r-vcard, .r-tcol) {
   padding: 12px 14px 11px;
   border-color: rgba(255, 255, 255, 0.1);
-}
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon :is(.r-vcard, .r-tcol)::before {
-  display: block;
-  content: "";
-  position: absolute;
-  inset: 4px;
-  width: auto;
-  height: auto;
-  pointer-events: none;
-  border-radius: 2px;
-  border: 3px double rgba(198, 135, 87, 0.3);
-  background: none;
-  margin: -1px;
 }
 body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-creator.r-type-demon {
   --r-bg: linear-gradient(168deg, rgba(255, 255, 255, .035) 0%, transparent 40%),
@@ -304,11 +301,6 @@ body.r-era-dark-ages:not(.r-theme-light) .r-roll-card.r-type-demon .r-die.is-d10
   --d-edge: rgba(252, 173, 111, .55);
   color: rgb(243, 232, 207);
 }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon {
-  --r-drop-c1: #d66a49;
-  --r-drop-c2: #833922;
-  --r-drop-c3: #2e120a;
-}
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon .r-drop.is-filled svg path {
   fill: url("#r-drop-vol");
   stroke: rgb(59, 24, 13);
@@ -324,8 +316,6 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon .r-drop:not(.is-fil
 }
 
 /* ── Привязанный к Земле (Тёмные века): реликварий, завладение, ритуалы, апокалиптическая форма — обсидиан и угли ── */
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon { --d-gold: var(--da-gold); --d-gold-l: var(--da-gold-l); --d-ember: var(--da-cinnabar); --d-ember-d: var(--da-cinnabar-d); --d-steel: var(--da-gold-d); --d-steel-d: #140b08; }
-body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-demon .window-header::after { background: var(--da-hair); opacity: .85; }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon :is(.r-vcard, .r-tcol)::after { display: none; }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon.r-earthbound .r-motto { color: rgba(232, 162, 114, .82); text-shadow: none; }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-demon :is(.r-reliquary, .r-possess, .r-rite, .r-form, .r-host-card, .r-cr-eb, .r-torment-plate, .r-choice, .r-purse) {

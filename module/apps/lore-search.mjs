@@ -62,7 +62,7 @@ function buildBooks() {
     const packs = game.packs.filter(p => p.documentName === "JournalEntry" && p.collection.startsWith(`${SYSTEM_ID}.`));
     const out = [];
     await Promise.all(packs.map(async (pack, order) => {
-      let docs = [];
+      let docs;
       try { docs = await pack.getDocuments(); } catch (e) { console.warn(`VTM20 | книга ${pack.collection}:`, e); return; }
       for (const d of docs) for (const p of d.pages) {
         if (p.type !== "text" || !p.text?.content) continue;

@@ -38,8 +38,17 @@ body.r-hud-on #hotbar { display: none !important; }
 
 #r-hud, #r-hud * { box-sizing: border-box; }
 #r-hud a { cursor: pointer; color: inherit; text-decoration: none; }
-#r-hud .rh-empty { margin: 0 0 8px; padding: 8px 16px; font-size: 13px; font-style: italic; color: var(--h-muted);
-  background: rgba(12, 12, 14, .9); border: 1px solid #000; }
+#r-hud .rh-empty {
+  margin: 0 0 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--h-muted);
+  background: rgba(12, 12, 14, .9);
+  border: 1px solid #000;
+  display: flex;
+  align-items: center;
+  gap: 10px; }
 
 /* Тревога: атака ждёт защиты */
 #r-hud .rh-alarm { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; padding: 4px 14px; color: #fff; font-family: var(--h-caps); font-size: 13px; letter-spacing: 1px;
@@ -58,7 +67,6 @@ body.r-hud-on #hotbar { display: none !important; }
   color: var(--h-bone-2); font-size: 11px; background: radial-gradient(circle at 50% 30%, #26252a, #0c0c0e 75%);
   border: 1px solid rgba(var(--h-acc-rgb), .45); box-shadow: 0 0 0 1px #000, 0 3px 8px rgba(0, 0, 0, .7); }
 #r-hud .rh-hide:hover { color: var(--h-bone-b); border-color: var(--h-acc); box-shadow: 0 0 0 1px #000, 0 0 10px rgba(var(--h-acc-rgb), .5); }
-#r-hud .rh-empty { display: flex; align-items: center; gap: 10px; }
 #r-hud .rh-empty .rh-hide { position: static; width: 22px; height: 22px; font-size: 10px; }
 #r-hud.is-hidden { width: auto; transform: none; }
 #r-hud .rh-show { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; padding: 3px 14px 4px; pointer-events: auto;
@@ -70,10 +78,22 @@ body.r-hud-on #hotbar { display: none !important; }
 /* Печати: круглая кнопка со знаком, подпись под ней; дугой — средние выше */
 #r-hud .rh-seals { display: flex; justify-content: center; align-items: flex-start; gap: 6px; min-height: 62px; padding-top: 4px; margin-bottom: 8px; }
 #r-hud .rh-seal { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 58px; transform: translateY(var(--arc, 0)); color: #cfc6b4; }
-#r-hud .rh-knob { position: relative; width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; overflow: hidden; color: var(--h-acc); font-size: 14px;
-  background: radial-gradient(circle at 50% 30%, #26252a, #0c0c0e 75%); border: 1px solid rgba(var(--h-acc-rgb), .55); box-shadow: 0 0 0 1px #000, 0 4px 10px rgba(0, 0, 0, .75); }
+#r-hud .rh-knob {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--h-acc);
+  font-size: 14px;
+  background: radial-gradient(circle at 50% 30%, #26252a, #0c0c0e 75%);
+  border: 1px solid rgba(var(--h-acc-rgb), .55);
+  box-shadow: 0 0 0 1px #000, 0 4px 10px rgba(0, 0, 0, .75);
+  overflow: visible; }
 #r-hud .rh-knob img { width: 24px; height: 24px; border: 0; filter: grayscale(.2) brightness(.95); }
-#r-hud .rh-knob > b.rh-knob-badge { position: absolute; right: 1px; bottom: 0; font-family: "Prata", "Old Standard", serif; font-weight: 400; font-size: 10px; color: var(--h-bone-b); }
+#r-hud .rh-knob > b.rh-knob-badge { position: absolute; font-family: "Prata", "Old Standard", serif; font-weight: 400; z-index: 2; right: -3px; bottom: -3px; display: grid; place-items: center; width: 14px; height: 14px; border: 1px solid #151316; border-radius: 50%; color: #f3eadb; background: linear-gradient(180deg, #6b2026, #2a1014); box-shadow: 0 1px 3px #000; font-size: 9px; line-height: 1; }
 #r-hud .rh-seal.is-compact { width: 42px; gap: 0; }
 #r-hud a.rh-seal:hover .rh-knob { border-color: var(--h-acc); box-shadow: 0 0 0 1px #000, 0 0 12px rgba(var(--h-acc-rgb), .5); }
 #r-hud .rh-seal.is-on .rh-knob { color: #0b0b0d; border-color: var(--h-acc); background: radial-gradient(circle at 50% 30%, var(--h-acc), var(--h-acc-d) 85%);
@@ -152,11 +172,10 @@ body.r-hud-on #hotbar { display: none !important; }
   box-shadow: 0 0 0 2px #0a0a0c, 0 0 0 3px rgba(var(--h-acc-rgb), .35), 0 4px 10px rgba(0, 0, 0, .7); }
 #r-hud .rh-coin.is-armor { left: 331px; }
 #r-hud .rh-coin.is-init { left: 439px; }
-#r-hud .rh-coin b { font-family: "Prata", "Old Standard", serif; font-weight: 400; font-size: 12px; color: #f1e9da; }
+#r-hud .rh-coin b { font-family: "Prata", "Old Standard", serif; font-weight: 400; color: #f1e9da; display: grid; place-items: center; width: 100%; height: 100%; font-size: 13px; }
 #r-hud .rh-coin b i { font-size: 10px; }
 /* В маленьких монетах оставляем только число по центру; подпись доступна в подсказке. */
 #r-hud .rh-coin span { display: none; }
-#r-hud .rh-coin b { display: grid; place-items: center; width: 100%; height: 100%; font-size: 13px; }
 #r-hud .rh-coin.is-turn { border-color: var(--h-acc); background: radial-gradient(circle at 50% 30%, var(--h-acc), var(--h-acc-d) 85%); box-shadow: 0 0 0 2px #0a0a0c, 0 0 0 3px var(--h-acc), 0 0 16px rgba(var(--h-acc-rgb), .7); }
 #r-hud .rh-coin.is-turn :is(b, span) { color: #0b0b0d; }
 
@@ -406,8 +425,6 @@ body.r-hud-on #chat-notifications > #chat-message { display: none !important; }
   .vtm20 .r-zulo .r-prt-footnote { font-size: 10.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .vtm20 .r-zulo-choice, .vtm20 .r-zulo-slot > span { transition: none; } }
-
-.application.vtm20.r-dialog.r-celerity-dialog .window-content { min-width: 0; }
 .vtm20 .r-cel-dialog { gap: 13px; }
 .vtm20 .r-cel-hero { padding-bottom: 11px; }
 .vtm20 .r-cel-hero h2 { font-size: 26px; }
@@ -427,9 +444,7 @@ body.r-hud-on #chat-notifications > #chat-message { display: none !important; }
 .vtm20 .r-cel-footnote i { margin-right: 5px; color: var(--r-blood-l); }
 
 /* Знаки дисциплин в HUD — не обрезаем SVG и отделяем бейдж уровня от самого знака. */
-#r-hud .rh-knob { overflow: visible; }
 #r-hud .rh-knob > img { display: block; width: 25px; height: 25px; padding: 2px; object-fit: contain; object-position: center; filter: brightness(1.18) contrast(1.08); }
-#r-hud .rh-knob > b.rh-knob-badge { z-index: 2; right: -3px; bottom: -3px; display: grid; place-items: center; width: 14px; height: 14px; border: 1px solid #151316; border-radius: 50%; color: #f3eadb; background: linear-gradient(180deg, #6b2026, #2a1014); box-shadow: 0 1px 3px #000; font-size: 9px; line-height: 1; }
 #r-hud .rh-seal.is-on .rh-knob > img { filter: brightness(1.35) contrast(1.12); }
 
 @media (max-width: 560px) {
@@ -453,7 +468,10 @@ body.r-hud-on #chat-notifications > #chat-message { display: none !important; }
   max-height: min(78vh, 780px); overflow-y: auto; overscroll-behavior: contain;
 }
 .application.vtm20.r-dialog.r-celerity-dialog .window-content {
-  max-height: min(64vh, 560px); overflow-y: auto; overscroll-behavior: contain;
+  min-width: 0;
+  max-height: min(64vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 #r-hud .rh-pop-row > em { display: grid; place-items: center; flex: 0 0 18px; width: 18px; height: 18px; color: var(--h-muted); }
 #r-hud .rh-pop-row:hover > em { color: var(--h-acc); }

@@ -323,7 +323,7 @@ export class CalcCreator {
   get bloodMagicFreeCost() {
     if (!this.bloodMagicFree || !this.st.bm) return 0;
     let cost = 0;
-    for (const [k, paths] of Object.entries(this.st.bm.paths ?? {})) cost += this.sum(paths) * 4;
+    for (const paths of Object.values(this.st.bm.paths ?? {})) cost += this.sum(paths) * 4;
     for (const [k, names] of Object.entries(this.st.bm.rituals ?? {})) {
       const opts = this.ritualOptions(k);
       for (const n of names) cost += opts.find(r => r.name === n)?.level ?? 0;

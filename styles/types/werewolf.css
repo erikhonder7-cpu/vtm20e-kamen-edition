@@ -6,8 +6,12 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 .vtm20.r-type-werewolf {
-  --w-amber: #b9c8c3; --w-amber-l: #eef3f0; --w-ash: #5f706b; --w-ash-d: #101914;
-  --w-steel: #7f9a8a; --w-steel-d: #15211a;
+  --w-amber: #b9c8c3;
+  --w-amber-l: #eef3f0;
+  --w-ash: #5f706b;
+  --w-ash-d: #101914;
+  --w-steel: #7f9a8a;
+  --w-steel-d: #15211a;
   --r-ink: #e4ebe6;
   --r-ink-2: #b3c1b9;
   --r-muted: #7f9088;
@@ -15,30 +19,43 @@
   --r-line-2: rgba(170, 200, 190, .2);
   --r-accent: #c6d6cf;
   --r-red-t: var(--r-accent);
-  --r-blood: #a3442c; --r-blood-l: #b9c8c3; --r-blood-d: #101914;
+  --r-blood: #a3442c;
+  --r-blood-l: #b9c8c3;
+  --r-blood-d: #101914;
   --r-dot-border: rgba(170, 200, 190, .3);
   --r-dot-fill: radial-gradient(circle at 38% 32%, #eef3f0, #6f8f7e 55%, #1b2a22);
   --r-gap-ring: #070b09;
   --r-card-bg: rgba(170, 200, 190, .025);
   --r-option-bg: #0f1712;
-  --r-bg:
-    radial-gradient(ellipse 90% 45% at 50% -8%, rgba(60, 110, 80, .13), transparent 60%),
+  --r-bg: radial-gradient(ellipse 90% 45% at 50% -8%, rgba(60, 110, 80, .13), transparent 60%),
     radial-gradient(ellipse 80% 35% at 50% 108%, rgba(40, 80, 60, .14), transparent 65%),
     radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 4, 2, .55) 100%),
     url("../assets/ui/paper-dark.webp"),   
     linear-gradient(180deg, #0f1612, #070b09);
+  --w-moon: #b9c8c3;
+  --w-moon-l: #eef3f0;
+  --w-moss: #4f6b5a;
+  --w-rage: #a3442c;
+  --w-rage-l: #d06a4a;
 }
 body.r-theme-light .vtm20.r-type-werewolf {
-  --r-ink: #131d17; --r-ink-2: #2f3d36; --r-muted: #5b6d64;
-  --r-line: rgba(20, 40, 30, .15); --r-line-2: rgba(20, 40, 30, .3);
-  --r-accent: #2f5a46; --r-red-t: var(--r-accent);
+  --r-ink: #131d17;
+  --r-ink-2: #2f3d36;
+  --r-muted: #5b6d64;
+  --r-line: rgba(20, 40, 30, .15);
+  --r-line-2: rgba(20, 40, 30, .3);
+  --r-accent: #2f5a46;
+  --r-red-t: var(--r-accent);
   --r-dot-fill: radial-gradient(circle at 38% 32%, #b9c8c3, #a3442c 55%, #1b2a22);
-  --r-option-bg: #eef3ee; --r-gap-ring: #e6ede7;
-  --r-bg:
-    radial-gradient(ellipse 90% 45% at 50% -8%, rgba(40, 90, 60, .12), transparent 60%),
+  --r-option-bg: #eef3ee;
+  --r-gap-ring: #e6ede7;
+  --r-bg: radial-gradient(ellipse 90% 45% at 50% -8%, rgba(40, 90, 60, .12), transparent 60%),
     radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(20, 40, 30, .2) 100%),
     url("../assets/ui/paper.webp"),
     linear-gradient(180deg, #e9efe9, #d8e2da);
+  --w-moon: #3f5d50;
+  --w-moon-l: #22392f;
+  --w-moss: #4f6b5a;
 }
 .vtm20.r-type-werewolf .r-rail {
   background:
@@ -47,7 +64,7 @@ body.r-theme-light .vtm20.r-type-werewolf {
     linear-gradient(180deg, #0d1410, #070b09 60%, #070b09);
   border-right-color: #18241d;
 }
-.vtm20.r-type-werewolf .r-rail::after { background: repeating-linear-gradient(180deg, rgba(185, 200, 195, .14) 0 2px, transparent 2px 8px); }
+.vtm20.r-type-werewolf .r-rail::after { background: repeating-linear-gradient(180deg, rgba(228, 235, 230, .2) 0 5px, transparent 5px 11px); }
 .vtm20.r-type-werewolf .r-rail-sigil {
   border-color: rgba(185, 200, 195, .45); background: radial-gradient(circle at 50% 30%, #131d17, #080c0a 72%);
   box-shadow: 0 0 0 3px #070b09, 0 0 0 4px rgba(60, 110, 80, .5), 0 0 22px rgba(185, 200, 195, .22), inset 0 2px 6px rgba(0, 4, 2, .6);
@@ -58,12 +75,12 @@ body.r-theme-light .vtm20.r-type-werewolf {
   color: #0b120e; border-color: var(--w-amber-l); background: radial-gradient(circle at 50% 30%, #eef3f0, #6f8f7e 70%);
   box-shadow: 0 0 0 2px #070b09, 0 0 0 3px rgba(220, 235, 228, .4), 0 0 16px rgba(220, 235, 228, .35);
 }
-.vtm20.r-type-werewolf .r-rtab.active::before { background: var(--w-amber); box-shadow: 0 0 8px rgba(220, 235, 228, .6); }
+.vtm20.r-type-werewolf .r-rtab.active::before { background: #c3d4cc; box-shadow: 0 0 8px rgba(230, 238, 234, .45); }
 .vtm20.r-type-werewolf .r-rtab.active::after { background: var(--w-steel-d); border-color: var(--w-amber); box-shadow: 0 0 6px rgba(220, 235, 228, .45); }
 .vtm20.r-type-werewolf .r-rail-tool:hover { color: #f4f8f6; border-color: var(--w-amber); background: rgba(185, 200, 195, .16); }
 .vtm20.r-type-werewolf .r-portrait-frame { box-shadow: 0 0 0 1px rgba(185, 200, 195, .35), 0 6px 18px rgba(0, 4, 2, .6); }
 .vtm20.r-type-werewolf .r-seal { background: #070b09; border-color: rgba(170, 200, 190, .22); border-top-color: var(--w-amber); }
-.vtm20.r-type-werewolf .r-seal-num.r-seal-icon { color: var(--w-amber-l); }
+.vtm20.r-type-werewolf .r-seal-num.r-seal-icon { color: #c6d6cf; }
 .vtm20.r-type-werewolf .r-seal-cap { color: #7f9a8a; }
 .vtm20.r-type-werewolf .r-motto { color: rgba(185, 200, 195, .75); }
 .vtm20.r-type-werewolf .r-kicker-dia { background: var(--w-amber); }
@@ -72,7 +89,15 @@ body.r-theme-light .vtm20.r-type-werewolf {
 .vtm20.r-type-werewolf .r-act:hover i { color: var(--w-amber-l); }
 .vtm20.r-type-werewolf .r-vcard::before, .vtm20.r-type-werewolf .r-tcol::before { background: linear-gradient(90deg, var(--w-amber), rgba(185, 200, 195, 0)); width: 54px; }
 .vtm20.r-type-werewolf .r-vcard::after, .vtm20.r-type-werewolf .r-tcol::after {
-  content: ""; position: absolute; right: -1px; bottom: -1px; width: 22px; height: 1px; background: rgba(60, 110, 80, .55);
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  background: none;
+  border-right: 2px solid rgba(228, 235, 230, .45);
+  border-bottom: 2px solid rgba(228, 235, 230, .45);
 }
 .vtm20.r-type-werewolf .r-vitals-wrap.is-closed .r-vitals-strip { border-top-color: var(--w-amber); }
 .vtm20.r-type-werewolf .r-vitals-wrap.is-closed .r-vitals-strip:hover { background: rgba(185, 200, 195, .1); }
@@ -131,7 +156,7 @@ body.r-theme-light .vtm20.r-type-werewolf {
 .r-item-card.r-type-werewolf .r-card-img { border-color: rgba(185, 200, 195, .5); background: #0a100d; filter: none; }
 .r-item-card.r-type-werewolf .r-card-kicker { color: #b9c8c3; }
 .r-notice.r-type-werewolf { border-left-color: #b9c8c3; background: linear-gradient(90deg, rgba(185, 200, 195, .12), rgba(0, 4, 2, .25) 60%); }
-.r-notice.r-type-werewolf i { color: #eef3f0; }
+.r-notice.r-type-werewolf i { color: #c6d6cf; }
 .r-notice.r-type-werewolf.is-form { font-family: "Prata", Georgia, serif; font-style: normal; font-size: 13.5px; letter-spacing: .2px;
   border: 1px solid rgba(185, 200, 195, .35); border-left-width: 3px; box-shadow: inset 0 0 18px rgba(185, 200, 195, .12); }
 .r-item-card.r-type-werewolf::before { width: 54px; background: linear-gradient(90deg, #b9c8c3, rgba(185, 200, 195, 0)); }
@@ -160,8 +185,6 @@ body.r-theme-light .vtm20.r-type-werewolf {
 
 /* Остатки вампирской крови в общем каркасе: точки, вкладка, печать — серебро и белое (штрафы за раны остаются красными) */
 .vtm20.r-type-werewolf .r-dot.is-filled { border-color: #c6d6cf; box-shadow: 0 0 4px rgba(230, 238, 234, .22); }
-.vtm20.r-type-werewolf .r-rtab.active::before { background: #c3d4cc; box-shadow: 0 0 8px rgba(230, 238, 234, .45); }
-.vtm20.r-type-werewolf .r-seal-num.r-seal-icon { color: #c6d6cf; }
 .vtm20.r-type-werewolf .r-tile.is-active, .vtm20.r-type-werewolf .r-extra-pool.is-hot {
   background: radial-gradient(ellipse at 50% 120%, rgba(200, 214, 207, .2), rgba(0, 0, 0, .25) 70%); }
 
@@ -196,13 +219,9 @@ body.r-theme-light .vtm20.r-type-werewolf {
 .vtm20.r-type-werewolf .r-edge-main b { font-family: var(--r-display); font-size: 15px; }
 .vtm20.r-type-werewolf .r-edge-main small { margin-left: 4px; font-style: italic; color: var(--r-muted); }
 .vtm20.r-type-werewolf .r-edge-text { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--r-ink-2); }
-.r-notice.r-type-werewolf i { color: #c6d6cf; }
 /* меловые знаки охотников: пунктир рамок карточек и столбцов, засечки по углам, подчёркивание заголовков мелом */
 .vtm20.r-type-werewolf .r-vcard, .vtm20.r-type-werewolf .r-tcol, .vtm20.r-type-werewolf .r-edge-path { border-style: dashed; border-color: rgba(228, 235, 230, .16); }
-.vtm20.r-type-werewolf .r-vcard::after, .vtm20.r-type-werewolf .r-tcol::after { width: 10px; height: 10px; background: none;
-  border-right: 2px solid rgba(228, 235, 230, .45); border-bottom: 2px solid rgba(228, 235, 230, .45); }
 .vtm20.r-type-werewolf .r-h2 > span:first-child { text-decoration: underline wavy rgba(228, 235, 230, .28); text-underline-offset: 6px; text-decoration-thickness: 1px; }
-.vtm20.r-type-werewolf .r-rail::after { background: repeating-linear-gradient(180deg, rgba(228, 235, 230, .2) 0 5px, transparent 5px 11px); }
 /* Грань пятого уровня (Players Guide, гл. 2): застывшие Добродетели и предупреждение на вкладке Граней */
 .vtm20.r-type-werewolf .r-hvirtues .r-virtue.is-frozen { opacity: .55; filter: grayscale(.6); }
 .vtm20.r-type-werewolf .r-edge-fifth { border: 1px dashed rgba(208, 106, 74, .45); padding: 6px 10px; color: #dfe8e3; }
@@ -213,24 +232,40 @@ body.r-theme-light .vtm20.r-type-werewolf {
 .vtm20.r-type-werewolf .r-edge.is-called { display: flex; gap: 8px; align-items: flex-start; }
 
 /* ── Свои части листа Гару ─────────────────────────────────────────────── */
-.vtm20.r-type-werewolf { --w-moon: #b9c8c3; --w-moon-l: #eef3f0; --w-moss: #4f6b5a; --w-rage: #a3442c; --w-rage-l: #d06a4a; }
 .vtm20.r-type-werewolf .r-dots.is-rage { --r-dot-fill: radial-gradient(circle at 38% 32%, #f0a58c, #a3442c 55%, #2a0f08); --r-dot-border: rgba(208, 106, 74, .4); }
 .vtm20.r-type-werewolf .r-dots.is-gnosis { --r-dot-fill: radial-gradient(circle at 38% 32%, #eef3f0, #7f9a8a 55%, #15211a); }
 .vtm20.r-type-werewolf .r-vc-garou .r-banner i { color: var(--w-moon); margin-right: 4px; }
-.vtm20.r-type-werewolf .r-ww-forms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 4px 0 14px; }
-.vtm20.r-type-werewolf .r-ww-form { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px 6px;
-  border: 1px solid var(--r-line-2); border-radius: 3px; background: var(--r-card-bg); color: var(--r-ink-2); cursor: pointer; text-align: center; }
-.vtm20.r-type-werewolf .r-ww-form i { font-size: 20px; color: var(--w-moss); }
+.vtm20.r-type-werewolf .r-ww-forms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 2px 0 12px; border: 1px solid var(--r-line-2); border-radius: 3px; overflow: hidden; }
+.vtm20.r-type-werewolf .r-ww-form {
+  display: flex;
+  background: var(--r-card-bg);
+  color: var(--r-ink-2);
+  cursor: pointer;
+  text-align: center;
+  flex-direction: row;
+  justify-content: center;
+  align-items: baseline;
+  gap: 7px;
+  padding: 7px 6px;
+  min-width: 0;
+  border: 0;
+  border-left: 1px solid var(--r-line-2);
+  border-radius: 0;
+  white-space: nowrap; }
+.vtm20.r-type-werewolf .r-ww-form i { color: var(--w-moss); font-size: 14px; align-self: center; }
 .vtm20.r-type-werewolf .r-ww-form small { color: var(--r-muted); font-size: 11px; }
 .vtm20.r-type-werewolf .r-ww-form:hover { border-color: var(--w-moon); color: var(--r-ink); }
 .vtm20.r-type-werewolf .r-ww-form:hover i { color: var(--w-moon); }
-.vtm20.r-type-werewolf .r-ww-form.is-active { cursor: default; border-color: var(--w-moon); color: var(--w-moon-l);
-  background: radial-gradient(ellipse at 50% 0%, rgba(185, 200, 195, .16), transparent 70%), var(--r-card-bg); box-shadow: inset 0 -2px 0 var(--w-moon); }
+.vtm20.r-type-werewolf .r-ww-form.is-active {
+  cursor: default;
+  border-color: var(--w-moon);
+  color: var(--w-moon-l);
+  background: radial-gradient(ellipse at 50% 0%, rgba(185, 200, 195, .16), transparent 70%), var(--r-card-bg);
+  box-shadow: inset 0 -2px 0 var(--w-moon); }
 .vtm20.r-type-werewolf .r-ww-form.is-active i { color: var(--w-moon-l); filter: drop-shadow(0 0 5px rgba(220, 235, 228, .5)); }
 .vtm20.r-type-werewolf .r-ww-add select { flex: 1; }
 .vtm20.r-type-werewolf .r-ww-gifts .r-edge.is-foreign .r-edge-lvl { opacity: .7; }
 .vtm20.r-type-werewolf .r-gifts .r-edge-text p { margin: 2px 0 0; }
-body.r-theme-light .vtm20.r-type-werewolf { --w-moon: #3f5d50; --w-moon-l: #22392f; --w-moss: #4f6b5a; }
 /* Поправки формы у Атрибутов: призрачные точки прибавки, тусклые ржавые — отнятые, значок итога */
 .vtm20.r-type-werewolf .r-dot.is-gain { border: 1px dashed rgba(220, 235, 228, .75); background: radial-gradient(circle at 40% 35%, rgba(238, 243, 240, .55), rgba(127, 154, 138, .25) 70%);
   box-shadow: 0 0 5px rgba(220, 235, 228, .45); cursor: default; }
@@ -282,7 +317,7 @@ body.r-theme-light .vtm20.r-type-werewolf .r-form-badge.is-down { color: #7a2a18
 .r-ws-pip:hover { border-color: var(--w-moon-l); }
 .r-ws-track.is-permanent .r-ws-pip.is-on { background: radial-gradient(circle at 38% 32%, #eef3f0, #7f9a8a 55%, #15211a); border-color: #b9c8c3; }
 .r-ws-track.is-temporary .r-ws-pip.is-on { background: linear-gradient(180deg, #c6d6cf, #5f706b); border-color: #b9c8c3; }
-.r-ws-card footer { margin-top: 8px; font-size: 11.5px; color: #d9785a; min-height: 22px; }
+.r-ws-card footer { margin-top: 8px; font-size: 11.5px; color: #d9785a; min-height: 22px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .r-ws-card footer.is-met { color: var(--w-moon-l); }
 .application.vtm20.r-dialog.r-ww-standing-dlg .form-footer button[data-action=ok] { flex: 0 0 auto; min-width: 160px; margin: 0 auto; }
 .application.vtm20.r-dialog.r-type-werewolf .form-footer button[data-action=ok], .application.vtm20.r-dialog.r-type-werewolf button.default { color: #0b120e; border: 1px solid #eef3f0;
@@ -508,7 +543,7 @@ body.r-theme-light .vtm20 .is-wisdom { --ren: #2f6170; --ren-d: #1c3f49; }
 .vtm20 .r-ww-where { display: flex; flex-wrap: wrap; gap: 4px; }
 .vtm20 .r-ww-where .r-vc-btn { flex: 1 1 auto; min-width: 0; justify-content: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vtm20 .r-ww-where .r-vc-hint { flex: 1 1 100%; font-size: 12px; }
-.vtm20.r-type-werewolf .r-vc-garou .r-vc-head .r-ww-beast { margin-left: auto; margin-right: 8px; }
+.vtm20.r-type-werewolf .r-vc-garou .r-vc-head .r-ww-beast { margin-left: auto; margin-right: 8px; flex-shrink: 0; overflow: visible; }
 @container rsheet (max-width: 760px) { .vtm20 .r-ww-renown { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vtm20 .r-ww-rankcell { grid-column: 1 / -1; } }
 /* совсем узкий лист: Слава, Честь и Мудрость — столбиком, иначе название не помещается рядом с «0 / 1» */
 @container rsheet (max-width: 560px) { .vtm20 .r-ww-renown { grid-template-columns: minmax(0, 1fr); } }
@@ -520,10 +555,24 @@ body.r-theme-light .vtm20 .is-wisdom { --ren: #2f6170; --ren-d: #1c3f49; }
 .r-ra-dlg .r-ra-top { flex: none; }
 .r-ra-dlg .r-ra-top .r-ws-cards { margin-top: 10px; }
 .r-ra-dlg .r-ra-cap-head { margin: 6px 0 0; }
-.r-ws-card footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .r-ws-card footer .r-ra-recog { margin: 0; padding: 2px 8px; }
-.r-ra-dlg .r-ra-recog { display: block; margin-top: 7px; text-align: center; font-family: var(--r-caps); letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 6px; border: 1px solid var(--ren); border-radius: 0; font-size: 12px; color: var(--ren); cursor: pointer;
-  background: color-mix(in srgb, var(--ren) 12%, transparent); animation: r-ra-pulse 2.4s ease-in-out infinite; }
+.r-ra-dlg .r-ra-recog {
+  margin-top: 7px;
+  text-align: center;
+  font-family: var(--r-caps);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 6px;
+  border: 1px solid var(--ren);
+  border-radius: 0;
+  font-size: 12px;
+  color: var(--ren);
+  cursor: pointer;
+  background: color-mix(in srgb, var(--ren) 12%, transparent);
+  animation: r-ra-pulse 2.4s ease-in-out infinite;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap; }
 .r-ra-dlg .r-ra-recog:hover { background: color-mix(in srgb, var(--ren) 24%, transparent); }
 @keyframes r-ra-pulse { 50% { box-shadow: 0 0 10px color-mix(in srgb, var(--ren) 45%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .r-ra-dlg .r-ra-recog { animation: none; } }
@@ -582,7 +631,6 @@ body.r-theme-light .r-ra-dlg .r-ra-sec h4 { background: linear-gradient(180deg, 
 .vtm20 .r-pu-text.is-open::after { content: "\f077"; }
 .vtm20 .r-pu-text p { margin: 0 0 5px; }
 .r-ra-dlg .r-ra-custom input[type=text] { flex: 1; min-width: 120px; }
-.r-ra-dlg .r-ra-recog { display: flex; gap: 6px; flex-wrap: wrap; }
 
 /* Септ */
 /* Септ: слева список (как места Умбры), справа — шапка со знаком сбора, каэрн и тотем карточками, члены, должности */
@@ -642,7 +690,7 @@ body.r-theme-light .r-ra-dlg .r-ra-sec h4 { background: linear-gradient(180deg, 
 .vtm20.r-sept-app .r-sept-ban { color: #c8794f; }
 
 /* Умбра: слева места по группам (знак группы), справа — где персонаж (дорожка мир — Пенумбра — царство и Луна) и выбранное место */
-.vtm20.r-umbra-app .window-content { padding: 0; }
+.vtm20.r-umbra-app .window-content { padding: 0; container: umbra / inline-size; }
 .vtm20.r-umbra-app .r-um { display: grid; grid-template-columns: 270px minmax(0, 1fr); height: 100%; }
 .vtm20.r-umbra-app aside { display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 12px 10px 12px 14px; border-right: 1px solid var(--r-line-2); background: rgba(0, 0, 0, .22); }
 .vtm20.r-umbra-app .r-um-list { flex: 1; overflow-y: auto; padding-right: 4px; }
@@ -722,8 +770,19 @@ body.r-theme-light .vtm20 .r-vc-btn.is-umbra { color: var(--w-moon-l); box-shado
 .vtm20.r-type-werewolf .r-seal-glyph .r-sym.is-wide { width: 24px; }
 
 /* Мастер: что даёт вариант рода (аспект, племя, варна…) — под названием на плитке */
-.vtm20 .r-cr-tile .r-cr-tile-text { display: block; margin-top: 4px; font-family: var(--r-body); font-size: 11.5px; line-height: 1.35; letter-spacing: 0; text-transform: none;
-  font-style: italic; color: var(--r-muted); }
+.vtm20 .r-cr-tile .r-cr-tile-text {
+  margin-top: 4px;
+  font-family: var(--r-body);
+  font-size: 11.5px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: italic;
+  color: var(--r-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden; }
 .vtm20 .r-cr-tile.is-active .r-cr-tile-text { color: var(--r-ink-2); }
 
 /* Шапка оборотня: Натура и Маска — всегда второй строкой (Ранг — в медальоне над Славой) */
@@ -745,7 +804,6 @@ body.r-theme-light img[src$="assets/werewolf/glyph-garou.png"] { filter: none; }
 .vtm20 .r-cr-tribes .r-cr-clan.is-active .r-wg { background: linear-gradient(170deg, #ffffff, #c6d6cf); }
 .vtm20 .r-cr-garou-tiles + .r-h3, .vtm20 .r-cr-garou-note + .r-h3, .vtm20 .r-cr-clancard + .r-h3 { margin-top: 18px; }
 /* длинное описание варианта — четыре строки, целиком — в подсказке */
-.vtm20 .r-cr-tile .r-cr-tile-text { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Узкая ширина: на листе — кружки и квадратики Славы мельче, чтобы десять влезали в карточку; в окне Умбры — список уже,
    «Где сейчас» и Луна — друг под другом, а не обрезаются */
@@ -754,7 +812,6 @@ body.r-theme-light img[src$="assets/werewolf/glyph-garou.png"] { filter: none; }
   .vtm20 .r-vc-renown :is(.r-dot, .r-box) { width: 14px; height: 14px; }
   .vtm20 .r-vc-renown .r-boxes { gap: 2px; }
 }
-.vtm20.r-umbra-app .window-content { container: umbra / inline-size; }
 @container umbra (max-width: 820px) {
   .vtm20.r-umbra-app .r-um { grid-template-columns: 200px minmax(0, 1fr); }
   .vtm20.r-umbra-app .r-um-where { grid-template-columns: minmax(0, 1fr); }
@@ -798,17 +855,11 @@ body.r-theme-light img[src$="assets/werewolf/glyph-garou.png"] { filter: none; }
 .r-challenge-card .r-warn { color: #d9785a; margin: 4px 0 0; }
 
 /* r-ww-forms: полосой — пять форм одной строкой-переключателем (значок, имя, сложность), вдвое ниже прежних плиток */
-.vtm20.r-type-werewolf .r-ww-forms { gap: 0; margin: 2px 0 12px; border: 1px solid var(--r-line-2); border-radius: 3px; overflow: hidden; }
-.vtm20.r-type-werewolf .r-ww-form { flex-direction: row; justify-content: center; align-items: baseline; gap: 7px; padding: 7px 6px; min-width: 0;
-  border: 0; border-left: 1px solid var(--r-line-2); border-radius: 0; white-space: nowrap; }
 .vtm20.r-type-werewolf .r-ww-form:first-child { border-left: 0; }
-.vtm20.r-type-werewolf .r-ww-form i { font-size: 14px; align-self: center; }
 .vtm20.r-type-werewolf .r-ww-form b { overflow: hidden; text-overflow: ellipsis; }
-.vtm20.r-type-werewolf .r-ww-form.is-active { box-shadow: inset 0 -2px 0 var(--w-moon); }
 @container (max-width: 620px) { .vtm20.r-type-werewolf .r-ww-form small { display: none; } }
 .vtm20.r-type-werewolf .r-vc-renown > .r-dots, .vtm20.r-type-werewolf .r-vc-renown > .r-boxes { justify-content: center; }   /* Слава — по центру карточки, без цифр (значение видно по кружкам) */
 .vtm20.r-type-werewolf .r-vc-garou .r-vc-head > .r-banner { flex-shrink: 0; }   /* «Ярость» и «Гнозис» не сжимаются рядом с меткой Зверя и кнопкой */
-.vtm20.r-type-werewolf .r-vc-garou .r-vc-head .r-ww-beast { flex-shrink: 0; overflow: visible; }
 
 /* Дары с эффектом (data/gift-effects.mjs): метка «Эффект» / «Постоянно», действующий Дар подсвечен, кнопка — выключить */
 .vtm20.r-type-werewolf .r-ww-fx-tag { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 0 6px; border: 1px solid var(--r-line-2);

@@ -3,7 +3,7 @@
 
 import { RollDialog } from "../../dice/dialog.mjs";
 import { VTM20 } from "../../config.mjs";
-import { t, esc, W } from "../werewolf.mjs";
+import { t, esc, W } from "./shared.mjs";
 
 const FOMORI = () => W().fomori ?? { powers: [], breeds: [] };
 

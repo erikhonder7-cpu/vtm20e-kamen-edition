@@ -5,7 +5,7 @@
 // сложность (+1, от 4 — +2) — правило системы, не из книги. Общий жар города — плашка под часами карты.
 // Подключается к карте тем же расширением, что и модули (registerCityExtension), данные — в городе мира.
 
-import { registerCityExtension } from "./citymap.mjs";
+import { registerCityExtension } from "./city-ext.mjs";
 import { getClock, longDate, MS_DAY } from "../apps/calendar.mjs";
 import { SYSTEM_ID } from "../config.mjs";
 

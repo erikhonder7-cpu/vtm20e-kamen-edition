@@ -42,8 +42,8 @@ body.r-theme-light .vtm20.r-type-mage {
 /* поля гримуара: двойная тонкая рамка карточек, звёздная засечка в углу, золотая нить под заголовками */
 .vtm20.r-type-mage .r-vcard, .vtm20.r-type-mage .r-tcol, .vtm20.r-type-mage .r-edge-path { border-color: rgba(154, 130, 230, .22); outline: 1px solid rgba(154, 130, 230, .08); outline-offset: 2px; }
 .vtm20.r-type-mage .r-h2 > span:first-child { background: linear-gradient(90deg, var(--m-gold), transparent) left bottom / 100% 1px no-repeat; padding-bottom: 3px; }
-.vtm20.r-type-mage .r-rail::after { background: linear-gradient(180deg, transparent, rgba(154, 130, 230, .35), transparent); }
-.r-notice.r-type-mage i { color: #c9bcf5; }
+.vtm20.r-type-mage .r-rail::after { background: repeating-linear-gradient(180deg, rgba(103, 70, 212, .14) 0 2px, transparent 2px 8px); }
+.r-notice.r-type-mage i { color: #b7a3f8; }
 
 /* карточка Арете и колесо Квинтэссенции и Парадокса */
 .vtm20.r-type-mage .r-wheel { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; margin: 8px 0 4px; }
@@ -62,7 +62,7 @@ body.r-theme-light .vtm20.r-type-mage {
 .vtm20.r-type-mage .r-edge-budget { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
 .vtm20.r-type-mage .r-edge-budget .is-over b { color: var(--m-paradox); }
 .vtm20.r-type-mage .r-edge-budget em { flex-basis: 100%; }
-.vtm20.r-type-mage .r-sphere-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-bottom: 6px; }
+.vtm20.r-type-mage .r-sphere-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-bottom: 6px; align-items: start; }
 .vtm20.r-type-mage .r-edge-path { position: relative; margin: 0; border: 1px solid var(--r-line); background: var(--r-card-bg); transition: border-color .2s ease, opacity .2s ease; }
 .vtm20.r-type-mage .r-edge-path.is-zero { opacity: .72; }
 .vtm20.r-type-mage .r-edge-path.is-zero:hover { opacity: 1; }
@@ -201,7 +201,6 @@ body.r-theme-light img[src$="assets/mage/sphere-prime.png"] { filter: none; }
     linear-gradient(180deg, #0c0b12, #07060b 60%, #07060b);
   border-right-color: #1b172a;
 }
-.vtm20.r-type-mage .r-rail::after { background: repeating-linear-gradient(180deg, rgba(103, 70, 212, .14) 0 2px, transparent 2px 8px); }
 .vtm20.r-type-mage .r-rail-sigil {
   border-color: rgba(103, 70, 212, .45); background: radial-gradient(circle at 50% 30%, #141020, #08060c 72%);
   box-shadow: 0 0 0 3px #07060b, 0 0 0 4px rgba(75, 48, 166, .5), 0 0 22px rgba(103, 70, 212, .22), inset 0 2px 6px rgba(2, 0, 6, .6);
@@ -212,12 +211,12 @@ body.r-theme-light img[src$="assets/mage/sphere-prime.png"] { filter: none; }
   color: #0b0813; border-color: var(--m-violet-l); background: radial-gradient(circle at 50% 30%, #b7a3f8, #4e34a6 70%);
   box-shadow: 0 0 0 2px #07060b, 0 0 0 3px rgba(171, 149, 246, .4), 0 0 16px rgba(171, 149, 246, .35);
 }
-.vtm20.r-type-mage .r-rtab.active::before { background: var(--m-violet); box-shadow: 0 0 8px rgba(171, 149, 246, .6); }
+.vtm20.r-type-mage .r-rtab.active::before { background: #8f74e8; box-shadow: 0 0 8px rgba(186, 167, 248, .45); }
 .vtm20.r-type-mage .r-rtab.active::after { background: var(--m-violet-d); border-color: var(--m-violet); box-shadow: 0 0 6px rgba(171, 149, 246, .45); }
 .vtm20.r-type-mage .r-rail-tool:hover { color: #e3dbfc; border-color: var(--m-violet); background: rgba(103, 70, 212, .16); }
 .vtm20.r-type-mage .r-portrait-frame { box-shadow: 0 0 0 1px rgba(103, 70, 212, .35), 0 6px 18px rgba(2, 0, 6, .6); }
 .vtm20.r-type-mage .r-seal { background: #07060b; border-color: rgba(132, 107, 213, .22); border-top-color: var(--m-violet); }
-.vtm20.r-type-mage .r-seal-num.r-seal-icon { color: var(--m-violet-l); }
+.vtm20.r-type-mage .r-seal-num.r-seal-icon { color: #8365e5; }
 .vtm20.r-type-mage .r-seal-cap { color: #5436b8; }
 .vtm20.r-type-mage .r-motto { color: rgba(103, 70, 212, .75); }
 .vtm20.r-type-mage .r-kicker-dia { background: var(--m-violet); }
@@ -285,7 +284,6 @@ body.r-theme-light img[src$="assets/mage/sphere-prime.png"] { filter: none; }
 .r-item-card.r-type-mage .r-card-img { border-color: rgba(103, 70, 212, .5); background: #0b0a10; filter: none; }
 .r-item-card.r-type-mage .r-card-kicker { color: #6746d4; }
 .r-notice.r-type-mage { border-left-color: #6746d4; background: linear-gradient(90deg, rgba(103, 70, 212, .12), rgba(2, 0, 6, .25) 60%); }
-.r-notice.r-type-mage i { color: #b7a3f8; }
 .r-notice.r-type-mage.is-form { font-family: "Prata", Georgia, serif; font-style: normal; font-size: 13.5px; letter-spacing: .2px;
   border: 1px solid rgba(103, 70, 212, .35); border-left-width: 3px; box-shadow: inset 0 0 18px rgba(119, 91, 213, .12); }
 .r-item-card.r-type-mage::before { width: 54px; background: linear-gradient(90deg, #6746d4, rgba(103, 70, 212, 0)); }
@@ -314,8 +312,6 @@ body.r-theme-light img[src$="assets/mage/sphere-prime.png"] { filter: none; }
 
 
 .vtm20.r-type-mage .r-dot.is-filled { border-color: #8365e5; box-shadow: 0 0 4px rgba(186, 167, 248, .22); }
-.vtm20.r-type-mage .r-rtab.active::before { background: #8f74e8; box-shadow: 0 0 8px rgba(186, 167, 248, .45); }
-.vtm20.r-type-mage .r-seal-num.r-seal-icon { color: #8365e5; }
 .vtm20.r-type-mage .r-tile.is-active, .vtm20.r-type-mage .r-extra-pool.is-hot {
   background: radial-gradient(ellipse at 50% 120%, rgba(147, 120, 235, .2), rgba(0, 0, 0, .25) 70%); }
 
@@ -461,7 +457,6 @@ body.r-theme-light .vtm20.r-type-mage.r-mage-fallen { --r-ink: #24100f; --r-ink-
 .vtm20 .r-sphere .r-sphere-fold i { transition: transform .2s ease; }
 .vtm20 .r-sphere.is-shut .r-sphere-fold i { transform: rotate(-90deg); }
 /* свёрнутая карточка не растягивается под раскрытую соседку */
-.vtm20.r-type-mage .r-sphere-grid { align-items: start; }
 
 /* Колдун и консор на листе смертного (templates/actor/advantages.hbs): блок «Сверхъестественное» в аметисте магов */
 .vtm20 .r-sn.is-sorc, .vtm20 .r-sn.is-consor { --sn: #9a82e6; }

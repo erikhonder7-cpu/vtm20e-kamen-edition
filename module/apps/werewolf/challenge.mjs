@@ -6,7 +6,7 @@
 // Исход отмечает рассказчик кнопками карточки в чате.
 
 import { SYSTEM_ID } from "../../config.mjs";
-import { W, t, esc } from "../werewolf.mjs";
+import { W, t, esc } from "./shared.mjs";
 
 const KEYS = ["glory", "honor", "wisdom"];
 const FAIR = [1, 2, 0], UNFAIR = [0, -3, 0];

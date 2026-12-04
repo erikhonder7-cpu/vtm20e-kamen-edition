@@ -3,9 +3,8 @@
 // Вынесено из citymap.mjs; состояние карты — city-state.mjs.
 
 import { L, esc, T, groundLabel, CHAR_TYPES, canManage, crewOf, ownerColor, statusText, NEAR_M } from "./city-util.mjs";
-import { S } from "./city-state.mjs";
+import { S, city, pick } from "./city-state.mjs";
 import { huntZoneOf } from "./city-domains.mjs";
-import { city, pick } from "./citymap.mjs";
 import { whereIs, cityFlag, placeActor, leaderOf, groupOf, mapVisible, isHiddenOnMap, meters } from "./citychars.mjs";
 
 /** Персонажи на карте текущего города, которых видит этот пользователь. */

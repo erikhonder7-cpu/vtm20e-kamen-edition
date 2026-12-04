@@ -14,18 +14,23 @@
   --r-line-2: rgba(235, 171, 223, .2);
   --r-accent: #eeb7e4;
   --r-red-t: var(--r-accent);
-  --r-blood: #2f7a57; --r-blood-l: #eeb7e4; --r-blood-d: #130811;
+  --r-blood: #2f7a57;
+  --r-blood-l: #eeb7e4;
+  --r-blood-d: #130811;
   --r-dot-border: rgba(235, 171, 223, .3);
   --r-dot-fill: radial-gradient(circle at 38% 32%, #fbedf8, #d13db5 55%, #271323);
   --r-gap-ring: #0c060b;
   --r-card-bg: rgba(235, 171, 223, .025);
   --r-option-bg: #180b15;
-  --r-bg:
-    radial-gradient(ellipse 90% 45% at 50% -8%, rgba(47, 122, 87, .13), transparent 60%),
+  --r-bg: radial-gradient(ellipse 90% 45% at 50% -8%, rgba(47, 122, 87, .13), transparent 60%),
     radial-gradient(ellipse 80% 35% at 50% 108%, rgba(30, 77, 55, .14), transparent 65%),
     radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 2, .55) 100%),
     url("../assets/ui/paper-dark.webp"),
     linear-gradient(180deg, #1b0c18, #0c060b);
+  --cl-pine: #2f7a57;
+  --cl-pine-l: #6fbf93;
+  --cl-pine-xl: #a9e2c2;
+  --cl-pine-d: #163b2a;
 }
 
 /* ── обвязка листа и окон — по образцу «лунного леса» (werewolf.css, строки 42–145), в цветах «Шиповника»:
@@ -61,7 +66,7 @@
 .vtm20.r-type-changeling .r-assignat { border-top-color: var(--cl-amber); background: linear-gradient(180deg, rgba(30, 77, 55, .08), rgba(0, 0, 2, .3) 60%); }
 .vtm20.r-type-changeling .r-act.is-hot:hover { background: rgba(238, 183, 228, .14); }
 .vtm20.r-type-changeling .r-act:hover i { color: var(--cl-amber-l); }
-.vtm20.r-type-changeling .r-vcard::before, .vtm20.r-type-changeling .r-tcol::before { background: linear-gradient(90deg, var(--cl-amber), rgba(238, 183, 228, 0)); width: 54px; }
+.vtm20.r-type-changeling .r-vcard::before, .vtm20.r-type-changeling .r-tcol::before { width: 54px; background: linear-gradient(90deg, var(--cl-pine-l), rgba(111, 191, 147, 0)); }
 .vtm20.r-type-changeling .r-vcard::after, .vtm20.r-type-changeling .r-tcol::after {
   content: ""; position: absolute; right: -1px; bottom: -1px; width: 22px; height: 1px; background: rgba(47, 122, 87, .55);
 }
@@ -353,10 +358,8 @@ body.r-theme-light .vtm20.r-type-changeling.r-cl-dark { --r-ink: #10162e; --r-in
 
 /* ══ Вкладка «Искусства» (templates/actor/arts.hbs): витражи Искусств, лестницы кантрипов, Царства строками, спутники Грёзы
    панелями. Цвета: белый текст, розовый жемчуг — акцент (имя, точки), хвоя — второй цвет (ступени, рамки, открытые цели). ══ */
-.vtm20.r-type-changeling { --cl-pine: #2f7a57; --cl-pine-l: #6fbf93; --cl-pine-xl: #a9e2c2; --cl-pine-d: #163b2a; }
-.vtm20.r-type-changeling .r-vcard::before, .vtm20.r-type-changeling .r-tcol::before { background: linear-gradient(90deg, var(--cl-pine-l), rgba(111, 191, 147, 0)); }
 
-.vtm20 .r-cla-head { display: flex; align-items: center; gap: 10px; margin: 2px 0 8px; }
+.vtm20 .r-cla-head { display: flex; align-items: center; gap: 10px; margin: 2px 0 8px; flex-wrap: wrap; row-gap: 6px; }
 .vtm20 .r-cla-head .r-h2 { flex: 1 1 auto; margin: 0; }
 .vtm20 .r-cla-pool { display: inline-flex; align-items: baseline; gap: 5px; padding: 3px 10px; font-size: 12px; color: var(--r-muted);
   border: 1px solid var(--r-line-2); border-radius: 12px; background: rgba(0, 0, 0, .25); white-space: nowrap; }
@@ -564,4 +567,3 @@ body.r-theme-light .vtm20.r-type-changeling.r-cl-dark { --r-ink: #10162e; --r-in
 .vtm20 .r-cnt-cast[disabled] { opacity: .45; cursor: not-allowed; }
 
 /* шапка Искусств на узком листе — кнопки переносятся, а не уходят за край */
-.vtm20 .r-cla-head { flex-wrap: wrap; row-gap: 6px; }

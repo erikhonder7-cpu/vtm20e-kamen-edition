@@ -23,10 +23,16 @@ const SPECS = [
     desc: "Лист фэ Тёмных веков (Dark Ages: Fae): обсидиан и мрамор, лунное серебро вместо золота, кельтская вайда вместо крови.",
     metal: [0.88, 0.96, 1.15, 1.06],
     accent: { h: 224, sMul: 0.62, lMul: 0.90 },
-    own: (P, A) => `
+    vars: [
+      "--cl-amber: var(--da-gold);",
+      "--cl-amber-l: var(--da-gold-l);",
+      "--cl-ash: var(--da-cinnabar-d);",
+      "--cl-ash-d: #0b0d14;",
+      "--cl-steel: var(--da-cinnabar);",
+      "--cl-steel-d: #0d111c;"
+    ],
+    own: P => `
 /* ── Dark Ages: Fae — снимаем старый поворот тона .r-cl-dark, заменяем C20-токены (--cl-*) на лунное серебро и вайду ── */
-${P} { --cl-amber: var(--da-gold); --cl-amber-l: var(--da-gold-l); --cl-ash: var(--da-cinnabar-d); --cl-ash-d: #0b0d14; --cl-steel: var(--da-cinnabar); --cl-steel-d: #0d111c; }
-${A} .window-header::after { background: var(--da-hair); opacity: .85; }
 ${P} :is(.r-vcard, .r-tcol)::after { display: none; }
 ${P} .r-motto { color: rgba(182, 198, 232, .82); }
 ${P}.r-cl-dark .r-rail, ${P}.r-cl-dark .window-header, ${P}.r-cl-dark .r-seal,
@@ -53,10 +59,15 @@ ${P} .r-boxes.is-banality .r-box.is-filled { background: linear-gradient(180deg,
     desc: "Лист мага в Тёмных веках: обсидиан и мрамор, герметический электрум и глубокий лазурит; акценты Нефанди и Технократии сохраняются.",
     metal: [1.05, 0.95, 0.72, 1.03],
     accent: { h: 252, sMul: 0.56, lMul: 0.88 },
-    own: (P, A) => `
+    vars: [
+      "--m-gold: var(--da-gold);",
+      "--m-gold-l: var(--da-gold-l);",
+      "--m-violet: var(--r-accent);",
+      "--m-violet-l: #c2b6ee;",
+      "--m-violet-d: var(--da-cinnabar-d);"
+    ],
+    own: P => `
 /* ── Маг Тёмных веков: панели Сфер, фокуса, ротэ, чудес и чародейства — обсидиановые пластины ── */
-${P} { --m-gold: var(--da-gold); --m-gold-l: var(--da-gold-l); --m-violet: var(--r-accent); --m-violet-l: #c2b6ee; --m-violet-d: var(--da-cinnabar-d); }
-${A} .window-header::after { background: var(--da-hair); opacity: .85; }
 ${P} :is(.r-vcard, .r-tcol)::after { display: none; }
 ${P} .r-h2 > span:first-child { background: none; padding-bottom: 0; }
 ${P} :is(.r-vcard, .r-tcol, .r-edge-path) { outline: none; }
@@ -77,10 +88,16 @@ ${P}.r-mage-fallen { --r-accent: #c97896; --r-red-t: #c97896; }
     desc: "Лист призрака в Тёмных веках: обсидиан и мрамор, тусклое олово вместо золота, стигийский нефрит вместо крови; Тень и Спектры сохраняют свой цвет.",
     metal: [0.91, 0.95, 1.00, 1.04],
     accent: { h: 176, sMul: 0.38, lMul: 0.76 },
-    own: (P, A) => `
+    vars: [
+      "--w-amber: var(--da-gold);",
+      "--w-amber-l: var(--da-gold-l);",
+      "--w-ash: var(--da-cinnabar-d);",
+      "--w-ash-d: #0b0d0e;",
+      "--w-steel: var(--da-cinnabar);",
+      "--w-steel-d: #101616;"
+    ],
+    own: P => `
 /* ── Призрак Тёмных веков: Арканои, Страсти, Оковы, Тень и реликвии — обсидиановые пластины ── */
-${P} { --w-amber: var(--da-gold); --w-amber-l: var(--da-gold-l); --w-ash: var(--da-cinnabar-d); --w-ash-d: #0b0d0e; --w-steel: var(--da-cinnabar); --w-steel-d: #101616; }
-${A} .window-header::after { background: var(--da-hair); opacity: .85; }
 ${P} :is(.r-vcard, .r-tcol)::after { display: none; }
 ${P} :is(.r-arc, .r-wr-card, .r-wr-relic, .r-vc-shadow, .r-wr-consort, .r-wr-panel, .r-choice, .r-purse) {
   border: 1px solid var(--da-rim); border-bottom-color: rgba(255, 255, 255, .05); border-radius: 3px;
@@ -98,10 +115,16 @@ ${P}.r-wr-spectre { --r-accent: #b8a862; --r-red-t: #b8a862; }
     desc: "Лист Привязанного к Земле в Тёмных веках (Earthbound): обсидиан и мрамор, кованая бронза и раскалённые угли Бездны.",
     metal: [1.14, 0.78, 0.50, 1.04],
     accent: { h: 14, sMul: 0.80, lMul: 0.88 },
-    own: (P, A) => `
+    vars: [
+      "--d-gold: var(--da-gold);",
+      "--d-gold-l: var(--da-gold-l);",
+      "--d-ember: var(--da-cinnabar);",
+      "--d-ember-d: var(--da-cinnabar-d);",
+      "--d-steel: var(--da-gold-d);",
+      "--d-steel-d: #140b08;"
+    ],
+    own: P => `
 /* ── Привязанный к Земле (Тёмные века): реликварий, завладение, ритуалы, апокалиптическая форма — обсидиан и угли ── */
-${P} { --d-gold: var(--da-gold); --d-gold-l: var(--da-gold-l); --d-ember: var(--da-cinnabar); --d-ember-d: var(--da-cinnabar-d); --d-steel: var(--da-gold-d); --d-steel-d: #140b08; }
-${A} .window-header::after { background: var(--da-hair); opacity: .85; }
 ${P} :is(.r-vcard, .r-tcol)::after { display: none; }
 ${P}.r-earthbound .r-motto { color: rgba(232, 162, 114, .82); text-shadow: none; }
 ${P} :is(.r-reliquary, .r-possess, .r-rite, .r-form, .r-host-card, .r-cr-eb, .r-torment-plate, .r-choice, .r-purse) {
@@ -122,7 +145,7 @@ const b = await chromium.launch({ channel: "msedge" });
 const p = await b.newPage();
 
 for (const spec of SPECS) {
-  const { out, rules } = await p.evaluate(({ css, selector, metal, accent }) => {
+  const { out, rules } = await p.evaluate(({ css, selector, metal, accent, extraVars }) => {
     const rgb2hsl = (r, g, b) => { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m;
       if (!d) return [0, 0, l]; const s = d / (1 - Math.abs(2 * l - 1)); let h = M === r ? ((g - b) / d) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; return [h, s, l]; };
     const hsl2rgb = (h, s, l) => { const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
@@ -166,6 +189,13 @@ for (const spec of SPECS) {
           if (lines.some(l => l.includes("border-bottom-color:")) && !lines.some(l => /^\s*border:\s/.test(l)) && r.selectorText.includes(".r-vcard")) {
             lines.unshift("  border: 1px solid var(--da-rim);");
           }
+          if (s === `body.r-era-dark-ages:not(.r-theme-light) .vtm20${selector}` && extraVars?.length) {
+            for (const v of extraVars) lines.push(`  ${v}`);
+          }
+          if (s === `body.r-era-dark-ages:not(.r-theme-light) .application.vtm20${selector} .window-header::after`) {
+            lines.length = 0;
+            lines.push("  background: var(--da-hair);", "  opacity: 0.85;");
+          }
           if (lines.length) { text += `${s} {\n${lines.join("\n")}\n}\n`; rules++; }
         } else if (r.cssRules) {
           const inner = walk(r.cssRules);
@@ -177,12 +207,11 @@ for (const spec of SPECS) {
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(css.replace(/@charset[^;]*;/, ""));
     return { out: walk(sheet.cssRules), rules };
-  }, { css, selector: spec.selector, metal: spec.metal, accent: spec.accent });
+  }, { css, selector: spec.selector, metal: spec.metal, accent: spec.accent, extraVars: spec.vars });
 
   const P = `body.r-era-dark-ages:not(.r-theme-light) .vtm20${spec.selector}`;
-  const A = `body.r-era-dark-ages:not(.r-theme-light) .application.vtm20${spec.selector}`;
   const head = `@charset "UTF-8";\n/* СОБРАНО tools/make_da_themes.mjs из ${SRC} — не править руками: правь тему эпохи или генератор и пересобери.\n   ${spec.desc} */\n\n`;
-  fs.writeFileSync(path.join(ROOT, spec.file), head + out + spec.own(P, A));
+  fs.writeFileSync(path.join(ROOT, spec.file), head + out + spec.own(P));
   console.log(spec.file, "правил:", rules);
 }
 

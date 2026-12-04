@@ -3,7 +3,7 @@
 
 import { RollDialog } from "../../dice/dialog.mjs";
 import { VTM20 } from "../../config.mjs";
-import { t, esc, W, giftOf } from "../werewolf.mjs";
+import { t, esc, W, giftOf } from "./shared.mjs";
 
 const kinGiftOf = key => (W().kinGifts ?? []).find(g => g.key === key) ?? giftOf(key);
 

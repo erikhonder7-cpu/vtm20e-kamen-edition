@@ -13,7 +13,7 @@
 import { SYSTEM_ID, SYSTEM_PATH, VTM20 } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
 import { getClock, shortDate, nightNumber } from "./calendar.mjs";
-import { citySpots, showSpotOnMap } from "../ui/citymap.mjs";
+import { citySpots, showSpotOnMap } from "../ui/city-domains.mjs";
 import { registerCityExtension } from "../ui/city-ext.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;

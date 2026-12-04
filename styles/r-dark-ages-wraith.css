@@ -41,6 +41,15 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith {
     #0b0b0c;
   --r-head-bg: var(--da-glass);
   --r-panel-bg: rgba(0, 0, 0, .4);
+  --r-drop-c1: #57a19c;
+  --r-drop-c2: #345b59;
+  --r-drop-c3: #11201f;
+  --w-amber: var(--da-gold);
+  --w-amber-l: var(--da-gold-l);
+  --w-ash: var(--da-cinnabar-d);
+  --w-ash-d: #0b0d0e;
+  --w-steel: var(--da-cinnabar);
+  --w-steel-d: #101616;
 }
 body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-wraith {
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -53,17 +62,28 @@ body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-wraith .windo
   box-shadow: rgba(255, 255, 255, 0.09) 0px 1px 0px inset;
 }
 body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-wraith .window-header::after {
-  opacity: 0.7;
+  background: var(--da-hair);
+  opacity: 0.85;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith :is(.r-vcard, .r-tcol, .r-disc, .r-card-sec, .r-lib-card, .r-fx-card, .r-path, .r-assignat, .r-head-acts) {
   border: 1px solid var(--da-rim);
-  border-bottom-color: rgba(255, 255, 255, 0.05);
   border-radius: 3px;
   background: var(--da-glass);
-  box-shadow: var(--da-glass-edge);
+  border-bottom-color: rgba(158, 165, 174, 0.08);
+  box-shadow: rgba(201, 210, 221, 0.16) 0px 1px 0px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px inset, rgb(0, 0, 0) 0px 0px 0px 1px, rgba(0, 0, 0, 0.45) 0px 4px 0px;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith :is(.r-vcard, .r-tcol)::before {
-  display: none;
+  display: block;
+  content: "";
+  position: absolute;
+  inset: 4px;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+  border-radius: 2px;
+  border: 3px double rgba(158, 165, 174, 0.3);
+  background: none;
+  margin: -1px;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith .r-disc.is-clan {
   box-shadow: inset 2px 0 0 #355d5a, var(--da-glass-edge);
@@ -73,6 +93,7 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith .r-act:hover {
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith .r-h2 {
   color: var(--da-gold);
+  position: relative;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith .r-h2 > span:first-child:not(.r-h2-tools) {
   display: inline-block;
@@ -87,9 +108,6 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith .r-h2 > span:first
   margin-right: 1px;
   color: var(--da-cinnabar);
   text-shadow: rgba(201, 210, 221, 0.9) 0px 0px 1px, rgb(0, 0, 0) 0px 1px 0px, rgba(0, 0, 0, 0.9) 0px 0px 5px;
-}
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith .r-h2 {
-  position: relative;
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith .r-h2::after {
   height: 1px;
@@ -146,7 +164,7 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith .r-rtab.active::be
 }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith .r-head {
   background: linear-gradient(168deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 34%, transparent 34.6%), linear-gradient(rgb(13, 13, 15), rgb(5, 5, 6));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(158, 165, 174, 0.3);
   box-shadow: rgb(0, 0, 0) 0px 1px 0px, rgba(0, 0, 0, 0.4) 0px 4px 0px;
   padding-bottom: 12px;
 }
@@ -232,30 +250,9 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith :is(.r-banner, .r-
   color: var(--da-gold);
   text-shadow: rgb(0, 0, 0) 0px 1px 0px;
 }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith :is(.r-vcard, .r-tcol, .r-disc, .r-card-sec, .r-lib-card, .r-fx-card, .r-path, .r-assignat, .r-head-acts) {
-  border: 1px solid var(--da-rim);
-  border-bottom-color: rgba(158, 165, 174, 0.08);
-  box-shadow: rgba(201, 210, 221, 0.16) 0px 1px 0px inset, rgba(0, 0, 0, 0.5) 0px 0px 0px 1px inset, rgb(0, 0, 0) 0px 0px 0px 1px, rgba(0, 0, 0, 0.45) 0px 4px 0px;
-}
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith .r-head {
-  border-bottom-color: rgba(158, 165, 174, 0.3);
-}
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith :is(.r-vcard, .r-tcol) {
   padding: 12px 14px 11px;
   border-color: rgba(255, 255, 255, 0.1);
-}
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith :is(.r-vcard, .r-tcol)::before {
-  display: block;
-  content: "";
-  position: absolute;
-  inset: 4px;
-  width: auto;
-  height: auto;
-  pointer-events: none;
-  border-radius: 2px;
-  border: 3px double rgba(158, 165, 174, 0.3);
-  background: none;
-  margin: -1px;
 }
 body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-creator.r-type-wraith {
   --r-bg: linear-gradient(168deg, rgba(255, 255, 255, .035) 0%, transparent 40%),
@@ -304,11 +301,6 @@ body.r-era-dark-ages:not(.r-theme-light) .r-roll-card.r-type-wraith .r-die.is-d1
   --d-edge: rgba(201, 210, 221, .55);
   color: rgb(243, 232, 207);
 }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith {
-  --r-drop-c1: #57a19c;
-  --r-drop-c2: #345b59;
-  --r-drop-c3: #11201f;
-}
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith .r-drop.is-filled svg path {
   fill: url("#r-drop-vol");
   stroke: rgb(22, 41, 39);
@@ -324,8 +316,6 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith .r-drop:not(.is-fi
 }
 
 /* ── Призрак Тёмных веков: Арканои, Страсти, Оковы, Тень и реликвии — обсидиановые пластины ── */
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith { --w-amber: var(--da-gold); --w-amber-l: var(--da-gold-l); --w-ash: var(--da-cinnabar-d); --w-ash-d: #0b0d0e; --w-steel: var(--da-cinnabar); --w-steel-d: #101616; }
-body.r-era-dark-ages:not(.r-theme-light) .application.vtm20.r-type-wraith .window-header::after { background: var(--da-hair); opacity: .85; }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith :is(.r-vcard, .r-tcol)::after { display: none; }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-wraith :is(.r-arc, .r-wr-card, .r-wr-relic, .r-vc-shadow, .r-wr-consort, .r-wr-panel, .r-choice, .r-purse) {
   border: 1px solid var(--da-rim); border-bottom-color: rgba(255, 255, 255, .05); border-radius: 3px;

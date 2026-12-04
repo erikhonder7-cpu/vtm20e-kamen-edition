@@ -5,7 +5,7 @@ import { Codex } from "../../data/codex.mjs";
 import { RollDialog } from "../../dice/dialog.mjs";
 import { VTM20 } from "../../config.mjs";
 import { septOf } from "../sept.mjs";
-import { t, esc, W, wwHead, wwPick } from "../werewolf.mjs";
+import { t, esc, W, wwHead, wwPick } from "./shared.mjs";
 
 /** Преграда по месту (W20, гл. 7): от лаборатории 9 до величайших каэрнов 2. */
 export const GAUNTLET = [["lab", 9], ["downtown", 8], ["street", 7], ["rural", 6], ["wild", 5], ["urbanCaern", 5], ["caern", 4], ["mightyCaern", 3], ["greatCaern", 2]];

@@ -33,16 +33,24 @@
 #r-citymap .rs-head { display: flex; align-items: center; gap: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--rs-brass-d);
   box-shadow: 0 1px 0 rgba(236, 228, 212, .08); }
 #r-citymap .rs-title { display: flex; align-items: baseline; gap: 12px; }
-#r-citymap .rs-title > i { color: var(--rs-brass); font-size: 18px; align-self: center; }
+#r-citymap .rs-title > i { font-size: 18px; align-self: center; color: var(--rs-blood-b); }
 #r-citymap .rs-title b { font-family: var(--c-font-display); font-weight: 400; font-size: 24px; letter-spacing: .12em; text-transform: uppercase; color: var(--rs-bone); }
-#r-citymap .rs-turn { padding: 2px 10px; border: 1px solid var(--rs-brass-d); background: linear-gradient(#1f1f23, #141416);
-  color: var(--rs-brass-b); font-family: var(--c-font-display); font-size: 13px; letter-spacing: .08em; font-variant-numeric: oldstyle-nums; }
+#r-citymap .rs-turn {
+  padding: 2px 10px;
+  border: 1px solid var(--rs-brass-d);
+  font-family: var(--c-font-display);
+  font-size: 13px;
+  letter-spacing: .08em;
+  font-variant-numeric: oldstyle-nums;
+  color: var(--rs-bone);
+  border-color: var(--rs-blood);
+  background: linear-gradient(rgba(140, 28, 34, .28), rgba(140, 28, 34, .1)); }
 #r-citymap .rs-turn em { color: var(--rs-blood-b); font-style: normal; }
 #r-citymap .rs-tabs { display: flex; gap: 2px; margin-left: auto; }
 #r-citymap .rs-tabs a { padding: 5px 12px; color: var(--rs-bone-2); font-family: var(--c-font-display); font-size: 13px; letter-spacing: .06em;
   border-bottom: 2px solid transparent; cursor: pointer; }
 #r-citymap .rs-tabs a:hover { color: var(--rs-bone); }
-#r-citymap .rs-tabs a.on { color: var(--rs-brass-b); border-bottom-color: var(--rs-brass); }
+#r-citymap .rs-tabs a.on { color: var(--rs-bone); border-bottom-color: var(--rs-blood-b); }
 #r-citymap .rs-me { width: auto; max-width: 190px; height: 28px; background: var(--rs-felt); color: var(--rs-bone); border: 1px solid var(--rs-brass-d); }
 
 #r-citymap .rs-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 18px; min-height: 0; padding-top: 12px; }
@@ -77,7 +85,6 @@
   transition: fill .18s, stroke .18s, filter .18s; }
 #r-citymap .rs-hex .rs-inlay { fill: none; stroke: color-mix(in srgb, var(--h) 70%, var(--rs-brass)); stroke-width: .8; stroke-opacity: .55; stroke-dasharray: 2 2.5; }
 #r-citymap .rs-hex:hover .rs-plate { fill: color-mix(in srgb, var(--h) 38%, var(--rs-plate)); stroke: var(--rs-brass); }
-#r-citymap .rs-hex.is-sel .rs-plate { stroke: var(--rs-brass-b); stroke-width: 2.2; filter: drop-shadow(0 0 7px rgba(208, 72, 79, .55)); }
 #r-citymap .rs-hex.is-hidden { opacity: .45; }
 #r-citymap .rs-hex .rs-name { fill: var(--rs-bone); font-family: var(--c-font-display); font-size: 11.5px; letter-spacing: .03em; text-anchor: middle;
   paint-order: stroke; stroke: rgba(10, 8, 7, .85); stroke-width: 2.4px; pointer-events: none; }
@@ -187,15 +194,14 @@
 #r-citymap .rs-setsph li { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
 #r-citymap .rs-setsph input[type=color] { width: 30px; height: 24px; padding: 0; border: 1px solid #35353a; background: none; }
 #r-citymap .rs-setsph a { color: var(--rs-dim); cursor: pointer; }
-#r-citymap .rs-setsec { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding: 7px 0; border-bottom: 1px dotted rgba(216, 207, 191, .18); }
-#r-citymap .rs-setsec.is-sel { box-shadow: inset 2px 0 0 var(--rs-blood); padding-left: 6px; }
-#r-citymap .rs-setsec input[type=text] { flex: 1 1 140px; }
-#r-citymap .rs-setsec textarea { margin-top: 2px; }
+#r-citymap .rs-setsec { flex-wrap: wrap; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 8px; align-items: center; padding: 9px 10px; border: 1px solid rgba(216, 207, 191, .2); border-left: 2px solid var(--rs-brass-d); border-bottom: 1px solid rgba(216, 207, 191, .2); background: rgba(0, 0, 0, .18); }
+#r-citymap .rs-setsec.is-sel { border-left-color: var(--rs-blood-b); box-shadow: none; padding-left: 10px; background: rgba(140, 28, 34, .1); }
+#r-citymap .rs-setsec textarea { grid-column: 1 / -1; margin-top: 0; }
 #r-citymap .rs-qr { display: inline-flex; gap: 1px; }
 #r-citymap .rs-qr a { display: grid; place-items: center; width: 20px; height: 20px; border: 1px solid #35353a; color: var(--rs-bone-2); cursor: pointer; font-size: 10px; }
 #r-citymap .rs-qr a:hover { color: var(--rs-brass-b); border-color: var(--rs-brass-d); }
 #r-citymap .rs-chk { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; color: var(--rs-dim); }
-#r-citymap .rs-setsec > a { color: var(--rs-dim); cursor: pointer; }
+#r-citymap .rs-setsec > a { color: var(--rs-dim); cursor: pointer; justify-self: end; padding: 4px 6px; grid-column: 2; grid-row: 3; }
 
 /* пусто: приглашение разложить город */
 #r-citymap .rs-empty { margin: 12vh auto 0; max-width: 520px; padding: 22px 26px; text-align: center; border: 1px solid var(--rs-brass-d); background: rgba(20, 20, 22, .9); }
@@ -285,19 +291,19 @@
 #r-citymap .rs-crest text { fill: var(--rs-bone); font-family: var(--c-font-display); font-size: 11px; text-anchor: middle; pointer-events: none; }
 #r-citymap .rs-crest.is-contest circle { stroke: var(--rs-brass-b); stroke-dasharray: 2 2; }
 #r-citymap .rs-crest.is-contest text { fill: var(--rs-brass-b); font-size: 9px; }
-#r-citymap svg .rs-fa { font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro", "Font Awesome 7 Free"; font-weight: 900; font-size: 8px; text-anchor: middle; pointer-events: none; }
+#r-citymap svg .rs-fa { font-weight: 900; font-size: 8px; text-anchor: middle; pointer-events: none; font-family: "Font Awesome 7 Pro", "Font Awesome 7 Free", "Font Awesome 6 Pro", "Font Awesome 6 Free"; }
 #r-citymap .rs-trendmark .rs-fa { fill: #f6c27a; }
 #r-citymap .rs-bidmark .rs-fa { fill: #f0d9b0; }
-#r-citymap .rs-keys { position: absolute; left: 44px; top: 16px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--rs-dim); letter-spacing: .04em; pointer-events: none; }
+#r-citymap .rs-keys { position: absolute; left: 44px; top: 16px; display: flex; flex-wrap: wrap; gap: 4px 14px; letter-spacing: .04em; pointer-events: none; font-size: 12px; color: var(--rs-bone-2); padding: 4px 10px; background: rgba(13, 13, 15, .72); border: 1px solid rgba(216, 207, 191, .22); }
 #r-citymap .rs-keys span { display: inline-flex; align-items: center; gap: 5px; }
-#r-citymap .rs-keys i { color: var(--rs-brass-b); font-size: 10px; }
+#r-citymap .rs-keys i { color: var(--rs-brass-b); font-size: 11px; }
 #r-citymap .rs-keys .rs-key-crest { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--rs-brass-b); background: #0d0d0f; }
 
 /* ── Стол ведущего: карточка хода, готовность игроков, разделы по гексам ── */
-#r-citymap .rs-turncard { padding: 10px 12px; border: 1px solid var(--rs-brass-d); background: linear-gradient(rgba(216, 207, 191, .07), rgba(0, 0, 0, .15)); }
-#r-citymap .rs-turncard-top { display: flex; align-items: center; gap: 10px; }
-#r-citymap .rs-turncard-top > b { font-family: var(--c-font-display); font-weight: 400; font-size: 18px; letter-spacing: .06em; color: var(--rs-brass-b); }
-#r-citymap .rs-turncard-top .r-btn { margin-left: auto; }
+#r-citymap .rs-turncard { padding: 10px 12px; border: 1px solid var(--rs-brass-d); border-color: var(--rs-brass-d); background: linear-gradient(rgba(140, 28, 34, .1), rgba(0, 0, 0, .18)); }
+#r-citymap .rs-turncard-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; row-gap: 8px; }
+#r-citymap .rs-turncard-top > b { font-family: var(--c-font-display); font-weight: 400; font-size: 18px; letter-spacing: .06em; color: var(--rs-bone); }
+#r-citymap .rs-turncard-top .r-btn { margin-left: auto; white-space: nowrap; }
 #r-citymap .rs-state { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--rs-blood-b); }
 #r-citymap .rs-state.is-open { color: var(--rs-verdigris); }
 #r-citymap .rs-turncard-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 10px; }
@@ -312,42 +318,25 @@
 #r-citymap .rs-dsec h4 > span { display: inline-flex; align-items: center; gap: 8px; }
 #r-citymap .rs-dsec-gem { width: 10px; height: 10px; background: var(--h); transform: rotate(45deg); box-shadow: 0 0 0 1px rgba(0, 0, 0, .6); }
 #r-citymap .rs-resist i { color: var(--rs-brass-d); margin-right: 4px; }
-#r-citymap .rs-actions { position: sticky; bottom: -18px; margin: 14px -16px -18px; padding: 10px 16px 14px; background: linear-gradient(transparent, #0f0f11 30%); }
+#r-citymap .rs-actions { position: sticky; bottom: -18px; margin: 14px -16px -18px; padding: 10px 16px 14px; display: flex; gap: 8px; background: #0f0f11; border-top: 1px solid var(--rs-brass-d); box-shadow: 0 -10px 14px -6px rgba(0, 0, 0, .8); }
 
 /* ── Доводка редизайна: значки меток, шапка хода, подвал стола, легенда, карточки секторов в «Устройстве» ── */
 /* значки в SVG берут тот же шрифт, что и .fa-solid ядра (в Foundry 14 — Font Awesome 7 Pro) */
-#r-citymap svg .rs-fa { font-family: "Font Awesome 7 Pro", "Font Awesome 7 Free", "Font Awesome 6 Pro", "Font Awesome 6 Free"; }
 /* шапка карточки хода: номер и состояние не рвутся, кнопка уходит на свою строку, если не помещается */
-#r-citymap .rs-turncard-top { flex-wrap: wrap; row-gap: 8px; }
 #r-citymap .rs-turncard-top > b, #r-citymap .rs-state { white-space: nowrap; }
-#r-citymap .rs-turncard-top .r-btn { white-space: nowrap; }
 /* подвал стола — плотная планка: заявки под ней не просвечивают */
-#r-citymap .rs-actions { display: flex; gap: 8px; background: #0f0f11; border-top: 1px solid var(--rs-brass-d); box-shadow: 0 -10px 14px -6px rgba(0, 0, 0, .8); }
 #r-citymap .rs-actions .r-btn { flex: 1; justify-content: center; }
 #r-citymap .rs-dsec:last-of-type { margin-bottom: 14px; }
 /* легенда меток — читаемая плашка */
-#r-citymap .rs-keys { font-size: 12px; color: var(--rs-bone-2); padding: 4px 10px; background: rgba(13, 13, 15, .72); border: 1px solid rgba(216, 207, 191, .22); }
-#r-citymap .rs-keys i { font-size: 11px; }
 #r-citymap [data-rs-zoomval] { font-size: 11px; color: var(--rs-bone-2); font-variant-numeric: tabular-nums; }
 /* «Устройство»: сектор — карточка в две колонки, описание во всю ширину */
 #r-citymap .rs-setsecs { display: grid; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
-#r-citymap .rs-setsec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 8px; align-items: center; padding: 9px 10px;
-  border: 1px solid rgba(216, 207, 191, .2); border-left: 2px solid var(--rs-brass-d); border-bottom: 1px solid rgba(216, 207, 191, .2); background: rgba(0, 0, 0, .18); }
-#r-citymap .rs-setsec.is-sel { border-left-color: var(--rs-blood-b); box-shadow: none; padding-left: 10px; background: rgba(140, 28, 34, .1); }
 #r-citymap .rs-setsec input[type=text], #r-citymap .rs-setsec select { width: 100%; min-width: 0; }
-#r-citymap .rs-setsec input[type=text] { font-family: var(--c-font-display); font-size: 15px; }
-#r-citymap .rs-setsec textarea { grid-column: 1 / -1; margin-top: 0; }
+#r-citymap .rs-setsec input[type=text] { flex: 1 1 140px; font-family: var(--c-font-display); font-size: 15px; }
 #r-citymap .rs-setsec .rs-qr { justify-self: start; }
 #r-citymap .rs-setsec .rs-qr a { width: 24px; height: 24px; font-size: 11px; }
-#r-citymap .rs-setsec > a { justify-self: end; padding: 4px 6px; }
 #r-citymap .rs-setsec > a:hover { color: var(--rs-blood-b); }
-#r-citymap .rs-setsec > a { grid-column: 2; grid-row: 3; }
 
 /* акценты — кровью, как во всей системе: активная вкладка, выбранный гекс, главная кнопка стола */
-#r-citymap .rs-tabs a.on { color: var(--rs-bone); border-bottom-color: var(--rs-blood-b); }
-#r-citymap .rs-title > i { color: var(--rs-blood-b); }
-#r-citymap .rs-turn { color: var(--rs-bone); border-color: var(--rs-blood); background: linear-gradient(rgba(140, 28, 34, .28), rgba(140, 28, 34, .1)); }
-#r-citymap .rs-hex.is-sel .rs-plate { stroke: var(--rs-blood-b); }
-#r-citymap .rs-turncard { border-color: var(--rs-brass-d); background: linear-gradient(rgba(140, 28, 34, .1), rgba(0, 0, 0, .18)); }
-#r-citymap .rs-turncard-top > b { color: var(--rs-bone); }
+#r-citymap .rs-hex.is-sel .rs-plate { stroke-width: 2.2; filter: drop-shadow(0 0 7px rgba(208, 72, 79, .55)); stroke: var(--rs-blood-b); }
 #r-citymap .rs-board h4 { color: var(--rs-blood-b); }

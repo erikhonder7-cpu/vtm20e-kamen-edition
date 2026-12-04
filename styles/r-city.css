@@ -4,32 +4,56 @@
    Палитра шторы — уголь, кость и кровь «Ночи Террора»; шрифты системы.
    ══════════════════════════════════════════════════════════════════════════ */
 #r-citymap {
-  --c-ink-2: #141416; --c-line: #262629; --c-line-2: #35353a; --c-line-3: #46464c;
-  --c-bone: #d8cfbf; --c-bone-b: #ece4d4; --c-bone-2: #b3aa98; --c-muted: #8a8276; --c-dim: #6b655c; --c-dim-2: #524d46;
-  --c-blood: #a3242a; --c-blood-b: #c4474c; --c-blood-d: #6e1c20; --c-blood-dd: #3a0c0f;
-  --c-steel: #8d9bb8; --c-ok: #8fa486; --c-warn: #c9a46a;
-  --c-font-display: "IM Fell SC", "Prata", "Old Standard", Georgia, serif; --c-font-body: "Old Standard", "IM Fell", Georgia, serif;
+  --c-ink-2: #141416;
+  --c-line: #262629;
+  --c-line-2: #35353a;
+  --c-line-3: #46464c;
+  --c-bone: #d8cfbf;
+  --c-bone-b: #ece4d4;
+  --c-bone-2: #b3aa98;
+  --c-muted: #8a8276;
+  --c-dim: #6b655c;
+  --c-dim-2: #524d46;
+  --c-blood: #a3242a;
+  --c-blood-b: #c4474c;
+  --c-blood-d: #6e1c20;
+  --c-blood-dd: #3a0c0f;
+  --c-steel: #8d9bb8;
+  --c-ok: #8fa486;
+  --c-warn: #c9a46a;
+  --c-font-display: "IM Fell SC", "Prata", "Old Standard", Georgia, serif;
+  --c-font-body: "Old Standard", "IM Fell", Georgia, serif;
   --c-mat-asphalt: linear-gradient(180deg, #121214, #0b0b0d);
   --c-mat-steel: linear-gradient(180deg, #1a1a1d, #111113);
   --c-mat-concrete: linear-gradient(180deg, #17171a, #0f0f11);
   --c-mat-leather: linear-gradient(180deg, #151517, #0a0a0c);
   --c-plate-shadow: 0 0 0 1px #000, 0 18px 40px rgba(0, 0, 0, .7);
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  --rc-tab: 26px;
 }
 #r-citymap .rc-danger:hover { color: var(--c-blood-b) !important; border-color: var(--c-blood-d) !important; }
-
-#r-citymap { position: fixed; inset: 0; z-index: 70; pointer-events: none; --rc-tab: 26px; }
 #r-citymap .rc-shade { position: absolute; inset: 0; background: rgba(4, 3, 5, .6); opacity: 0; transition: opacity .35s; }
 #r-citymap.open .rc-shade { opacity: 1; pointer-events: all; }
 #r-citymap .rc-sheet {
-  position: absolute; left: 0; right: 0; top: 0; height: calc(100vh - 38px);
-  display: grid; grid-template-columns: 320px minmax(0, 1fr);
-  transform: translateY(-100%); transition: transform .46s cubic-bezier(.2, .8, .25, 1);
-  background: var(--c-mat-asphalt); border-bottom: 2px solid var(--c-blood-d);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100vh - 38px);
+  display: grid;
+  transform: translateY(-100%);
+  background: var(--c-mat-asphalt);
+  border-bottom: 2px solid var(--c-blood-d);
   box-shadow: 0 12px 40px rgba(0, 0, 0, .85);
+  --rc-side: 320px;
+  grid-template-columns: var(--rc-side) minmax(0, 1fr);
+  transition: transform .46s cubic-bezier(.2, .8, .25, 1), grid-template-columns .28s ease;
 }
 #r-citymap.open .rc-sheet { transform: translateY(0); pointer-events: all; }
 /* левая панель сворачивается язычком на её краю (citymap.mjs, data-sidefold) */
-#r-citymap .rc-sheet { --rc-side: 320px; grid-template-columns: var(--rc-side) minmax(0, 1fr); transition: transform .46s cubic-bezier(.2, .8, .25, 1), grid-template-columns .28s ease; }
 #r-citymap .rc-sheet.is-folded { --rc-side: 0px; }
 #r-citymap .rc-sheet.is-folded > .rc-side { visibility: hidden; padding: 0; border: 0; overflow: hidden; }
 #r-citymap .rc-sidefold { position: absolute; z-index: 11; left: var(--rc-side); top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 16px; height: 64px; cursor: pointer;
@@ -61,7 +85,7 @@
 #r-citymap .rc-cityrow a:hover { color: var(--c-bone-b); }
 #r-citymap .rc-citysel { width: 100%; margin-top: 4px; height: 26px; border: 1px solid var(--c-line-2); background: rgba(0, 0, 0, .5); color: var(--c-bone); font-size: 12.5px; }
 #r-citymap .rc-citysel option { background: var(--c-ink-2); }
-#r-citymap .rc-sub { display: block; font-size: 10.5px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--c-dim); }
+#r-citymap .rc-sub { display: flex; align-items: center; gap: 6px; margin: 8px 0 2px; padding: 0 2px; font: 11px var(--c-font-display); letter-spacing: 1.4px; text-transform: uppercase; color: var(--c-dim); border: 0; }
 #r-citymap .rc-search { display: flex; align-items: center; gap: 8px; padding: 0 8px; height: 30px; flex: 0 0 auto; border: 1px solid var(--c-line-2); background: rgba(0, 0, 0, .45); }
 #r-citymap .rc-search i { color: var(--c-dim); font-size: 12px; }
 #r-citymap .rc-search input { flex: 1; border: 0; background: transparent; color: var(--c-bone); height: 28px; box-shadow: none; font-size: 13px; }
@@ -136,14 +160,14 @@
 #r-citymap .rc-gl { position: absolute; inset: 0; background: #0a0808; }
 #r-citymap .rc-map::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; box-shadow: inset 0 0 110px rgba(0, 0, 0, .8); }
 #r-citymap[data-style=noir] .rc-map::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(60, 6, 14, .25)); }
-#r-citymap .rc-tools { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 5; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+#r-citymap .rc-tools { position: absolute; top: 12px; left: 12px; z-index: 5; display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none; right: 300px; align-items: flex-start; }
 #r-citymap .rc-toolset { display: flex; pointer-events: all; border: 1px solid #000; background: var(--c-mat-leather); box-shadow: 0 4px 14px rgba(0, 0, 0, .6); }
 #r-citymap .rc-toolset a { display: flex; align-items: center; justify-content: center; min-width: 34px; height: 32px; padding: 0 8px; cursor: pointer; color: var(--c-muted); border-right: 1px solid #000; }
 #r-citymap .rc-textset a { font-family: var(--c-font-display); font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; }
 #r-citymap .rc-toolset a:last-child { border-right: 0; }
 #r-citymap .rc-toolset a:hover { color: var(--c-bone-b); }
 #r-citymap .rc-toolset a.on { color: var(--c-bone-b); background: rgba(138, 15, 31, .45); box-shadow: inset 0 -2px 0 var(--c-blood); }
-#r-citymap .rc-hintbar { pointer-events: none; padding: 6px 10px; font-size: 12px; color: var(--c-bone-2); background: rgba(8, 6, 9, .85); border-left: 2px solid var(--c-warn); }
+#r-citymap .rc-hintbar { pointer-events: none; display: flex; align-items: center; gap: 8px; padding: 7px 12px; font-size: 12.5px; color: var(--c-bone-b); background: rgba(8, 6, 9, .9); border: 1px solid #000; border-left: 3px solid var(--c-warn); box-shadow: 0 4px 14px rgba(0, 0, 0, .6); }
 
 /* Булавки хроники: капля из тёмного металла с цветной окантовкой. */
 #r-citymap .rc-pin { cursor: pointer; }
@@ -225,7 +249,7 @@
 #r-citymap .rc-ibtn.is-warn { border-color: #a0843a; color: #e3c27a; }
 #r-citymap .rc-chars li img { width: 24px; height: 24px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--c, var(--c-line-3)); }
 #r-citymap .rc-chars li.is-off img { width: 28px; height: 28px; filter: saturate(.55) brightness(.8); border-color: var(--c-line-2); }
-#r-citymap .rc-chars li.is-off { color: var(--c-muted); }
+#r-citymap .rc-chars li.is-off { color: var(--c-muted); cursor: grab; }
 
 #r-citymap .rc-charcard { border-left-color: var(--c); }
 #r-citymap .rc-char-head { display: flex; align-items: center; gap: 10px; }
@@ -257,13 +281,9 @@
 #r-citymap .maplibregl-canvas-container.maplibregl-interactive:active { cursor: grabbing; }
 #r-citymap[data-aim] .maplibregl-canvas-container.maplibregl-interactive { cursor: crosshair; }
 #r-citymap[data-aim] .rc-pin, #r-citymap[data-aim] .rc-pin * { cursor: crosshair; }
-
-#r-citymap .rc-hintbar { display: flex; align-items: center; gap: 8px; padding: 7px 12px; font-size: 12.5px; color: var(--c-bone-b);
-  background: rgba(8, 6, 9, .9); border: 1px solid #000; border-left: 3px solid var(--c-warn); box-shadow: 0 4px 14px rgba(0, 0, 0, .6); }
 #r-citymap .rc-hintbar i { color: var(--c-warn); }
 #r-citymap .rc-hintbar kbd { margin-left: 4px; padding: 0 5px; font: 10px var(--c-font-display); letter-spacing: 1px; color: var(--c-muted);
   border: 1px solid var(--c-line-3); border-radius: 2px; background: rgba(255, 255, 255, .04); }
-#r-citymap .rc-tools { right: 300px; }
 
 /* Инспектор справа */
 #r-citymap .rc-inspector {
@@ -307,7 +327,6 @@
 }
 #r-citymap .rc-clock .r-np { width: 100%; max-width: none; border-left: 0; border-right: 0; border-bottom: 0; box-shadow: none; }
 #r-citymap .rc-clock .r-np-dawn { flex: 1; width: auto; }
-#r-citymap .rc-clock-ctl { padding-top: 7px; }
 #r-citymap .rc-clock-ctl { display: flex; align-items: center; gap: 4px; padding: 0 8px 7px; }
 #r-citymap .rc-clock-ctl > a { display: flex; align-items: center; justify-content: center; width: 28px; height: 24px; cursor: pointer;
   color: var(--c-muted); background: rgba(0, 0, 0, .35); border: 1px solid #000; }
@@ -336,7 +355,6 @@
 #r-citymap .rc-pin.is-seal.is-picked .rc-seal { filter: drop-shadow(0 0 6px #f0d9a8) drop-shadow(0 2px 3px rgba(0, 0, 0, .6)); }
 
 /* персонажи не на карте — деревом папок каталога актёров */
-#r-citymap .rc-sub { display: flex; align-items: center; gap: 6px; margin: 8px 0 2px; padding: 0 2px; font: 11px var(--c-font-display); letter-spacing: 1.4px; text-transform: uppercase; color: var(--c-dim); border: 0; }
 #r-citymap .rc-sub b { color: var(--c-bone-2); font-weight: 400; }
 #r-citymap .rc-afold { --fc: var(--c-muted); }
 #r-citymap .rc-afold > summary {
@@ -374,7 +392,6 @@
 #r-citymap .rc-stain-tip .rc-tip-line i { width: 13px; flex: 0 0 auto; color: #7d1a1c; font-size: 11px; }
 
 /* Г3 — панель группами с подписями */
-#r-citymap .rc-tools { align-items: flex-start; }
 #r-citymap .rc-tgroup { display: flex; flex-direction: column; pointer-events: all; border: 1px solid #000; background: var(--c-mat-leather); box-shadow: 0 4px 14px rgba(0, 0, 0, .6); }
 #r-citymap .rc-tgroup > .rc-toolset { border: 0; box-shadow: none; background: none; }
 #r-citymap .rc-tgroup > small { padding: 2px 6px 3px; text-align: center; font: 9px var(--c-font-display); letter-spacing: 1.8px; text-transform: uppercase;
@@ -387,7 +404,6 @@
   mix-blend-mode: screen; }
 
 /* Г5 — персонажи не на карте: лица, клан, перетаскивание на план */
-#r-citymap .rc-chars li.is-off { cursor: grab; }
 #r-citymap .rc-chars li.is-off:hover img { filter: none; border-color: var(--c-bone-2); }
 #r-citymap .rc-chars li.is-off:active { cursor: grabbing; }
 #r-citymap .rc-sub small { margin-left: auto; font-size: 10.5px; letter-spacing: 1px; text-transform: none; font-family: var(--c-font-body); font-style: italic; color: var(--c-dim); }

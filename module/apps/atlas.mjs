@@ -385,7 +385,7 @@ const LINK_GROUPS = {
 export async function atlasLinkIndex(line) {
   const groups = LINK_GROUPS[line]; if (!groups || !LINES[line]) return [];
   await Codex.load(); if (line === "ghoul") await loadGhoulRules();
-  let all = []; try { all = LINES[line].groups(); } catch { return []; }
+  let all; try { all = LINES[line].groups(); } catch { return []; }
   return all.filter(g => groups.includes(g.key)).flatMap(g => g.items.map(x => ({ name: x.name, key: x.key })));
 }
 

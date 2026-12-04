@@ -15,3 +15,10 @@ export const ST = {
   focus: null,
   dragged: false,
 };
+
+/** Видимая часть соты при текущем масштабе: ширина и высота — доля «вписанного» вида, центр — zoom.cx/cy. */
+export function viewOf() {
+  const w = ST.base.w / ST.zoom.k, h = ST.base.h / ST.zoom.k;
+  ST.zoom.cx ??= ST.base.minX + ST.base.w / 2; ST.zoom.cy ??= ST.base.minY + ST.base.h / 2;
+  return { x: ST.zoom.cx - w / 2, y: ST.zoom.cy - h / 2, w, h };
+}

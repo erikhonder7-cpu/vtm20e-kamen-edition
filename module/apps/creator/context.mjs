@@ -448,7 +448,7 @@ export class ContextCreator {
         merits: st.merits, flaws: st.flaws,
         // магия крови: основной путь, купленные пути (Тёмные века) и ритуалы — то, что ляжет на лист (creator/write.mjs)
         magic: VTM20.pathDisciplines.filter(k => this.value("disc", k) > 0 && Codex.discipline(k)?.paths?.length).flatMap(k => {
-          const v = Math.min(5, this.value("disc", k)), main = this.chosenPath(k), bm = this.bloodMagicFree ? st.bm : null, rits = this.ritualOptions(k);
+          const v = Math.min(5, this.value("disc", k)), main = this.chosenPath(k), bm = this.bloodMagicFree ? st.bm : null;
           const kr = this.krainaOn(k) ? this.krainaSplit(k) : null;
           return [
             ...(main ? [{ label: main.name, value: kr ? kr.primary : v }] : []),

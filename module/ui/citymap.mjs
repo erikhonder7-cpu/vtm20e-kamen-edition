@@ -35,7 +35,8 @@ import { revolution, styleExt, CITY_STYLES, eraStyles, defaultStyle, CITY_LANGS,
 import { ID, L, esc, uid, showTip, domainActorOn, domainActorColor, T, GROUND_COLORS, groundLabel, domainOwners, hunter, canEdit, placeableActors, kindOf, canManage, ownerColor, statusText, NEAR_M, centroid, PIN_INK, placeInspector } from "./city-util.mjs";
 export { domainActorOn } from "./city-util.mjs";
 import { sealURL } from "./city-seals.mjs";
-import { S } from "./city-state.mjs";
+import { S, city, preset, poiIndex, registerCityHost } from "./city-state.mjs";
+export { city, poiIndex } from "./city-state.mjs";
 import { domainLinkHtml, makeDomainFor, huntZoneOf, huntPlace, DOMAIN_FLAG, allDomains, domainById, saveDomains, areaOf, domainsOf } from "./city-domains.mjs";
 export { sceneHasSpot, showSceneOnMap, citySpots, makeDomainFor, showSpotOnMap, huntPlace } from "./city-domains.mjs";
 import { mapActors, npcActors, actorTree, drawChars, spreadChars, clearChars, charCard, onDrop, npcHidden } from "./city-people.mjs";
@@ -47,7 +48,7 @@ export { registerCityExtension, CITY_CATEGORIES, CITY_KINDS, CITY_STYLES, CITY_L
 /** Двор Сородичей у места (apps/court.mjs): включённый — строка «Князь: … · вассал: …» и «Открыть двор»; ведущему без
  *  двора — кнопка «Двор Сородичей» (заводит поселение у места одним щелчком). */
 function courtRow(kind, it) {
-  let seat = null;
+  let seat;
   try { seat = seatForPlace(kind, it.id); } catch { return ""; }
   if (seat?.enabled) return `<div class="rc-court-line"><i class="fa-solid fa-crown"></i><span>${esc(courtLine(seat))}</span>
     <a class="r-btn" data-act="courtHere"><i class="fa-solid fa-book-open"></i> ${esc(game.i18n.localize("VTM20.Court.Seat.MapOpen"))}</a></div>`;
@@ -164,9 +165,7 @@ function readPrivates() {
   return Array.isArray(f) ? { [DEFAULT_CITY]: f } : f;
 }
 
-export const city = () => S.state.cities[S.state.current] ?? Object.values(S.state.cities)[0];
 const mine = () => (S.privates[city().id] ??= []);
-const preset = () => S.presets[city().preset];
 function save({ world = game.user.isGM, own = true } = {}) {
   S.dirtyWorld ||= !!world;
   S.dirtyOwn ||= !!own;
@@ -238,12 +237,6 @@ export function poiView(base, folder) {
   const lang = view().lang;
   const auto = (lang === "ru" && base.ru) || (lang === "fr" && base.fr) || base.en || base.fr || base.ru;
   return { ...base, folder: folder.id, cat: folder.cat, preset: true, auto, ...ov, catSet: !!ov.cat, name: ov.name || auto };
-}
-
-export function poiIndex() {
-  const out = new Map();
-  for (const f of preset()?.folders ?? []) for (const m of f.markers) out.set(m.id, { base: m, folder: f });
-  return out;
 }
 
 /** Метки папки, которые видит этот пользователь; all — вместе со спрятанными ведущим местами. */
@@ -1375,3 +1368,5 @@ export function registerCityMap() {
   });
   Hooks.on("deleteActor", actorListChanged);
 }
+
+registerCityHost({ poiView, openCity, drawOverlay, pick, fly, drawBody });

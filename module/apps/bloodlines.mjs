@@ -7,7 +7,7 @@
 
 import { SYSTEM_ID, VTM20 } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
-import { ask, notice, done, untilOf, supernatural } from "./target-powers.mjs";
+import { ask, notice, done, untilOf, supernatural } from "./target-powers/core.mjs";
 import { allowAnyway } from "./rule-gate.mjs";
 
 const t = (k, d) => d ? game.i18n.format(`VTM20.BL.${k}`, d) : game.i18n.localize(`VTM20.BL.${k}`);

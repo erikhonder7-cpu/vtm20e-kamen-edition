@@ -10,7 +10,6 @@
 // Хранение — флаг witch: { awake, foundation, keyword, pillars: [{ name, dots }], quint }.
 
 import { VTM20, SYSTEM_ID } from "../config.mjs";
-import { Codex } from "../data/codex.mjs";
 import { RollDialog } from "../dice/dialog.mjs";
 
 const t = (k, d) => d ? game.i18n.format(`VTM20.Witch.${k}`, d) : game.i18n.localize(`VTM20.Witch.${k}`);

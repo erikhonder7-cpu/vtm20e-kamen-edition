@@ -43,7 +43,7 @@ body.r-theme-light .vtm20.r-type-spirit {
 .vtm20.r-type-spirit .r-sp-vitals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .vtm20.r-type-spirit .r-sp-trait .r-dots { gap: 3px; flex-wrap: nowrap; }
 .vtm20.r-type-spirit .r-sp-trait .r-dot { width: 14px; height: 14px; }
-.vtm20.r-type-spirit .r-sp-use { margin: 6px 0 0; font-size: 12px; color: var(--r-muted); }
+.vtm20.r-type-spirit .r-sp-use { margin: 6px 0 0; color: var(--r-muted); padding: 2px 10px; min-height: 0; font-size: 12px; }
 @container rsheet (max-width: 760px) { .vtm20.r-type-spirit .r-sp-vitals { grid-template-columns: minmax(0, 1fr); } }
 
 /* Эссенция — на месте запаса крови: клетки вместо капель */
@@ -197,6 +197,5 @@ body.r-theme-light .vtm20.r-type-spirit {
 .vtm20.r-type-spirit .r-sp-chip i { font-size: 10px; color: var(--r-accent); }
 .vtm20.r-type-spirit .r-sp-chip b { font-weight: 400; color: #cfe9e7; }
 .vtm20.r-type-spirit .r-sp-chip:hover { border-color: rgba(127, 196, 200, .5); color: var(--r-ink); }
-.vtm20.r-type-spirit .r-sp-use { padding: 2px 10px; min-height: 0; font-size: 12px; }
 /* у духа действий всего пять — подписи помещаются и на узком листе */
 @container rsheet (min-width: 620px) { .vtm20.r-type-spirit .r-head-acts .r-act span { display: inline; } }

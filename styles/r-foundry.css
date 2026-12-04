@@ -256,9 +256,8 @@ body.r-skin .chat-message .message-header {
   border-bottom: 1px solid rgba(0, 0, 0, .55); color: var(--rk-muted);
   font-family: var(--rk-caps); letter-spacing: 1.2px; text-transform: uppercase; font-size: 11px;
 }
-body.r-skin .chat-message .message-header .message-sender { font-family: var(--rk-display); text-transform: none; letter-spacing: 0; font-size: 13.5px; color: var(--rk-bone-b); }
+body.r-skin .chat-message .message-header .message-sender { font-family: var(--rk-display); text-transform: none; letter-spacing: 0; font-size: 13.5px; color: var(--rk-bone-b); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body.r-skin .chat-message .message-header .message-metadata { color: var(--rk-muted); flex: 0 0 auto; white-space: nowrap; }   /* «только что» — одной строкой, имя ужимается */
-body.r-skin .chat-message .message-header .message-sender { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body.r-skin .chat-message .message-content { font-family: var(--rk-body); font-size: 13.5px; line-height: 1.45; color: var(--rk-bone); }
 body.r-skin .chat-message .message-content .r-roll-card, body.r-skin .chat-message .message-content .r-item-card { margin: 4px -4px; }
 body.r-skin .chat-message.whisper { border-left: 2px solid #46557a; background: linear-gradient(90deg, rgba(70, 85, 122, .12), transparent 45%), #141416; }
@@ -310,14 +309,21 @@ body.r-skin #players .r-pl-tag {
   margin-left: 7px; font-family: var(--rk-caps); font-size: 10.5px; font-weight: 400; letter-spacing: 1.4px; text-transform: uppercase; color: var(--rk-blood-l);
 }
 body.r-skin #players #performance-stats {
-  margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--rk-line); align-items: center;
-  font-family: var(--rk-caps); font-size: 11px; letter-spacing: 1.2px; color: var(--rk-muted);
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid var(--rk-line);
+  align-items: center;
+  font-family: var(--rk-caps);
+  font-size: 11px;
+  color: var(--rk-muted);
+  flex-wrap: nowrap;
+  gap: 6px;
+  letter-spacing: .8px;
 }
 body.r-skin #players #performance-stats label { text-transform: uppercase; margin-right: 5px; }
 body.r-skin #players #performance-stats .average { font-family: var(--rk-display); font-size: 13px; letter-spacing: 0; }
 body.r-skin #players #performance-stats button { --button-size: 18px; --button-text-color: var(--rk-muted); --button-hover-text-color: var(--rk-bone); }
 /* стрелка развёртывания всегда в той же строке: без переноса, задержка и FPS ужимаются, а не выталкивают её вниз */
-body.r-skin #players #performance-stats { flex-wrap: nowrap; gap: 6px; letter-spacing: .8px; }
 body.r-skin #players #performance-stats #latency, body.r-skin #players #performance-stats #fps { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 body.r-skin #players #performance-stats #players-expand { flex: none; margin-left: auto; }
 body.r-skin #players h3, body.r-skin #players .players-header { font-family: var(--rk-caps); letter-spacing: 2px; text-transform: uppercase; }
@@ -443,14 +449,13 @@ body.r-skin .journal-entry .journal-page-content blockquote b:first-child { font
 /* таблицы: чёрная шапка, тонкие линейки, строки через одну */
 /* таблица ужимается под ширину листа и переносит текст в ячейках, а не уходит за край */
 body.r-skin .journal-entry .journal-entry-page table { display: table; width: auto; max-width: 100%; overflow: visible; margin: .6em 0 1.1em; border: 0; border-collapse: collapse; background: none; font-size: 14.5px; line-height: 1.4; color: var(--rj-ink); }
-body.r-skin .journal-entry .journal-entry-page :is(th, td) { padding: .4em .8em; border: 0; text-align: left; vertical-align: top; background: none; }
+body.r-skin .journal-entry .journal-entry-page :is(th, td) { padding: .4em .8em; border: 0; text-align: left; vertical-align: top; background: none; overflow-wrap: break-word; hyphens: auto; }
 body.r-skin .journal-entry .journal-entry-page thead th { background: var(--rj-ink); color: var(--rj-paper); font-family: var(--rk-caps); font-weight: 400; font-size: 13px; letter-spacing: .6px; }
 body.r-skin .journal-entry .journal-entry-page tbody tr { border-bottom: 1px solid var(--rj-rule); }
 body.r-skin .journal-entry .journal-entry-page tbody tr:nth-child(even) { background: rgba(40, 30, 20, .07); }
 /* широкие таблицы (6 колонок и больше) — плотнее, чтобы ячейки не ломались в столбик */
 body.r-skin .journal-entry .journal-entry-page table:has(th:nth-child(6)) { font-size: 13.5px; }
 body.r-skin .journal-entry .journal-entry-page table:has(th:nth-child(6)) :is(th, td) { padding: .35em .5em; }
-body.r-skin .journal-entry .journal-entry-page :is(th, td) { overflow-wrap: break-word; hyphens: auto; }
 /* сноска источника и словарик терминов */
 body.r-skin .journal-entry .journal-page-content p.r-src { margin: 0 0 1.1em; font-size: 12.5px; line-height: 1.45; font-style: italic; color: var(--rj-ink-2); }
 body.r-skin .journal-entry .journal-page-content p.r-src b { font-weight: 400; color: var(--rj-ink-2); }
@@ -505,10 +510,25 @@ body.r-skin #combat .r-ct-celerity-phase button:hover { background: rgba(196, 71
 .r-ct-turn-phase i { color: #d4545a; margin-right: 3px; }
 .r-ct-turn-btns { display: inline-flex; gap: 6px; }
 .r-ct-turn-btns button { width: auto; height: 24px; min-height: 0; padding: 0 10px; font-size: 11px; line-height: 22px; }
-.r-ct-decl { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; margin-top: 2px; padding: 1px 7px; border: 1px solid #3a3833; border-radius: 10px;
-  background: rgba(0, 0, 0, .35); font-size: 11px; color: #cfc5b4; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: default; }
+.r-ct-decl {
+  display: inline-flex;
+  gap: 4px;
+  max-width: 100%;
+  margin-top: 2px;
+  padding: 1px 7px;
+  border: 1px solid #3a3833;
+  background: rgba(0, 0, 0, .35);
+  font-size: 11px;
+  color: #cfc5b4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+  align-items: flex-start;
+  border-radius: 8px;
+  white-space: normal;
+  line-height: 1.3; }
 .r-ct-decl i { font-size: 10px; color: #b8a98f; }
-.r-ct-decl em { font-style: italic; color: #a8a090; overflow: hidden; text-overflow: ellipsis; }
+.r-ct-decl em { font-style: italic; color: #a8a090; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; overflow-wrap: anywhere; }
 .r-ct-decl.is-attack { border-color: #5a2328; } .r-ct-decl.is-attack i { color: #d4545a; }
 .r-ct-decl.is-defense i { color: #9fb7c9; }
 .r-ct-decl.is-delay { border-style: dashed; }
@@ -533,9 +553,7 @@ section[data-category="system"] .r-settings-head::after { content: ""; flex: 1; 
 /* Заявка в трекере боя: колонка имени не шире строки (иначе длинная заявка выталкивает инициативу за край),
    текст заявки переносится — до двух строк, целиком — в подсказке */
 #combat .combatant .token-name { min-width: 0; }
-.r-ct-decl { align-items: flex-start; border-radius: 8px; white-space: normal; line-height: 1.3; }
 .r-ct-decl > i:first-child { margin-top: 2px; }
-.r-ct-decl em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; overflow-wrap: anywhere; }
 .r-ct-decl-k { flex: 0 0 auto; white-space: nowrap; }
 /* передвижение за ход в строке бойца (combat/movement.mjs) */
 body.r-skin #combat .r-ct-move { white-space: nowrap; }

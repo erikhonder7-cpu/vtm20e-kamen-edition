@@ -58,12 +58,12 @@ body.r-theme-light .vtm20.r-type-mortal {
   color: #121317; border-color: var(--m-silver-l); background: radial-gradient(circle at 50% 30%, #fdfeff, #909195 70%);
   box-shadow: 0 0 0 2px #090a0e, 0 0 0 3px rgba(253, 254, 255, .4), 0 0 16px rgba(253, 254, 255, .35);
 }
-.vtm20.r-type-mortal .r-rtab.active::before { background: var(--m-silver); box-shadow: 0 0 8px rgba(253, 254, 255, .6); }
+.vtm20.r-type-mortal .r-rtab.active::before { background: #e4e5e8; box-shadow: 0 0 8px rgba(255, 255, 255, .45); }
 .vtm20.r-type-mortal .r-rtab.active::after { background: var(--m-steel-d); border-color: var(--m-silver); box-shadow: 0 0 6px rgba(253, 254, 255, .45); }
 .vtm20.r-type-mortal .r-rail-tool:hover { color: #f4f5f9; border-color: var(--m-silver); background: rgba(210, 211, 215, .16); }
 .vtm20.r-type-mortal .r-portrait-frame { box-shadow: 0 0 0 1px rgba(210, 211, 215, .35), 0 6px 18px rgba(0, 0, 3, .6); }
 .vtm20.r-type-mortal .r-seal { background: #090a0e; border-color: rgba(200, 201, 205, .22); border-top-color: var(--m-silver); }
-.vtm20.r-type-mortal .r-seal-num.r-seal-icon { color: var(--m-silver-l); }
+.vtm20.r-type-mortal .r-seal-num.r-seal-icon { color: #d6d7db; }
 .vtm20.r-type-mortal .r-seal-cap { color: #a5a6aa; }
 .vtm20.r-type-mortal .r-motto { color: rgba(210, 211, 215, .75); }
 .vtm20.r-type-mortal .r-kicker-dia { background: var(--m-silver); }
@@ -160,8 +160,6 @@ body.r-theme-light .vtm20.r-type-mortal {
 
 /* Остатки вампирской крови в общем каркасе: точки, вкладка, печать — серебро и белое (штрафы за раны остаются красными) */
 .vtm20.r-type-mortal .r-dot.is-filled { border-color: #d6d7db; box-shadow: 0 0 4px rgba(255, 255, 255, .22); }
-.vtm20.r-type-mortal .r-rtab.active::before { background: #e4e5e8; box-shadow: 0 0 8px rgba(255, 255, 255, .45); }
-.vtm20.r-type-mortal .r-seal-num.r-seal-icon { color: #d6d7db; }
 .vtm20.r-type-mortal .r-tile.is-active, .vtm20.r-type-mortal .r-extra-pool.is-hot {
   background: radial-gradient(ellipse at 50% 120%, rgba(230, 231, 235, .2), rgba(0, 0, 0, .25) 70%); }
 
