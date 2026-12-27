@@ -1,0 +1,450 @@
+/* styles/r-library.css — Библиотека, справочник кланов, справочники линеек (Атлас) и общий поиск. */
+
+/* ── Библиотека ───────────────────────────────────────────────────────── */
+
+.application.vtm20.r-library .window-content { padding: 0; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+.vtm20 .r-lib { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.vtm20 .r-lib-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px 8px; background: #0a0a0c; }
+.vtm20 .r-lib-search { flex: 1 1 auto; display: flex; align-items: center; gap: 8px; color: var(--r-muted); }
+.vtm20 .r-lib-search input { flex: 1 1 auto; height: 30px; font-size: 15px; background: transparent; }
+.vtm20 .r-lib-count { font-family: var(--r-display); font-size: 13px; color: var(--r-muted); white-space: nowrap; }
+.vtm20 .r-lib-count b { color: var(--r-ink); font-weight: 400; }
+.vtm20 .r-lib-filters { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0 16px 8px; background: #0a0a0c; }
+.vtm20 .r-lib-chips { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.vtm20 .r-lib-chips.is-src { margin-left: auto; }
+.vtm20 .r-lib-chips-ico { margin-right: 2px; font-size: 11px; color: var(--r-muted); }
+/* «Кратко»: только заголовки карточек */
+.vtm20 .r-lib.is-compact .r-lib-card { gap: 0; padding-top: 6px; padding-bottom: 6px; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+.vtm20 .r-lib.is-compact .r-lib-text, .vtm20 .r-lib.is-compact .r-lib-powers, .vtm20 .r-lib.is-compact .r-lib-peek,
+.vtm20 .r-lib.is-compact .r-lib-paths { display: none; }
+.vtm20 .r-lib.is-compact .r-lib-title { flex: 1 1 320px; cursor: pointer; }
+.vtm20 .r-lib.is-compact .r-lib-foot { flex: 0 1 auto; margin: 0 0 0 auto; }
+.vtm20 .r-lib.is-compact .r-lib-list { gap: 4px; }
+.vtm20 .r-lib.is-compact .r-lib-sym { flex-basis: 26px; width: 26px; height: 26px; padding: 4px; }
+/* «Кратко»: щелчок по заголовку раскрывает карточку целиком (библиотека, #onFold), повторный — сворачивает */
+.vtm20 .r-lib.is-compact .r-lib-title:hover .r-lib-name b { color: var(--r-accent); }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold .r-lib-title { flex: 0 0 auto; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold .r-lib-foot { margin: 0 0 0 auto; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold :is(.r-lib-text, .r-lib-paths) { display: block; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold .r-lib-powers { display: grid; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold .r-lib-text { max-height: none; -webkit-mask-image: none; mask-image: none; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold .r-lib-peek:not([hidden]) { display: block; }
+.vtm20 .r-lib .r-chip.is-active { color: var(--r-ink); border-color: var(--r-blood-l); background: rgba(140, 28, 34, .25); }
+.vtm20 .r-lib .r-chip.is-active b { color: var(--r-ink); }
+.vtm20 .r-lib-info {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 7px 16px 8px;
+  border-top: 1px solid #1f1f23; border-bottom: 1px solid var(--r-line-2); background: #0a0a0c; position: relative;
+}
+.vtm20 .r-lib-info::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--r-tricolor); opacity: .25; }
+.vtm20 .r-lib-info em { flex: 1 1 260px; font-size: 12.5px; color: var(--r-muted); line-height: 1.35; }
+.vtm20 .r-lib-disc, .vtm20 .r-lib-xp { font-family: var(--r-caps); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--r-ink-2); white-space: nowrap; }
+.vtm20 .r-lib-disc b, .vtm20 .r-lib-xp b { font-family: var(--r-display); font-weight: 400; font-size: 15px; letter-spacing: 0; color: var(--r-accent); }
+
+.vtm20 .r-lib-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+.vtm20 .r-lib-ghead {
+  display: flex; align-items: center; gap: 10px; margin: 10px 0 0; padding: 0; border: 0;
+  font-family: var(--r-caps); font-weight: 400; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--r-ink-2);
+}
+.vtm20 .r-lib-ghead::before { content: ""; width: 5px; height: 5px; transform: rotate(45deg); background: var(--r-blood); }
+.vtm20 .r-lib-ghead::after { content: ""; flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, var(--r-line-2), transparent); }
+.vtm20 .r-lib-ghead:first-child { margin-top: 0; }
+
+.vtm20 .r-lib-card {
+  position: relative; display: flex; flex-direction: column; gap: 7px; padding: 10px 12px 9px;
+  background: var(--r-card-bg); border: 1px solid var(--r-line); border-left: 2px solid var(--r-line-2);
+  transition: border-color .12s;
+}
+/* карточки за краем окна библиотеки браузер не раскладывает и не рисует (content-visibility: auto): в списке до ~800 карточек
+   любая смена раскладки — раскрытие, фильтр, поиск — раскладывала весь список (замер: 70–180 мс на кадр). Высота
+   невидимой карточки — последняя замеренная (contain-intrinsic-size: auto), прокрутка не скачет */
+.vtm20 .r-lib-list > .r-lib-card { content-visibility: auto; contain-intrinsic-size: auto 46px; }
+.vtm20 .r-lib-card:hover { border-color: var(--r-line-2); }
+.vtm20 .r-lib-card.is-clan { border-left-color: var(--r-blood); }
+.vtm20 .r-lib-card.is-flaw { border-left-color: var(--r-blood-d); }
+.vtm20 .r-lib-card.is-owned { opacity: .55; }
+.vtm20 .r-lib-card.is-locked:not(.is-owned) .r-lib-name b { color: var(--r-ink-2); }
+.vtm20 .r-lib-card.is-first-locked { margin-top: 14px; }
+.vtm20 .r-lib-card.is-first-locked::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -11px; height: 1px; background: var(--r-line-2);
+}
+/* название не уже своего длинного слова; метки и кнопки при нехватке места — на следующую строку, а не поверх названия */
+.vtm20 .r-lib-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; min-width: 0; }
+/* длинная метка источника не вылезает за карточку — многоточие */
+.vtm20 .r-lib-title .r-tag { flex: 0 1 auto; display: inline-block; min-width: 0; max-width: 100%; line-height: 15px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vtm20 .r-lib-sym { flex: 0 0 34px; width: 34px; height: 34px; padding: 5px; border: 1px solid var(--r-line-2); border-radius: 50%; background: radial-gradient(circle at 50% 38%, #26262a, #0c0c0e); }
+.vtm20 .r-lib-lvl, .vtm20 .r-lib-cost {
+  flex: 0 0 auto; min-width: 26px; height: 26px; padding: 0 5px; display: inline-grid; place-items: center;
+  font-family: var(--r-display); font-size: 13px; color: var(--r-ink); border: 1px solid var(--r-line-2);
+}
+.vtm20 .r-lib-card.is-flaw .r-lib-cost { color: var(--r-accent); border-color: rgba(196, 71, 76, .5); }
+.vtm20 .r-lib-name { flex: 1 1 9em; min-width: min-content; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 9px; }
+.vtm20 .r-lib-name b { font-family: var(--r-display); font-weight: 400; font-size: 17px; line-height: 1.2; color: var(--r-ink); }
+.vtm20 .r-lib-name em { font-size: 12px; color: var(--r-muted); }
+.vtm20 .r-tag.is-owned { color: var(--r-ink-2); }
+
+.vtm20 .r-lib .r-lib-text { font-size: 16px; line-height: 1.5; }   /* текст карточки — читаемым размером */
+.vtm20 .r-lib .r-lib-text p { margin: 0 0 5px; }
+.vtm20 .r-lib .r-lib-text p > b:first-child { color: var(--r-accent); font-weight: 600; }
+.vtm20 .r-lib-text > :last-child { margin-bottom: 0; }
+/* Длинный текст свёрнут до трёх строк и растворяется (маска, а не плашка поверх — фон карточки полупрозрачный) */
+.vtm20 .r-lib-card.is-long .r-lib-text {
+  position: relative; max-height: 5.6em; overflow: hidden; cursor: pointer;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent);
+}
+.vtm20 .r-lib-card.is-long.is-open .r-lib-text { max-height: none; -webkit-mask-image: none; mask-image: none; }
+
+/* Силы — строками по уровням: квадратная плашка уровня, названия через точку */
+.vtm20 .r-lib-powers { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 3px 14px; }
+.vtm20 .r-lib-powers li.is-wide { grid-column: 1 / -1; }
+.vtm20 .r-lib-powers li { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.vtm20 .r-lib-plvl {
+  flex: 0 0 auto; min-width: 34px; height: 19px; padding: 0 4px; display: inline-grid; place-items: center; border-radius: 2px;
+  font-family: var(--r-display); font-size: 11px; color: var(--r-ink-2); border: 1px solid var(--r-line-2); background: rgba(0, 0, 0, .25);
+}
+.vtm20 .r-lib-pnames { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; min-width: 0; }
+.vtm20 .r-lib-pnames a { font-size: 13px; color: var(--r-ink-2); border-bottom: 1px dotted transparent; }
+.vtm20 .r-lib-pnames a + a::before { content: "·"; margin-right: 4px; color: var(--r-muted); }
+.vtm20 .r-lib-pnames a:hover { color: var(--r-ink); border-bottom-color: var(--r-line-2); }
+.vtm20 .r-lib-pnames a.is-active { color: var(--r-accent); border-bottom-color: var(--r-accent); }
+.vtm20 .r-lib-peek { padding: 8px 10px; font-size: 13px; border-left: 2px solid var(--r-blood); background: rgba(0, 0, 0, .25); }
+.vtm20 .r-lib-peek h4 { margin: 0 0 6px; font-family: var(--r-display); font-size: 15px; letter-spacing: 0; color: var(--r-ink); }
+.vtm20 .r-lib-peek h4 em { font-family: var(--r-body); font-size: 12px; color: var(--r-muted); }
+.vtm20 .r-lib-paths { margin: 0; font-size: 12px; color: var(--r-muted); line-height: 1.4; }
+
+.vtm20 .r-lib-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.vtm20 .r-lib-reason { font-size: 12px; font-style: italic; color: var(--r-accent); }
+.vtm20 .r-lib-acts { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; }
+.vtm20 .r-lib-acts .r-btn { height: 26px; font-size: 12px; }
+.vtm20 .r-lib-vlabel { margin-right: 4px; font-family: var(--r-caps); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--r-muted); }
+.vtm20 .r-lib-var { min-width: 28px; padding: 0 7px; letter-spacing: 0; }
+.vtm20 .r-lib-var:hover { color: #f1e9da; background: var(--r-blood); border-color: var(--r-blood-l); }
+body.r-theme-light .vtm20 .r-lib-head, body.r-theme-light .vtm20 .r-lib-filters, body.r-theme-light .vtm20 .r-lib-info { background: var(--r-paper-2); }
+body.r-theme-light .vtm20 .r-lib-card.is-long .r-lib-text::after { background: linear-gradient(180deg, transparent, var(--r-paper)); }
+/* тексты справочника в библиотеке видны сразу (на листе r-power-body раскрывается по клику) */
+.vtm20 .r-lib .r-power-body { display: block; padding: 0; }
+.vtm20 .r-lib .r-power-body[hidden] { display: none; }
+.vtm20 .r-lib .r-lib-peek { padding: 8px 10px; }
+.vtm20 .r-lib-title .r-lib-acts { margin-left: 6px; }
+.vtm20 .r-lib-card:not(.is-long) .r-lib-text { cursor: default; }
+/* карточка раскрывается по щелчку: свёрнутая — щелчок в любом месте, раскрытая сворачивается по заголовку; знак-стрелка в конце заголовка */
+.vtm20 .r-lib.is-compact .r-lib-card:not(.is-unfold), .vtm20 .r-lib:not(.is-compact) .r-lib-card.is-long:not(.is-open) { cursor: pointer; }
+.vtm20 .r-lib.is-compact .r-lib-card.is-unfold .r-lib-title, .vtm20 .r-lib:not(.is-compact) .r-lib-card.is-long.is-open .r-lib-title { cursor: pointer; }
+.vtm20 :is(.r-lib.is-compact .r-lib-card, .r-lib:not(.is-compact) .r-lib-card.is-long) .r-lib-title::after {
+  content: "\f078"; flex: 0 0 auto; order: 99; margin-left: 2px; font-family: "Font Awesome 7 Pro", "Font Awesome 6 Pro", "Font Awesome 7 Free", "Font Awesome 6 Free"; font-weight: 900; font-size: 9px; color: var(--r-muted); opacity: .8; transition: transform .15s ease;
+}
+.vtm20 :is(.r-lib.is-compact .r-lib-card.is-unfold, .r-lib:not(.is-compact) .r-lib-card.is-long.is-open) .r-lib-title::after { transform: rotate(180deg); color: var(--r-accent); }
+.vtm20 .r-lib-unfold[hidden] { display: none; }
+/* в строке заголовка — сдержанная кнопка, кровью заливается только под курсором */
+.vtm20 .r-lib-title .r-btn.is-accent { background: transparent; color: var(--r-accent); border-color: rgba(196, 71, 76, .5); }
+.vtm20 .r-lib-title .r-btn.is-accent:hover, .vtm20 .r-lib-title .r-lib-var:hover { color: #f1e9da; background: var(--r-blood); border-color: var(--r-blood-l); }
+
+/* ── Справочник кланов ─────────────────────────────────────────────────── */
+.vtm20.r-clans .window-content { overflow: hidden; }
+.vtm20 .r-cl { display: grid; grid-template-columns: 270px minmax(0, 1fr); height: 100%; min-height: 0; }
+.vtm20 .r-cl-side { display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 12px 10px 10px 12px; border-right: 1px solid var(--r-line-2); background: rgba(0, 0, 0, .18); }
+.vtm20 .r-cl-groups { display: flex; flex-wrap: wrap; gap: 4px; }   /* ширина по названию: «Тайные общества» не режется многоточием */
+.vtm20 .r-cl-groups a { flex: 1 1 auto; display: flex; justify-content: space-between; align-items: baseline; gap: 6px; min-width: 0; padding: 4px 7px; border: 1px solid var(--r-line); font-family: var(--r-caps); font-size: 11px; letter-spacing: .6px; text-transform: uppercase; color: var(--r-muted); cursor: pointer; }
+/* длинное название раздела не распирает колонку — обрезается, целиком во всплывающей подсказке */
+.vtm20 .r-cl-groups a > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vtm20 .r-cl-groups a b { flex: 0 0 auto; font-family: var(--r-display); font-weight: 400; font-size: 12px; }
+.vtm20 .r-cl-groups a:hover { color: var(--r-ink); border-color: var(--r-line-2); }
+.vtm20 .r-cl-groups a.is-active { color: #f1e9da; border-color: var(--r-accent, #c4474c); background: color-mix(in srgb, var(--r-accent, #c4474c) 32%, transparent); }
+.vtm20 .r-cl-groups a.is-dim { opacity: .45; }
+.vtm20 .r-cl-find { display: flex; align-items: center; gap: 7px; padding: 0 8px; border: 1px solid var(--r-line-2); background: var(--r-s1); color: var(--r-muted); }
+.vtm20 .r-cl-find input { flex: 1; height: 28px; border: 0; background: transparent; box-shadow: none; }
+.vtm20 .r-cl-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 0; padding: 0 2px 0 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.vtm20 .r-cl-item a { display: flex; align-items: center; gap: 9px; padding: 4px 6px; border: 1px solid transparent; cursor: pointer; }
+.vtm20 .r-cl-item a:hover { background: var(--r-s2); }
+.vtm20 .r-cl-item a.is-active { border-color: color-mix(in srgb, var(--r-accent, #c4474c) 60%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--r-accent, #c4474c) 30%, transparent), color-mix(in srgb, var(--r-accent, #c4474c) 4%, transparent)); box-shadow: inset 2px 0 0 var(--r-accent, #c4474c); }
+.vtm20 .r-cl-medal { flex: 0 0 auto; width: 32px; height: 32px; padding: 5px; display: grid; place-items: center; color: var(--r-muted); }
+.vtm20 .r-cl-medal .r-sym { width: 100%; height: 100%; }
+.vtm20 .r-cl-item a.is-active .r-sym { background: linear-gradient(170deg, color-mix(in srgb, var(--r-accent, #c4474c) 45%, #fff), var(--r-accent, #b83a3f)); }
+.vtm20 .r-cl-name { display: flex; flex-direction: column; min-width: 0; font-family: var(--r-display); font-size: 14px; line-height: 1.15; color: var(--r-ink); }
+.vtm20 .r-cl-name em { font-family: var(--r-body); font-size: 12px; color: var(--r-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vtm20 .r-cl-empty { padding: 12px 6px; font-style: italic; color: var(--r-muted); }
+
+.vtm20 .r-cl-card { position: relative; min-height: 0; overflow-y: auto; padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 16px; }
+.vtm20 .r-cl-watermark { position: absolute; right: -40px; top: -30px; width: 300px; height: 300px; opacity: .05; pointer-events: none; }
+/* высокий цветной герб Тёмных веков — целиком в шапке, без сдвига вверх и увеличения; блёклый, как знак-маска */
+.vtm20 .r-sym.r-cl-watermark.is-color, .vtm20 .r-sym.r-cl-watermark.is-color.r-crest { top: 6px; right: -10px; height: 290px; transform: none; filter: grayscale(1); opacity: .14; }
+.vtm20 .r-cl-head { display: flex; gap: 18px; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--r-line-2); position: relative; }
+.vtm20 .r-cl-bigmedal { flex: 0 0 auto; width: 104px; height: 104px; padding: 18px; display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(0, 0, 0, .35), 0 0 26px rgba(140, 28, 34, .35); }
+.vtm20 .r-cl-bigmedal .r-sym { width: 100%; height: 100%; }
+.vtm20 .r-cl-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.vtm20 .r-cl-kicker { font-family: var(--r-caps); font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--r-accent); }
+.vtm20 .r-cl-titles h2 { margin: 0; border: 0; font-family: var(--r-display); font-weight: 400; font-size: 34px; line-height: 1.05; color: var(--r-ink); }
+.vtm20 .r-cl-nick { font-family: var(--r-body); font-style: italic; font-size: 17px; color: var(--r-ink-2); }
+.vtm20 .r-cl-en { font-family: var(--r-caps); font-size: 12px; letter-spacing: 1.5px; color: var(--r-muted); }
+.vtm20 .r-cl-parent { align-self: flex-start; margin-top: 4px; font-size: 12.5px; color: var(--r-muted); cursor: pointer; }
+.vtm20 .r-cl-parent:hover { color: var(--r-accent); }
+.vtm20 .r-cl-sec h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 7px; padding: 0; border: 0; font-family: var(--r-caps); font-weight: 400; font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--r-muted); }
+.vtm20 .r-cl-sec h3::after { content: ""; flex: 1; height: 1px; background: var(--r-line); }
+.vtm20 .r-cl-sec h3 b { font-family: var(--r-display); font-weight: 400; color: var(--r-ink-2); letter-spacing: 0; }
+.vtm20 .r-cl-discs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.vtm20 .r-cl-disc { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 8px; border: 1px solid var(--r-line-2); background: var(--r-s1); font-family: var(--r-display); font-size: 14px; color: var(--r-ink); }
+.vtm20 .r-cl-disc .r-sym { width: 18px; height: 18px; }
+.vtm20 .r-cl-disc.is-choice { border-style: dashed; }
+.vtm20 .r-cl-or { font-size: 13px; font-style: italic; color: var(--r-muted); }
+.vtm20 .r-cl-weak .r-weakness-text { padding: 10px 12px; border-left: 2px solid #8c1c22; background: rgba(74, 13, 17, .18); font-size: 13.5px; line-height: 1.5; }
+.vtm20 .r-cl-trait { border-bottom: 1px solid var(--r-line); }
+.vtm20 .r-cl-trait summary { display: flex; justify-content: space-between; gap: 10px; padding: 5px 2px; cursor: pointer; list-style: none; font-size: 14px; color: var(--r-ink); }
+.vtm20 .r-cl-trait summary::-webkit-details-marker { display: none; }
+.vtm20 .r-cl-trait summary::before { content: "▸"; color: var(--r-muted); margin-right: -4px; transition: transform .15s; }
+.vtm20 .r-cl-trait[open] summary::before { transform: rotate(90deg); }
+.vtm20 .r-cl-trait summary span { flex: 1; }
+.vtm20 .r-cl-trait summary b { font-family: var(--r-display); font-weight: 400; color: var(--r-accent); white-space: nowrap; }
+.vtm20 .r-cl-trait.is-flaw summary b { color: var(--r-blue-t); }
+.vtm20 .r-cl-trait-body { padding: 2px 4px 9px 16px; font-size: 13px; line-height: 1.45; color: var(--r-ink-2); }
+.vtm20 .r-cl-trait-body p { margin: 0 0 5px; }
+.vtm20 .r-cr-clan-more { align-self: flex-start; font-size: 12.5px; color: var(--r-muted); cursor: pointer; }
+.vtm20 .r-cr-clan-more:hover { color: var(--r-accent); }
+.vtm20 .r-rail-sigil.is-link { cursor: pointer; }
+.vtm20 .r-kicker-nick.is-link { cursor: pointer; }
+.vtm20 .r-kicker-nick.is-link:hover { color: var(--r-accent); }
+
+/* ── Справочник линейки (apps/atlas.mjs): маги и оборотни — на разметке справочника кланов ── */
+.vtm20.r-atlas .r-cl-medal, .vtm20.r-atlas .r-cl-bigmedal { color: var(--r-accent); }
+.vtm20.r-atlas .r-cl-bigmedal > i { font-size: 44px; }
+.vtm20.r-atlas .r-cl-trait summary em, .vtm20.r-atlas .r-at-row em, .vtm20.r-atlas .r-at-sub { font-size: 12px; font-style: italic; color: var(--r-muted); letter-spacing: 0; text-transform: none; }
+.vtm20.r-atlas .r-at-text { font-size: 14.5px; line-height: 1.5; color: var(--r-ink-2); }
+.vtm20.r-atlas .r-at-text p, .vtm20.r-atlas .r-cl-trait-body p, .vtm20.r-atlas .r-at-row-text p { margin: 0 0 6px; }
+.vtm20.r-atlas .r-at-text ul, .vtm20.r-atlas .r-cl-trait-body ul { margin: 0 0 6px; padding-left: 18px; }
+.vtm20.r-atlas .r-cl-trait-body { font-size: 14px; line-height: 1.5; padding-left: 2px; }
+.vtm20.r-atlas .r-at-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; font-size: 14px; padding: 10px 14px; border: 1px solid var(--r-line); border-left: 2px solid var(--r-accent); background: rgba(0, 0, 0, .16); }
+.vtm20.r-atlas .r-at-facts dt { padding-top: 2px; font-family: var(--r-caps); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--r-muted); }
+.vtm20.r-atlas .r-at-facts dd { margin: 0; color: var(--r-ink-2); line-height: 1.45; }
+.vtm20.r-atlas .r-at-lvl, .vtm20 .r-ls-name .r-at-lvl { display: inline-grid; place-items: center; min-width: 22px; height: 20px; margin-right: 8px; padding: 0 4px; border: 1px solid var(--r-line-2);
+  font-family: var(--r-display); font-style: normal; font-size: 11px; color: var(--r-accent); }
+.vtm20.r-atlas .r-at-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.vtm20.r-atlas .r-at-row { display: flex; gap: 10px; align-items: flex-start; padding: 7px 11px; border: 1px solid var(--r-line-2); background: var(--r-card-bg, var(--r-s1)); font-size: 13.5px; }
+.vtm20.r-atlas .r-at-row b { font-family: var(--r-display); font-weight: 400; font-size: 15.5px; color: var(--r-ink); }
+.vtm20.r-atlas .r-at-row-sym { flex: 0 0 auto; width: 34px; height: 34px; color: var(--r-accent); }
+.vtm20.r-atlas .r-at-row-sym .r-sym { width: 100%; height: 100%; }
+.vtm20.r-atlas .r-at-row-text { margin-top: 3px; color: var(--r-ink-2); line-height: 1.4; }
+/* предание: колонка чтения, буквица в цвете линейки (кровь у вампиров, зелень у Гару, фиолет у магов) */
+.vtm20 .r-at-lore p { max-width: 70ch; font-size: 14.5px; line-height: 1.62; color: var(--r-ink-2); }
+.vtm20 .r-at-lore p:first-of-type::first-letter { margin: 4px 8px 0 0; color: var(--r-accent); font-size: 42px; }
+/* особенности: правила записи — мельче, с чертой слева, чтобы не путать с преданием */
+.vtm20.r-atlas .r-at-text.is-rules { font-size: 13.5px; }
+.vtm20.r-atlas .r-at-text.is-rules > :not(h3, .r-at-feats) { padding-left: 12px; border-left: 2px solid var(--r-line-2); }
+.vtm20.r-atlas .r-at-text.is-rules > ul:not(.r-at-feats) { padding-left: 30px; }
+/* особенности Фера: каждый пункт — плашка, ведущий термин — заголовком; вложенные варианты — ромбиками */
+.vtm20.r-atlas .r-at-text ul.r-at-feats { display: grid; gap: 7px; margin: 0; padding: 0; border: 0; list-style: none; }
+.vtm20.r-atlas .r-at-feats > li { margin: 0 !important; padding: 9px 13px 10px; border: 1px solid var(--r-line); border-left: 2px solid var(--r-accent); background: rgba(0, 0, 0, .16); line-height: 1.5; color: var(--r-ink-2); }
+.vtm20.r-atlas .r-at-feats > li > .r-at-feat-k { display: block; margin-bottom: 3px; font-family: var(--r-display); font-weight: 400; font-size: 15.5px; color: var(--r-ink); }
+.vtm20.r-atlas .r-at-feats strong { font-weight: 600; color: var(--r-ink); }
+.vtm20.r-atlas .r-at-text .r-at-feats ul { margin: 7px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.vtm20.r-atlas .r-at-feats ul > li { position: relative; padding-left: 16px; }
+.vtm20.r-atlas .r-at-feats ul > li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; background: var(--r-accent); transform: rotate(45deg); }
+.vtm20.r-atlas .r-at-feats ul .r-at-feat-k { display: inline; font-family: inherit; font-size: inherit; font-weight: 600; color: var(--r-ink); }
+.vtm20.r-atlas .r-at-feats ul .r-at-feat-k::after { content: " — "; font-weight: 400; color: var(--r-muted); }
+.vtm20.r-atlas .r-at-text.is-rules li + li { margin-top: 4px; }
+/* паспорт записи: факты в рамке с чертой цвета линейки */
+/* дар/грань: кто учит — подпись мелкой капителью над механикой */
+.vtm20.r-atlas .r-at-teach { display: flex; align-items: baseline; gap: 7px; margin: 0 0 5px !important; font-family: var(--r-caps); font-size: 12.5px; letter-spacing: .4px; color: var(--r-muted); }
+.vtm20.r-atlas .r-at-teach i { font-size: 10px; color: var(--r-accent); }
+
+/* Кабал магов: знак чантри водяным знаком и на печати, запас Узла */
+.vtm20 .r-gs-watermark.r-gs-sign { width: 170px; height: 170px; opacity: .07; font-size: 0; }
+.vtm20 .r-gs-watermark.r-gs-sign .r-sym { width: 100%; height: 100%; }
+.vtm20 .r-gs .r-seal-icon .r-sym { width: 22px; height: 22px; }
+.vtm20 .r-gs-chantry { margin: 6px 0 10px; }
+.vtm20 .r-gs-cquint { font-size: 12px; color: var(--r-gold, #d9b56a); display: inline-flex; align-items: center; gap: 5px; }
+.vtm20 .r-gs-cquint a { color: inherit; opacity: .75; }
+.vtm20 .r-gs-cquint a:hover { opacity: 1; }
+.vtm20 .r-gs-stock { margin-top: 10px; }
+.vtm20 .r-gs-stock > div { position: relative; }
+.vtm20 .r-gs-stock em { position: absolute; right: 8px; top: 8px; display: inline-flex; gap: 8px; font-style: normal; font-size: 11px; }
+.vtm20 .r-gs-stock em a { opacity: .6; }
+.vtm20 .r-gs-stock em a:hover { opacity: 1; }
+
+/* окно развития: обучение между историями — карточки r-vcard с наставником и сроком */
+.vtm20 .r-xw-plan { flex: 0 0 auto; opacity: .45; }
+.vtm20 .r-xw-plan:hover, .vtm20 .r-xw-plan.is-on { opacity: 1; color: var(--r-accent); }
+.vtm20 .r-xw-train { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.vtm20 .r-xw-tcard { gap: 6px; }
+.vtm20 .r-xw-tcard.is-dim { opacity: .6; }
+.vtm20 .r-xw-thead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.vtm20 .r-xw-thead b { font-family: var(--r-display); font-weight: 400; font-size: 16px; color: var(--r-ink); }
+.vtm20 .r-xw-tline { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--r-ink-2); }
+.vtm20 .r-xw-tline i { width: 14px; text-align: center; color: var(--r-accent); }
+.vtm20 .r-xw-tline small { color: var(--r-muted); }
+.vtm20 .r-xw-tline input { flex: 1; min-width: 0; }
+.vtm20 .r-xw-bank { color: var(--r-accent); }
+.vtm20 .r-xw-tnote { margin: 0; font-size: 12px; font-style: italic; color: var(--r-muted); line-height: 1.3; }
+.vtm20 .r-xw-ttools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.vtm20 .r-xw-ttools .r-btn.is-off { opacity: .5; pointer-events: none; }
+
+/* Мастер смертного: «Особый смертный» — плитки (значок, название, суть), выбранная — цветом линейки; подробности — ниже */
+.vtm20 .r-cr-markbox { margin: 4px 0 14px; padding: 12px 14px 14px; border: 1px solid var(--r-line-2); background: var(--r-card-bg); }
+.vtm20 .r-cr-markbox.is-on { box-shadow: inset 3px 0 0 var(--r-accent); }
+.vtm20 .r-cr-markbox-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.vtm20 .r-cr-markbox-head b { font-family: var(--r-display); font-size: 17px; color: var(--r-ink); }
+.vtm20 .r-cr-markbox-head span { font-size: 12.5px; font-style: italic; color: var(--r-muted); }
+.vtm20 .r-cr-mark-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.vtm20 .r-cr-mark-tile { display: grid; grid-template-columns: 28px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center;
+  padding: 9px 10px; border: 1px solid var(--r-line-2); background: rgba(255, 255, 255, .02); cursor: pointer; text-decoration: none;
+  transition: border-color .15s, background .15s, box-shadow .15s; }
+.vtm20 .r-cr-mark-tile > i { grid-row: 1 / span 2; font-size: 18px; color: var(--r-muted); text-align: center; }
+.vtm20 .r-cr-mark-tile > b { font-family: var(--r-display); font-weight: 400; font-size: 15px; color: var(--r-ink); line-height: 1.15; }
+.vtm20 .r-cr-mark-tile > small { font-size: 11.5px; color: var(--r-muted); line-height: 1.25; }
+.vtm20 .r-cr-mark-tile:hover { border-color: var(--r-accent); background: rgba(255, 255, 255, .05); }
+.vtm20 .r-cr-mark-tile:hover > i { color: var(--r-accent); }
+.vtm20 .r-cr-mark-tile:focus-visible { outline: 1px solid var(--r-accent); outline-offset: 2px; }
+.vtm20 .r-cr-mark-tile.is-active { border-color: var(--r-accent); background: color-mix(in srgb, var(--r-accent) 14%, transparent); box-shadow: inset 0 -2px 0 var(--r-accent); }
+.vtm20 .r-cr-mark-tile.is-active > i { color: var(--r-accent); }
+.vtm20 .r-cr-mark-detail { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--r-line-2); }
+.vtm20 .r-cr-mark-detail > .r-note:first-child { margin-top: 0; }
+
+/* «Особый смертный», подробности: поля строкой, силы — карточками (отметка, название, суть), счётчик выбора */
+.vtm20 .r-cr-mark-hint { margin: 0 0 10px; font-size: 12.5px; line-height: 1.4; color: var(--r-ink-2); }
+.vtm20 .r-cr-mark-hint > i { color: var(--r-accent); margin-right: 4px; }
+.vtm20 .r-cr-mark-fields { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 10px; }
+.vtm20 .r-cr-mark-fields .r-cr-mark-field { margin: 0; flex: 0 0 200px; }
+.vtm20 .r-cr-mark-fields .r-cr-mark-field.is-wide { flex: 1 1 260px; }
+.vtm20 .r-cr-mark-fields select, .vtm20 .r-cr-mark-fields input { width: 100%; }
+.vtm20 .r-cr-pw-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 6px 0 8px; }
+.vtm20 .r-cr-pw-head b { font-family: var(--r-caps); font-weight: 400; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--r-muted); }
+.vtm20 .r-cr-pw-count { font-size: 12.5px; color: var(--r-accent); }
+.vtm20 .r-cr-pw-count.is-empty { color: var(--r-muted); font-style: italic; }
+.vtm20 .r-cr-pw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; }
+.vtm20 .r-cr-pw { display: grid; grid-template-columns: 18px 1fr; column-gap: 8px; row-gap: 2px; align-items: start; padding: 8px 10px;
+  border: 1px solid var(--r-line); background: rgba(255, 255, 255, .02); cursor: pointer; text-decoration: none; transition: border-color .15s, background .15s; }
+.vtm20 .r-cr-pw > i { grid-row: 1 / span 2; margin-top: 3px; font-size: 13px; color: var(--r-muted); }
+.vtm20 .r-cr-pw > b { font-weight: 400; font-size: 14px; color: var(--r-ink); line-height: 1.2; }
+.vtm20 .r-cr-pw > small { font-size: 11.5px; line-height: 1.3; color: var(--r-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vtm20 .r-cr-pw:hover { border-color: var(--r-accent); background: rgba(255, 255, 255, .05); }
+.vtm20 .r-cr-pw.is-on { border-color: var(--r-accent); background: color-mix(in srgb, var(--r-accent) 13%, transparent); }
+.vtm20 .r-cr-pw.is-on > i { color: var(--r-accent); }
+.vtm20 .r-cr-pw.is-full { opacity: .45; }
+.vtm20 .r-cr-pw.is-full:hover { opacity: .7; }
+.vtm20 .r-cr-pw.is-own { cursor: default; border-style: dashed; }
+
+/* ── «Справочники»: общий поиск (module/apps/lore-search.mjs) ─────────────────────────── */
+.vtm20.r-lore-search .window-content { padding: 14px 16px; }
+.vtm20 .r-ls { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
+.vtm20 .r-ls-find { flex: 0 0 auto; padding: 2px 12px; }
+.vtm20 .r-ls-find input { height: 36px; font-family: var(--r-display); font-size: 17px; color: var(--r-ink); }
+.vtm20 .r-ls-find i { font-size: 15px; color: var(--r-accent); }
+.vtm20 .r-ls-hint { margin: 0 0 10px; font-size: 13.5px; color: var(--r-muted); }
+.vtm20 .r-ls-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.vtm20 .r-ls-book-tile { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--r-line); background: rgba(0, 0, 0, .16); cursor: pointer; font-family: var(--r-display); font-size: 15px; line-height: 1.2; color: var(--r-ink); transition: border-color .15s, background .15s; }
+.vtm20 .r-ls-book-tile i { flex: 0 0 22px; font-size: 18px; text-align: center; color: var(--r-accent); }
+.vtm20 .r-ls-book-tile:hover, .vtm20 .r-ls-book-tile:focus-visible { border-color: color-mix(in srgb, var(--r-accent) 60%, transparent); background: color-mix(in srgb, var(--r-accent) 14%, transparent); }
+.vtm20 .r-ls-results { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; }
+.vtm20 .r-ls-count, .vtm20 .r-ls-wait, .vtm20 .r-ls-none { margin: 0 0 10px; font-size: 13px; color: var(--r-muted); }
+.vtm20 .r-ls-none { padding: 24px 0; text-align: center; font-size: 14px; }
+.vtm20 .r-ls-book { margin-bottom: 14px; }
+.vtm20 .r-ls-hit { display: flex; align-items: flex-start; gap: 10px; padding: 7px 8px; border: 1px solid transparent; border-left: 2px solid transparent; cursor: pointer; }
+.vtm20 .r-ls-hit + .r-ls-hit { margin-top: 2px; }
+.vtm20 .r-ls-hit:hover, .vtm20 .r-ls-hit:focus-visible { background: var(--r-s2); border-left-color: var(--r-accent); }
+.vtm20 .r-ls-hit .r-cl-medal { margin-top: 1px; }
+.vtm20 .r-ls-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.vtm20 .r-ls-name { font-family: var(--r-display); font-size: 15.5px; line-height: 1.2; color: var(--r-ink); }
+.vtm20 .r-ls-name em { font-size: 12px; font-style: italic; color: var(--r-muted); }
+.vtm20 .r-ls-group { margin-left: 8px; font-family: var(--r-caps); font-size: 10.5px; font-style: normal; letter-spacing: 1px; text-transform: uppercase; color: var(--r-muted); }
+.vtm20 .r-ls-snip { font-size: 13px; line-height: 1.45; color: var(--r-ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vtm20 .r-ls-snip mark { padding: 0 1px; background: color-mix(in srgb, var(--r-accent) 35%, transparent); color: var(--r-ink); }
+.vtm20 .r-ls-flash { animation: r-ls-flash 1.6s ease-out; }
+@keyframes r-ls-flash { 0%, 30% { background: color-mix(in srgb, var(--r-accent) 28%, transparent); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .vtm20 .r-ls-flash { animation: none; outline: 1px solid var(--r-accent); } }
+
+/* правила в справочниках (гули и ревенанты, дампиры): заголовки разделов и таблицы в цветах окна, а не светлые таблицы Foundry */
+.vtm20.r-atlas .r-at-text h2, .vtm20.r-atlas .r-at-text h3 { display: flex; align-items: baseline; gap: 8px; margin: 16px 0 8px; padding: 0; border: 0;
+  font-family: var(--r-caps); font-weight: 400; font-size: 12.5px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--r-muted); }
+.vtm20.r-atlas .r-at-text h2::after, .vtm20.r-atlas .r-at-text h3::after { content: ""; flex: 1; height: 1px; background: var(--r-line); }
+.vtm20.r-atlas .r-at-text > :first-child { margin-top: 0; }
+.vtm20.r-atlas .r-at-text h4 { margin: 12px 0 4px; font-family: var(--r-display); font-weight: 400; font-size: 15px; color: var(--r-ink); }
+.vtm20.r-atlas .r-at-text table { width: 100%; margin: 4px 0 14px; border-collapse: collapse; border: 1px solid var(--r-line); background: rgba(0, 0, 0, .14); font-size: 13.5px; }
+.vtm20.r-atlas .r-at-text thead { background: rgba(0, 0, 0, .22); }
+.vtm20.r-atlas .r-at-text th { padding: 7px 10px; border: 0; border-bottom: 1px solid var(--r-line-2); text-align: left;
+  font-family: var(--r-caps); font-weight: 400; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--r-muted); }
+.vtm20.r-atlas .r-at-text th strong { font-weight: 400; }
+.vtm20.r-atlas .r-at-text td { padding: 7px 10px; border: 0; border-top: 1px solid var(--r-line); vertical-align: top; line-height: 1.45; color: var(--r-ink-2); background: transparent; }
+.vtm20.r-atlas .r-at-text tbody tr:nth-child(even) td { background: rgba(255, 255, 255, .025); }
+.vtm20.r-atlas .r-at-text td:first-child { color: var(--r-ink); font-family: var(--r-display); }
+.vtm20.r-atlas .r-at-text li + li { margin-top: 3px; }
+.vtm20.r-atlas .r-at-src, .vtm20.r-atlas p.r-src { margin: 0 0 12px; padding: 0 0 10px; border-bottom: 1px solid var(--r-line); font-size: 12.5px; font-style: italic; color: var(--r-muted); }
+.vtm20.r-atlas .r-at-text .r-at-src strong { font-style: normal; color: var(--r-ink-2); }
+
+/* мастер создания: заголовок раздела после плиток или полей — с отступом, а не вплотную («Сущность», «Фокус», «Секта») */
+.vtm20.r-creator * + .r-h3 { margin-top: 14px; }
+
+/* генератор НПС в узком окне (планшет, ~700–900 px): колонки уже; совсем узко — досье под параметрами на всю ширину */
+.vtm20.r-npc-gen .window-content { container: rng / inline-size; }
+@container rng (max-width: 980px) {
+  .vtm20 .r-ng2 { grid-template-columns: 150px minmax(0, 1fr) minmax(260px, 320px); }
+}
+@container rng (max-width: 760px) {
+  .vtm20 .r-ng2 { grid-template-columns: 140px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .vtm20 .r-ng2 > .r-ng-dossier { grid-column: 1 / -1; min-height: 0; border-left: 0; border-top: 1px solid #222226; }
+}
+
+/* Справочники: подзаголовки внутри раскрытого достоинства («Описание», «Система», «В Тёмные века») — подписью, а не заголовком страницы */
+.vtm20 .r-cl-trait-body h4.r-sec { margin: 10px 0 4px; padding: 0; border: 0; font-family: var(--r-caps); font-size: 11px; font-weight: 400; letter-spacing: .6px; text-transform: uppercase; color: var(--r-muted); }
+.vtm20 .r-cl-trait-body h4.r-sec:first-child { margin-top: 2px; }
+.vtm20 .r-cl-trait-body h4.r-cl-era { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--r-line); color: var(--r-accent, #c4474c); }
+
+/* Клановые достоинства и недостатки — свёрнутым разделом: видно заголовок с числом, по щелчку — список */
+.vtm20 .r-cl-fold > summary { list-style: none; cursor: pointer; }
+.vtm20 .r-cl-fold > summary::-webkit-details-marker { display: none; }
+.vtm20 .r-cl-fold > summary h3 { margin: 0; }
+.vtm20 .r-cl-fold > summary h3::before { content: "▸"; margin-right: -2px; letter-spacing: 0; transition: transform .15s; }
+.vtm20 .r-cl-fold[open] > summary h3::before { transform: rotate(90deg); }
+.vtm20 .r-cl-fold[open] > summary { margin-bottom: 7px; }
+.vtm20 .r-cl-fold > summary:hover h3 { color: var(--r-ink); }
+.vtm20 .r-cl-fold > summary:focus-visible { outline: 1px solid var(--r-accent); outline-offset: 2px; }
+
+/* Термины с подсказкой в карточках справочников (module/ui/glossary.mjs) */
+.vtm20 .r-cl-card .r-term { text-decoration: underline dotted color-mix(in srgb, var(--r-muted) 70%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: help; }
+.vtm20 .r-cl-card .r-term:hover { color: var(--r-ink); text-decoration-color: var(--r-accent, #c4474c); }
+
+/* Справочники: кнопки в шапке карточки (назад, в книге правил, в чат) и плашки-ссылки */
+.vtm20 .r-cl-tools { position: absolute; top: 0; right: 0; display: flex; gap: 4px; }
+.vtm20 .r-cl-tool { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; border: 1px solid var(--r-line); background: transparent; color: var(--r-muted); cursor: pointer; font-size: 12px; line-height: 1; }
+.vtm20 .r-cl-tool:hover { color: var(--r-ink); border-color: var(--r-line-2); }
+.vtm20 .r-cl-tool:focus-visible { outline: 1px solid var(--r-accent, #c4474c); outline-offset: 1px; }
+.vtm20 a.r-cl-disc.is-link { cursor: pointer; text-decoration: none; }
+.vtm20 a.r-cl-disc.is-link:hover { border-color: var(--r-accent, #c4474c); color: var(--r-ink); }
+/* Ссылки на карточки в книгах правил */
+.r-journal .journal-page-content a.r-atlas-link { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--rj-accent, #8b2a1e) 55%, transparent); text-underline-offset: 3px; cursor: pointer; }
+.r-journal .journal-page-content a.r-atlas-link:hover { color: var(--rj-accent, #8b2a1e); }
+/* Карточка справочника в чате */
+.r-atlas-chat h3 { margin: 0 0 4px; font-size: 16px; }
+.r-atlas-chat-kicker { font-size: 11px; letter-spacing: .6px; text-transform: uppercase; opacity: .7; }
+.r-atlas-chat dl { margin: 6px 0 0; }
+
+/* Справочник линеек: паспорт под названием и две колонки на широком окне (templates/apps/atlas.hbs) */
+.vtm20.r-clans .r-cl-passport { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; font-size: 13px; color: var(--r-ink-2); }
+.vtm20.r-clans .r-cl-passport b { font-family: var(--r-caps); font-weight: 400; font-size: 10.5px; letter-spacing: .6px; text-transform: uppercase; color: var(--r-muted); margin-right: 3px; }
+.vtm20.r-clans .r-cl-card { container-type: inline-size; }
+/* узко: обёртки не мешают — прежний порядок: текст, плашки и факты, строки */
+.vtm20.r-clans .r-cl-body, .vtm20.r-clans .r-cl-main, .vtm20.r-clans .r-cl-aside, .vtm20.r-clans .r-cl-rows { display: contents; }
+@container (min-width: 720px) {
+  .vtm20.r-clans .r-cl-body { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px 22px; align-items: start; }
+  .vtm20.r-clans .r-cl-main { display: flex; flex-direction: column; gap: 16px; grid-column: 1; grid-row: 1; min-width: 0; }
+  .vtm20.r-clans .r-cl-aside { display: flex; flex-direction: column; gap: 16px; grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 0; }
+  .vtm20.r-clans .r-cl-rows { display: flex; flex-direction: column; gap: 16px; grid-column: 1; grid-row: 2; min-width: 0; }
+  .vtm20.r-clans .r-cl-body:not(:has(.r-cl-aside)) { grid-template-columns: minmax(0, 1fr); }
+  .vtm20.r-clans .r-cl-body:not(:has(.r-cl-aside)) .r-cl-main, .vtm20.r-clans .r-cl-body:not(:has(.r-cl-aside)) .r-cl-rows { max-width: 72ch; }
+  .vtm20.r-clans .r-cl-aside .r-at-facts { grid-template-columns: 1fr; }
+  .vtm20.r-clans .r-cl-aside .r-at-facts dd { margin: 0 0 8px; }
+  .vtm20.r-clans .r-cl-main .r-cl-sec, .vtm20.r-clans .r-cl-rows .r-cl-sec { max-width: 72ch; }
+}
+.vtm20.r-clans a.r-cl-plink { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--r-accent, #c4474c) 60%, transparent); text-underline-offset: 3px; cursor: pointer; }
+.vtm20.r-clans a.r-cl-plink:hover { color: var(--r-ink); text-decoration-color: var(--r-accent, #c4474c); }
+/* книги правил в «Справочниках»: заголовок книги со значком, страницы — значок листа */
+.vtm20 .r-ls-book.is-rules h3 i { margin-right: 4px; font-size: .85em; color: var(--r-accent); }
+.vtm20 .r-ls-count { display: flex; gap: 8px; }
+.vtm20 .r-ls-jump { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--r-line); font-family: var(--r-caps); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--r-ink-2); cursor: pointer; }
+.vtm20 .r-ls-jump b { font-family: var(--r-body, inherit); font-size: 12px; letter-spacing: 0; color: var(--r-accent); }
+.vtm20 a.r-ls-jump:hover, .vtm20 a.r-ls-jump:focus-visible { border-color: color-mix(in srgb, var(--r-accent) 60%, transparent); color: var(--r-ink); }
+.vtm20 .r-ls-jump.is-off { opacity: .45; cursor: default; }
+/* правая колонка длиннее экрана (Знания Домов) — не липнет, листается вместе с карточкой; английское имя Знания — второй строкой */
+@container (min-width: 720px) {
+  .vtm20.r-clans .r-cl-aside.is-static { position: static; }
+  .vtm20.r-clans .r-cl-aside .r-cl-trait summary em { display: block; margin-top: 1px; }
+  .vtm20.r-clans:not(.r-atlas) .r-cl-aside .r-cl-discs { flex-direction: column; align-items: stretch; }
+}

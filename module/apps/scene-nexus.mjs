@@ -17,7 +17,7 @@ import {
   addSceneToGroup, removeSceneFromGroup,
   createSubgroup, renameSubgroup, deleteSubgroup, assignSceneToSub, unassignScene
 } from "../constants/scene-nexus.mjs";
-import { SYSTEM_PATH } from "../config.mjs";
+import { SYSTEM_ID, SYSTEM_PATH } from "../config.mjs";
 import { sceneHasSpot, showSceneOnMap } from "../ui/citymap.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -48,7 +48,13 @@ export async function execSceneTeleport(data, requester) {
     if (!from || !to || from.id === to.id) return;
 
     const nx = sceneNexus(to);
-    if (!requester.isGM && !nx.open) {
+    // Парный переход Умбры (Материальный мир ↔ Пенумбра) разрешён и на закрытую в Нексусе сцену,
+    // но только если сцены действительно связаны флагом umbraScene (защита от обхода закрытых сцен игроком).
+    const pairedUmbra = !!data.bypassOpen && (
+      from.getFlag(SYSTEM_ID, "umbraScene") === to.id
+      || to.getFlag(SYSTEM_ID, "umbraScene") === from.id
+    );
+    if (!requester.isGM && !nx.open && !pairedUmbra) {
       notifyRequester(requester, "warn", game.i18n.format("VTM20.Nexus.Closed", { name: to.name }));
       return;
     }
@@ -57,6 +63,8 @@ export async function execSceneTeleport(data, requester) {
     const base = (nx.entry && Number.isFinite(nx.entry.x))
       ? { x: nx.entry.x, y: nx.entry.y }
       : { x: Math.round((Number(to.width) || grid * 20) / 2), y: Math.round((Number(to.height) || grid * 20) / 2) };
+    const maxX = Math.max(0, (Number(to.width) || 0) - grid);
+    const maxY = Math.max(0, (Number(to.height) || 0) - grid);
 
     const news = [], dels = [];
     let i = 0, missing = 0;
@@ -65,8 +73,14 @@ export async function execSceneTeleport(data, requester) {
       if (!tok) { missing++; continue; }
       const obj = tok.toObject();
       delete obj._id;
-      obj.x = base.x + (i % 4) * grid;               // котерию ставим сеткой 4×N
-      obj.y = base.y + Math.floor(i / 4) * grid;
+      if (data.preserveCoords && Number.isFinite(tok.x) && Number.isFinite(tok.y)) {
+        obj.x = maxX > 0 ? Math.clamp(tok.x, 0, maxX) : tok.x;
+        obj.y = maxY > 0 ? Math.clamp(tok.y, 0, maxY) : tok.y;
+      } else {
+        obj.x = base.x + (i % 4) * grid;               // котерию ставим сеткой 4×N
+        obj.y = base.y + Math.floor(i / 4) * grid;
+      }
+      if (typeof data.alpha === "number") obj.alpha = data.alpha;
       news.push(obj); dels.push(tid); i++;
     }
     if (!news.length) {

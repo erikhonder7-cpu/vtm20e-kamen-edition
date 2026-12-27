@@ -1,8 +1,10 @@
 // module/apps/umbra.mjs
 // Умбра (W20 Umbra: The Velvet Shadow; W20, гл. 7): где персонаж — в мире, в Пенумбре или в Царстве (флаг актёра «umbra»);
+// парная сцена Пенумбры (флаг сцены «umbraScene»: перенос токена между материальным миром и Пенумброй по тем же координатам);
 // каталог мест с описаниями, лунные тропы по фазе Луны хроники, бросок поиска пути (Интеллект + Загадки, сл. 7).
 
 import { SYSTEM_ID } from "../config.mjs";
+import { NEXUS_SCOPE } from "../constants/scene-nexus.mjs";
 import { Codex } from "../data/codex.mjs";
 import { RollDialog } from "../dice/dialog.mjs";
 import { wwGlyph, wwHead } from "./werewolf/shared.mjs";
@@ -24,14 +26,72 @@ function realmGlyph(r) {
 const MOON_AUSPICE = { new: "ragabash", crescent: "theurge", half: "philodox", gibbous: "galliard", full: "ahroun" };
 const MOON = { new: "new", waxingCrescent: "crescent", waningCrescent: "crescent", firstQuarter: "half", lastQuarter: "half", waxingGibbous: "gibbous", waningGibbous: "gibbous", full: "full" };
 
+/** Парная сцена Пенумбры для материальной сцены (флаг flags[SYSTEM_ID].umbraScene). */
+export function pairedPenumbraOf(scene, scenes = globalThis.game?.scenes) {
+  const id = scene?.getFlag?.(SYSTEM_ID, "umbraScene");
+  if (!id || id === scene.id) return null;
+  return scenes?.get?.(id) ?? null;
+}
+
+/** Обратный поиск: если текущая сцена — чья-то Пенумбра, вернуть связанную материальную сцену. */
+export function pairedMaterialOf(scene, scenes = globalThis.game?.scenes) {
+  if (!scene?.id || !scenes) return null;
+  for (const s of scenes) {
+    if (s.id !== scene.id && s.getFlag?.(SYSTEM_ID, "umbraScene") === scene.id) return s;
+  }
+  return null;
+}
+
+/** Назначить или снять парную сцену Пенумбры для материальной сцены (только рассказчик). */
+export async function setPairedPenumbra(materialScene, penumbraSceneId) {
+  if (!materialScene || !game.user?.isGM) return null;
+  const clean = penumbraSceneId && penumbraSceneId !== materialScene.id ? String(penumbraSceneId) : "";
+  if (clean) return materialScene.setFlag(SYSTEM_ID, "umbraScene", clean);
+  return materialScene.unsetFlag(SYSTEM_ID, "umbraScene");
+}
+
+/** Куда переносить токен при смене состояния Умбры на заданной сцене: { to, dir } или null (тогда — полупрозрачность). */
+export function umbraTransferTarget(scene, realmKey, scenes = globalThis.game?.scenes) {
+  if (!scene) return null;
+  if (realmKey) {
+    const pen = pairedPenumbraOf(scene, scenes);
+    return pen ? { to: pen, dir: "penumbra" } : null;
+  }
+  const mat = pairedMaterialOf(scene, scenes);
+  return mat ? { to: mat, dir: "material" } : null;
+}
+
 /** Где персонаж в Умбре: null — в материальном мире. */
 export function umbraOf(actor) {
   const k = actor?.getFlag(SYSTEM_ID, "umbra");
   return k ? U().realms.find(r => r.key === k) ?? { key: k, name: k } : null;
 }
+
 export async function setUmbra(actor, key) {
   await (key ? actor.setFlag(SYSTEM_ID, "umbra", key) : actor.unsetFlag(SYSTEM_ID, "umbra"));
-  // жетоны на сцене: в Умбре — полупрозрачные, в мире — как были
+  const scene = globalThis.canvas?.scene ?? null;
+  const transfer = umbraTransferTarget(scene, key);
+  const ownedTokens = (scene?.tokens ?? []).filter(tk => tk.actorId === actor.id && tk.isOwner);
+  if (transfer && ownedTokens.length) {
+    const payload = {
+      fromSceneId: scene.id,
+      toSceneId: transfer.to.id,
+      tokenIds: ownedTokens.map(tk => tk.id),
+      preserveCoords: true,
+      alpha: 1,
+      bypassOpen: true
+    };
+    if (game.user.isGM) {
+      const { execSceneTeleport } = await import("./scene-nexus.mjs");
+      await execSceneTeleport(payload, game.user);
+      return;
+    }
+    if (game.users.activeGM) {
+      await game.user.setFlag(NEXUS_SCOPE, "nexusReq", { ...payload, ts: Date.now() });
+      return;
+    }
+  }
+  // Без парной сцены (или без активного ГМа для игрока): классическая полупрозрачность жетона на сцене
   for (const tk of actor.getActiveTokens(false, true)) if (tk.isOwner) await tk.update({ alpha: key ? 0.45 : 1 });
 }
 
@@ -51,6 +111,13 @@ class UmbraWindow extends ApplicationV2 {
     super._onFirstRender(c, o);
     this.element.addEventListener("input", ev => { if (!ev.target.matches(".r-um-search")) return; this.q = ev.target.value.trim().toLowerCase();
       for (const a of this.element.querySelectorAll(".r-um-list a[data-key]")) a.hidden = !!this.q && !a.dataset.s.includes(this.q); });
+    this.element.addEventListener("change", async ev => {
+      if (!ev.target.matches(".r-um-pair-sel")) return;
+      const sc = globalThis.canvas?.scene;
+      if (!sc || !game.user?.isGM) return;
+      await setPairedPenumbra(sc, ev.target.value);
+      this.render();
+    });
   }
   async #html() {
     const { moonPhase } = await import("./calendar.mjs");
@@ -65,8 +132,27 @@ class UmbraWindow extends ApplicationV2 {
         ${node(wwGlyph("glyph-umbra"), t("Group.penumbra"), here?.key === "penumbra", here ? "is-past" : "")}
         ${node(wwGlyph(deep ? realmGlyph(here) : "glyph-middleUmbra"), deep ? esc(here.name) : t("Realms"), deep, deep ? "" : "is-far")}
       </div>`;
+    // Парная сцена Пенумбры для текущей открытой сцены
+    const curScene = globalThis.canvas?.scene ?? null;
+    const penScene = pairedPenumbraOf(curScene);
+    const matScene = pairedMaterialOf(curScene);
+    let pairBlock = "";
+    if (curScene) {
+      if (matScene) {
+        pairBlock = `<div class="r-um-pair"><i class="fa-solid fa-link"></i><span>${t("PairedOf", { name: esc(matScene.name) })}</span></div>`;
+      } else if (game.user?.isGM) {
+        const opts = [...(game.scenes ?? [])]
+          .filter(s => s.id !== curScene.id)
+          .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang || "ru"))
+          .map(s => `<option value="${s.id}"${s.id === penScene?.id ? " selected" : ""}>${esc(s.name)}</option>`).join("");
+        pairBlock = `<label class="r-um-pair" data-tooltip="${esc(t("PairedHint"))}"><i class="fa-solid fa-link"></i><span>${t("PairedScene")}</span><select class="r-um-pair-sel"><option value="">${esc(t("PairedNone"))}</option>${opts}</select></label>`;
+      } else if (penScene) {
+        pairBlock = `<div class="r-um-pair"><i class="fa-solid fa-link"></i><span>${t("PairedActive", { name: esc(penScene.name) })}</span></div>`;
+      }
+    }
     const where = `<section class="r-um-where">
         <div class="r-um-loc"><small>${t("WhereNow")}</small>${here ? "" : `<b>${esc(t("InWorld"))}</b>`}${track}
+          ${pairBlock}
           <div class="r-um-loc-act">${here
             ? `<a class="r-btn" data-action="home"><i class="fa-solid fa-door-open"></i> ${t("Return")}</a>`
             : `<a class="r-btn is-primary" data-action="step" data-tooltip="${esc(game.i18n.localize("VTM20.Werewolf.StepHint"))}"><i class="fa-solid fa-moon"></i> ${game.i18n.localize("VTM20.Werewolf.StepSideways")}</a>`}</div></div>

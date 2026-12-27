@@ -8,7 +8,6 @@
 
 import { SYSTEM_ID } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
-import { LibraryItems } from "./library.mjs";
 import { getClock, longDate, ymd } from "./calendar.mjs";
 import { nameKey } from "../data/lineage.mjs";
 
@@ -85,6 +84,7 @@ export async function embrace(actor) {
   await actor.update({ type: "vampire", system: sys }, { recursive: false });
   await actor.update(look);
   // Дисциплины клана — с 0 точек (что уже было у гуля, остаётся как есть)
+  const { LibraryItems } = await import("./library.mjs");
   const owned = new Set(actor.items.filter(i => i.type === "discipline").map(i => i.system.key));
   const add = (actor.clanDisciplines ?? []).filter(k => !owned.has(k) && Codex.discipline(k)).map(k => LibraryItems.discipline(k, 0));
   if (add.length) await actor.createEmbeddedDocuments("Item", add);

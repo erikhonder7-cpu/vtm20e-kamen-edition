@@ -16,6 +16,9 @@ import { WRAITH_ACTIONS, arcFold } from "./actor/wraith.mjs";
 import { CHANGELING_ACTIONS } from "./actor/changeling.mjs";
 import { THAUM_ACTIONS } from "./actor/thaum.mjs";
 import { SABBAT_ACTIONS } from "./actor/sabbat.mjs";
+import { LINEAGE_ACTIONS } from "./actor/lineage.mjs";
+import { powerByRef, rollRitual, rollFromSpec, rollLorePower, rollPowerRef } from "./actor/power-rolls.mjs";
+export { powerByRef, rollRitual, rollPowerRef };
 import { artifactsView } from "../apps/thaum-workshop.mjs";
 import { changelingInfo, artsView, CHANGELING_SIGIL, kithGlyph, clGlyph } from "../apps/changeling.mjs";
 import { lykeianInfo } from "../apps/lykeian.mjs";
@@ -37,7 +40,6 @@ import { HUNTER_ACTIONS } from "./actor/hunter.mjs";
 import { INQUISITOR_ACTIONS } from "./actor/inquisitor.mjs";
 import { isInquisitor, inquisitorInfo, blessingsView } from "../apps/inquisitor.mjs";
 import { DEMON_ACTIONS } from "./actor/demon.mjs";
-import { allowAnyway } from "../apps/rule-gate.mjs";
 import { sheetStrategy, openStrategy } from "../ui/strategy.mjs";
 import { VTM20, SYSTEM_PATH, SYSTEM_ID } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
@@ -47,20 +49,13 @@ import { choosePower } from "../apps/power-choice.mjs";
 import { RollDialog } from "../dice/dialog.mjs";
 import { rollVirtueCheck } from "../dice/virtue-checks.mjs";
 import { golcondaView, seekTeaching, suspire } from "../apps/golconda.mjs";
-import { openDamageDialog } from "../apps/damage.mjs";
 
 import { openHunt } from "../apps/night.mjs";
-import { openDowntime } from "../apps/downtime.mjs";
 import { openXp } from "../apps/xp.mjs";
-import { targetPowerOf, rollTargetPower, subsumeBlocks } from "../apps/target-powers.mjs";
 import { openAttack } from "../combat/combat.mjs";
-import { openHazard } from "../apps/hazard.mjs";
 import { openDiablerie } from "../apps/diablerie.mjs";
-import { openClans } from "../apps/clans.mjs";
 import { addBoon, toggleBoon, removeBoon, openBoons } from "../apps/boons.mjs";
 import { clockBarData } from "../apps/calendar.mjs";
-import { openLibrary, LibraryItems } from "../apps/library.mjs";
-import { createLore, PICKS } from "../apps/library-picks.mjs";
 import { openMoney } from "../data/money.mjs";
 import { toggleRitualReading, cancelRitual } from "../apps/timers.mjs";
 import { enterTorpor, wakeFromTorpor, undoDeath } from "../apps/torpor.mjs";
@@ -73,7 +68,6 @@ import { hunterInfo, edgesView, callView, isLost } from "../apps/hunter.mjs";
 import { removeBloodright, rollBloodright, toggleRitual as toggleDririRitual, rollRitual as rollDririRitual } from "../apps/dhampir.mjs";
 
 import { togglePowerEffect } from "../apps/power-effects.mjs";
-import { usePower } from "../apps/use-power.mjs";
 import { isTechnocrat } from "../ui/themes.mjs";
 import { sorcererInfo, consorInfo, numenAbility as sorcAbility } from "../apps/sorcerer.mjs";
 import { witchInfo, witchField, WITCH_ACTIONS } from "../apps/witch.mjs";
@@ -81,7 +75,6 @@ import { fealtyInfo, fealtyField, FEALTY_ACTIONS } from "../apps/fealty.mjs";
 import { useRelic } from "../apps/holy.mjs";
 import { mageInfo, mageSigil, spheresView, addTool } from "../apps/mage.mjs";
 import { stateView, mindView } from "../apps/mage-state.mjs";
-import { POWER_EFFECTS, fxKey } from "../data/effects.mjs";
 import { rollPackVinculi, openVaulderie, loyaltyConflict } from "../apps/vaulderie.mjs";
 import { openCoterie } from "../apps/coterie.mjs";
 import { itemCardHTML } from "../chat/item-card.mjs";
@@ -89,7 +82,6 @@ import { themeClass } from "../ui/themes.mjs";
 
 import { ghoulify } from "../apps/embrace-ghoul.mjs";
 import { embrace } from "../apps/embrace.mjs";
-import { gainTorment } from "../apps/torment.mjs";
 import { TextEditor, t, ROMAN, dots, prepareHeader, prepareTraits, prepareRegistry, prepareDisciplines, prepareLores, prepareAdvantages, prepareLineage, prepareEffects, prepareGear } from "./actor-context.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -109,7 +101,7 @@ export class VtMActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     window: { resizable: true, contentClasses: ["r-sheet-content"] },
     form: { submitOnChange: true, closeOnSubmit: false },
     actions: {
-      ...MAGE_ACTIONS, ...WITCH_ACTIONS, ...FEALTY_ACTIONS, async openMartial() { const { openMartial } = await import("../apps/martial.mjs"); openMartial(this.actor); }, holyRelic(event, target) { const it = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId); return it && useRelic(this.actor, it); }, ...WEREWOLF_ACTIONS, ...HUNTER_ACTIONS, ...INQUISITOR_ACTIONS, ...DEMON_ACTIONS, ...WRAITH_ACTIONS, ...CHANGELING_ACTIONS, ...THAUM_ACTIONS, ...SABBAT_ACTIONS,
+      ...MAGE_ACTIONS, ...WITCH_ACTIONS, ...FEALTY_ACTIONS, async openMartial() { const { openMartial } = await import("../apps/martial.mjs"); openMartial(this.actor); }, holyRelic(event, target) { const it = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId); return it && useRelic(this.actor, it); }, ...WEREWOLF_ACTIONS, ...HUNTER_ACTIONS, ...INQUISITOR_ACTIONS, ...DEMON_ACTIONS, ...WRAITH_ACTIONS, ...CHANGELING_ACTIONS, ...THAUM_ACTIONS, ...SABBAT_ACTIONS, ...LINEAGE_ACTIONS,
       setDots: { handler: VtMActorSheet.#onSetDots, buttons: [0, 2] },
       choosePower: VtMActorSheet.#onChoosePower,
       setHealth: { handler: VtMActorSheet.#onSetHealth, buttons: [0, 2] },
@@ -195,15 +187,10 @@ openUuid: VtMActorSheet.#onOpenUuid,
       bogMantle: VtMActorSheet.#onBogMantle, bogRegen: VtMActorSheet.#onBogRegen,
       ghToggle: VtMActorSheet.#onGhouled, ghVitae: VtMActorSheet.#onGhouled, ghHeal: VtMActorSheet.#onGhouled, ghFamilyDiscs: VtMActorSheet.#onGhouled, ghPride: VtMActorSheet.#onGhouled,
       lineAtlas: VtMActorSheet.#onLineAtlas,
-      linSire: VtMActorSheet.#onLinSire,
       mageFold: VtMActorSheet.#onMageFold,
-openStrategy: () => openStrategy(),
+      openStrategy: () => openStrategy(),
       drinkVitae: VtMActorSheet.#onDrinkVitae, setVitae: VtMActorSheet.#onSetVitae, bloodrightRemove: VtMActorSheet.#onBloodrightRemove,
-      bloodrightRoll: VtMActorSheet.#onBloodrightRoll, dririToggle: VtMActorSheet.#onDririToggle, dririRoll: VtMActorSheet.#onDririRoll,
-      linChild: VtMActorSheet.#onLinChild, linEdit: VtMActorSheet.#onLinEdit, linDel: VtMActorSheet.#onLinDel,
-      linSheet: VtMActorSheet.#onLinSheet,
-      linOpen: VtMActorSheet.#onLinOpen,
-      linWeb: VtMActorSheet.#onLinWeb
+      bloodrightRoll: VtMActorSheet.#onBloodrightRoll, dririToggle: VtMActorSheet.#onDririToggle, dririRoll: VtMActorSheet.#onDririRoll
     }
   };
 
@@ -588,6 +575,7 @@ openStrategy: () => openStrategy(),
     // Подвал: ночные часы обновляются раз в 20 секунд, без перерисовки листа
     if (this._footTick) clearInterval(this._footTick);
     this._footTick = setInterval(() => {
+      if (document.hidden) return;
       const foot = this.element?.querySelector("[data-r-foot]");
       if (!foot) return;
       const c = clockBarData();
@@ -853,9 +841,9 @@ openStrategy: () => openStrategy(),
     return openAttack(this.actor, { weapon: id ?? null });
   }
   static #onAttack() { return openAttack(this.actor); }
-  static #onHazard() { return openHazard(this.actor); }
+  static async #onHazard() { return (await import("../apps/hazard.mjs")).openHazard(this.actor); }
   static #onDiablerie() { return openDiablerie(this.actor); }
-  static #onClanAtlas() { return openClans(this.actor.system.clan); }
+  static async #onClanAtlas() { return (await import("../apps/clans.mjs")).openClans(this.actor.system.clan); }
   // должность при дворе в шапке — открыть двор этого поселения (apps/court.mjs)
   static async #onOpenCourtSeat(event, target) { return (await import("../apps/court.mjs")).openCourt(null, target.dataset.seat); }
   // Богатырь (хоумрул, apps/bogatyr.mjs): Плащ Старейшего и регенерация
@@ -886,7 +874,7 @@ openStrategy: () => openStrategy(),
     return this.actor.type === "mage" ? openAtlas("mage", s.mage?.faction) : openAtlas("werewolf", s.werewolf?.fera || s.werewolf?.tribe);
   }
 
-  static #onTakeDamage() { return openDamageDialog(this.actor); }
+  static async #onTakeDamage() { return (await import("../apps/damage.mjs")).openDamageDialog(this.actor); }
   static async #onOpenCreator() { const { openCreator } = await import("../apps/creator.mjs"); return openCreator(this.actor); }   // мастер — по первому открытию
 
   /** Заполнить лист вручную, без мастера. */
@@ -896,7 +884,7 @@ openStrategy: () => openStrategy(),
   }
   static #onHunt() { return openHunt(this.actor); }
   /** Ночь простоя: факты биографии между сессиями — module/apps/downtime.mjs. */
-  static #onDowntime() { return openDowntime(this.actor); }
+  static async #onDowntime() { return (await import("../apps/downtime.mjs")).openDowntime(this.actor); }
 
   /* ── Действия: кровь и воля ─────────────────────────────────────────── */
 
@@ -943,16 +931,17 @@ openStrategy: () => openStrategy(),
   }
 
   /** Смена Пути на листе — библиотека Путей (этика, Столп, иерархия грехов). */
-  static #onPickPath() { return openLibrary({ actor: this.actor, kind: "moralPath" }); }
+  static async #onPickPath() { return (await import("../apps/library.mjs")).openLibrary({ actor: this.actor, kind: "moralPath" }); }
   /** Натура и Маска — из библиотеки архетипов (щелчок внутри подписи поля — без фокуса на поле и выпадающего списка). */
-  static #onArchLib(event) { event.preventDefault(); event.stopPropagation(); return openLibrary({ actor: this.actor, kind: "archetype" }); }
+  static async #onArchLib(event) { event.preventDefault(); event.stopPropagation(); return (await import("../apps/library.mjs")).openLibrary({ actor: this.actor, kind: "archetype" }); }
 
-  static #onLibrary(event, target) {
-    return openLibrary({ actor: this.actor, kind: target.dataset.kind, discipline: target.dataset.discipline });
+  static async #onLibrary(event, target) {
+    return (await import("../apps/library.mjs")).openLibrary({ actor: this.actor, kind: target.dataset.kind, discipline: target.dataset.discipline });
   }
 
   async #createDiscipline(key, value = 1) {
     if (!Codex.discipline(key)) return;
+    const { LibraryItems } = await import("../apps/library.mjs");
     const [item] = await this.actor.createEmbeddedDocuments("Item", [LibraryItems.discipline(key, value)]);
     this._open.add(item.id);
     return item;
@@ -1038,8 +1027,9 @@ openStrategy: () => openStrategy(),
   /** Открыть лист по uuid (хозяин слуги и т. п.). */
   static async #onOpenUuid(event, target) { (await fromUuid(target.dataset.uuid))?.sheet?.render(true); }
 
-  static #onAddHouseLores() {
+  static async #onAddHouseLores() {
     const a = this.actor, have = new Set(a.items.filter(i => i.type === "lore").map(i => i.system.key));
+    const { createLore } = await import("../apps/library-picks.mjs");
     return createLore(a, (Codex.house(a.system.house)?.lores ?? []).filter(k => !have.has(k)));
   }
 
@@ -1220,94 +1210,6 @@ openStrategy: () => openStrategy(),
     foldVitals(this.element.querySelector(".r-vitals-wrap"), this._vitalsClosed);
     target.dataset.tooltip = t(this._vitalsClosed ? "Sheet.VitalsOpen" : "Sheet.VitalsClose");
   }
-  /* ── Родословная (план 6) ───────────────────────────────────────────── */
-
-  /** «Вписать»: имя сира тому, у кого его ещё нет (самое старшее звено линии). */
-  /** Предок или потомок без листа: имя, клан, поколение (0 — по линии), когда обращён. */
-  static async #linDialog(title, v = {}) {
-    const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
-    return foundry.applications.api.DialogV2.prompt({
-      window: { title, icon: "fa-solid fa-sitemap" }, classes: ["vtm20", "r-dialog"], position: { width: 420 },
-      content: `<div class="r-fields is-two">
-        <label class="r-f is-span2"><span>${t("Lineage.Name")}</span><input type="text" name="name" value="${esc(v.name)}" autofocus></label>
-        <label class="r-f"><span>${t("Lineage.Clan")}</span><input type="text" name="clan" value="${esc(v.clan)}" placeholder="${esc(t("Lineage.ClanPh"))}"></label>
-        <label class="r-f"><span>${t("Lineage.Gen")}</span><input type="number" name="gen" value="${v.gen || ""}" min="1" max="15" placeholder="${esc(t("Lineage.GenPh"))}"></label>
-        <label class="r-f is-span2"><span>${t("Lineage.Embrace")}</span><input type="text" name="embraced" value="${esc(v.embraced)}" placeholder="${esc(t("Lineage.EmbracedHint"))}"></label></div>`,
-      ok: { label: t("Lineage.Write"), callback: (e, b) => { const f = b.form.elements;
-        return { name: f.name.value.trim(), clan: f.clan.value.trim(), gen: Math.clamp(Number(f.gen.value) || 0, 0, 15), embraced: f.embraced.value.trim() }; } },
-      rejectClose: false
-    });
-  }
-
-  /** Вписанный список родословной у персонажа holder: ancestors или childer. */
-  static #linList(holder, list) { return foundry.utils.deepClone(holder.system.lineage?.[list] ?? []); }
-
-  /** «+ Вписать» над сиром без листа: ещё один предок в лист того, у кого этот сир. */
-  static async #linAncestor(holder) {
-    const v = await VtMActorSheet.#linDialog(t("Lineage.AncestorTitle"));
-    if (!v?.name) return;
-    const list = VtMActorSheet.#linList(holder, "ancestors");
-    list.push(v);
-    await holder.update({ "system.lineage.ancestors": list });
-  }
-
-  /** Потомок без листа — прямо в лист. */
-  static async #onLinChild() {
-    const v = await VtMActorSheet.#linDialog(t("Lineage.ChildTitle", { name: this.actor.name }));
-    if (!v?.name) return;
-    const list = VtMActorSheet.#linList(this.actor, "childer");
-    list.push(v);
-    await this.actor.update({ "system.lineage.childer": list });
-  }
-
-  static async #onLinEdit(event, target) {
-    const holder = game.actors.get(target.dataset.holder) ?? this.actor, key = target.dataset.list, i = Number(target.dataset.index);
-    if (!holder.isOwner) return ui.notifications.warn(t("Lineage.NoRights"));
-    const list = VtMActorSheet.#linList(holder, key);
-    if (!list[i]) return;
-    const v = await VtMActorSheet.#linDialog(t(key === "childer" ? "Lineage.ChildTitle" : "Lineage.AncestorTitle", { name: holder.name }), list[i]);
-    if (!v?.name) return;
-    list[i] = v;
-    await holder.update({ [`system.lineage.${key}`]: list });
-  }
-
-  static async #onLinDel(event, target) {
-    const holder = game.actors.get(target.dataset.holder) ?? this.actor, key = target.dataset.list, i = Number(target.dataset.index);
-    if (!holder.isOwner) return ui.notifications.warn(t("Lineage.NoRights"));
-    // предка убираем вместе со всеми, кто вписан выше него: линия не рвётся посередине
-    const list = VtMActorSheet.#linList(holder, key);
-    await holder.update({ [`system.lineage.${key}`]: key === "ancestors" ? list.slice(0, i) : list.filter((_, j) => j !== i) });
-  }
-
-  static async #onLinSire(event, target) {
-    const holder = game.actors.get(target.dataset.actorId) ?? this.actor;
-    if (!holder.isOwner) return ui.notifications.warn(t("Lineage.NoRights"));
-    if (target.dataset.mode === "ancestor") return VtMActorSheet.#linAncestor(holder);
-    const name = await foundry.applications.api.DialogV2.prompt({
-      window: { title: t("Lineage.SireOf", { name: holder.name }), icon: "fa-solid fa-sitemap" },
-      classes: ["vtm20", "r-dialog"],
-      content: `<div class="r-form"><label class="r-field"><span>${t("Lineage.SireName")}</span><input type="text" name="sire" autofocus></label></div>`,
-      ok: { label: t("Lineage.Write"), callback: (e, b) => b.form.elements.sire.value.trim() },
-      rejectClose: false
-    });
-    if (name) await holder.update({ "system.details.sire": name });
-  }
-
-  /** «+ Лист»: завести НПС-сира по имени из поля «Сир» — того же клана, на поколение старше. */
-  static async #onLinSheet(event, target) {
-    if (!game.user.isGM && !game.user.can("ACTOR_CREATE")) return ui.notifications.warn(t("Lineage.NoRights"));
-    const a = this.actor, gen = Number(target.dataset.gen) || Math.max(3, (a.system.generation ?? 13) - 1);
-    const npc = await Actor.create({ name: target.dataset.name, type: "vampire",
-      system: { clan: target.dataset.clan || a.system.clan, generation: Math.clamp(gen, 3, 15) } });
-    npc?.sheet.render(true);
-  }
-
-  static #onLinOpen(event, target) { game.actors.get(target.dataset.actorId)?.sheet.render(true); }
-
-  static async #onLinWeb() {
-    const m = await import("../apps/web.mjs").catch(() => null);
-    m?.openWeb?.(this.actor);
-  }
 
   /**
    * Запись из компендиев оборотня (flags.ww) — не отдельным предметом, а ключом в списки листа: Дары, ритуалы, фетиши,
@@ -1317,11 +1219,14 @@ openStrategy: () => openStrategy(),
   async _onDropItem(event, item) {
     // Силы призраков и подменышей (компендии wraith-powers, changeling-powers): flags.pick — вид библиотеки и запись
     const pick = item?.flags?.[SYSTEM_ID]?.pick;
-    if (pick && PICKS[pick.kind]) {
-      if (!this.actor.isOwner) return null;
-      const res = await PICKS[pick.kind].take(this.actor, pick.id);
-      if (res === null) return ui.notifications.warn(game.i18n.format("VTM20.Library.Pick.WrongSheet", { name: item.name }));
-      return ui.notifications.info(game.i18n.format("VTM20.Library.Added", { name: item.name }));
+    if (pick) {
+      const { PICKS } = await import("../apps/library-picks.mjs");
+      if (PICKS[pick.kind]) {
+        if (!this.actor.isOwner) return null;
+        const res = await PICKS[pick.kind].take(this.actor, pick.id);
+        if (res === null) return ui.notifications.warn(game.i18n.format("VTM20.Library.Pick.WrongSheet", { name: item.name }));
+        return ui.notifications.info(game.i18n.format("VTM20.Library.Added", { name: item.name }));
+      }
     }
     const ww = item?.flags?.[SYSTEM_ID]?.ww;
     if (!ww) return super._onDropItem(event, item);
@@ -1403,169 +1308,3 @@ Hooks.on("preCreateItem", (item, data, options, userId) => {
   if (userId === game.user.id) ui.notifications.warn(game.i18n.format("VTM20.Sheet.DuplicateItem", { name: same.name }));
   return false;
 });
-
-/** Сила справочника по ссылке «дисциплина|номер» или «дисциплина|path|путь|номер» (лист и HUD). */
-export function powerByRef(ref) {
-  const [k, a, b, c] = String(ref ?? "").split("|");
-  if (k.startsWith("lore:")) {
-    const d = Codex.lore(k.slice(5)), p = d?.powers?.[Number(a)];
-    return p ? { disc: k, d, p, pathName: "" } : null;
-  }
-  const d = Codex.discipline(k);
-  if (!d) return null;
-  if (a === "path") {
-    const pth = d.paths?.[Number(b)], p0 = pth?.powers?.[Number(c)];
-    const p = p0 && k === "koldunism" ? koldunPower(pth, p0) : p0;
-    return p ? { disc: k, d, p, pathName: pth.name ?? "" } : null;
-  }
-  const p = d.powers?.[Number(a)];
-  return p ? { disc: k, d, p, pathName: "" } : null;
-}
-
-/**
- * Колдовство Цимисхов (V20, Rites of the Blood, The Black Hand): бросок силы по правилу хроники.
- * Уклады (proc «way»): по умолчанию Rites of the Blood — Воля, сл. 3 + уровень; настройка «V20» — характеристика уклада + Оккультизм.
- * Путь Духа и Скорби (proc «rotb») — всегда Воля. Вне Восточной Европы (настройка) — +1 к сложности бросков по Rites of the Blood.
- * Крайны (proc «kraina») — свой бросок из справочника. Постоянная сила (passive) — без броска.
- */
-function koldunPower(path, p) {
-  // proc пути — редакция силы: по нему target-powers/core.mjs (powerKey) различает одноимённые силы
-  if (!p.roll) return { ...p, proc: path.proc };
-  const proc = path.proc, r = { ...p.roll };
-  const rotb = proc === "rotb" || (proc === "way" && game.settings.get(SYSTEM_ID, "koldunRoll") !== "v20");
-  if (proc === "way" && rotb) { r.trait1 = "willpower.permanent"; r.trait2 = ""; r.base = false; }
-  if (rotb && game.settings.get(SYSTEM_ID, "koldunOutside")) {
-    r.difficulty = Math.min(10, (r.difficulty || 6) + 1);
-    r.note = [r.note, game.i18n.localize("VTM20.Koldun.OutsideNote")].filter(Boolean).join(" · ");
-  }
-  if (rotb) r.note = [game.i18n.localize("VTM20.Koldun.RotbNote"), r.note].filter(Boolean).join(" · ");
-  return { ...p, roll: r, proc };
-}
-
-/** Бросок ритуала: с листа и из карточки «время вышло» (apps/timers.mjs). */
-export function rollRitual(actor, item) {
-  // Ритуал (V20, гл. 4): Интеллект + Оккультизм, сл. 3 + уровень (≤ 9); 5 минут × уровень; уровень Дисциплины не ниже уровня ритуала
-  const lvl = item.system.level, disc = item.system.discipline, have = actor.discipline(disc);
-  if (have < lvl) return ui.notifications.warn(t("Magic.RitualTooHigh", { name: item.name, d: Codex.disciplineLabel(disc), n: have, l: lvl }));
-  // своё в ритуале берём только заполненное: пустые поля схемы (сложность 0) правило не затирают
-  const own = item.system.roll ?? {};
-  const r = { ...own, trait1: own.trait1 || "attributes.intelligence", trait2: own.trait1 ? own.trait2 : "abilities.occult",
-    difficulty: own.difficulty || Math.min(9, 3 + lvl) };
-  if (disc === "koldunism") {
-    // редакция ритуала Колдовства: V20 (Rites of the Blood) — вне Восточной Европы +1; классика Тёмных веков — без специализации +1
-    const ed = (Codex.rituals?.koldunism?.rituals ?? []).find(x => x.name === item.name)?.edition ?? "";
-    if (/Rites of the Blood/.test(ed) && game.settings.get(SYSTEM_ID, "koldunOutside")) {
-      r.difficulty = Math.min(10, r.difficulty + 1); r.note = [r.note, game.i18n.localize("VTM20.Koldun.OutsideNote")].filter(Boolean).join(" · ");
-    }
-    if (/классика/.test(ed) && !/колдун|колдов|koldun/i.test(actor.system.abilities?.occult?.specialty ?? "")) {
-      r.difficulty = Math.min(10, r.difficulty + 1); r.note = [r.note, game.i18n.localize("VTM20.Koldun.NoSpecNote")].filter(Boolean).join(" · ");
-    }
-  }
-  // Мистика Бездны (V20 Dark Ages, гл. 9): без специализации Оккультизма «Мистика Бездны» сложность каждого ритуала +1
-  if (disc === "obtenebration" && VTM20.isDarkAges() && !/бездн|abyss/i.test(actor.system.abilities?.occult?.specialty ?? "")) {
-    r.difficulty = Math.min(10, r.difficulty + 1); r.note = [r.note, game.i18n.localize("VTM20.Magic.AbyssNoSpec")].filter(Boolean).join(" · ");
-  }
-  // Раманга (V20 Dark Ages Companion, «Апокрифы Раманга»): Безликий ревнив — ритуалы Бездны +1 к сложности
-  if (disc === "obtenebration" && actor.system.clan === "ramanga") {
-    r.difficulty = Math.min(10, r.difficulty + 1); r.note = [r.note, game.i18n.localize("VTM20.Magic.RamangaAbyss")].filter(Boolean).join(" · ");
-  }
-  const time = t("Magic.RitualTime", { n: 5 * lvl });
-  return rollFromSpec(actor, { ...r, note: [r.note, time].filter(Boolean).join(" · ") },
-    { title: item.name, subtitle: `${t("Sheet.Ritual")} · ${Codex.disciplineLabel(disc)} · ${ROMAN[lvl - 1]}`, effect: item.system.description,
-      kind: "ritual", magic: { disc, level: lvl, ritual: true } });
-}
-
-/** Бросок по записи силы или ритуала: пул из книги, сложность, цена кровью или волей. */
-function rollFromSpec(actor, r, { title, subtitle, effect, kind = "check", magic = null, power = null, torment = null, onRolled = null, more = null, contest = null, need = null }) {
-  return RollDialog.prompt(actor, {
-    title, subtitle, trait1: r.trait1 ?? "", trait2: r.trait2 ?? "",
-    difficulty: r.difficulty || VTM20.defaultDifficulty, bloodCost: r.blood ?? 0, willpowerCost: !!r.willpower,
-    diffNote: r.note ?? "", effect, kind, baseAttr: !!r.base,
-    ...(r.dice ? { pool: r.dice, lockTraits: true, breakdown: [{ label: t("Magic.FixedPool"), value: r.dice }] } : {}),
-    extra: { ...(magic ? { magic } : {}), ...(power ? { power } : {}), ...(torment != null ? { torment } : {}), ...(more ?? {}) },
-    ...(onRolled ? { onRolled } : {}), ...(contest ? { contest, need } : {})
-  });
-}
-
-/** Бросок силы Знания-предмета: как призыв из справочника — кость Муки, Тёмное Знание падшему стоит Муки. */
-function rollLorePower(actor, item) {
-  if (actor.system.hostless) return ui.notifications.warn(game.i18n.localize("VTM20.Host.NoLore"));
-  const d = Codex.lore(item.system.lore), lv = item.system.level;
-  return rollFromSpec(actor, item.system.roll ?? {}, { title: item.name, subtitle: `${d?.name ?? ""} · ${ROMAN[lv - 1] ?? lv}`, effect: item.system.description,
-    torment: d?.dark ? 10 : actor.system.torment?.permanent ?? 0, power: { disc: `lore:${item.system.lore}`, level: lv, name: item.name },
-    onRolled: async r => {
-      if (d?.dark && actor.type === "demon" && !actor.system.earthbound) await gainTorment(actor, 1, t("Demon.DarkReason"));
-      // воззвание «до конца эпизода» — напоминание на вкладке «Эффекты» (снимается вручную), с числом успехов
-      if ((r?.successes ?? 0) > 0 && /до конца эпизода/i.test(item.system.description ?? "")) {
-        const name = `${item.name} · ${game.i18n.localize("VTM20.Demon.UntilEpisode")}`;
-        await actor.createEmbeddedDocuments("ActiveEffect", [{ name, img: item.img, description: item.system.description ?? "",
-          flags: { [SYSTEM_ID]: { power: `lore:${item.system.lore}|${lv}`, mode: "toggle", ready: true, successes: r.successes } } }]);
-      }
-    } });
-}
-
-/** Бросок силы справочника по ссылке (лист и HUD). */
-export async function rollPowerRef(actor, ref) {
-  const x = powerByRef(ref);
-  if (!x) return;
-  const { disc, d, p, pathName } = x, magic = VTM20.pathDisciplines.includes(disc);
-  if (p.passive && !p.roll && !targetPowerOf(disc, p)) return ui.notifications.info(game.i18n.format("VTM20.Koldun.Passive", { name: p.name }));
-  // Крайны Тёмных веков: сила основной крайны колдуна — сложность −2 (Гений места основной быть не может)
-  if (disc === "koldunism" && p.roll) {
-    const pth = Codex.bloodPath(disc, pathName);
-    if (pth?.proc === "da-kraina" && !pth.noPrimary && actor.items.some(i => i.type === "thaumPath" && i.system.discipline === disc && i.system.primary && Codex.bloodPath(disc, i.name) === pth))
-      p.roll = { ...p.roll, difficulty: Math.max(2, (p.roll.difficulty || 6) - 2), note: [p.roll.note, game.i18n.localize("VTM20.Koldun.PrimaryNote")].filter(Boolean).join(" · ") };
-    // классические Тёмные века (High Clans): без специализации Оккультизма «Колдовство цимисхов» — сложность +1
-    if (pth?.proc === "dac" && !/колдун|колдов|koldun/i.test(actor.system.abilities?.occult?.specialty ?? ""))
-      p.roll = { ...p.roll, difficulty: Math.min(10, (p.roll.difficulty || 6) + 1), note: [p.roll.note, game.i18n.localize("VTM20.Koldun.NoSpecNote")].filter(Boolean).join(" · ") };
-    // Путь Скорби (Revised): сложность — постоянная Воля отмеченной цели
-    const tw = p.roll.targetWill ? [...(game.user.targets ?? [])][0]?.actor?.system?.willpower?.permanent : null;
-    if (tw) p.roll = { ...p.roll, difficulty: Math.clamp(tw, 2, 10) };
-  }
-  if (actor.system.fx?.earthMeld && !(await allowAnyway(actor, t("Fx.EarthNoAction")))) return;
-  if (subsumeBlocks(actor, disc) && !(await allowAnyway(actor, t("TP.SubsumeBlocked", { name: d.name })))) return;
-  // В Облике Зверя нельзя использовать названные в V20 дисциплины, требующие человеческой формы.
-  const animalFormBanned = new Set(["necromancy", "serpentis", "thaumaturgy", "vicissitude"]);
-  if (actor.system.fx?.beastForm && actor.system.fx.beastForm !== "cobra" && animalFormBanned.has(disc) && !(await allowAnyway(actor, t("Fx.BeastDisciplineBan", { name: d.name })))) return;
-  // Тёмные Знания (Earthbound): эффекта низкой Муки нет; падший платит 1 временной Мукой за каждое применение
-  if (disc.startsWith("lore:") && actor.system.hostless) return ui.notifications.warn(game.i18n.localize("VTM20.Host.NoLore"));
-  if (disc.startsWith("lore:")) return rollFromSpec(actor, p.roll ?? {}, { title: p.name, subtitle: `${d.name} · ${ROMAN[p.level - 1]}`, effect: p.html,
-    torment: d.dark ? 10 : actor.system.torment?.permanent ?? 0, power: { disc, level: p.level, name: p.name },
-    onRolled: d.dark && actor.type === "demon" && !actor.system.earthbound ? () => gainTorment(actor, 1, t("Demon.DarkReason")) : null });
-  // Проклятие разума (Огам 3): каждая сила, кроме Мощи, Стойкости и Стремительности, — 1 Воля
-  if (!["potence", "fortitude", "celerity"].includes(disc) && actor.effects.some(e => !e.disabled && e.flags?.[SYSTEM_ID]?.curseMind)
-    && !(await actor.spendWillpower(1)) && !(await allowAnyway(actor, t("BL.CurseMindWill")))) return;
-  // Сила-эффект (data/effects.mjs): без броска — включить/выключить (HUD вёл в пустое окно броска);
-  // rollStart — бросок запускает эффект: успех — эффект без второй оплаты, провал — botchDamage губительных
-  const fk = fxKey(disc, p), fxDef = !pathName && POWER_EFFECTS[fk];
-  // viaRoll — эффект кладёт сама сила (apps/target-powers.mjs), даже если броска у неё нет (Кровное единство)
-  if (fxDef && !(fxDef.viaRoll && targetPowerOf(disc, p)) && (fxDef.noRoll || !(p.roll?.trait1 || p.roll?.dice))) return togglePowerEffect(actor, fk, { gated: true });
-  if (fxDef?.rollStart) {
-    if (actor.powerEffects.some(x => x.power === fk)) return togglePowerEffect(actor, fk, { gated: true });
-    return rollFromSpec(actor, p.roll ?? {}, { title: p.name, subtitle: `${d.name} · ${ROMAN[p.level - 1] ?? p.level}`, effect: p.html,
-      power: { disc, level: p.level, name: p.name },
-      onRolled: async res => {
-        if ((res?.successes ?? 0) > 0) {
-          const eff = await actor.startPower(fk, { blood: 0 });
-          // качество по успехам (Маска тысячи лиц) — в описание эффекта и в чат
-          if (eff && fxDef.tierKey) {
-            const line = foundry.utils.escapeHTML(t(`${fxDef.tierKey}.${Math.min(5, res.successes)}`));
-            await eff.update({ description: `<p><b>${line}</b></p>${eff.description ?? ""}` });
-            await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="r-notice"><i class="fa-solid ${fxDef.icon}"></i> <b>${foundry.utils.escapeHTML(p.name)}</b>: ${line}</div>` });
-          }
-          return eff;
-        }
-        if (res?.outcome === "botch" && fxDef.botchDamage) return actor.applyDamage(fxDef.botchDamage, "aggravated");
-      } });
-  }
-  // Силы против цели (apps/target-powers.mjs): сложность — черта отмеченной цели, итог — на цели
-  const tp = targetPowerOf(disc, p);
-  if (tp) return rollTargetPower(actor, disc, d, p, tp, { rollFromSpec, subtitle: `${pathName || d.name} · ${ROMAN[p.level - 1] ?? p.level}`,
-    kind: magic ? "magic" : "check", magic: magic ? { disc, level: p.level, path: pathName } : null });
-  const plain = () => rollFromSpec(actor, p.roll ?? {}, { title: p.name, subtitle: `${pathName || d.name} · ${ROMAN[p.level - 1] ?? p.level}`, effect: p.html,
-    kind: magic ? "magic" : "check", magic: magic ? { disc, level: p.level, path: pathName } : null,
-    power: { disc, level: p.level, path: pathName, name: p.name } });
-  // сила без броска и без своей автоматики (кровные линии): «Применить» — цена кровью и Волей, карточка в чат; по желанию — бросок
-  if (!magic && !(p.roll?.trait1 || p.roll?.dice)) return usePower(actor, p, `${d.name} · ${ROMAN[p.level - 1] ?? p.level}`, plain);
-  return plain();
-}

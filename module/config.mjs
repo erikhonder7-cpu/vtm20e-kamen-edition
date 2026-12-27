@@ -271,7 +271,7 @@ VTM20.traitFor = (m, who = {}) => {
 
 /** Знак типа персонажа (корешок листа, ворота создания, мастер), когда нет герба клана или секты. */
 VTM20.typeSigil = type => type === "werewolf" ? "systems/vtm20e-kamen-edition/assets/werewolf/glyph-garou.png"
-  : type === "mage" ? "systems/vtm20e-kamen-edition/assets/mage/sphere-prime.png"
+  : type === "mage" ? "systems/vtm20e-kamen-edition/assets/mage/sphere-prime.webp"
   : type === "wraith" ? "systems/vtm20e-kamen-edition/assets/ui/wraith-sigil.svg"
   : type === "changeling" ? "systems/vtm20e-kamen-edition/assets/ui/changeling-sigil.svg"
   : `systems/vtm20e-kamen-edition/assets/ui/${({ demon: "fallen-sigil", ghoul: "ghoul-sigil", mortal: "mortal-sigil", hunter: "hunter-sigil" })[type] ?? "vampire-sigil"}.svg`;

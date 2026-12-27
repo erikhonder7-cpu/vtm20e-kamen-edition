@@ -14,6 +14,7 @@
 import { SYSTEM_ID, SYSTEM_PATH, VTM20 } from "../config.mjs";
 import { Codex } from "../data/codex.mjs";
 import { attachCombos } from "../ui/combo.mjs";
+import { ensureAllLineStyles } from "../ui/style-loader.mjs";
 import { RULES, mix } from "./creator/rules.mjs";
 import { MageCreator } from "./creator/mage.mjs";
 import { GarouCreator } from "./creator/garou.mjs";
@@ -32,6 +33,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const t = (k, d) => d ? game.i18n.format(`VTM20.${k}`, d) : game.i18n.localize(`VTM20.${k}`);
 
 export function openCreator(actor) {
+  ensureAllLineStyles();
   const existing = [...foundry.applications.instances.values()].find(a => a instanceof VtMCreator && a.actor === actor);
   if (existing) return existing.render({ force: true });
   return new VtMCreator(actor).render({ force: true });

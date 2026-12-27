@@ -264,23 +264,23 @@ body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire :is(.r-rtab[data-
   content: ""; position: absolute; left: 50%; top: 50%; width: 1.25em; height: 1.25em; transform: translate(-50%, -50%); pointer-events: none;
   background-color: currentColor; -webkit-mask: var(--gi) center / contain no-repeat; mask: var(--gi) center / contain no-repeat;
 }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab[data-tab="traits"] .r-rtab-coin i::after { --gi: url("../assets/ui/icons-da/quill.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab[data-tab="disciplines"] .r-rtab-coin i::after { --gi: url("../assets/ui/icons-da/blood.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab[data-tab="gear"] .r-rtab-coin i::after { --gi: url("../assets/ui/icons-da/sword.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool[data-action="openCreator"] i::after { --gi: url("../assets/ui/icons-da/inkwell.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool[data-action="openRules"] i::after { --gi: url("../assets/ui/icons-da/tome.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool[data-action="rollFree"] i::after { --gi: url("../assets/ui/icons-da/dice.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="hunt"] i::after { --gi: url("../assets/ui/icons-da/moon.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="awaken"] i::after { --gi: url("../assets/ui/icons-da/moon-cloud.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="downtime"] i::after { --gi: url("../assets/ui/icons-da/hourglass.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="attack"] i::after { --gi: url("../assets/ui/icons-da/swords.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="rollInitiative"] i::after { --gi: url("../assets/ui/icons-da/bolt.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="takeDamage"] i::after { --gi: url("../assets/ui/icons-da/heart-crack.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="hazard"] i::after { --gi: url("../assets/ui/icons-da/sun.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="rollVirtue"][data-kind="weakness"] i::after { --gi: url("../assets/ui/icons-da/shield-crack.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="rollVirtue"][data-kind="frenzy"] i::after { --gi: url("../assets/ui/icons-da/wolf.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="diablerie"] i::after { --gi: url("../assets/ui/icons-da/skull.png"); }
-body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="rollVirtue"][data-kind="rotschreck"] i::after { --gi: url("../assets/ui/icons-da/flame.png"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab[data-tab="traits"] .r-rtab-coin i::after { --gi: url("../assets/ui/icons-da/quill.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab[data-tab="disciplines"] .r-rtab-coin i::after { --gi: url("../assets/ui/icons-da/blood.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab[data-tab="gear"] .r-rtab-coin i::after { --gi: url("../assets/ui/icons-da/sword.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool[data-action="openCreator"] i::after { --gi: url("../assets/ui/icons-da/inkwell.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool[data-action="openRules"] i::after { --gi: url("../assets/ui/icons-da/tome.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool[data-action="rollFree"] i::after { --gi: url("../assets/ui/icons-da/dice.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="hunt"] i::after { --gi: url("../assets/ui/icons-da/moon.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="awaken"] i::after { --gi: url("../assets/ui/icons-da/moon-cloud.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="downtime"] i::after { --gi: url("../assets/ui/icons-da/hourglass.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="attack"] i::after { --gi: url("../assets/ui/icons-da/swords.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="rollInitiative"] i::after { --gi: url("../assets/ui/icons-da/bolt.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="takeDamage"] i::after { --gi: url("../assets/ui/icons-da/heart-crack.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="hazard"] i::after { --gi: url("../assets/ui/icons-da/sun.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="rollVirtue"][data-kind="weakness"] i::after { --gi: url("../assets/ui/icons-da/shield-crack.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="rollVirtue"][data-kind="frenzy"] i::after { --gi: url("../assets/ui/icons-da/wolf.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="diablerie"] i::after { --gi: url("../assets/ui/icons-da/skull.webp"); }
+body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-act[data-action="rollVirtue"][data-kind="rotschreck"] i::after { --gi: url("../assets/ui/icons-da/flame.webp"); }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab-coin i { color: #c9a45c; font-size: 19px; }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rtab.active .r-rtab-coin i { color: #fff6e6; }
 body.r-era-dark-ages:not(.r-theme-light) .vtm20.r-type-vampire .r-rail-tool { color: #b39257; }

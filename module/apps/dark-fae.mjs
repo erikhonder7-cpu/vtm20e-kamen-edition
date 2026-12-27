@@ -26,7 +26,7 @@ export function dafImbalance(d) {
 }
 
 /** Знак двора или происхождения (контурные маски assets/changeling/daf-*). */
-const glyph = name => (C().glyphs ?? []).includes(name) ? { src: foundry.utils.getRoute(`systems/vtm20e-kamen-edition/assets/changeling/${name}.png`) } : null;
+const glyph = name => (C().glyphs ?? []).includes(name) ? { src: foundry.utils.getRoute(`systems/vtm20e-kamen-edition/assets/changeling/${name}.webp`) } : null;
 const traitLabel = path => { const [g, k] = path.split("."); return (g === "attributes" ? VTM20.attributes[k]?.label : VTM20.abilities[k]?.label) ?? k; };
 
 export function dafView(actor, dots) {

@@ -83,8 +83,8 @@ function row(a) {
   const states = STATES.filter(id => a.statuses?.has(id) || (id === "r-torpor" && torpor))
     .map(id => ({ id, label: game.i18n.localize(CONFIG.statusEffects.find(e => e.id === id)?.name ?? id), img: CONFIG.statusEffects.find(e => e.id === id)?.img }));
   const owner = game.users.find(u => !u.isGM && a.testUserPermission(u, "OWNER"));
-  const typeLabel = inq ? t("Inquisitor.Type") : daf ? t("Changeling.Daf.Type")
-    : a.type === "demon" && s.earthbound ? t("Demon.EarthboundType") : game.i18n.localize(`TYPES.Actor.${a.type}`);
+  const typeLabel = inq ? t("Inquisitor.TypeLabel") : daf ? t("Fae.Daf.TypeLabel")
+    : a.type === "demon" && s.earthbound ? t("Demon.Earthbound") : game.i18n.localize(`TYPES.Actor.${a.type}`);
   return {
     id: a.id, name: a.name, img: a.img, type: typeLabel, player: owner?.name ?? "", color: owner?.color?.css ?? "",
     places: places.map(p => ({ scene: p.scene.id, token: p.token.id, name: p.scene.navName || p.scene.name, active: p.scene.active, viewed: p.scene.isView })),

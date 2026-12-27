@@ -461,7 +461,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     const title = cfg.title || c.breakdown.slice(0, 2).map(x => x.label).join(" + ") || t("Roll.Title");
     // Цена силы: заранее проверяем Волю, чтобы не списать кровь впустую при нехватке Воли (V20, гл. 4)
     if (v.payWill && cfg.willpowerCost) {
-      if (this.actor.system.fx?.noWill) return ui.notifications.warn(t("Fx.NoWill"));
+      if (this.actor.system.fx?.noWill) return ui.notifications.warn(t("Notify.NoWillBlocked", { name: this.actor.name }));
       if ((this.actor.system.willpower?.temporary ?? 0) < 1) return ui.notifications.warn(t("Notify.NoWillpower"));
     }
     const notes = [];

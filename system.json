@@ -27,40 +27,19 @@
       "src": "styles/r-sheet.css"
     },
     {
-      "src": "styles/types/demon.css"
-    },
-    {
-      "src": "styles/types/earthbound.css"
-    },
-    {
-      "src": "styles/types/mortal.css"
-    },
-    {
-      "src": "styles/types/hunter.css"
-    },
-    {
-      "src": "styles/types/mage.css"
-    },
-    {
-      "src": "styles/types/werewolf.css"
-    },
-    {
-      "src": "styles/types/wraith.css"
-    },
-    {
-      "src": "styles/types/changeling.css"
-    },
-    {
-      "src": "styles/types/spirit.css"
-    },
-    {
-      "src": "styles/types/dhampir.css"
-    },
-    {
       "src": "styles/r-chat.css"
     },
     {
+      "src": "styles/r-creator.css"
+    },
+    {
+      "src": "styles/r-library.css"
+    },
+    {
       "src": "styles/r-apps.css"
+    },
+    {
+      "src": "styles/r-groups.css"
     },
     {
       "src": "styles/r-nexus.css"
@@ -88,30 +67,6 @@
     },
     {
       "src": "styles/r-depth.css"
-    },
-    {
-      "src": "styles/r-dark-ages.css"
-    },
-    {
-      "src": "styles/r-dark-ages-silver.css"
-    },
-    {
-      "src": "styles/r-dark-ages-werewolf.css"
-    },
-    {
-      "src": "styles/r-dark-ages-inquisitor.css"
-    },
-    {
-      "src": "styles/r-dark-ages-fae.css"
-    },
-    {
-      "src": "styles/r-dark-ages-mage.css"
-    },
-    {
-      "src": "styles/r-dark-ages-wraith.css"
-    },
-    {
-      "src": "styles/r-dark-ages-demon.css"
     }
   ],
   "languages": [
@@ -967,7 +922,7 @@
       ]
     }
   },
-  "background": "systems/vtm20e-kamen-edition/assets/ui/background.png",
+  "background": "systems/vtm20e-kamen-edition/assets/ui/background.webp",
   "url": "https://github.com/erikhonder7-cpu/vtm20e-kamen-edition",
   "manifest": "https://github.com/erikhonder7-cpu/vtm20e-kamen-edition/releases/latest/download/system.json",
   "download": "https://github.com/erikhonder7-cpu/vtm20e-kamen-edition/releases/download/v6.2.1/vtm20e-kamen-edition.zip",

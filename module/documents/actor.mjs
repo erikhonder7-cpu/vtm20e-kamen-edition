@@ -796,7 +796,7 @@ export class VtMActor extends Actor {
     const cost = blood ?? (Array.isArray(def.cost?.blood) ? def.cost.blood[0] : (def.cost?.blood ?? 0));
     const willCost = Number(def.cost?.willpower) || 0;
     if (willCost) {
-      if (this.system.fx?.noWill) { ui.notifications.warn(t("Fx.NoWill")); return null; }
+      if (this.system.fx?.noWill) { ui.notifications.warn(t("Notify.NoWillBlocked", { name: this.name })); return null; }
       if ((this.system.willpower?.temporary ?? 0) < willCost) { ui.notifications.warn(t("Notify.NoWillpower")); return null; }
     }
     if (cost && !(await this.spendBlood(cost))) return null;

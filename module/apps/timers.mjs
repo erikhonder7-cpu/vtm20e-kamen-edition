@@ -144,8 +144,11 @@ export async function expireTimers(now = getClock()) {
 
 /** Подкрасить остатки на открытых листах и в HUD: [data-fx-until] → текст [data-left] и полоска. */
 function paintTimers() {
+  if (document.hidden) return;
+  const nodes = document.querySelectorAll("[data-fx-until]");
+  if (!nodes.length) return;
   const now = getClock();
-  for (const el of document.querySelectorAll("[data-fx-until]")) {
+  for (const el of nodes) {
     const x = timeLeft(Number(el.dataset.fxStart) || 0, Number(el.dataset.fxUntil), now);
     if (!x) continue;
     const left = el.querySelector("[data-left]");

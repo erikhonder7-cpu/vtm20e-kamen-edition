@@ -108,8 +108,8 @@ body.r-theme-light .vtm20 .r-mg { background: linear-gradient(170deg, #3a2a78, #
 .vtm20.r-type-mage .r-sphere-sigil { flex: 0 0 32px; width: 32px; height: 32px; padding: 4px; }
 .vtm20.r-type-mage .r-sphere-sigil .r-sym { width: 22px; height: 22px; }
 .vtm20.r-type-mage .r-sphere.is-zero .r-sphere-sigil .r-mg { opacity: .62; }
-img[src$="assets/mage/sphere-prime.png"] { filter: invert(.93) sepia(.25) hue-rotate(200deg); }
-body.r-theme-light img[src$="assets/mage/sphere-prime.png"] { filter: none; }
+img[src$="assets/mage/sphere-prime.webp"] { filter: invert(.93) sepia(.25) hue-rotate(200deg); }
+body.r-theme-light img[src$="assets/mage/sphere-prime.webp"] { filter: none; }
 
 /* Окно чародейства: шапка со знаком фракции, Сферы плитками (ранг — точками), вид магии карточками, поправки, счёт сложности */
 .application.vtm20.r-cast-dialog .window-content { padding: 14px 16px 12px; }

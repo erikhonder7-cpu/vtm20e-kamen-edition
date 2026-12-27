@@ -152,7 +152,7 @@ export class CoterieSheet extends GroupSheet {
       sabbat: s.kind === "sabbat", gm: game.user.isGM,
       cabal: s.kind === "cabal" ? (() => {   // чантри: размах по очкам, Узел и его недельная выработка, общий запас
         const ch = s.chantry, tier = CHANTRY_TIERS.find(([min]) => ch.points >= min)?.[1] ?? "", week = ch.node * ch.rate;
-        return { ...ch, tier: tier ? t(`Group.ChantryTier.${tier}`) : "", sym: ch.sign ? { src: foundry.utils.getRoute(`${SYSTEM_PATH}/assets/mage/chantry-${ch.sign}.png`) } : null,
+        return { ...ch, tier: tier ? t(`Group.ChantryTier.${tier}`) : "", sym: ch.sign ? { src: foundry.utils.getRoute(`${SYSTEM_PATH}/assets/mage/chantry-${ch.sign}.webp`) } : null,
           signs: [{ key: "", label: "—" }, ...CHANTRY_SIGNS.map(k => ({ key: k, label: t(`Group.ChantrySign.${k}`), selected: k === ch.sign }))],
           nodeDots: Array.from({ length: Math.max(5, ch.node) }, (_, i) => ({ n: i + 1, on: i < ch.node })),
           libDots: Array.from({ length: Math.max(5, ch.library) }, (_, i) => ({ n: i + 1, on: i < ch.library })),

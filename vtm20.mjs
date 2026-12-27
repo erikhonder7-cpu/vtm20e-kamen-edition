@@ -14,10 +14,24 @@ import { VtMActorSheet } from "./module/sheets/actor-sheet.mjs";
 import { VtMItemSheet } from "./module/sheets/item-sheet.mjs";
 import { RollDialog } from "./module/dice/dialog.mjs";
 import { rollPool, evaluate, rollDamage, soakAndApply, onChatCardClick } from "./module/dice/roll.mjs";
-import { openDamageDialog } from "./module/apps/damage.mjs";
-// мастер создания и генератор персонажей — по первому открытию (dynamic import): 16 файлов и ~340 КБ не грузятся при входе в мир
-const openCreator = (...a) => import("./module/apps/creator.mjs").then(m => { game.vtm20.VtMCreator = m.VtMCreator; return m.openCreator(...a); });
-const openNpcGenerator = (...a) => import("./module/apps/npc-gen.mjs").then(m => m.openNpcGenerator(...a));
+// окна по первому открытию (dynamic import): ~240 КБ справочников, генераторов и панелей не грузятся при входе в мир
+const lazy = (mod, fn) => (...a) => import(mod).then(m => m[fn](...a));
+const openCreator = (...a) => { ensureAllLineStyles(); return import("./module/apps/creator.mjs").then(m => { game.vtm20.VtMCreator = m.VtMCreator; return m.openCreator(...a); }); };
+const openNpcGenerator = (...a) => { ensureAllLineStyles(); return import("./module/apps/npc-gen.mjs").then(m => m.openNpcGenerator(...a)); };
+const openDamageDialog = lazy("./module/apps/damage.mjs", "openDamageDialog");
+const openHazard = lazy("./module/apps/hazard.mjs", "openHazard");
+const openLibrary = lazy("./module/apps/library.mjs", "openLibrary");
+const openLoreSearch = lazy("./module/apps/lore-search.mjs", "openLoreSearch");
+const openClans = lazy("./module/apps/clans.mjs", "openClans");
+const openBoons = lazy("./module/apps/boons.mjs", "openBoons");
+const openDowntime = lazy("./module/apps/downtime.mjs", "openDowntime");
+const openSessionXp = lazy("./module/apps/session-xp.mjs", "openSessionXp");
+const openSessionPanel = lazy("./module/apps/session-panel.mjs", "openSessionPanel");
+const openCourt = lazy("./module/apps/court.mjs", "openCourt");
+const openWeb = lazy("./module/apps/web.mjs", "openWeb");
+const openLineageTree = lazy("./module/apps/lineage-tree.mjs", "openLineageTree");
+const openChronicle = lazy("./module/apps/chronicle.mjs", "openChronicle");
+const newSessionAll = lazy("./module/apps/new-session.mjs", "newSessionAll");
 import { openHunt, nightfall, endScene, endStory, registerNightTools } from "./module/apps/night.mjs";
 import { openSceneNexus, refreshSceneNexus, execSceneTeleport, SceneNexus } from "./module/apps/scene-nexus.mjs";
 import { NEXUS_SCOPE } from "./module/constants/scene-nexus.mjs";
@@ -34,21 +48,9 @@ import { registerPowerEffectHooks } from "./module/apps/power-effects.mjs";
 import { registerTargetPowers } from "./module/apps/target-powers.mjs";
 import { registerBloodlines } from "./module/apps/bloodlines.mjs";
 import { openAttack, openDefense, registerGrapple } from "./module/combat/combat.mjs";
-import { openHazard } from "./module/apps/hazard.mjs";
-import { openDiablerie } from "./module/apps/diablerie.mjs";
-import { openLibrary } from "./module/apps/library.mjs";
-import { openLoreSearch, registerLoreSearch } from "./module/apps/lore-search.mjs";
+import { openDiablerie, registerGeneration } from "./module/apps/diablerie.mjs";
 import { registerBogatyr } from "./module/apps/bogatyr.mjs";
-import { registerBattle } from "./module/apps/battle.mjs";
 import { registerHomerulePacks } from "./module/apps/homerules.mjs";
-import { openClans } from "./module/apps/clans.mjs";
-import { openBoons } from "./module/apps/boons.mjs";
-import { openDowntime } from "./module/apps/downtime.mjs";
-import { openSessionXp, registerSessionXp } from "./module/apps/session-xp.mjs";
-import { openSessionPanel, registerSessionPanel } from "./module/apps/session-panel.mjs";
-import { openCourt, registerCourt } from "./module/apps/court.mjs";
-import { openWeb, registerWeb } from "./module/apps/web.mjs";
-import { openLineageTree } from "./module/apps/lineage-tree.mjs";
 import { registerPackI18n, initPackDict, translatePackText } from "./module/data/pack-i18n.mjs";
 import { registerTimers, tickTimers } from "./module/apps/timers.mjs";
 import { registerTorpor, checkTorpor } from "./module/apps/torpor.mjs";
@@ -64,8 +66,6 @@ import { registerExorcist } from "./module/apps/exorcist.mjs";
 import { registerHunter } from "./module/apps/hunter.mjs";
 import { registerInquisitor } from "./module/apps/inquisitor.mjs";
 import { registerCoterie, openCoterie } from "./module/apps/coterie.mjs";
-import { registerChronicle, openChronicle } from "./module/apps/chronicle.mjs";
-import { registerNewSession, newSessionAll } from "./module/apps/new-session.mjs";
 import { registerHandouts, giveHandout } from "./module/apps/handouts.mjs";
 import { registerJournalSkin } from "./module/ui/journal-skin.mjs";
 import { registerAtlasLinks } from "./module/ui/atlas-links.mjs";
@@ -76,7 +76,6 @@ import { registerSepts } from "./module/apps/sept.mjs";
 import { registerGarouLog } from "./module/apps/werewolf.mjs";
 import { registerRankChallenge } from "./module/apps/werewolf/challenge.mjs";
 import { registerKlaives } from "./module/apps/werewolf/fetishes.mjs";
-import { registerGeneration } from "./module/apps/diablerie.mjs";
 import { CoterieSheet, DomainSheet } from "./module/sheets/group-sheet.mjs";
 import { registerSpiritSheet } from "./module/sheets/spirit-sheet.mjs";
 import { registerCityMap, openCity, closeCity, toggleCity, cityMap } from "./module/ui/citymap.mjs";
@@ -86,6 +85,7 @@ import { registerDemonHooks } from "./module/apps/torment.mjs";
 import { registerSounds } from "./module/ui/sounds.mjs";
 import { registerHintFold } from "./module/ui/hint-fold.mjs";
 import { registerTooltipTidy } from "./module/ui/tooltip-tidy.mjs";
+import { registerStyleLoader, syncEraStyles, syncWorldLineStyles, ensureLineStyles, ensureAllLineStyles, loadedStyleStats } from "./module/ui/style-loader.mjs";
 import * as Money from "./module/data/money.mjs";
 import { EditionsConfig, migrateEditions } from "./module/apps/editions-config.mjs";
 import { CurrencyConfig } from "./module/apps/currency-config.mjs";
@@ -100,10 +100,10 @@ Hooks.once("init", () => {
     config: VTM20, codex: Codex,
     rollPool, evaluate, rollDamage, soakAndApply, openDamageDialog, RollDialog, openCreator,
     openHunt, nightfall, endScene, endStory, openAttack, openDefense, openHazard, openDiablerie, renderHud,
-    openLibrary, openNpcGenerator, openClans, openLoreSearch, myNight: () => import("./module/apps/night.mjs").then(x => x.myNight()), openAtlas: (line, key) => import("./module/apps/atlas.mjs").then(x => x.openAtlas(line, key)),
+    openLibrary, openNpcGenerator, openClans, openLoreSearch, myNight: () => import("./module/apps/night.mjs").then(x => x.myNight()), openAtlas: (line, key) => { ensureLineStyles(line); return import("./module/apps/atlas.mjs").then(x => x.openAtlas(line, key)); },
     openWorkshop: (actor, mode) => import("./module/apps/thaum-workshop.mjs").then(x => x.openWorkshop(actor, mode)), openBoons, openDowntime, openSessionXp, openSessionPanel, newSession: newSessionAll, openCourt, openWeb, openLineageTree, openCoterie, openChronicle, giveHandout, money: Money, openCity, closeCity, toggleCity, cityMap, packI18n: { load: initPackDict, translate: translatePackText },
     openSceneNexus, openCalendar, announceTime, getClock, getDate, stamp, clockBarData, nightPhase, moonPhase, republicanDate, longDate,
-    net: { profile: getNetworkProfile, clearCache: clearDataCache, stats: getDataCacheStats },
+    net: { profile: getNetworkProfile, clearCache: clearDataCache, stats: getDataCacheStats, styles: loadedStyleStats },
     apps: { SceneNexus, NightCalendar }
   };
 
@@ -200,7 +200,6 @@ Hooks.once("init", () => {
   registerTorment();
   registerZulo();
   registerBogatyr();
-  registerBattle();      // сражение Тёмных веков (Tome of Secrets) — окно рассказчика
   registerHomerulePacks();
   registerSettingsGroups();
   registerPossession();
@@ -209,20 +208,20 @@ Hooks.once("init", () => {
   registerHunter();
   registerInquisitor();
   registerCoterie();
-  registerChronicle();
   registerHandouts();
   registerJournalSkin();
   registerAtlasLinks();
-  registerSessionXp();
-  registerNewSession();
-  registerSessionPanel();
-  registerPackI18n();
-  registerCourt();
-  registerWeb();
   registerHelpers();
   registerNightTools();
   registerHud();
-  registerLoreSearch();
+  // горячая клавиша единого поиска по справочникам и автообновление открытой панели сессии (без раннего импорта окон)
+  game.keybindings.register(SYSTEM_ID, "loreSearch", {
+    name: "VTM20.LoreSearch.Key", editable: [{ key: "KeyK", modifiers: ["Control"] }],
+    onDown: () => { openLoreSearch(); return true; }
+  });
+  const redrawSessionPanel = foundry.utils.debounce(() => foundry.applications.instances.get("r-session-panel")?.render(), 250);
+  for (const h of ["updateActor", "createToken", "deleteToken", "updateToken", "createActiveEffect", "deleteActiveEffect", "canvasReady", "updateScene"])
+    Hooks.on(h, () => { if (foundry.applications.instances.get("r-session-panel")) redrawSessionPanel(); });
   registerCombatTracker();
   registerCelerity();
   registerTurn();
@@ -246,6 +245,7 @@ Hooks.once("init", () => {
   registerSounds();
   registerHintFold();
   registerTooltipTidy();
+  registerStyleLoader();
   foundry.applications.handlebars.loadTemplates({
     rDots: `${SYSTEM_PATH}/templates/actor/parts/dots.hbs`,
     rGhouled: `${SYSTEM_PATH}/templates/actor/parts/ghouled.hbs`,
@@ -264,12 +264,17 @@ Hooks.once("init", () => {
   ]);
 });
 
+Hooks.once("i18nInit", () => {
+  registerPackI18n();
+});
+
 Hooks.once("setup", () => {
-  ensureStyles(["styles/r-foundry.css", "styles/r-hud.css", "styles/r-city.css", "styles/r-pause.css", "styles/r-dark-ages-ui.css", "styles/r-dark-ages-ui-silver.css"]);   // r-dark-ages-ui — после шкуры, вне слоя
+  ensureStyles(["styles/r-foundry.css", "styles/r-hud.css", "styles/r-city.css", "styles/r-pause.css"]);
   document.body.classList.toggle("r-skin", game.settings.get(SYSTEM_ID, "uiSkin"));
   document.body.classList.toggle("r-theme-light", game.settings.get(SYSTEM_ID, "sheetTheme") === "light");
   document.body.classList.toggle("r-da-gold", game.settings.get(SYSTEM_ID, "daStyle") === "gold");   // стиль Тёмных веков
   document.body.classList.toggle("r-era-dark-ages", game.settings.get(SYSTEM_ID, "era") === "darkAges");   // тема эпохи: styles/r-dark-ages.css
+  syncEraStyles();   // условные стили Тёмных веков грузятся только при era === "darkAges"
 });
 
 // Список игроков: «[Ведущий]» или «[персонаж]» из имени — отдельной подписью, без скобок
@@ -288,6 +293,7 @@ Hooks.on("renderPlayers", (app, html) => {
 
 Hooks.once("ready", async () => {
   migrateEditions();          // «Контент из Dark Ages» → «Редакции и источники» (один раз, рассказчик)
+  syncWorldLineStyles();      // условные стили линеек (styles/types/*.css) — только для видов существ в мире
   // объём капель крови на листе и в худе: общий градиент, на него ссылается CSS (fill: url(#r-gloss-blood))
   if (!document.getElementById("r-gloss-blood")) document.body.insertAdjacentHTML("beforeend",
     `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="r-gloss-blood" x1=".15" y1="0" x2=".85" y2="1">`
@@ -387,7 +393,10 @@ Hooks.on("updateUser", async (user, changes) => {
     const req = foundry.utils.getProperty(changes, `flags.${NEXUS_SCOPE}.nexusReq`);
     if (req && game.user === game.users.activeGM) {
       await user.unsetFlag(NEXUS_SCOPE, "nexusReq");
-      await execSceneTeleport({ fromSceneId: req.fromSceneId, toSceneId: req.toSceneId, tokenIds: req.tokenIds }, user);
+      await execSceneTeleport({
+        fromSceneId: req.fromSceneId, toSceneId: req.toSceneId, tokenIds: req.tokenIds,
+        preserveCoords: !!req.preserveCoords, alpha: req.alpha, bypassOpen: !!req.bypassOpen
+      }, user);
     }
     const goto = foundry.utils.getProperty(changes, `flags.${NEXUS_SCOPE}.nexusGoto`);
     if (goto && user.id === game.user.id) {
@@ -570,6 +579,21 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
 function registerSettings() {
   game.settings.register(SYSTEM_ID, "refreshChecked", { scope: "world", config: false, type: String, default: "" });
   game.settings.register(SYSTEM_ID, "turnMarkerSet", { scope: "world", config: false, type: Boolean, default: false });
+  // настройки лениво загружаемых окон (двор, паутина, сражение, опыт, летопись, сессия) — чтобы не тянуть сами модули на старте
+  game.settings.register(SYSTEM_ID, "court", {
+    scope: "world", config: false, type: Object, default: {},
+    onChange: () => { foundry.applications.instances.get("r-court")?.render(); Hooks.callAll("vtm20CourtChanged"); }
+  });
+  game.settings.register(SYSTEM_ID, "webLayout", { scope: "world", config: false, type: Object, default: {} });
+  game.settings.register(SYSTEM_ID, "battle", {
+    scope: "world", config: false, type: Object,
+    default: { turn: 1, sides: [{ name: "", final: "", finalDone: "", objectives: [] }, { name: "", final: "", finalDone: "", objectives: [] }], groups: [], fighters: [] },
+    onChange: () => foundry.applications.instances.get("vtm20-battle")?.render()
+  });
+  game.settings.register(SYSTEM_ID, "xpSessions", { scope: "world", config: false, type: Array, default: [] });
+  game.settings.register(SYSTEM_ID, "chronicleMark", { scope: "world", config: false, type: Number, default: 0 });
+  game.settings.register(SYSTEM_ID, "chronicleJournal", { scope: "world", config: false, type: String, default: "" });
+  game.settings.register(SYSTEM_ID, "sessionNo", { scope: "world", config: false, type: Number, default: 0 });
   // снимок персонажей на начало ночи — для «Итогов ночи» (apps/night.mjs)
   game.settings.register(SYSTEM_ID, "nightSnapshot", { scope: "world", config: false, type: Object, default: {} });
   game.settings.register(SYSTEM_ID, "tokenLinkAll", { scope: "world", config: false, type: Boolean, default: false });
@@ -586,6 +610,7 @@ function registerSettings() {
     choices: Object.fromEntries(Object.entries(VTM20.eras).map(([k, v]) => [k, v.label])),
     onChange: v => {
       document.body.classList.toggle("r-era-dark-ages", v === "darkAges");
+      syncEraStyles();
       for (const app of foundry.applications.instances.values()) if (app.document?.documentName === "Actor") app.render();
       refreshCalendar(); paintClockBar(); renderHud(); refreshPause();   // от эпохи зависят дата, подпись «год Свободы», тема HUD и вид паузы
     }
@@ -675,7 +700,7 @@ function registerSettings() {
     name: "VTM20.Settings.DaStyle.Name", hint: "VTM20.Settings.DaStyle.Hint",
     scope: "client", config: true, type: String, default: "silver",
     choices: { silver: "VTM20.Settings.DaStyle.silver", gold: "VTM20.Settings.DaStyle.gold" },
-    onChange: v => document.body.classList.toggle("r-da-gold", v === "gold")
+    onChange: v => { document.body.classList.toggle("r-da-gold", v === "gold"); syncEraStyles(); }
   });
   game.settings.register(SYSTEM_ID, "uiSkin", {
     name: "VTM20.Settings.UiSkin.Name", hint: "VTM20.Settings.UiSkin.Hint",

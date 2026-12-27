@@ -42,7 +42,7 @@ const labelsOf = actor => Object.fromEntries(TECH_KEYS.map(k => [k, mt(actor, k)
 
 /* ── Официальные знаки M20 (assets/mage): фракции, группы, Сферы — маски, цвет задаёт CSS (.r-mg) ── */
 // путь от корня: относительный url() в CSS-переменной считался бы от файла стилей
-export const mageGlyphSrc = name => foundry.utils.getRoute(`${SYSTEM_PATH}/assets/mage/${name}.png`);
+export const mageGlyphSrc = name => foundry.utils.getRoute(`${SYSTEM_PATH}/assets/mage/${name}.webp`);
 /** Знак Сферы для мелких мест (кружок на листе, мастер, чат): сплошной вариант, контурный там рассыпается на штрихи. */
 export const sphereGlyphSmall = k => mageGlyphSrc(`sphere-${k}-core`);
 const mageGlyph = (name, cls = "") => `<span class="r-sym r-mg${cls ? ` ${cls}` : ""}" style="--sym: url('${mageGlyphSrc(name)}')" aria-hidden="true"></span>`;

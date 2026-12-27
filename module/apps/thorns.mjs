@@ -6,6 +6,7 @@
 // Пассивные Шипы (Аура порчи, Лицо Тени, Черты Тени, Жизнь Тени…) кнопки не имеют — их текст на листе.
 
 import { SYSTEM_ID, VTM20 } from "../config.mjs";
+import { tr } from "../data/i18n-data.mjs";
 import { RollDialog } from "../dice/dialog.mjs";
 import { t, esc, thornOf, gainAngst, spendPathos, guideOf } from "./wraith.mjs";
 import { psycheUsers, isGuide, relay } from "./shadowguide.mjs";
@@ -205,7 +206,7 @@ async function thornLife(actor, row, d) {
 }
 
 /** Напоминание «Жизни Тени» при Сне — от кого угодно (apps/underworld.mjs, slumber). */
-export const lifeReminder = actor => thornLife(actor, null, thornOf("shadowlife") ?? { name: "Shadow Life" });
+export const lifeReminder = actor => thornLife(actor, null, thornOf("shadowlife") ?? { name: tr("Жизнь Тени", "Shadow Life") });
 
 /** Есть ли у призрака Шип. */
 export const hasThorn = (actor, key) => (actor.system.wraith?.shadow?.thorns ?? []).some(x => x.key === key);

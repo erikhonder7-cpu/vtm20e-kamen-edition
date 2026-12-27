@@ -36,7 +36,7 @@ export function clGlyph(kind, key) {
   const n = key ? `${kind}-${key}` : kind;
   if (!(C().glyphs ?? []).includes(n)) return null;
   const daf = n.startsWith("daf-");
-  return { src: foundry.utils.getRoute(`${SYSTEM_PATH}/assets/changeling/${n}.${daf ? "png" : "webp"}`), color: !daf };
+  return { src: foundry.utils.getRoute(`${SYSTEM_PATH}/assets/changeling/${n}.webp`), color: !daf };
 }
 /** Эффект Искусства на заклинателе: правки по успехам — во флаге artFx; срок — mode (сцена), снимается концом сцены. */
 export async function startArtEffect(actor, art, lv, power, n) {

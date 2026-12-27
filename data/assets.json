@@ -1,573 +1,573 @@
 {
- "clans": {
-  "brujah": "assets/clans/brujah.png",
-  "ventrue": "assets/clans/ventrue.png",
-  "gangrel": "assets/clans/gangrel.png",
-  "lasombra": "assets/clans/lasombra.png",
-  "malkavian": "assets/clans/malkavian.png",
-  "nosferatu": "assets/clans/nosferatu.png",
-  "toreador": "assets/clans/toreador.png",
-  "tremere": "assets/clans/tremere.png",
-  "tzimisce": "assets/clans/tzimisce.png",
-  "kappadokiytsy": "assets/clans/kappadokiytsy.png",
-  "baali": "assets/clans/baali.png",
-  "caitiff": "assets/clans/caitiff.webp",
-  "assamite": "assets/clans/assamite.png",
-  "setite": "assets/clans/setite.png",
-  "ravnos": "assets/clans/ravnos.png",
-  "istinnyeBruha": "assets/clans/istinnyeBruha.png",
-  "brujahDarkAges": "assets/clans/brujahDarkAges.png",
-  "giovanni": "assets/clans/giovanni.webp",
-  "salyubri": "assets/clans/salyubri.webp",
-  "salyubriAntitribu": "assets/clans/salyubriAntitribu.webp",
-  "docheriKakofonii": "assets/clans/docheriKakofonii.webp",
-  "anda": "assets/clans/anda.webp",
-  "liannan": "assets/clans/liannan.webp",
-  "krovnyeBratya": "assets/clans/krovnyeBratya.webp",
-  "predvestnikiCherepov": "assets/clans/predvestnikiCherepov.webp",
-  "staryyKlanTsimishov": "assets/clans/staryyKlanTsimishov.webp",
-  "detiOsirisa": "assets/clans/detiOsirisa.webp",
-  "pandery": "assets/clans/pandery.webp",
-  "bruhaAntitribu": "assets/clans/bruhaAntitribu.webp",
-  "ventruAntitribu": "assets/clans/ventruAntitribu.webp",
-  "malkavianeAntitribu": "assets/clans/malkavianeAntitribu.webp",
-  "nosferatuAntitribu": "assets/clans/nosferatuAntitribu.webp",
-  "lasombraAntitribu": "assets/clans/lasombraAntitribu.webp",
-  "tremerAntitribu": "assets/clans/tremerAntitribu.webp",
-  "toreadorAntitribu": "assets/clans/toreadorAntitribu.webp",
-  "ravnosAntitribu": "assets/clans/ravnosAntitribu.webp",
-  "gangrelAntitribu": "assets/clans/gangrelAntitribu.svg",
-  "gorguli": "assets/clans/gorguli.svg",
-  "samedi": "assets/clans/samedi.svg",
-  "kiasidy": "assets/clans/kiasidy.svg",
-  "lamii": "assets/clans/lamii.svg",
-  "nagaradzha": "assets/clans/nagaradzha.svg",
-  "noyady": "assets/clans/noyady.svg",
-  "telyaveli": "assets/clans/telyaveli.svg",
-  "tlatsik": "assets/clans/tlatsik.svg",
-  "zmeiSveta": "assets/clans/zmeiSveta.svg",
-  "voinySeta": "assets/clans/voinySeta.svg",
-  "kolduny": "assets/clans/kolduny.svg",
-  "assamityAntitribu": "assets/clans/assamityAntitribu.svg",
-  "viziriAssamitov": "assets/clans/viziriAssamitov.svg",
-  "charodeiAssamitov": "assets/clans/charodeiAssamitov.svg",
-  "malkavianeDominatory": "assets/clans/malkavianeDominatory.svg",
-  "uDzao": "assets/clans/uDzao.svg"
- },
- "sects": {
-  "camarilla": "assets/sects/camarilla.png",
-  "camarillaBlack": "assets/sects/camarillaBlack.png",
-  "sabbat": "assets/sects/sabbat.png",
-  "sabbatBlack": "assets/sects/sabbatBlack.png",
-  "anarchs": "assets/sects/anarchs.png",
-  "inquisition": "assets/sects/inquisition.png",
-  "shadowInquisition": "assets/sects/shadowInquisition.png",
-  "cainiteHeresy": "assets/sects/cainiteHeresy.png",
-  "royalists": "assets/sects/royalists.png",
-  "royalPower": "assets/sects/royalPower.png",
-  "police": "assets/sects/police.png",
-  "mafia": "assets/sects/mafia.jpg",
-  "ashirra": "assets/sects/ashirra.png",
-  "brokenAnkh": "assets/sects/brokenAnkh.png",
-  "gesheri": "assets/sects/gesheri.png",
-  "talMaheRa": "assets/sects/talMaheRa.webp",
-  "independent": "assets/sects/independent.svg",
-  "autarkis": "assets/sects/autarkis.svg",
-  "ghoul": "assets/sects/ghoul.svg"
- },
- "disciplines": {
-  "animalism": "assets/disciplines/animalism.webp",
-  "celerity": "assets/disciplines/celerity.webp",
-  "chimerstry": "assets/disciplines/chimerstry.webp",
-  "daimoinon": "assets/disciplines/daimoinon.webp",
-  "dementation": "assets/disciplines/dementation.webp",
-  "dominate": "assets/disciplines/dominate.webp",
-  "flight": "assets/disciplines/flight.webp",
-  "fortitude": "assets/disciplines/fortitude.webp",
-  "auspex": "assets/disciplines/auspex.webp",
-  "melpominee": "assets/disciplines/melpominee.webp",
-  "mytherceria": "assets/disciplines/mytherceria.webp",
-  "necromancy": "assets/disciplines/necromancy.webp",
-  "obeah": "assets/disciplines/obeah.webp",
-  "obfuscate": "assets/disciplines/obfuscate.webp",
-  "obtenebration": "assets/disciplines/obtenebration.webp",
-  "potence": "assets/disciplines/potence.webp",
-  "presence": "assets/disciplines/presence.webp",
-  "protean": "assets/disciplines/protean.webp",
-  "quietus": "assets/disciplines/quietus.webp",
-  "sanguinus": "assets/disciplines/sanguinus.webp",
-  "serpentis": "assets/disciplines/serpentis.webp",
-  "temporis": "assets/disciplines/temporis.webp",
-  "thanatosis": "assets/disciplines/thanatosis.webp",
-  "thaumaturgy": "assets/disciplines/thaumaturgy.png",
-  "vicissitude": "assets/disciplines/vicissitude.webp",
-  "valeren": "assets/disciplines/valeren.webp",
-  "visceratika": "assets/disciplines/visceratika.webp",
-  "spiritus": "assets/disciplines/spiritus.webp",
-  "abombwe": "assets/disciplines/abombwe.webp"
- },
- "markers": [
-  {
-   "key": "anarhi-2-0",
-   "name": "Анархи 2.0",
-   "group": "places",
-   "src": "assets/markers/anarhi-2-0.png"
-  },
-  {
-   "key": "anarhi",
-   "name": "Анархи",
-   "group": "places",
-   "src": "assets/markers/anarhi.png"
-  },
-  {
-   "key": "assamity",
-   "name": "Ассамиты",
-   "group": "places",
-   "src": "assets/markers/assamity.png"
-  },
-  {
-   "key": "bar",
-   "name": "Бар",
-   "group": "places",
-   "src": "assets/markers/bar.png"
-  },
-  {
-   "key": "biblioteka",
-   "name": "Библиотека",
-   "group": "places",
-   "src": "assets/markers/biblioteka.png"
-  },
-  {
-   "key": "bolnitsa",
-   "name": "Больница",
-   "group": "places",
-   "src": "assets/markers/bolnitsa.png"
-  },
-  {
-   "key": "bordeli",
-   "name": "Бордели",
-   "group": "places",
-   "src": "assets/markers/bordeli.png"
-  },
-  {
-   "key": "botanicheskiy-sad",
-   "name": "Ботанический Сад",
-   "group": "places",
-   "src": "assets/markers/botanicheskiy-sad.png"
-  },
-  {
-   "key": "ventru",
-   "name": "Вентру",
-   "group": "places",
-   "src": "assets/markers/ventru.png"
-  },
-  {
-   "key": "gangrely",
-   "name": "Гангрелы",
-   "group": "places",
-   "src": "assets/markers/gangrely.png"
-  },
-  {
-   "key": "germetisty",
-   "name": "Герметисты",
-   "group": "places",
-   "src": "assets/markers/germetisty.png"
-  },
-  {
-   "key": "dom",
-   "name": "Дом",
-   "group": "places",
-   "src": "assets/markers/dom.png"
-  },
-  {
-   "key": "dorogoy-restoran",
-   "name": "Дорогой ресторан",
-   "group": "places",
-   "src": "assets/markers/dorogoy-restoran.png"
-  },
-  {
-   "key": "zhirondisty",
-   "name": "Жирондисты",
-   "group": "places",
-   "src": "assets/markers/zhirondisty.png"
-  },
-  {
-   "key": "zmiy",
-   "name": "Змий",
-   "group": "places",
-   "src": "assets/markers/zmiy.png"
-  },
-  {
-   "key": "zolotoy-sovet",
-   "name": "Золотой Совет",
-   "group": "places",
-   "src": "assets/markers/zolotoy-sovet.png"
-  },
-  {
-   "key": "kazino",
-   "name": "Казино",
-   "group": "places",
-   "src": "assets/markers/kazino.png"
-  },
-  {
-   "key": "kainitskaya-eres",
-   "name": "Каинитская Ересь",
-   "group": "places",
-   "src": "assets/markers/kainitskaya-eres.png"
-  },
-  {
-   "key": "kaitiff",
-   "name": "Каитифф",
-   "group": "places",
-   "src": "assets/markers/kaitiff.png"
-  },
-  {
-   "key": "kamarilskiy-kruzhochek",
-   "name": "Камарильский Кружочек",
-   "group": "places",
-   "src": "assets/markers/kamarilskiy-kruzhochek.png"
-  },
-  {
-   "key": "kamenolomni",
-   "name": "Каменоломни",
-   "group": "places",
-   "src": "assets/markers/kamenolomni.png"
-  },
-  {
-   "key": "kafe",
-   "name": "Кафе",
-   "group": "places",
-   "src": "assets/markers/kafe.png"
-  },
-  {
-   "key": "kinoteatr",
-   "name": "Кинотеатр",
-   "group": "places",
-   "src": "assets/markers/kinoteatr.png"
-  },
-  {
-   "key": "kokarda-vamp",
-   "name": "Кокарда Вамп",
-   "group": "places",
-   "src": "assets/markers/kokarda-vamp.png"
-  },
-  {
-   "key": "kokarda-rev",
-   "name": "Кокарда Рев",
-   "group": "places",
-   "src": "assets/markers/kokarda-rev.png"
-  },
-  {
-   "key": "korolevskaya-vlast",
-   "name": "Королевская Власть",
-   "group": "places",
-   "src": "assets/markers/korolevskaya-vlast.png"
-  },
-  {
-   "key": "kultura",
-   "name": "Культура",
-   "group": "places",
-   "src": "assets/markers/kultura.png"
-  },
-  {
-   "key": "lasombra",
-   "name": "Ласомбра",
-   "group": "places",
-   "src": "assets/markers/lasombra.png"
-  },
-  {
-   "key": "malkaviane",
-   "name": "Малкавиане",
-   "group": "places",
-   "src": "assets/markers/malkaviane.png"
-  },
-  {
-   "key": "monetnyy-dvor",
-   "name": "Монетный Двор",
-   "group": "places",
-   "src": "assets/markers/monetnyy-dvor.png"
-  },
-  {
-   "key": "montanyary",
-   "name": "Монтаньяры",
-   "group": "places",
-   "src": "assets/markers/montanyary.png"
-  },
-  {
-   "key": "motel",
-   "name": "Мотель",
-   "group": "places",
-   "src": "assets/markers/motel.png"
-  },
-  {
-   "key": "nosferatu",
-   "name": "Носферату",
-   "group": "places",
-   "src": "assets/markers/nosferatu.png"
-  },
-  {
-   "key": "nochnoy-klub",
-   "name": "Ночной Клуб",
-   "group": "places",
-   "src": "assets/markers/nochnoy-klub.png"
-  },
-  {
-   "key": "observatoriya",
-   "name": "Обсерватория",
-   "group": "places",
-   "src": "assets/markers/observatoriya.png"
-  },
-  {
-   "key": "pitalnya",
-   "name": "Питальня",
-   "group": "places",
-   "src": "assets/markers/pitalnya.png"
-  },
-  {
-   "key": "pomestya",
-   "name": "Поместья",
-   "group": "places",
-   "src": "assets/markers/pomestya.png"
-  },
-  {
-   "key": "pochta",
-   "name": "Почта",
-   "group": "places",
-   "src": "assets/markers/pochta.png"
-  },
-  {
-   "key": "prestupnost",
-   "name": "Преступность",
-   "group": "places",
-   "src": "assets/markers/prestupnost.png"
-  },
-  {
-   "key": "priyut",
-   "name": "Приют",
-   "group": "places",
-   "src": "assets/markers/priyut.png"
-  },
-  {
-   "key": "priyut2",
-   "name": "Приют2",
-   "group": "places",
-   "src": "assets/markers/priyut2.png"
-  },
-  {
-   "key": "proizvodstvo",
-   "name": "Производство",
-   "group": "places",
-   "src": "assets/markers/proizvodstvo.png"
-  },
-  {
-   "key": "ravnosy",
-   "name": "Равносы",
-   "group": "places",
-   "src": "assets/markers/ravnosy.png"
-  },
-  {
-   "key": "royalisty",
-   "name": "Роялисты",
-   "group": "places",
-   "src": "assets/markers/royalisty.png"
-  },
-  {
-   "key": "ruiny",
-   "name": "Руины",
-   "group": "places",
-   "src": "assets/markers/ruiny.png"
-  },
-  {
-   "key": "salony",
-   "name": "Салоны",
-   "group": "places",
-   "src": "assets/markers/salony.png"
-  },
-  {
-   "key": "setity",
-   "name": "Сетиты",
-   "group": "places",
-   "src": "assets/markers/setity.png"
-  },
-  {
-   "key": "starye-bruhi",
-   "name": "Старые Брухи",
-   "group": "places",
-   "src": "assets/markers/starye-bruhi.png"
-  },
-  {
-   "key": "sudy",
-   "name": "Суды",
-   "group": "places",
-   "src": "assets/markers/sudy.png"
-  },
-  {
-   "key": "tenevoy-sovet",
-   "name": "Теневой Совет",
-   "group": "places",
-   "src": "assets/markers/tenevoy-sovet.png"
-  },
-  {
-   "key": "tenevoy-sovet2",
-   "name": "Теневой Совет2",
-   "group": "places",
-   "src": "assets/markers/tenevoy-sovet2.png"
-  },
-  {
-   "key": "tipografiya",
-   "name": "Типография",
-   "group": "places",
-   "src": "assets/markers/tipografiya.png"
-  },
-  {
-   "key": "toreadory",
-   "name": "Тореадоры",
-   "group": "places",
-   "src": "assets/markers/toreadory.png"
-  },
-  {
-   "key": "tremery",
-   "name": "Тремеры",
-   "group": "places",
-   "src": "assets/markers/tremery.png"
-  },
-  {
-   "key": "tyurma",
-   "name": "Тюрьма",
-   "group": "places",
-   "src": "assets/markers/tyurma.png"
-  },
-  {
-   "key": "universitet",
-   "name": "Университет",
-   "group": "places",
-   "src": "assets/markers/universitet.png"
-  },
-  {
-   "key": "feyyany",
-   "name": "Фейяны",
-   "group": "places",
-   "src": "assets/markers/feyyany.png"
-  },
-  {
-   "key": "hram",
-   "name": "Храм",
-   "group": "places",
-   "src": "assets/markers/hram.png"
-  },
-  {
-   "key": "tsimishi-kruzhochek",
-   "name": "Цимисхи кружочек",
-   "group": "places",
-   "src": "assets/markers/tsimishi-kruzhochek.png"
-  },
-  {
-   "key": "tsimishi-starogo-klana",
-   "name": "Цимисхи старого клана",
-   "group": "places",
-   "src": "assets/markers/tsimishi-starogo-klana.png"
-  },
-  {
-   "key": "tsirk",
-   "name": "Цирк",
-   "group": "places",
-   "src": "assets/markers/tsirk.png"
-  },
-  {
-   "key": "chernyy-krug",
-   "name": "Черный круг",
-   "group": "places",
-   "src": "assets/markers/chernyy-krug.png"
-  },
-  {
-   "key": "shabash",
-   "name": "Шабаш",
-   "group": "places",
-   "src": "assets/markers/shabash.png"
-  },
-  {
-   "key": "agenturnaya-set",
-   "name": "Агентурная сеть",
-   "group": "influence",
-   "src": "assets/markers/agenturnaya-set.png"
-  },
-  {
-   "key": "glavnyy-geks",
-   "name": "Главный гекс",
-   "group": "influence",
-   "src": "assets/markers/glavnyy-geks.png"
-  },
-  {
-   "key": "siloviki",
-   "name": "Силовики",
-   "group": "influence",
-   "src": "assets/markers/siloviki.png"
-  },
-  {
-   "key": "podem",
-   "name": "Подъём",
-   "group": "map",
-   "src": "assets/markers/podem.png"
-  },
-  {
-   "key": "spusk",
-   "name": "Спуск",
-   "group": "map",
-   "src": "assets/markers/spusk.png"
-  },
-  {
-   "key": "neytralnoe-mesto",
-   "name": "Нейтральное место",
-   "group": "map",
-   "src": "assets/markers/neytralnoe-mesto.png"
-  },
-  {
-   "key": "chto-to",
-   "name": "Что-то",
-   "group": "map",
-   "src": "assets/markers/chto-to.png"
+  "clans": {
+    "brujah": "assets/clans/brujah.webp",
+    "ventrue": "assets/clans/ventrue.webp",
+    "gangrel": "assets/clans/gangrel.webp",
+    "lasombra": "assets/clans/lasombra.webp",
+    "malkavian": "assets/clans/malkavian.webp",
+    "nosferatu": "assets/clans/nosferatu.webp",
+    "toreador": "assets/clans/toreador.webp",
+    "tremere": "assets/clans/tremere.webp",
+    "tzimisce": "assets/clans/tzimisce.webp",
+    "kappadokiytsy": "assets/clans/kappadokiytsy.webp",
+    "baali": "assets/clans/baali.webp",
+    "caitiff": "assets/clans/caitiff.webp",
+    "assamite": "assets/clans/assamite.webp",
+    "setite": "assets/clans/setite.webp",
+    "ravnos": "assets/clans/ravnos.webp",
+    "istinnyeBruha": "assets/clans/istinnyeBruha.webp",
+    "brujahDarkAges": "assets/clans/brujahDarkAges.webp",
+    "giovanni": "assets/clans/giovanni.webp",
+    "salyubri": "assets/clans/salyubri.webp",
+    "salyubriAntitribu": "assets/clans/salyubriAntitribu.webp",
+    "docheriKakofonii": "assets/clans/docheriKakofonii.webp",
+    "anda": "assets/clans/anda.webp",
+    "liannan": "assets/clans/liannan.webp",
+    "krovnyeBratya": "assets/clans/krovnyeBratya.webp",
+    "predvestnikiCherepov": "assets/clans/predvestnikiCherepov.webp",
+    "staryyKlanTsimishov": "assets/clans/staryyKlanTsimishov.webp",
+    "detiOsirisa": "assets/clans/detiOsirisa.webp",
+    "pandery": "assets/clans/pandery.webp",
+    "bruhaAntitribu": "assets/clans/bruhaAntitribu.webp",
+    "ventruAntitribu": "assets/clans/ventruAntitribu.webp",
+    "malkavianeAntitribu": "assets/clans/malkavianeAntitribu.webp",
+    "nosferatuAntitribu": "assets/clans/nosferatuAntitribu.webp",
+    "lasombraAntitribu": "assets/clans/lasombraAntitribu.webp",
+    "tremerAntitribu": "assets/clans/tremerAntitribu.webp",
+    "toreadorAntitribu": "assets/clans/toreadorAntitribu.webp",
+    "ravnosAntitribu": "assets/clans/ravnosAntitribu.webp",
+    "gangrelAntitribu": "assets/clans/gangrelAntitribu.svg",
+    "gorguli": "assets/clans/gorguli.svg",
+    "samedi": "assets/clans/samedi.svg",
+    "kiasidy": "assets/clans/kiasidy.svg",
+    "lamii": "assets/clans/lamii.svg",
+    "nagaradzha": "assets/clans/nagaradzha.svg",
+    "noyady": "assets/clans/noyady.svg",
+    "telyaveli": "assets/clans/telyaveli.svg",
+    "tlatsik": "assets/clans/tlatsik.svg",
+    "zmeiSveta": "assets/clans/zmeiSveta.svg",
+    "voinySeta": "assets/clans/voinySeta.svg",
+    "kolduny": "assets/clans/kolduny.svg",
+    "assamityAntitribu": "assets/clans/assamityAntitribu.svg",
+    "viziriAssamitov": "assets/clans/viziriAssamitov.svg",
+    "charodeiAssamitov": "assets/clans/charodeiAssamitov.svg",
+    "malkavianeDominatory": "assets/clans/malkavianeDominatory.svg",
+    "uDzao": "assets/clans/uDzao.svg"
+  },
+  "sects": {
+    "camarilla": "assets/sects/camarilla.webp",
+    "camarillaBlack": "assets/sects/camarillaBlack.webp",
+    "sabbat": "assets/sects/sabbat.webp",
+    "sabbatBlack": "assets/sects/sabbatBlack.webp",
+    "anarchs": "assets/sects/anarchs.webp",
+    "inquisition": "assets/sects/inquisition.webp",
+    "shadowInquisition": "assets/sects/shadowInquisition.webp",
+    "cainiteHeresy": "assets/sects/cainiteHeresy.webp",
+    "royalists": "assets/sects/royalists.webp",
+    "royalPower": "assets/sects/royalPower.webp",
+    "police": "assets/sects/police.webp",
+    "mafia": "assets/sects/mafia.jpg",
+    "ashirra": "assets/sects/ashirra.webp",
+    "brokenAnkh": "assets/sects/brokenAnkh.webp",
+    "gesheri": "assets/sects/gesheri.webp",
+    "talMaheRa": "assets/sects/talMaheRa.webp",
+    "independent": "assets/sects/independent.svg",
+    "autarkis": "assets/sects/autarkis.svg",
+    "ghoul": "assets/sects/ghoul.svg"
+  },
+  "disciplines": {
+    "animalism": "assets/disciplines/animalism.webp",
+    "celerity": "assets/disciplines/celerity.webp",
+    "chimerstry": "assets/disciplines/chimerstry.webp",
+    "daimoinon": "assets/disciplines/daimoinon.webp",
+    "dementation": "assets/disciplines/dementation.webp",
+    "dominate": "assets/disciplines/dominate.webp",
+    "flight": "assets/disciplines/flight.webp",
+    "fortitude": "assets/disciplines/fortitude.webp",
+    "auspex": "assets/disciplines/auspex.webp",
+    "melpominee": "assets/disciplines/melpominee.webp",
+    "mytherceria": "assets/disciplines/mytherceria.webp",
+    "necromancy": "assets/disciplines/necromancy.webp",
+    "obeah": "assets/disciplines/obeah.webp",
+    "obfuscate": "assets/disciplines/obfuscate.webp",
+    "obtenebration": "assets/disciplines/obtenebration.webp",
+    "potence": "assets/disciplines/potence.webp",
+    "presence": "assets/disciplines/presence.webp",
+    "protean": "assets/disciplines/protean.webp",
+    "quietus": "assets/disciplines/quietus.webp",
+    "sanguinus": "assets/disciplines/sanguinus.webp",
+    "serpentis": "assets/disciplines/serpentis.webp",
+    "temporis": "assets/disciplines/temporis.webp",
+    "thanatosis": "assets/disciplines/thanatosis.webp",
+    "thaumaturgy": "assets/disciplines/thaumaturgy.webp",
+    "vicissitude": "assets/disciplines/vicissitude.webp",
+    "valeren": "assets/disciplines/valeren.webp",
+    "visceratika": "assets/disciplines/visceratika.webp",
+    "spiritus": "assets/disciplines/spiritus.webp",
+    "abombwe": "assets/disciplines/abombwe.webp"
+  },
+  "markers": [
+    {
+      "key": "anarhi-2-0",
+      "name": "Анархи 2.0",
+      "group": "places",
+      "src": "assets/markers/anarhi-2-0.webp"
+    },
+    {
+      "key": "anarhi",
+      "name": "Анархи",
+      "group": "places",
+      "src": "assets/markers/anarhi.webp"
+    },
+    {
+      "key": "assamity",
+      "name": "Ассамиты",
+      "group": "places",
+      "src": "assets/markers/assamity.webp"
+    },
+    {
+      "key": "bar",
+      "name": "Бар",
+      "group": "places",
+      "src": "assets/markers/bar.webp"
+    },
+    {
+      "key": "biblioteka",
+      "name": "Библиотека",
+      "group": "places",
+      "src": "assets/markers/biblioteka.webp"
+    },
+    {
+      "key": "bolnitsa",
+      "name": "Больница",
+      "group": "places",
+      "src": "assets/markers/bolnitsa.webp"
+    },
+    {
+      "key": "bordeli",
+      "name": "Бордели",
+      "group": "places",
+      "src": "assets/markers/bordeli.webp"
+    },
+    {
+      "key": "botanicheskiy-sad",
+      "name": "Ботанический Сад",
+      "group": "places",
+      "src": "assets/markers/botanicheskiy-sad.webp"
+    },
+    {
+      "key": "ventru",
+      "name": "Вентру",
+      "group": "places",
+      "src": "assets/markers/ventru.webp"
+    },
+    {
+      "key": "gangrely",
+      "name": "Гангрелы",
+      "group": "places",
+      "src": "assets/markers/gangrely.webp"
+    },
+    {
+      "key": "germetisty",
+      "name": "Герметисты",
+      "group": "places",
+      "src": "assets/markers/germetisty.webp"
+    },
+    {
+      "key": "dom",
+      "name": "Дом",
+      "group": "places",
+      "src": "assets/markers/dom.webp"
+    },
+    {
+      "key": "dorogoy-restoran",
+      "name": "Дорогой ресторан",
+      "group": "places",
+      "src": "assets/markers/dorogoy-restoran.webp"
+    },
+    {
+      "key": "zhirondisty",
+      "name": "Жирондисты",
+      "group": "places",
+      "src": "assets/markers/zhirondisty.webp"
+    },
+    {
+      "key": "zmiy",
+      "name": "Змий",
+      "group": "places",
+      "src": "assets/markers/zmiy.webp"
+    },
+    {
+      "key": "zolotoy-sovet",
+      "name": "Золотой Совет",
+      "group": "places",
+      "src": "assets/markers/zolotoy-sovet.webp"
+    },
+    {
+      "key": "kazino",
+      "name": "Казино",
+      "group": "places",
+      "src": "assets/markers/kazino.webp"
+    },
+    {
+      "key": "kainitskaya-eres",
+      "name": "Каинитская Ересь",
+      "group": "places",
+      "src": "assets/markers/kainitskaya-eres.webp"
+    },
+    {
+      "key": "kaitiff",
+      "name": "Каитифф",
+      "group": "places",
+      "src": "assets/markers/kaitiff.webp"
+    },
+    {
+      "key": "kamarilskiy-kruzhochek",
+      "name": "Камарильский Кружочек",
+      "group": "places",
+      "src": "assets/markers/kamarilskiy-kruzhochek.webp"
+    },
+    {
+      "key": "kamenolomni",
+      "name": "Каменоломни",
+      "group": "places",
+      "src": "assets/markers/kamenolomni.webp"
+    },
+    {
+      "key": "kafe",
+      "name": "Кафе",
+      "group": "places",
+      "src": "assets/markers/kafe.webp"
+    },
+    {
+      "key": "kinoteatr",
+      "name": "Кинотеатр",
+      "group": "places",
+      "src": "assets/markers/kinoteatr.webp"
+    },
+    {
+      "key": "kokarda-vamp",
+      "name": "Кокарда Вамп",
+      "group": "places",
+      "src": "assets/markers/kokarda-vamp.webp"
+    },
+    {
+      "key": "kokarda-rev",
+      "name": "Кокарда Рев",
+      "group": "places",
+      "src": "assets/markers/kokarda-rev.webp"
+    },
+    {
+      "key": "korolevskaya-vlast",
+      "name": "Королевская Власть",
+      "group": "places",
+      "src": "assets/markers/korolevskaya-vlast.webp"
+    },
+    {
+      "key": "kultura",
+      "name": "Культура",
+      "group": "places",
+      "src": "assets/markers/kultura.webp"
+    },
+    {
+      "key": "lasombra",
+      "name": "Ласомбра",
+      "group": "places",
+      "src": "assets/markers/lasombra.webp"
+    },
+    {
+      "key": "malkaviane",
+      "name": "Малкавиане",
+      "group": "places",
+      "src": "assets/markers/malkaviane.webp"
+    },
+    {
+      "key": "monetnyy-dvor",
+      "name": "Монетный Двор",
+      "group": "places",
+      "src": "assets/markers/monetnyy-dvor.webp"
+    },
+    {
+      "key": "montanyary",
+      "name": "Монтаньяры",
+      "group": "places",
+      "src": "assets/markers/montanyary.webp"
+    },
+    {
+      "key": "motel",
+      "name": "Мотель",
+      "group": "places",
+      "src": "assets/markers/motel.webp"
+    },
+    {
+      "key": "nosferatu",
+      "name": "Носферату",
+      "group": "places",
+      "src": "assets/markers/nosferatu.webp"
+    },
+    {
+      "key": "nochnoy-klub",
+      "name": "Ночной Клуб",
+      "group": "places",
+      "src": "assets/markers/nochnoy-klub.webp"
+    },
+    {
+      "key": "observatoriya",
+      "name": "Обсерватория",
+      "group": "places",
+      "src": "assets/markers/observatoriya.webp"
+    },
+    {
+      "key": "pitalnya",
+      "name": "Питальня",
+      "group": "places",
+      "src": "assets/markers/pitalnya.webp"
+    },
+    {
+      "key": "pomestya",
+      "name": "Поместья",
+      "group": "places",
+      "src": "assets/markers/pomestya.webp"
+    },
+    {
+      "key": "pochta",
+      "name": "Почта",
+      "group": "places",
+      "src": "assets/markers/pochta.webp"
+    },
+    {
+      "key": "prestupnost",
+      "name": "Преступность",
+      "group": "places",
+      "src": "assets/markers/prestupnost.webp"
+    },
+    {
+      "key": "priyut",
+      "name": "Приют",
+      "group": "places",
+      "src": "assets/markers/priyut.webp"
+    },
+    {
+      "key": "priyut2",
+      "name": "Приют2",
+      "group": "places",
+      "src": "assets/markers/priyut2.webp"
+    },
+    {
+      "key": "proizvodstvo",
+      "name": "Производство",
+      "group": "places",
+      "src": "assets/markers/proizvodstvo.webp"
+    },
+    {
+      "key": "ravnosy",
+      "name": "Равносы",
+      "group": "places",
+      "src": "assets/markers/ravnosy.webp"
+    },
+    {
+      "key": "royalisty",
+      "name": "Роялисты",
+      "group": "places",
+      "src": "assets/markers/royalisty.webp"
+    },
+    {
+      "key": "ruiny",
+      "name": "Руины",
+      "group": "places",
+      "src": "assets/markers/ruiny.webp"
+    },
+    {
+      "key": "salony",
+      "name": "Салоны",
+      "group": "places",
+      "src": "assets/markers/salony.webp"
+    },
+    {
+      "key": "setity",
+      "name": "Сетиты",
+      "group": "places",
+      "src": "assets/markers/setity.webp"
+    },
+    {
+      "key": "starye-bruhi",
+      "name": "Старые Брухи",
+      "group": "places",
+      "src": "assets/markers/starye-bruhi.webp"
+    },
+    {
+      "key": "sudy",
+      "name": "Суды",
+      "group": "places",
+      "src": "assets/markers/sudy.webp"
+    },
+    {
+      "key": "tenevoy-sovet",
+      "name": "Теневой Совет",
+      "group": "places",
+      "src": "assets/markers/tenevoy-sovet.webp"
+    },
+    {
+      "key": "tenevoy-sovet2",
+      "name": "Теневой Совет2",
+      "group": "places",
+      "src": "assets/markers/tenevoy-sovet2.webp"
+    },
+    {
+      "key": "tipografiya",
+      "name": "Типография",
+      "group": "places",
+      "src": "assets/markers/tipografiya.webp"
+    },
+    {
+      "key": "toreadory",
+      "name": "Тореадоры",
+      "group": "places",
+      "src": "assets/markers/toreadory.webp"
+    },
+    {
+      "key": "tremery",
+      "name": "Тремеры",
+      "group": "places",
+      "src": "assets/markers/tremery.webp"
+    },
+    {
+      "key": "tyurma",
+      "name": "Тюрьма",
+      "group": "places",
+      "src": "assets/markers/tyurma.webp"
+    },
+    {
+      "key": "universitet",
+      "name": "Университет",
+      "group": "places",
+      "src": "assets/markers/universitet.webp"
+    },
+    {
+      "key": "feyyany",
+      "name": "Фейяны",
+      "group": "places",
+      "src": "assets/markers/feyyany.webp"
+    },
+    {
+      "key": "hram",
+      "name": "Храм",
+      "group": "places",
+      "src": "assets/markers/hram.webp"
+    },
+    {
+      "key": "tsimishi-kruzhochek",
+      "name": "Цимисхи кружочек",
+      "group": "places",
+      "src": "assets/markers/tsimishi-kruzhochek.webp"
+    },
+    {
+      "key": "tsimishi-starogo-klana",
+      "name": "Цимисхи старого клана",
+      "group": "places",
+      "src": "assets/markers/tsimishi-starogo-klana.webp"
+    },
+    {
+      "key": "tsirk",
+      "name": "Цирк",
+      "group": "places",
+      "src": "assets/markers/tsirk.webp"
+    },
+    {
+      "key": "chernyy-krug",
+      "name": "Черный круг",
+      "group": "places",
+      "src": "assets/markers/chernyy-krug.webp"
+    },
+    {
+      "key": "shabash",
+      "name": "Шабаш",
+      "group": "places",
+      "src": "assets/markers/shabash.webp"
+    },
+    {
+      "key": "agenturnaya-set",
+      "name": "Агентурная сеть",
+      "group": "influence",
+      "src": "assets/markers/agenturnaya-set.webp"
+    },
+    {
+      "key": "glavnyy-geks",
+      "name": "Главный гекс",
+      "group": "influence",
+      "src": "assets/markers/glavnyy-geks.webp"
+    },
+    {
+      "key": "siloviki",
+      "name": "Силовики",
+      "group": "influence",
+      "src": "assets/markers/siloviki.webp"
+    },
+    {
+      "key": "podem",
+      "name": "Подъём",
+      "group": "map",
+      "src": "assets/markers/podem.webp"
+    },
+    {
+      "key": "spusk",
+      "name": "Спуск",
+      "group": "map",
+      "src": "assets/markers/spusk.webp"
+    },
+    {
+      "key": "neytralnoe-mesto",
+      "name": "Нейтральное место",
+      "group": "map",
+      "src": "assets/markers/neytralnoe-mesto.webp"
+    },
+    {
+      "key": "chto-to",
+      "name": "Что-то",
+      "group": "map",
+      "src": "assets/markers/chto-to.webp"
+    }
+  ],
+  "clansDA": {
+    "assamite": "assets/clans/da/assamite.webp",
+    "viziriAssamitov": "assets/clans/da/viziriAssamitov.webp",
+    "brujah": "assets/clans/da/brujah.webp",
+    "kappadokiytsy": "assets/clans/da/kappadokiytsy.webp",
+    "setite": "assets/clans/da/setite.webp",
+    "gangrel": "assets/clans/da/gangrel.webp",
+    "lasombra": "assets/clans/da/lasombra.webp",
+    "malkavian": "assets/clans/da/malkavian.webp",
+    "nosferatu": "assets/clans/da/nosferatu.webp",
+    "ravnos": "assets/clans/da/ravnos.webp",
+    "salyubri": "assets/clans/da/salyubri.webp",
+    "toreador": "assets/clans/da/toreador.webp",
+    "tremere": "assets/clans/da/tremere.webp",
+    "tzimisce": "assets/clans/da/tzimisce.webp",
+    "ventrue": "assets/clans/da/ventrue.webp",
+    "anda": "assets/clans/da/anda.webp",
+    "baali": "assets/clans/da/baali.webp",
+    "detiOsirisa": "assets/clans/da/detiOsirisa.webp",
+    "gorguli": "assets/clans/da/gorguli.webp",
+    "kiasidy": "assets/clans/da/kiasidy.webp",
+    "lamii": "assets/clans/da/lamii.webp",
+    "liannan": "assets/clans/da/liannan.webp",
+    "nagaradzha": "assets/clans/da/nagaradzha.webp",
+    "istinnyeBruha": "assets/clans/da/istinnyeBruha.webp",
+    "salubriHealer": "assets/clans/da/salubriHealer.webp",
+    "salubriWarrior": "assets/clans/da/salubriWarrior.webp",
+    "salubriWatcher": "assets/clans/da/salubriWatcher.webp",
+    "danava": "assets/clans/da/danava.webp",
+    "nictuku": "assets/clans/da/nictuku.webp",
+    "angraMaynyu": "assets/clans/da/angraMaynyu.webp",
+    "bonsam": "assets/clans/da/bonsam.webp",
+    "impundulu": "assets/clans/da/impundulu.webp",
+    "ramanga": "assets/clans/da/ramanga.webp"
+  },
+  "inquisitorOrders": {
+    "knightsOfAcre": "assets/inquisitor/knightsOfAcre.webp",
+    "redOrder": "assets/inquisitor/redOrder.webp",
+    "oculiDei": "assets/inquisitor/oculiDei.webp",
+    "houseMurnau": "assets/inquisitor/houseMurnau.webp",
+    "sistersOfStJohn": "assets/inquisitor/sistersOfStJohn.webp"
   }
- ],
- "clansDA": {
-  "assamite": "assets/clans/da/assamite.png",
-  "viziriAssamitov": "assets/clans/da/viziriAssamitov.png",
-  "brujah": "assets/clans/da/brujah.png",
-  "kappadokiytsy": "assets/clans/da/kappadokiytsy.png",
-  "setite": "assets/clans/da/setite.png",
-  "gangrel": "assets/clans/da/gangrel.png",
-  "lasombra": "assets/clans/da/lasombra.png",
-  "malkavian": "assets/clans/da/malkavian.png",
-  "nosferatu": "assets/clans/da/nosferatu.png",
-  "ravnos": "assets/clans/da/ravnos.png",
-  "salyubri": "assets/clans/da/salyubri.png",
-  "toreador": "assets/clans/da/toreador.png",
-  "tremere": "assets/clans/da/tremere.png",
-  "tzimisce": "assets/clans/da/tzimisce.png",
-  "ventrue": "assets/clans/da/ventrue.png",
-  "anda": "assets/clans/da/anda.png",
-  "baali": "assets/clans/da/baali.png",
-  "detiOsirisa": "assets/clans/da/detiOsirisa.png",
-  "gorguli": "assets/clans/da/gorguli.png",
-  "kiasidy": "assets/clans/da/kiasidy.png",
-  "lamii": "assets/clans/da/lamii.png",
-  "liannan": "assets/clans/da/liannan.png",
-  "nagaradzha": "assets/clans/da/nagaradzha.png",
-  "istinnyeBruha": "assets/clans/da/istinnyeBruha.png",
-  "salubriHealer": "assets/clans/da/salubriHealer.png",
-  "salubriWarrior": "assets/clans/da/salubriWarrior.png",
-  "salubriWatcher": "assets/clans/da/salubriWatcher.png",
-  "danava": "assets/clans/da/danava.png",
-  "nictuku": "assets/clans/da/nictuku.png",
-  "angraMaynyu": "assets/clans/da/angraMaynyu.png",
-  "bonsam": "assets/clans/da/bonsam.png",
-  "impundulu": "assets/clans/da/impundulu.png",
-  "ramanga": "assets/clans/da/ramanga.png"
- },
- "inquisitorOrders": {
-  "knightsOfAcre": "assets/inquisitor/knightsOfAcre.png",
-  "redOrder": "assets/inquisitor/redOrder.png",
-  "oculiDei": "assets/inquisitor/oculiDei.png",
-  "houseMurnau": "assets/inquisitor/houseMurnau.png",
-  "sistersOfStJohn": "assets/inquisitor/sistersOfStJohn.png"
- }
 }

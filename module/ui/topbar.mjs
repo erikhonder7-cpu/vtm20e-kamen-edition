@@ -47,6 +47,7 @@ export function refreshTopBar() {
 
 /** Только цифры — раз в секунду, без полной перерисовки. */
 export function paintClockBar() {
+  if (document.hidden) return;
   paintPlate(document.getElementById(EL_ID));
 }
 
@@ -69,6 +70,7 @@ export function initTopBar() {
     _hooked = true;
     Hooks.on("canvasReady", () => refreshTopBar());
     Hooks.on("updateScene", () => refreshTopBar());
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) paintClockBar(); });
   }
   if (_tick) clearInterval(_tick);
   _tick = setInterval(() => paintClockBar(), 1000);

@@ -144,6 +144,7 @@ function indexCodexTree(node, seen = new WeakSet()) {
 
 /** Догрузить словари для данного компендиума (или базовый набор). */
 export async function initPackDict(packName = "") {
+  if (!isEn()) return dict;
   const short = String(packName ?? "").replace(`${SYSTEM_ID}.`, "");
   const want = new Set(["module-strings", ...(PACK_MAPS[short] ?? ["disciplines", "merits", "backgrounds", "dark-ages"])]);
   const todo = [...want].filter(m => !loadedMaps.has(m));
@@ -166,7 +167,7 @@ export async function initPackDict(packName = "") {
 
 /** Перевести строку компендиума (имя, папку, категорию, HTML-описание). */
 export function translatePackText(text) {
-  if (typeof text !== "string" || !text || !CYR.test(text)) return text;
+  if (!isEn() || typeof text !== "string" || !text || !CYR.test(text)) return text;
   const trimmed = text.trim();
   if (dict.has(text)) return dict.get(text);
   if (dict.has(trimmed)) return dict.get(trimmed);
@@ -207,15 +208,20 @@ function translateCompendiumDom(el) {
   }
 }
 
-/** Зарегистрировать динамический перевод компендиумов при английском языке интерфейса. */
+let registered = false;
+
+/** Зарегистрировать динамический перевод компендиумов при английском языке интерфейса.
+ *  Вызывать после i18nInit (в init язык Foundry ещё «en» до загрузки выбранного языка). */
 export function registerPackI18n() {
-  if (!isEn()) return;
+  if (!isEn() || registered) return;
+  registered = true;
 
   // Фоново прогреваем базовый словарь после готовности мира
-  Hooks.once("ready", () => { initPackDict(); });
+  Hooks.once("ready", () => { if (isEn()) initPackDict(); });
 
   // 1. Окно компендиума: папки и строки списка
   Hooks.on("renderCompendium", async (app, html) => {
+    if (!isEn()) return;
     const pkg = app?.collection?.metadata?.packageName;
     if (pkg !== SYSTEM_ID) return;
     await initPackDict(app.collection.metadata.name);
@@ -225,6 +231,7 @@ export function registerPackI18n() {
 
   // 2. Просмотр карточки предмета прямо из компендиума
   const onItemRender = async (app, html) => {
+    if (!isEn()) return;
     const doc = app?.document;
     if (!doc?.pack?.startsWith(`${SYSTEM_ID}.`)) return;
     await initPackDict(doc.pack);
@@ -245,6 +252,7 @@ export function registerPackI18n() {
 
   // 3. Импорт предмета из системного компендиума в мир или на лист персонажа
   Hooks.on("preCreateItem", (doc, data, options) => {
+    if (!isEn()) return;
     const src = data?._stats?.compendiumSource ?? options?.fromCompendium ?? "";
     const fromSys = typeof src === "string" ? src.includes(SYSTEM_ID) : !!options?.fromCompendium;
     if (!fromSys) return;

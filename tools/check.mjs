@@ -104,8 +104,30 @@ console.log("Данные: JSON читаются");
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
   const tree = JSON.parse(fs.readFileSync(path.join(ROOT, "lang/ru.json"), "utf8")), has = k => k.split(".").reduce((o, x) => o == null ? o : o[x], tree) !== undefined;
   const lost = new Map();
-  for (const f of [...walk(path.join(ROOT, "module")).filter(f => f.endsWith(".mjs")), path.join(ROOT, "vtm20.mjs"), ...walk(path.join(ROOT, "templates")).filter(f => f.endsWith(".hbs"))])
-    for (const m of fs.readFileSync(f, "utf8").matchAll(/["'`](VTM20\.[A-Za-z0-9_.]*[A-Za-z0-9_])["'`]/g)) if (!has(m[1])) lost.set(m[1], path.relative(ROOT, f));
+  for (const f of [...walk(path.join(ROOT, "module")).filter(f => f.endsWith(".mjs")), path.join(ROOT, "vtm20.mjs"), ...walk(path.join(ROOT, "templates")).filter(f => f.endsWith(".hbs"))]) {
+    const txt = fs.readFileSync(f, "utf8"), rel = path.relative(ROOT, f);
+    for (const m of txt.matchAll(/["'`](VTM20\.[A-Za-z0-9_.]*[A-Za-z0-9_])["'`]/g)) if (!has(m[1])) lost.set(m[1], rel);
+    if (f.endsWith(".mjs")) {
+      // И префиксные хелперы уровня модуля вида: const t = k => game.i18n.localize(`VTM20.Раздел.${k}`)
+      const prefMap = new Map(), dupFns = new Set();
+      for (const line of txt.split("\n")) {
+        const pm = /^const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:\([^()]*\)|[A-Za-z_$][\w$]*)\s*=>[^`]*`(VTM20\.(?:[A-Za-z0-9_]+\.)*)\$\{/.exec(line);
+        if (!pm) continue;
+        if (prefMap.has(pm[1])) dupFns.add(pm[1]);
+        else prefMap.set(pm[1], pm[2]);
+      }
+      for (const [fn, pref] of prefMap) {
+        if (dupFns.has(fn)) continue;
+        // пропускаем файлы, где локальная переменная с тем же именем переобъявлена внутри функции
+        if (new RegExp(`\\n[ \\t]+.*\\b${fn}\\s*=\\s*[^=]`).test(txt)) continue;
+        const callRe = new RegExp(`(?<![.\\w$])${fn}\\(\\s*["']([A-Za-z0-9_.]+)["']`, "g");
+        for (const cm of txt.matchAll(callRe)) {
+          const full = pref + cm[1];
+          if (!has(full)) lost.set(full, rel);
+        }
+      }
+    }
+  }
   ok(!lost.size, `ключи перевода без строки в ru.json (${lost.size}): ${show([...lost].map(([k, f]) => `${k} — ${f}`))}`);
   console.log("Ключи перевода в коде и шаблонах: все на месте");
   // 3г. Строки перевода, которые нигде не используются: последнее звено ключа не встречается ни в коде, ни в шаблонах,

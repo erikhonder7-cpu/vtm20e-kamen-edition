@@ -33,8 +33,8 @@ export default [
     }
   },
   {
-    // инструменты разработки — в Node
-    files: ["tools/**/*.mjs", "*.config.mjs"],
+    // инструменты разработки и модульные тесты — в Node
+    files: ["tools/**/*.mjs", "tests/**/*.mjs", "*.config.mjs"],
     languageOptions: { globals: { ...globals.node, ...globals.browser, ...foundryGlobals } }
   }
 ];

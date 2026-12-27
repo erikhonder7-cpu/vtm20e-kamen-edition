@@ -14,7 +14,6 @@ import { openAttack, openDefense, weaponsOf, pendingAttacks, defendFromHud, grap
 import { celerityPhaseFor, useCelerityAction } from "../combat/celerity.mjs";
 import { phaseOf, declarationOf, openDeclare, declaredActions, kindLabel } from "../combat/turn.mjs";
 import { movement, movedThisTurn } from "../combat/movement.mjs";
-import { openHazard } from "../apps/hazard.mjs";
 import { openHunt } from "../apps/night.mjs";
 import { rollPowerRef, powerByRef } from "../sheets/actor-sheet.mjs";
 import { effectTimer } from "../apps/timers.mjs";
@@ -732,7 +731,7 @@ async function onClick(ev) {
       return rollPowerRef(a, el.dataset.ref);
     }
     case "hunt": return openHunt(a);
-    case "hazard": return openHazard(a);
+    case "hazard": return import("../apps/hazard.mjs").then(m => m.openHazard(a));
     case "defendPending": return defendFromHud(a);
     case "initRoll": {
       const r = await new Roll("1d10 + @initiative", a.getRollData()).evaluate();
@@ -788,10 +787,15 @@ export function registerHud() {
     if (!enabled()) return;
     await Codex.load({ texts: false, lines: Codex.worldLines() });   // прочие линии догружаются после старта (vtm20.mjs)
     renderHud();
-    Hooks.on("collapseSidebar", () => setTimeout(fitHud, 350));
-    window.addEventListener("resize", () => requestAnimationFrame(fitHud));
+    let fitFrame = 0;
+    const scheduleFit = () => {
+      if (fitFrame) return;
+      fitFrame = requestAnimationFrame(() => { fitFrame = 0; fitHud(); });
+    };
+    Hooks.on("collapseSidebar", () => setTimeout(scheduleFit, 350));
+    window.addEventListener("resize", scheduleFit);
     const right = document.getElementById("ui-right");
-    if (right) new ResizeObserver(() => fitHud()).observe(right);
+    if (right) new ResizeObserver(scheduleFit).observe(right);
     for (const h of ["controlToken", "createChatMessage", "deleteChatMessage", "updateCombat", "createCombat", "deleteCombat",
       "createCombatant", "updateCombatant", "deleteCombatant", "canvasReady", "updateUser"])
       Hooks.on(h, refreshHud);

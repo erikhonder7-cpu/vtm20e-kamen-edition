@@ -132,6 +132,7 @@ function show() {
   const el = build();
   document.body.appendChild(el);
   ticker = setInterval(() => {
+    if (document.hidden) return;
     const isMoon = el.classList.contains("rp-moonlook");
     const m = el.querySelector("[data-rp-meta]");
     if (m) m.innerHTML = meta(isMoon);
@@ -256,6 +257,11 @@ export function registerPause() {
     if (!enabled()) return;
     if (paused) show(); else release();
   });
-  window.addEventListener("resize", () => { const el = document.getElementById(ID); if (el) fit(el); });
-  Hooks.on("collapseSidebar", () => setTimeout(() => { const el = document.getElementById(ID); if (el) fit(el); }, 260));
+  let fitRaf = 0;
+  const scheduleFit = () => {
+    if (fitRaf) return;
+    fitRaf = requestAnimationFrame(() => { fitRaf = 0; const el = document.getElementById(ID); if (el) fit(el); });
+  };
+  window.addEventListener("resize", scheduleFit);
+  Hooks.on("collapseSidebar", () => setTimeout(scheduleFit, 260));
 }

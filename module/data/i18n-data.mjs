@@ -471,13 +471,12 @@ export const BG_ALIASES = {
 
 const norm = s => String(s ?? "").toLowerCase().replace(/ё/g, "е").trim();
 
-/** Совпадает ли имя Фона (RU или EN) с заданным русским ключом («Поколение», «Домен»…). */
+/** Совпадает ли имя Фона (RU или EN) с заданным каноническим ключом («Поколение», «Generation», «Домен»…). */
 export function matchBgName(actual, ruOrEn) {
   const a = norm(actual), b = norm(ruOrEn);
   if (!a || !b) return false;
   if (a === b) return true;
-  const list = BG_ALIASES[b];
-  return !!list && list.includes(a);
+  return Boolean(BG_ALIASES[b]?.includes(a) || BG_ALIASES[a]?.includes(b));
 }
 
 /** Все варианты имени Фона (RU + EN) для поиска по объекту/словарю (st.bg, pools…). */
